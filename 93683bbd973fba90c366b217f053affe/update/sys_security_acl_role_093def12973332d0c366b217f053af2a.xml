@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
+    <sys_security_acl_role action="INSERT_OR_UPDATE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-03-25 19:59:17</sys_created_on>
+        <sys_id>093def12973332d0c366b217f053af2a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_g_mtcm_bruin_m_1_bruin_portal.x_g_mtcm_bruin_m_1.user</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_security_acl display_value="x_g_mtcm_bruin_m_1_bruin_portal">813def12973332d0c366b217f053af21</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_093def12973332d0c366b217f053af2a</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-03-25 19:59:17</sys_updated_on>
+        <sys_user_role display_value="x_g_mtcm_bruin_m_1.user" name="x_g_mtcm_bruin_m_1.user">9b687bbd973fba90c366b217f053af1e</sys_user_role>
+    </sys_security_acl_role>
+</record_update>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_rest_message_fn_parameters">
+    <sys_rest_message_fn_parameters action="INSERT_OR_UPDATE">
+        <name>base_url</name>
+        <rest_message_function display_value="GetProductById">8f577cae87f3fe90abc387f40cbb3509</rest_message_function>
+        <sys_class_name>sys_rest_message_fn_parameters</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-03-26 01:36:12</sys_created_on>
+        <sys_id>d45af8a68737fe90abc387f40cbb3560</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>base_url</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_rest_message_fn_parameters_d45af8a68737fe90abc387f40cbb3560</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-03-26 01:37:37</sys_updated_on>
+        <type>string</type>
+        <value>https://api.devbruin.com</value>
+    </sys_rest_message_fn_parameters>
+</record_update>

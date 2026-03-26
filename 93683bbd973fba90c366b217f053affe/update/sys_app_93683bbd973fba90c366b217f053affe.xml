@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_app">
+    <sys_app action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <can_edit_in_studio>true</can_edit_in_studio>
+        <enforce_license>none</enforce_license>
+        <guided_setup_guid/>
+        <hide_on_ui>false</hide_on_ui>
+        <ide_created>SNS</ide_created>
+        <installed_as_dependency>false</installed_as_dependency>
+        <js_level>es_latest</js_level>
+        <licensable>true</licensable>
+        <license/>
+        <license_category>none</license_category>
+        <license_definition/>
+        <license_model>none</license_model>
+        <logo>67687bbd973fba90c366b217f053af44</logo>
+        <menu/>
+        <name>Bruin Mobility</name>
+        <package_json/>
+        <private>false</private>
+        <restrict_table_access>false</restrict_table_access>
+        <runtime_access_tracking>permissive</runtime_access_tracking>
+        <scope>x_g_mtcm_bruin_m_1</scope>
+        <scoped_administration>false</scoped_administration>
+        <short_description>Wireless &amp; Mobility</short_description>
+        <source>x_g_mtcm_bruin_m_1</source>
+        <store_correlation_id/>
+        <store_url/>
+        <subscription_entitlement/>
+        <sys_class_name>sys_app</sys_class_name>
+        <sys_code/>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-03-24 07:31:21</sys_created_on>
+        <sys_id>93683bbd973fba90c366b217f053affe</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-03-24 07:31:50</sys_updated_on>
+        <template/>
+        <trackable>true</trackable>
+        <uninstall_blocked>false</uninstall_blocked>
+        <user_role/>
+        <vendor/>
+        <vendor_prefix/>
+        <version>1.0.0</version>
+    </sys_app>
+    <sys_translated_text action="delete_multiple" query="documentkey=93683bbd973fba90c366b217f053affe"/>
+    <sys_attachment action="INSERT_OR_UPDATE">
+        <average_image_color/>
+        <chunk_size_bytes>700000</chunk_size_bytes>
+        <compressed>true</compressed>
+        <content_type>image/png</content_type>
+        <file_name>download.png</file_name>
+        <hash>beb552d15cc97ecfaebaafbb9ee51cfcb4472e410ba0711a5182d9c724845734</hash>
+        <image_height>124</image_height>
+        <image_width>405</image_width>
+        <size_bytes>3099</size_bytes>
+        <size_compressed>3086</size_compressed>
+        <state>available</state>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-03-24 07:31:22</sys_created_on>
+        <sys_id>67687bbd973fba90c366b217f053af44</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-03-24 07:31:50</sys_updated_on>
+        <table_name>sys_app</table_name>
+        <table_sys_id>93683bbd973fba90c366b217f053affe</table_sys_id>
+    </sys_attachment>
+    <sys_attachment_doc action="INSERT_OR_UPDATE">
+        <data>H4sIAAAAAAAA/w==</data>
+        <length>16</length>
+        <position>0</position>
+        <sys_attachment display_value="download.png" sys_id="67687bbd973fba90c366b217f053af44">67687bbd973fba90c366b217f053af44</sys_attachment>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-03-24 07:31:22</sys_created_on>
+        <sys_id>a7687bbd973fba90c366b217f053af44</sys_id>
+    </sys_attachment_doc>
+    <sys_attachment_doc action="INSERT_OR_UPDATE">
+        <data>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</data>
+        <length>4104</length>
+        <position>1</position>
+        <sys_attachment display_value="download.png" sys_id="67687bbd973fba90c366b217f053af44">67687bbd973fba90c366b217f053af44</sys_attachment>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-03-24 07:31:22</sys_created_on>
+        <sys_id>6b687bbd973fba90c366b217f053af44</sys_id>
+    </sys_attachment_doc>
+</record_update>

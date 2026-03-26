@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_g_mtcm_bruin_m_1.BruinProductAjax</api_name>
+        <caller_access/>
+        <client_callable>true</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>BruinProductAjax</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var BruinProductAjax = Class.create();
+BruinProductAjax.prototype = Object.extendsObject(AbstractAjaxProcessor, {
+
+    // ─────────────────────────────────────────────
+    // Called from SP widget when customer opens
+    // a Bruin catalog item page
+    // Returns full live product data from Bruin API
+    // ─────────────────────────────────────────────
+    getProductDetails: function() {
+        var productId = this.getParameter('sysparm_product_id');
+        var clientId  = gs.getProperty('x_g_mtcm_bruin_m_1.client_id');
+        var baseUrl   = gs.getProperty('x_g_mtcm_bruin_m_1.api_base_url');
+        var auth      = new x_g_mtcm_bruin_m_1.BruinAuthHelper();
+        var token     = auth.getValidToken();
+
+        if (!token) {
+            return JSON.stringify({ error: 'Authentication failed' });
+        }
+
+        try {
+            var rm = new sn_ws.RESTMessageV2('Bruin Mobility API', 'GetProductById');
+            rm.setStringParameterNoEscape('base_url', baseUrl);
+            rm.setStringParameterNoEscape('token', token);
+            rm.setStringParameterNoEscape('product_id', productId);
+            rm.setStringParameterNoEscape('client_id', clientId);
+
+            var resp   = rm.execute();
+            var status = resp.getStatusCode();
+
+            if (status == 200) {
+                var data = JSON.parse(resp.getBody());
+                // Return the full product object to the widget
+                return JSON.stringify({
+                    success      : true,
+                    productId    : productId,
+                    name         : data.name              || '',
+                    brand        : data.brand             || data.vendorName || '',
+                    description  : data.description       || '',
+                    sku          : data.sku               || '',
+                    price        : data.price             || data.oneTimePrice || 0,
+                    stockStatus  : data.stockStatus       || data.availability || '',
+                    scenarios    : data.scenarios         || [],
+                    colors       : data.colors            || [],
+                    storageOptions: data.storageOptions   || [],
+                    purchasingOptions: data.purchasingOptions || [],
+                    specifications: data.specifications   || [],
+                    bssSpec      : data.bssSpec           || '',
+                    billName     : data.billPresentationName || '',
+                    mettelType   : data.mettelProductType || '',
+                    images       : data.images            || []
+                });
+            }
+
+            gs.error('BruinProductAjax: getProductDetails failed — HTTP ' +
+                     status + ' for productId ' + productId);
+            return JSON.stringify({ error: 'Failed to load product', status: status });
+
+        } catch(e) {
+            gs.error('BruinProductAjax: getProductDetails exception — ' + e.getMessage());
+            return JSON.stringify({ error: e.getMessage() });
+        }
+    },
+
+    // ─────────────────────────────────────────────
+    // Returns all products for a given category
+    // Used to populate the catalog browse page
+    // ─────────────────────────────────────────────
+    getProductsByCategory: function() {
+        var category = this.getParameter('sysparm_category');
+        var clientId = gs.getProperty('x_g_mtcm_bruin_m_1.client_id');
+        var baseUrl  = gs.getProperty('x_g_mtcm_bruin_m_1.api_base_url');
+        var auth     = new x_g_mtcm_bruin_m_1.BruinAuthHelper();
+        var token    = auth.getValidToken();
+
+        if (!token) return JSON.stringify({ error: 'Authentication failed' });
+
+        try {
+            var rm = new sn_ws.RESTMessageV2('Bruin Mobility API', 'GetCatalogByCategory');
+            rm.setStringParameterNoEscape('base_url', baseUrl);
+            rm.setStringParameterNoEscape('token', token);
+            rm.setStringParameterNoEscape('client_id', clientId);
+            var resp = rm.execute();
+            if (resp.getStatusCode() == 200) {
+                return JSON.stringify({ success: true, products: JSON.parse(resp.getBody()) });
+            }
+            return JSON.stringify({ error: 'Failed to load category products' });
+        } catch(e) {
+            return JSON.stringify({ error: e.getMessage() });
+        }
+    },
+
+    type: 'BruinProductAjax'
+});]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-03-26 01:03:43</sys_created_on>
+        <sys_id>ee9274a287f3fe90abc387f40cbb356f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>BruinProductAjax</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_script_include_ee9274a287f3fe90abc387f40cbb356f</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-03-26 01:03:43</sys_updated_on>
+    </sys_script_include>
+</record_update>

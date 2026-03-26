@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="x_g_mtcm_bruin_m_1_bruin_ticket_url" label="Bruin Ticket URL" language="en" table="sc_req_item">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>x_g_mtcm_bruin_m_1_bruin_ticket_url</element>
+            <help/>
+            <hint/>
+            <label>Bruin Ticket URL</label>
+            <language>en</language>
+            <name>sc_req_item</name>
+            <plural>Bruin Ticket URLs</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+            <sys_created_on>2026-03-25 23:55:49</sys_created_on>
+            <sys_id>f553eca28733fe90abc387f40cbb35d3</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Bruin Ticket URL</sys_name>
+            <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+            <sys_update_name>sys_documentation_sc_req_item_x_g_mtcm_bruin_m_1_bruin_ticket_url_en</sys_update_name>
+            <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+            <sys_updated_on>2026-03-25 23:55:49</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

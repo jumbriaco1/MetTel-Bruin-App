@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_rest_message_fn_headers">
+    <sys_rest_message_fn_headers action="INSERT_OR_UPDATE">
+        <name>Authorization</name>
+        <rest_message_function display_value="">ea816aca977b3e90c366b217f053af84</rest_message_function>
+        <sys_class_name>sys_rest_message_fn_headers</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-03-24 19:54:24</sys_created_on>
+        <sys_id>3a81ae0e977b3e90c366b217f053afe2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Authorization</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_rest_message_fn_headers_3a81ae0e977b3e90c366b217f053afe2</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-03-24 19:54:24</sys_updated_on>
+        <value>Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6InNlRW45R3doZjNUTm1odnRtZV9EUTJXRnNYRSIsImtpZCI6InNlRW45R3doZjNUTm1odnRtZV9EUTJXRnNYRSJ9.eyJpc3MiOiJodHRwczovL2lkLmRldmJydWluLmNvbS9pZGVudGl0eSIsImF1ZCI6Imh0dHBzOi8vaWQuZGV2YnJ1aW4uY29tL2lkZW50aXR5L3Jlc291cmNlcyIsImV4cCI6MTc3NDM4NTYzMSwibmJmIjoxNzc0MzgyMDMxLCJjbGllbnRfaWQiOiJBZE4wTHk4cHVyQVlkdTYwWVZLVTFwUHJzcmdZZlh2MCIsInNjb3BlIjoicHVibGljX2FwaSJ9.Dt0vK_m72aL19rwEhElQUU62E10BLO_2dUBP67obP-zoH8t3RhmGc72eqYNIUiamX0pZeh3pP5GWJ2W6h-NmqaNiVcvkoaUjcfg9P2_TtAt1v9KmumzassT2bYluI68yWA-UGycgQHz67f5PZnOzz2dqbWDcxy7qmP4nn_2Z87YEWEMYbzak9gS6_xPR_8kH60_8uCbltsO1-41VY8sxcuKUkQ0qTzu1f80T5r5OKYu_nwkgZgfqAAv32UVlVRgb-otGuqkpMMPeFFwjne7gBvLKm-wY9NkMjpqKQWRBX0iwyjTkIQW-YCqQ8hM0qMJD1uWUt-22LPjhVda-Gg74rA</value>
+    </sys_rest_message_fn_headers>
+</record_update>
