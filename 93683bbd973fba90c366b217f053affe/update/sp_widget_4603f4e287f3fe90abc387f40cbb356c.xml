@@ -1,40 +1,147 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
     <sp_widget action="INSERT_OR_UPDATE">
         <category>custom</category>
-        <client_script><![CDATA[function(c) {
+        <client_script><![CDATA[api.controller = function($scope, $http, spUtil) {
+    var c = this;
 
-    c.loading = true;
-    c.activeAction = null;
-    c.submitting = false;
-    c.actionSuccess = false;
-    c.actionError = null;
-    c.selected = { sku: '', color: '', quantity: 1, serviceNumber: '', siteName: '', shippingAddress: '', contactName: '', contactEmail: '', contactPhone: '', reason: '', issueDescription: '', additionalNotes: '' };
-    var params = {};
-    try { var qs = window.location.search.replace('?', ''); qs.split('&').forEach(function (p) { var kv = p.split('='); if (kv[0]) params[kv[0]] = decodeURIComponent(kv[1] || ''); }); } catch (e) { }
-    var productId = params.bruin_product_id || '';
-    if (params.service_number) c.selected.serviceNumber = params.service_number;
-    if (params.action) c.activeAction = params.action;
-    if (params.contact_name) c.selected.contactName = params.contact_name;
-    if (params.contact_email) c.selected.contactEmail = params.contact_email;
-    if (params.contact_phone) c.selected.contactPhone = params.contact_phone;
-    c.catIcon = function (cat) { var m = { 'Wireless': ']]>📱<![CDATA[', 'Voice': ']]>📞<![CDATA[', 'Internet': ']]>🌐<![CDATA[', 'SD-WAN': ']]>📡<![CDATA[', 'Equipment': ']]>💻<![CDATA[', 'Cloud Services': '☁️' }; return m[cat] || ']]>📦<![CDATA['; };
-    c.getProductImage = function () { return (c.data && c.data.imageUrl) ? c.data.imageUrl : null; };
-    c.server.get({ action: 'getProductDetails', productId: productId }).then(function (r) { c.loading = false; if (r.data.error) { c.error = r.data.error; return; } if (r.data.product) { var p = r.data.product; c.product = p; c.colors = []; if (p.skus) { p.skus.forEach(function (s) { if (s.color && c.colors.indexOf(s.color) === -1) c.colors.push(s.color); }); if (p.skus.length) c.selected.sku = p.skus[0].sku; } } });
-    c.setAction = function (action) { c.activeAction = action; c.actionSuccess = false; c.actionError = null; c.submitting = false; var svc = c.selected.serviceNumber, cn = c.selected.contactName, ce = c.selected.contactEmail, cp = c.selected.contactPhone, sk = c.selected.sku; c.selected = { sku: sk, color: '', quantity: 1, serviceNumber: svc, siteName: '', shippingAddress: '', contactName: cn, contactEmail: ce, contactPhone: cp, reason: '', issueDescription: '', additionalNotes: '' }; };
-    c.submitAction = function () { c.submitting = true; c.actionSuccess = false; c.actionError = null; c.server.update({ action: c.activeAction, productId: productId, sku: c.selected.sku, color: c.selected.color, quantity: c.selected.quantity, serviceNumber: c.selected.serviceNumber, siteName: c.selected.siteName, shippingAddress: c.selected.shippingAddress, contactName: c.selected.contactName, contactEmail: c.selected.contactEmail, contactPhone: c.selected.contactPhone, reason: c.selected.reason, issueDescription: c.selected.issueDescription, additionalNotes: c.selected.additionalNotes }).then(function (r) { c.submitting = false; if (r.data.serverError) { c.actionError = r.data.serverError; } else if (r.data.success) { c.actionSuccess = true; c.bruinTicketId = r.data.bruinTicketId; c.ritmNumber = r.data.ritmNumber; c.ritmSysId = r.data.ritmSysId; } }); };
-    c.addToCart = function () { c.activeAction = 'order'; c.submitAction(); };
+    c.loading      = true;
+    c.error        = null;
+    c.product      = null;
+    c.ordering     = false;
+    c.orderSuccess = false;
+    c.colors       = [];
 
-}]]></client_script>
+    c.selected = {
+        sku             : '',
+        color           : '',
+        quantity        : 1,
+        serviceNumber   : '',
+        siteName        : '',
+        shippingAddress : ''
+    };
+
+    var catMeta = {
+        'Wireless'      : ']]>📶<![CDATA[',
+        'Voice'         : ']]>📞<![CDATA[',
+        'EIS'           : ']]>🌐<![CDATA[',
+        'SD-WAN'        : ']]>📡<![CDATA[',
+        'Broadband'     : ']]>🔌<![CDATA[',
+        'Equipment'     : ']]>🖥<![CDATA[️',
+        'Cloud Services': '☁️',
+        'SGA'           : ']]>🔒<![CDATA[',
+        'Data & Network': ']]>🔗<![CDATA[',
+        'IP Voice'      : '☎️',
+        'default'       : ']]>📋<![CDATA['
+    };
+
+    c.catIcon = function(type) {
+        return catMeta[type] || catMeta['default'];
+    };
+
+    var urlParams = new URLSearchParams(window.location.search);
+    var productId = urlParams.get('bruin_product_id') ||
+                    (c.options && c.options.productId) || '';
+
+    if (!productId) {
+        c.loading = false;
+        c.error   = 'No product ID specified.';
+        return;
+    }
+
+    c.server.get({
+        action    : 'getProductDetails',
+        productId : productId
+    }).then(function(r) {
+        c.loading = false;
+
+        if (r.data.error) {
+            c.error = r.data.error;
+            return;
+        }
+
+        var p = r.data.product;
+        if (!p) {
+            c.error = 'Product not found.';
+            return;
+        }
+
+        c.product = {
+            productId   : p.productId,
+            name        : p.productName    || 'Unknown Product',
+            category    : p.cartegory      || '',
+            subcategory : p.subCartegory   || '',
+            brand       : p.vendorName     || 'MetTel',
+            productType : p.productType    || '',
+            skus        : p.skus           || [],
+            attributes  : p.itemAttributes || []
+        };
+
+        // Extract colors from SKU attributes
+        c.colors = [];
+        c.product.skus.forEach(function(sku) {
+            if (sku.skuAttributes) {
+                sku.skuAttributes.forEach(function(attr) {
+                    if (attr.name && attr.name.toLowerCase() === 'color') {
+                        if (c.colors.indexOf(attr.value) === -1) {
+                            c.colors.push(attr.value);
+                        }
+                    }
+                });
+            }
+        });
+
+        if (c.product.skus.length > 0) {
+            c.selected.sku = c.product.skus[0].sku;
+        }
+        if (c.colors.length > 0) {
+            c.selected.color = c.colors[0];
+        }
+    });
+
+    c.selectSku = function(sku) {
+        c.selected.sku = sku;
+    };
+
+    c.selectColor = function(color) {
+        c.selected.color = color;
+    };
+
+    c.addToCart = function() {
+        if (!c.selected.siteName) {
+            spUtil.addErrorMessage('Please enter a Site Name');
+            return;
+        }
+        c.ordering = true;
+        c.server.get({
+            action          : 'submitOrder',
+            productId       : productId,
+            sku             : c.selected.sku,
+            color           : c.selected.color,
+            quantity        : c.selected.quantity,
+            serviceNumber   : c.selected.serviceNumber,
+            siteName        : c.selected.siteName,
+            shippingAddress : c.selected.shippingAddress
+        }).then(function(r) {
+            c.ordering = false;
+            if (r.data.success) {
+                c.orderSuccess  = true;
+                c.bruinTicketId = r.data.bruinTicketId;
+                c.ritmNumber    = r.data.ritmNumber;
+                c.ritmSysId     = r.data.ritmSysId;
+                spUtil.addInfoMessage('Order submitted! Bruin Ticket: ' + r.data.bruinTicketId);
+            } else {
+                spUtil.addErrorMessage('Order failed: ' + (r.data.error || 'Unknown error'));
+            }
+        });
+    };
+};]]></client_script>
         <controller_as>c</controller_as>
-        <css>.bruin-product { padding: 20px 0; }&#13;
-.product-title { font-size: 24px; font-weight: 600; color: #1a1a2e; margin-bottom: 4px; }&#13;
-.product-brand { font-size: 14px; margin-bottom: 12px; }&#13;
-.price-block   { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }&#13;
-.product-price { font-size: 28px; font-weight: 700; color: #0057B8; }&#13;
-.stock-badge   { font-size: 12px; padding: 4px 10px; border-radius: 12px; }&#13;
-.btn-option    { border-radius: 6px; padding: 6px 16px; font-size: 13px; margin-bottom: 6px; }&#13;
-.btn-option.btn-primary { background: #00857d; border-color: #00857d; }&#13;
-.product-img   { max-height: 300px; border-radius: 8px; }&#13;
+        <css>/* ── Product detail layout ───────────────────────────────────── */&#13;
+.bruin-product    { padding: 20px 0; }&#13;
+.product-title    { font-size: 24px; font-weight: 600; color: #1a1a2e; margin-bottom: 4px; }&#13;
+.product-brand    { font-size: 14px; margin-bottom: 12px; }&#13;
+.product-img      { max-height: 300px; border-radius: 8px; }&#13;
+&#13;
 .no-image-placeholder {&#13;
     height: 280px;&#13;
     display: flex;&#13;
@@ -42,11 +149,87 @@
     align-items: center;&#13;
     justify-content: center;&#13;
     background: #f8f9fa;&#13;
-    border-radius: 12px;&#13;
+    border-radius: 8px;               /* unified with product-img and tiles */&#13;
     border: 2px dashed #dee2e6;&#13;
 }&#13;
 .bruin-cat-icon-large { font-size: 80px; }&#13;
-.w-100 { width: 100px; }</css>
+&#13;
+/* Was `width: 100px` — renamed to avoid confusion with Bootstrap's w-100 (100%) utility */&#13;
+.w-100px { width: 100px; }&#13;
+&#13;
+/* ── Action tile grid ─────────────────────────────────────────── */&#13;
+.action-tiles-label {&#13;
+    font-size: 12px;&#13;
+    font-weight: 600;&#13;
+    color: #6c757d;&#13;
+    text-transform: uppercase;&#13;
+    letter-spacing: .06em;&#13;
+    margin-bottom: 10px;&#13;
+}&#13;
+&#13;
+/* 2-column grid.&#13;
+   With 5 tiles, row layout is:&#13;
+     [order]      [repair]&#13;
+     [suspend]    [upgrade]&#13;
+     [disconnect — full width]&#13;
+   upgrade intentionally goes full-width alongside disconnect to avoid an&#13;
+   orphaned left-aligned cell. See .action-upgrade rule below. */&#13;
+.action-tile-grid {&#13;
+    display: grid;&#13;
+    grid-template-columns: 1fr 1fr;&#13;
+    gap: 8px;&#13;
+}&#13;
+&#13;
+.action-tile {&#13;
+    display: flex;&#13;
+    flex-direction: column;&#13;
+    align-items: center;&#13;
+    justify-content: center;&#13;
+    padding: 14px 8px;&#13;
+    border: 1px solid #dee2e6;&#13;
+    border-radius: 8px;               /* unified radius */&#13;
+    background: #fff;&#13;
+    cursor: pointer;&#13;
+    transition: all .15s;&#13;
+    text-align: center;&#13;
+}&#13;
+.action-tile:hover    { border-color: #00857d; background: #f0faf9; }&#13;
+.action-tile .tile-icon { font-size: 22px; margin-bottom: 5px; display: block; }&#13;
+.action-tile .tile-name { font-size: 12px; font-weight: 600; color: #1a1a2e; }&#13;
+&#13;
+.action-order:hover    { border-color: #0057B8; background: #f0f5ff; }&#13;
+.action-repair:hover   { border-color: #1D9E75; background: #f0faf5; }&#13;
+.action-suspend:hover  { border-color: #BA7517; background: #fffbf0; }&#13;
+.action-upgrade:hover  { border-color: #534AB7; background: #f5f0ff; }&#13;
+&#13;
+/* upgrade + disconnect both span full width so neither sits orphaned&#13;
+   in a half-empty row */&#13;
+.action-upgrade    { grid-column: 1 / -1; }&#13;
+.action-disconnect { grid-column: 1 / -1; }&#13;
+.action-disconnect:hover    { border-color: #dc3545; background: #fff5f5; }&#13;
+.action-disconnect .tile-name { color: #dc3545; }&#13;
+&#13;
+/* ── Form section header ──────────────────────────────────────── */&#13;
+.bruin-form-header {&#13;
+    font-size: 16px;&#13;
+    font-weight: 600;&#13;
+    color: #1a1a2e;&#13;
+    margin-bottom: 16px;&#13;
+    padding-bottom: 10px;&#13;
+    border-bottom: 2px solid #e9ecef;&#13;
+}&#13;
+.bruin-form-header-danger { color: #dc3545; border-color: #f5c6cb; }&#13;
+&#13;
+/* ── Buttons ─────────────────────────────────────────────────── */&#13;
+.btn-option { border-radius: 6px; padding: 6px 16px; font-size: 13px; margin-bottom: 6px; }&#13;
+.btn-option.btn-primary { background: #00857d; border-color: #00857d; }&#13;
+&#13;
+/* ── Pricing / stock (reserved — not yet rendered in template) ───&#13;
+   These styles are placeholders for the pricing section pending BSS&#13;
+   credentials. Remove this block if that feature is descoped. ── */&#13;
+.price-block   { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }&#13;
+.product-price { font-size: 28px; font-weight: 700; color: #0057B8; }&#13;
+.stock-badge   { font-size: 12px; padding: 4px 10px; border-radius: 12px; }</css>
         <data_table>sp_instance</data_table>
         <demo_data/>
         <description/>
@@ -62,301 +245,117 @@
         <option_schema/>
         <public>false</public>
         <roles/>
-        <script><![CDATA[(function() {
+        <script><![CDATA[// Script Include: BruinCategoryHelper
+// Scope: x_g_mtcm_bruin_m_1
+// Purpose: Central map of Bruin ticket categories, API payloads,
+//          SNOW label mappings, and status translations.
+//          Add new ticket types here as they are onboarded.
 
-    // ── HELPER: Get product image from iTunes API ────────────────────
-    function getProductImage(productName) {
-        try {
-            var searchTerm = encodeURIComponent(productName.replace(/\(.*?\)/g, '').trim());
-            var rm = new sn_ws.RESTMessageV2();
-            rm.setEndpoint('https://itunes.apple.com/search?term=' + searchTerm +
-                           '&entity=software&limit=1&media=software');
-            rm.setHttpMethod('GET');
-            var resp = rm.execute();
-            if (resp.getStatusCode() == 200) {
-                var body = JSON.parse(resp.getBody());
-                if (body.results && body.results.length > 0) {
-                    return body.results[0].artworkUrl512 ||
-                           body.results[0].artworkUrl100 || null;
-                }
-            }
-        } catch(e) {
-            gs.warn('Image lookup failed: ' + e.getMessage());
-        }
-        return null;
-    }
+var BruinCategoryHelper = Class.create();
+BruinCategoryHelper.prototype = {
 
-    // ── HELPER: Build image URL from product name ────────────────────
-    function buildImageUrl(productName, productType, sku) {
-        var name = (productName || '').toLowerCase();
+    initialize: function() {},
 
-        // Apple products — use Apple's official product images CDN
-        if (name.indexOf('iphone 16 pro max') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-16-pro-finish-select-202409-6-9inch-blacktitanium?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 16 pro') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-16-pro-finish-select-202409-6-3inch-blacktitanium?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 16') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-16-finish-select-202409-6-1inch-black?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 15 pro max') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-pro-finish-select-202309-6-7inch-blacktitanium?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 15 pro') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-pro-finish-select-202309-6-1inch-blacktitanium?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 15') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-finish-select-202309-6-1inch-black?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 14 pro max') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-14-pro-finish-select-202209-6-7inch-deeppurple?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 14 pro') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-14-pro-finish-select-202209-6-1inch-deeppurple?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 14') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-14-finish-select-202209-6-1inch-midnight?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 13 pro max') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-13-pro-finish-select-202207-6-7inch-sierrablue?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 13 pro') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-13-pro-finish-select-202207-6-1inch-sierrablue?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 13') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-13-finish-select-202207-6-1inch-midnight?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 12 pro max') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-12-pro-max-pacific-blue-select?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 12 pro') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-12-pro-pacific-blue-select?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 12') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-12-black-select-2020?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 11 pro max') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-11-pro-max-midnight-green-select-2019?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 11 pro') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-11-pro-midnight-green-select-2019?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 11') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-11-black-select-2019?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone xs max') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-xs-max-black-select-2018?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone xs') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-xs-black-select-2018?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone xr') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-xr-black-select-201809?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone x') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-x-black-select-2017?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone se') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-se-finish-select-202203-6-1inch-midnight?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 8 plus') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-8-plus-silver-select?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 8') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-8-silver-select-2018?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 7 plus') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone7-silver-select-2016?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 7') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone7-silver-select-2016?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 6s plus') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone6splus-silver-select-2015?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 6s') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone6s-silver-select-2015?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 6 plus') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone6plus-silver-select-2014?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 6') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone6-silver-select-2014?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 5s') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone5s-silver-select-2013?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 5c') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone5c-white-select-2013?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 5') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone5-black-select-2012?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('iphone 4s') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone4s-black-select-2011?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('ipad pro') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/ipad-pro-13-select-wifi-spacegray-202405?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('ipad air') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/ipad-air-select-wifi-blue-202203?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('ipad mini') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/ipad-mini-finish-select-202309-purple-wifi?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('ipad') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/ipad-10th-gen-finish-select-202212-blue-wifi?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('apple watch ultra') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MT3Q3ref_VW_34FR+watch-case-49-titanium-natural-nc-s9_VW_34FR?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('apple watch') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MT3Q3ref_VW_34FR+watch-case-45-aluminum-midnight-nc-s10_VW_34FR?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('macbook pro') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp-spacegray-select-202206?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('macbook air') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba-starlight-select-202402?wid=400&hei=400&fmt=jpeg';
-        if (name.indexOf('macbook') > -1)
-            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp-spacegray-select-202206?wid=400&hei=400&fmt=jpeg';
+    // ─────────────────────────────────────────────────────────────────────
+    // CATEGORY DEFINITIONS
+    // Key    = Bruin category code stored on RITM u_bruin_category field
+    // label  = Human-readable name shown in SP / SNOW
+    // apiCat = Value sent in Bruin API payload "category" field
+    // endpoint = Which Bruin API endpoint handles this type
+    //
+    // snowState is defined per category for future use — currently all types
+    // share the same state mapping. If a category ever needs different terminal
+    // states, override snowState here and update bruinStatusToSnow accordingly.
+    // ─────────────────────────────────────────────────────────────────────
+    CATEGORIES: {
+        '010': { label: 'New Order',   apiCat: '010', endpoint: 'FavoriteReorder', snowState: { open: 1, closed: 3, cancelled: 7 } },
+        'SUS': { label: 'Suspend',     apiCat: 'SUS', endpoint: 'NewTicket',       snowState: { open: 1, closed: 3, cancelled: 7 } },
+        'REP': { label: 'Repair',      apiCat: 'REP', endpoint: 'repair',          snowState: { open: 1, closed: 3, cancelled: 7 } },
+        'DIS': { label: 'Disconnect',  apiCat: 'DIS', endpoint: 'NewTicket',       snowState: { open: 1, closed: 3, cancelled: 7 } },
+        'UPG': { label: 'Upgrade',     apiCat: 'UPG', endpoint: 'NewTicket',       snowState: { open: 1, closed: 3, cancelled: 7 } }
+    },
 
-        // Samsung products
-        if (name.indexOf('samsung') > -1 && name.indexOf('s24 ultra') > -1)
-            return 'https://image-us.samsung.com/SamsungUS/home/mobile/galaxy-s/s24/all-gallery/01172024/gallery-s24-ultra-titanium-black.jpg';
-        if (name.indexOf('samsung') > -1 && name.indexOf('s24+') > -1)
-            return 'https://image-us.samsung.com/SamsungUS/home/mobile/galaxy-s/s24/all-gallery/01192024/gallery-s24-plus-onyx-black.jpg';
-        if (name.indexOf('samsung') > -1 && name.indexOf('s24') > -1)
-            return 'https://image-us.samsung.com/SamsungUS/home/mobile/galaxy-s/s24/all-gallery/01192024/gallery-s24-phantom-black.jpg';
-        if (name.indexOf('samsung') > -1 && name.indexOf('s23 ultra') > -1)
-            return 'https://image-us.samsung.com/SamsungUS/home/mobile/galaxy-s/s23/all-gallery/01172023/01_S23_Ultra_Phantom_Black_Front.jpg';
-        if (name.indexOf('samsung') > -1 && name.indexOf('s23') > -1)
-            return 'https://image-us.samsung.com/SamsungUS/home/mobile/galaxy-s/s23/all-gallery/01172023/01_S23_Phantom_Black_Front.jpg';
-        if (name.indexOf('samsung') > -1 && name.indexOf('s22') > -1)
-            return 'https://image-us.samsung.com/SamsungUS/home/mobile/all-products/01152021/SM-G998UZKAXAA.jpg';
-        if (name.indexOf('samsung') > -1 && name.indexOf('fold') > -1)
-            return 'https://image-us.samsung.com/SamsungUS/home/mobile/galaxy-z-fold/all-gallery/07262023/gallery-fold5-phantom-black-front.jpg';
-        if (name.indexOf('samsung') > -1 && name.indexOf('flip') > -1)
-            return 'https://image-us.samsung.com/SamsungUS/home/mobile/galaxy-z-flip/all-gallery/07262023/gallery-flip5-graphite-front.jpg';
-        if (name.indexOf('samsung') > -1 && name.indexOf('tab') > -1)
-            return 'https://image-us.samsung.com/SamsungUS/home/mobile/galaxy-tab-s/all-gallery/02012023/gallery-tab-s8-graphite-front.jpg';
-        if (name.indexOf('samsung') > -1)
-            return 'https://image-us.samsung.com/SamsungUS/home/mobile/all-products/01152021/SM-G998UZKAXAA.jpg';
+    getCategory: function(categoryCode) {
+        return this.CATEGORIES[categoryCode] || null;
+    },
 
-        // Google Pixel
-        if (name.indexOf('pixel 8 pro') > -1)
-            return 'https://lh3.googleusercontent.com/Nu3a6F80WfixUqf_ec_vgXy_c0-0r4VLJRXjVFF_X_CIilEu8B9fT-T5_GJDcHwNlY=w400';
-        if (name.indexOf('pixel 8') > -1)
-            return 'https://lh3.googleusercontent.com/n7KFkAl-iVBz4kQmkuMrUKW8yzmqLOfJHI3SYDi7KSKzBsFkHJLPRIAbRDJPl5k=w400';
-        if (name.indexOf('pixel 7 pro') > -1)
-            return 'https://lh3.googleusercontent.com/Nu3a6F80WfixUqf_ec_vgXy_c0-0r4VLJRXjVFF_X_CIilEu8B9fT-T5_GJDcHwNlY=w400';
-        if (name.indexOf('pixel') > -1)
-            return 'https://lh3.googleusercontent.com/n7KFkAl-iVBz4kQmkuMrUKW8yzmqLOfJHI3SYDi7KSKzBsFkHJLPRIAbRDJPl5k=w400';
+    // Returns the human label for a category code, or the raw code if not found
+    getLabel: function(categoryCode) {
+        var cat = this.CATEGORIES[categoryCode];
+        return cat ? cat.label : (categoryCode || 'Unknown');
+    },
 
-        // Motorola
-        if (name.indexOf('motorola') > -1 || name.indexOf('moto g') > -1)
-            return 'https://motorola-global-portal.custhelp.com/ci/fattach/get/122438/0/filename/moto-g-stylus-2022.png';
+    // ─────────────────────────────────────────────────────────────────────
+    // Bruin detail status → SNOW RITM state
+    // Confirmed from API: detailStatus is a single-letter code
+    //   I = In Progress  → SNOW Open (1),       stage: Fulfillment
+    //   C = Cancelled    → SNOW Cancelled (7),   stage: Cancelled
+    //   R = Resolved     → SNOW Closed (3),      stage: Fulfillment
+    //   (others default to Open/Fulfillment)
+    //
+    // Note: stage 'Fulfillment' is used for all active and resolved states.
+    // In-progress RITMs could be staged differently depending on workflow
+    // configuration, but 'Fulfillment' is intentionally kept simple here.
+    // ─────────────────────────────────────────────────────────────────────
+    bruinStatusToSnow: function(detailStatus, currentTaskStatus) {
+        if (detailStatus === 'C') return { state: 7, stage: 'Cancelled' };
+        if (detailStatus === 'R') return { state: 3, stage: 'Fulfillment' };
+        if (currentTaskStatus === 'Closed') return { state: 3, stage: 'Fulfillment' };
+        return { state: 1, stage: 'Fulfillment' }; // default: open / in-progress
+    },
 
-        // Hotspot / MiFi
-        if (name.indexOf('jetpack') > -1 || name.indexOf('mifi') > -1 || name.indexOf('hotspot') > -1 || name.indexOf('aircard') > -1)
-            return 'https://ss7.vzw.com/is/image/VerizonWireless/jetpack-mifi-8800l-silver-hero?fmt=png-alpha&wid=400';
+    // ─────────────────────────────────────────────────────────────────────
+    // SNOW RITM state → Bruin action
+    // Returns: 'close' | 'cancel' | 'note_only' | 'none'
+    //
+    // NOTE: BruinTicketUpdateHelper.resolveAction() implements the same
+    // mapping per-table (sc_req_item vs sc_task) with additional state
+    // coverage. Business rules should call resolveAction() directly.
+    // This method is retained for callers that don't have a table context
+    // (e.g. ad-hoc scripts, reporting, future automation).
+    //
+    // sc_req_item: -5=Pending, 1=Open, 2=WIP, 3=Closed Complete,
+    //              4=Closed Incomplete, 7=Cancelled
+    // ─────────────────────────────────────────────────────────────────────
+    snowStateToBruinAction: function(snowState) {
+        snowState = String(snowState);
+        if (snowState === '3')                        return 'close';
+        if (snowState === '4' || snowState === '7')   return 'cancel';
+        if (snowState === '1' || snowState === '2'
+            || snowState === '-5')                    return 'note_only';
+        return 'none';
+    },
 
-        // Nokia
-        if (name.indexOf('nokia') > -1)
-            return 'https://www.nokia.com/sites/default/files/styles/scale_400_400/public/2022-02/nokia-g11-charcoal-front.png';
+    // ─────────────────────────────────────────────────────────────────────
+    // Loop prevention: notes written by SNOW to Bruin are prefixed with
+    // SNOW_NOTE_PREFIX so the Bruin→SNOW sync job can detect and skip them.
+    //
+    // All callers writing notes to Bruin must prepend this prefix:
+    //   helper.addNote(ticketId, catHelper.SNOW_NOTE_PREFIX + ' ' + noteText);
+    //
+    // isSnowOriginatedNote() is used by the sync job to skip these on return.
+    // ─────────────────────────────────────────────────────────────────────
+    SNOW_NOTE_PREFIX: '[ServiceNow]',
 
-        // BlackBerry
-        if (name.indexOf('blackberry') > -1)
-            return 'https://ca.blackberry.com/content/dam/blackberry-com/images/devices/blackberry-key2/bbkey2-black-front.png';
+    isSnowOriginatedNote: function(noteText) {
+        return !!(noteText && noteText.indexOf(this.SNOW_NOTE_PREFIX) === 0);
+    },
 
-        // LG
-        if (name.indexOf('lg ') > -1)
-            return 'https://www.lg.com/us/images/cell-phones/md07531395/gallery/medium01.jpg';
-
-        return null;
-    }
-
-    // ── GET PRODUCT DETAILS ──────────────────────────────────────────
-    if (input && input.action === 'getProductDetails') {
-        var productId = input.productId + '';
-        if (!productId) { data.error = 'No product ID specified.'; return; }
-
-        var baseUrl  = gs.getProperty('x_g_mtcm_bruin_m_1.api_base_url');
-        var clientId = gs.getProperty('x_g_mtcm_bruin_m_1.client_id');
-        var auth     = new x_g_mtcm_bruin_m_1.BruinAuthHelper();
-        var token    = auth.getValidToken();
-
-        if (!token) { data.error = 'Authentication failed.'; return; }
-
-        try {
-            var rm = new sn_ws.RESTMessageV2();
-            rm.setEndpoint(baseUrl + '/api/Product/catalog?clientId=' +
-                           clientId + '&vendorName=MetTel');
-            rm.setHttpMethod('GET');
-            rm.setRequestHeader('Authorization', 'Bearer ' + token);
-            var resp = rm.execute();
-
-            if (resp.getStatusCode() == 200) {
-                var products = JSON.parse(resp.getBody()).products || [];
-                for (var i = 0; i < products.length; i++) {
-                    if (products[i].productId == productId) {
-                        var p = products[i];
-                        data.product  = p;
-                        data.imageUrl = buildImageUrl(
-                            p.productName, p.productType,
-                            p.skus && p.skus[0] ? p.skus[0].sku : '');
-                        break;
-                    }
-                }
-                if (!data.product) data.error = 'Product not found.';
-            } else {
-                data.error = 'API error: ' + resp.getStatusCode();
-            }
-        } catch(e) {
-            data.error = 'Exception: ' + e.getMessage();
-        }
-    }
-
-    // ── SUBMIT ORDER ─────────────────────────────────────────────────
-    if (input && input.action === 'submitOrder') {
-        try {
-            var auth     = new x_g_mtcm_bruin_m_1.BruinAuthHelper();
-            var clientId = gs.getProperty('x_g_mtcm_bruin_m_1.client_id');
-
-            var catItem = new GlideRecordSecure('sc_cat_item');
-            catItem.addQuery('u_bruin_product_id', input.productId + '');
-            catItem.query();
-
-            if (!catItem.next()) {
-                data.error = 'Catalog item not found for product ID: ' + input.productId;
-                return;
-            }
-
-            var req = new GlideRecordSecure('sc_request');
-            req.initialize();
-            req.requested_for     = gs.getUserID();
-            req.short_description = 'Bruin Order — ' + catItem.name;
-            var reqSysId = req.insert();
-
-            var ritm = new GlideRecordSecure('sc_req_item');
-            ritm.initialize();
-            ritm.request           = reqSysId;
-            ritm.cat_item          = catItem.sys_id + '';
-            ritm.short_description = 'Bruin Order — ' + catItem.name;
-            ritm.requested_for     = gs.getUserID();
-            ritm.quantity          = input.quantity || 1;
-            ritm.work_notes =
-                'Bruin Product Order\n' +
-                'Product: '          + catItem.name          + '\n' +
-                'Product ID: '       + input.productId       + '\n' +
-                'SKU: '              + (input.sku             || '') + '\n' +
-                'Color: '            + (input.color           || '') + '\n' +
-                'Quantity: '         + (input.quantity        || 1)  + '\n' +
-                'Service Number: '   + (input.serviceNumber   || '') + '\n' +
-                'Site Name: '        + (input.siteName        || '') + '\n' +
-                'Shipping Address: ' + (input.shippingAddress || '');
-
-            var ritmSysId = ritm.insert();
-
-            var ritmRec = new GlideRecordSecure('sc_req_item');
-            ritmRec.get(ritmSysId);
-
-            var api      = new x_g_mtcm_bruin_m_1.BruinApiHelper();
-            var ticketId = api.createTicket(ritmRec);
-
-            if (ticketId) {
-                var ritmUpdate = new GlideRecordSecure('sc_req_item');
-                ritmUpdate.get(ritmSysId);
-                ritmUpdate.u_bruin_ticket_id     = ticketId + '';
-                ritmUpdate.u_bruin_ticket_status = 'New';
-                ritmUpdate.u_bruin_last_synced   = new GlideDateTime();
-                ritmUpdate.work_notes            = 'Bruin Ticket ID: ' + ticketId;
-                ritmUpdate.update();
-            }
-
-            data.success       = true;
-            data.ritmSysId     = ritmSysId;
-            data.ritmNumber    = ritmRec.number + '';
-            data.bruinTicketId = ticketId ? ticketId + '' : 'Pending';
-
-        } catch(e) {
-            data.error = e.getMessage();
-        }
-    }
-
-})();]]></script>
+    type: 'BruinCategoryHelper'
+};]]></script>
         <servicenow>false</servicenow>
         <sys_class_name>sp_widget</sys_class_name>
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-26 01:04:50</sys_created_on>
         <sys_id>4603f4e287f3fe90abc387f40cbb356c</sys_id>
-        <sys_mod_count>10</sys_mod_count>
+        <sys_mod_count>8</sys_mod_count>
         <sys_name>Bruin Product Detail</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sp_widget_4603f4e287f3fe90abc387f40cbb356c</sys_update_name>
         <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-03-30 13:32:13</sys_updated_on>
+        <sys_updated_on>2026-03-30 16:46:30</sys_updated_on>
         <template><![CDATA[<div class="bruin-product">
 
   <div class="text-center pad-20" ng-if="c.loading">
@@ -364,9 +363,7 @@
     <p>Loading product details from Bruin...</p>
   </div>
 
-  <div class="alert alert-danger" ng-if="c.error">
-    {{c.error}}
-  </div>
+  <div class="alert alert-danger" ng-if="c.error">{{c.error}}</div>
 
   <div ng-if="c.product">
     <div class="row">
@@ -374,19 +371,56 @@
       <!-- Left: Image -->
       <div class="col-md-5">
         <div class="bruin-product-image text-center">
-          <img ng-if="c.getProductImage(c.product)"
+          <!-- onerror sets c.imageLoadError so the placeholder can react correctly.
+               Using ng-if on the placeholder tied to getProductImage() alone fails
+               when the URL resolves but returns a 404 — the img hides but the
+               placeholder ng-if stays false, leaving a blank space. -->
+          <img ng-if="c.getProductImage(c.product) && !c.imageLoadError"
                ng-src="{{c.getProductImage(c.product)}}"
                class="img-responsive product-img"
-               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"/>
+               onerror="angular.element(this).scope().c.imageLoadError = true; angular.element(this).scope().$apply();" />
           <div class="no-image-placeholder"
-               ng-if="!c.getProductImage(c.product)">
+               ng-if="!c.getProductImage(c.product) || c.imageLoadError">
             <div class="bruin-cat-icon-large">{{c.catIcon(c.product.category)}}</div>
             <p class="text-muted m-t-sm">{{c.product.category}}</p>
           </div>
         </div>
+
+        <!-- Action Tiles -->
+        <div class="bruin-action-tiles m-t-md" ng-if="!c.activeAction">
+          <p class="action-tiles-label">What would you like to do?</p>
+          <div class="action-tile-grid">
+            <button class="action-tile action-order"      ng-click="c.setAction('order')">
+              <span class="tile-icon">]]>🛒<![CDATA[</span>
+              <span class="tile-name">New order</span>
+            </button>
+            <button class="action-tile action-repair"     ng-click="c.setAction('repair')">
+              <span class="tile-icon">]]>🔧<![CDATA[</span>
+              <span class="tile-name">Repair</span>
+            </button>
+            <button class="action-tile action-suspend"    ng-click="c.setAction('suspend')">
+              <span class="tile-icon">⏸</span>
+              <span class="tile-name">Suspend</span>
+            </button>
+            <button class="action-tile action-upgrade"    ng-click="c.setAction('upgrade')">
+              <span class="tile-icon">⬆</span>
+              <span class="tile-name">Upgrade</span>
+            </button>
+            <button class="action-tile action-disconnect" ng-click="c.setAction('disconnect')">
+              <span class="tile-icon">✕</span>
+              <span class="tile-name">Disconnect</span>
+            </button>
+          </div>
+        </div>
+
+        <div ng-if="c.activeAction" class="m-t-sm">
+          <button class="btn btn-link btn-sm p-l-0" ng-click="c.setAction(null)">
+            ← Back to actions
+          </button>
+        </div>
       </div>
 
-      <!-- Right: Details -->
+      <!-- Right: Details + Active Form -->
       <div class="col-md-7">
         <h2 class="product-title">{{c.product.name}}</h2>
         <p class="product-brand text-muted">{{c.product.brand}}</p>
@@ -394,71 +428,306 @@
           {{c.product.category}} › {{c.product.subcategory}}
         </p>
 
-        <!-- SKU Dropdown -->
-        <div class="form-group" ng-if="c.product.skus.length">
-          <label class="control-label">SKU / Plan Option</label>
-          <select class="form-control" ng-model="c.selected.sku">
-            <option ng-repeat="s in c.product.skus"
-                    value="{{s.sku}}">
-              {{s.skuDescription || s.sku}}
-            </option>
-          </select>
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <!-- FORM: NEW ORDER                                        -->
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <div ng-if="c.activeAction === 'order'">
+          <div class="bruin-form-header">]]>🛒<![CDATA[ New Order</div>
+
+          <div class="form-group" ng-if="c.product.skus.length">
+            <label class="control-label">SKU / Plan Option</label>
+            <select class="form-control" ng-model="c.selected.sku">
+              <option ng-repeat="s in c.product.skus" value="{{s.sku}}">
+                {{s.skuDescription || s.sku}}
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group" ng-if="c.colors.length">
+            <label class="control-label">Color</label>
+            <select class="form-control" ng-model="c.selected.color">
+              <option ng-repeat="col in c.colors" value="{{col}}">{{col}}</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="control-label">Quantity</label>
+            <input type="number" class="form-control input-sm w-100"
+                   ng-model="c.selected.quantity" min="1" max="99" />
+          </div>
+
+          <div class="form-group">
+            <label class="control-label">Service Number <small class="text-muted">(optional)</small></label>
+            <input type="text" class="form-control" placeholder="e.g. 2129821821"
+                   ng-model="c.selected.serviceNumber" />
+          </div>
+
+          <div class="form-group">
+            <label class="control-label">Site Name</label>
+            <input type="text" class="form-control" placeholder="e.g. New York HQ"
+                   ng-model="c.selected.siteName" />
+          </div>
+
+          <div class="form-group">
+            <label class="control-label">Shipping Address</label>
+            <textarea class="form-control" rows="3"
+                      placeholder="Street, City, State, Zip"
+                      ng-model="c.selected.shippingAddress"></textarea>
+          </div>
+
+          <button class="btn btn-primary btn-lg btn-block m-t-md"
+                  ng-click="c.submitAction()"
+                  ng-disabled="c.submitting">
+            <span ng-if="!c.submitting">]]>🛒<![CDATA[ Submit Order</span>
+            <span ng-if="c.submitting">Submitting...</span>
+          </button>
         </div>
 
-        <!-- Color Dropdown -->
-        <div class="form-group" ng-if="c.colors.length">
-          <label class="control-label">Color</label>
-          <select class="form-control" ng-model="c.selected.color">
-            <option ng-repeat="col in c.colors" value="{{col}}">{{col}}</option>
-          </select>
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <!-- FORM: REPAIR                                           -->
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <div ng-if="c.activeAction === 'repair'">
+          <div class="bruin-form-header">]]>🔧<![CDATA[ Request Repair</div>
+
+          <div class="form-group">
+            <label class="control-label">Service Number <span class="text-danger">*</span></label>
+            <!-- Note: HTML5 `required` has no effect in AngularJS outside ng-form/$valid.
+                 Validation is handled by ng-disabled on the submit button below. -->
+            <input type="text" class="form-control" placeholder="e.g. 2129821821"
+                   ng-model="c.selected.serviceNumber" />
+          </div>
+
+          <div class="form-group">
+            <label class="control-label">Description of Issue <span class="text-danger">*</span></label>
+            <textarea class="form-control" rows="3"
+                      placeholder="Describe the problem..."
+                      ng-model="c.selected.issueDescription"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="control-label">Contact Name <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" ng-model="c.selected.contactName" />
+          </div>
+
+          <div class="form-group">
+            <label class="control-label">Contact Email <span class="text-danger">*</span></label>
+            <input type="email" class="form-control" ng-model="c.selected.contactEmail" />
+          </div>
+
+          <div class="form-group">
+            <label class="control-label">Contact Phone <span class="text-danger">*</span></label>
+            <input type="tel" class="form-control" ng-model="c.selected.contactPhone" />
+          </div>
+
+          <!-- Guard extended to include contact fields marked required (*) -->
+          <button class="btn btn-success btn-lg btn-block m-t-md"
+                  ng-click="c.submitAction()"
+                  ng-disabled="c.submitting
+                    || !c.selected.serviceNumber
+                    || !c.selected.issueDescription
+                    || !c.selected.contactName
+                    || !c.selected.contactEmail
+                    || !c.selected.contactPhone">
+            <span ng-if="!c.submitting">]]>🔧<![CDATA[ Submit Repair Request</span>
+            <span ng-if="c.submitting">Submitting...</span>
+          </button>
         </div>
 
-        <!-- Quantity -->
-        <div class="form-group">
-          <label class="control-label">Quantity</label>
-          <input type="number" class="form-control input-sm w-100"
-                 ng-model="c.selected.quantity" min="1" max="99" />
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <!-- FORM: SUSPEND                                          -->
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <div ng-if="c.activeAction === 'suspend'">
+          <div class="bruin-form-header">⏸ Suspend Line</div>
+
+          <div class="form-group">
+            <label class="control-label">Service Number <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" placeholder="e.g. 2129821821"
+                   ng-model="c.selected.serviceNumber" />
+          </div>
+
+          <div class="form-group">
+            <label class="control-label">Reason <span class="text-danger">*</span></label>
+            <select class="form-control" ng-model="c.selected.reason">
+              <option value="">-- Select a reason --</option>
+              <option value="Lost">Lost Device</option>
+              <option value="Stolen">Stolen Device</option>
+              <option value="Temporary Suspend">Temporary Suspension</option>
+              <option value="Non-Payment">Non-Payment</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="control-label">Additional Notes</label>
+            <textarea class="form-control" rows="2"
+                      ng-model="c.selected.additionalNotes"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="control-label">Contact Name <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" ng-model="c.selected.contactName" />
+          </div>
+
+          <div class="form-group">
+            <label class="control-label">Contact Email <span class="text-danger">*</span></label>
+            <input type="email" class="form-control" ng-model="c.selected.contactEmail" />
+          </div>
+
+          <div class="form-group">
+            <label class="control-label">Contact Phone <span class="text-danger">*</span></label>
+            <input type="tel" class="form-control" ng-model="c.selected.contactPhone" />
+          </div>
+
+          <button class="btn btn-warning btn-lg btn-block m-t-md"
+                  ng-click="c.submitAction()"
+                  ng-disabled="c.submitting
+                    || !c.selected.serviceNumber
+                    || !c.selected.reason
+                    || !c.selected.contactName
+                    || !c.selected.contactEmail
+                    || !c.selected.contactPhone">
+            <span ng-if="!c.submitting">⏸ Submit Suspend Request</span>
+            <span ng-if="c.submitting">Submitting...</span>
+          </button>
         </div>
 
-        <!-- Service Number -->
-        <div class="form-group">
-          <label class="control-label">
-            Service Number
-            <small class="text-muted">(for existing line upgrade — optional)</small>
-          </label>
-          <input type="text" class="form-control"
-                 placeholder="e.g. 2129821821"
-                 ng-model="c.selected.serviceNumber" />
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <!-- FORM: UPGRADE                                          -->
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <div ng-if="c.activeAction === 'upgrade'">
+          <div class="bruin-form-header">⬆ Upgrade Device</div>
+
+          <div class="form-group">
+            <label class="control-label">Current Service Number <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" placeholder="Line to upgrade"
+                   ng-model="c.selected.serviceNumber" />
+          </div>
+
+          <div class="form-group" ng-if="c.product.skus.length">
+            <label class="control-label">New SKU / Plan</label>
+            <select class="form-control" ng-model="c.selected.sku">
+              <option ng-repeat="s in c.product.skus" value="{{s.sku}}">
+                {{s.skuDescription || s.sku}}
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group" ng-if="c.colors.length">
+            <label class="control-label">Color</label>
+            <select class="form-control" ng-model="c.selected.color">
+              <option ng-repeat="col in c.colors" value="{{col}}">{{col}}</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="control-label">Shipping Address</label>
+            <textarea class="form-control" rows="3"
+                      placeholder="Street, City, State, Zip"
+                      ng-model="c.selected.shippingAddress"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="control-label">Contact Name <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" ng-model="c.selected.contactName" />
+          </div>
+
+          <div class="form-group">
+            <label class="control-label">Contact Email <span class="text-danger">*</span></label>
+            <input type="email" class="form-control" ng-model="c.selected.contactEmail" />
+          </div>
+
+          <div class="form-group">
+            <!-- Contact Phone has no asterisk in upgrade — treated as optional -->
+            <label class="control-label">Contact Phone</label>
+            <input type="tel" class="form-control" ng-model="c.selected.contactPhone" />
+          </div>
+
+          <button class="btn btn-primary btn-lg btn-block m-t-md"
+                  ng-click="c.submitAction()"
+                  ng-disabled="c.submitting
+                    || !c.selected.serviceNumber
+                    || !c.selected.contactName
+                    || !c.selected.contactEmail">
+            <span ng-if="!c.submitting">⬆ Submit Upgrade Request</span>
+            <span ng-if="c.submitting">Submitting...</span>
+          </button>
         </div>
 
-        <!-- Site Name -->
-        <div class="form-group">
-          <label class="control-label">Site Name</label>
-          <input type="text" class="form-control"
-                 placeholder="e.g. New York HQ"
-                 ng-model="c.selected.siteName" />
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <!-- FORM: DISCONNECT                                       -->
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <div ng-if="c.activeAction === 'disconnect'">
+          <div class="bruin-form-header bruin-form-header-danger">✕ Disconnect Line</div>
+          <div class="alert alert-warning">
+            <strong>Warning:</strong> This will permanently disconnect this service line.
+          </div>
+
+          <div class="form-group">
+            <label class="control-label">Service Number <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" placeholder="Line to disconnect"
+                   ng-model="c.selected.serviceNumber" />
+          </div>
+
+          <div class="form-group">
+            <label class="control-label">Reason <span class="text-danger">*</span></label>
+            <select class="form-control" ng-model="c.selected.reason">
+              <option value="">-- Select a reason --</option>
+              <option value="No longer needed">No longer needed</option>
+              <option value="Switching carrier">Switching carrier</option>
+              <option value="Employee departure">Employee departure</option>
+              <option value="Cost reduction">Cost reduction</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="control-label">Additional Notes</label>
+            <textarea class="form-control" rows="2"
+                      ng-model="c.selected.additionalNotes"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="control-label">Contact Name <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" ng-model="c.selected.contactName" />
+          </div>
+
+          <div class="form-group">
+            <label class="control-label">Contact Email <span class="text-danger">*</span></label>
+            <input type="email" class="form-control" ng-model="c.selected.contactEmail" />
+          </div>
+
+          <div class="form-group">
+            <label class="control-label">Contact Phone <span class="text-danger">*</span></label>
+            <input type="tel" class="form-control" ng-model="c.selected.contactPhone" />
+          </div>
+
+          <button class="btn btn-danger btn-lg btn-block m-t-md"
+                  ng-click="c.submitAction()"
+                  ng-disabled="c.submitting
+                    || !c.selected.serviceNumber
+                    || !c.selected.reason
+                    || !c.selected.contactName
+                    || !c.selected.contactEmail
+                    || !c.selected.contactPhone">
+            <span ng-if="!c.submitting">✕ Confirm Disconnect</span>
+            <span ng-if="c.submitting">Submitting...</span>
+          </button>
         </div>
 
-        <!-- Shipping Address -->
-        <div class="form-group">
-          <label class="control-label">Shipping Address</label>
-          <textarea class="form-control" rows="3"
-                    placeholder="Street, City, State, Zip"
-                    ng-model="c.selected.shippingAddress"></textarea>
-        </div>
-
-        <!-- Order Button -->
-        <button class="btn btn-primary btn-lg btn-block m-t-md"
-                ng-click="c.addToCart()"
-                ng-disabled="c.ordering">
-          <span ng-if="!c.ordering">&#128722; Order Now</span>
-          <span ng-if="c.ordering">Submitting order...</span>
-        </button>
-
-        <!-- Success -->
-        <div class="alert alert-success m-t-md" ng-if="c.orderSuccess">
-          &#10003; Order submitted! Bruin Ticket: <strong>{{c.bruinTicketId}}</strong><br/>
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <!-- SUCCESS STATE                                          -->
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <!-- c.bruinTicketId, c.ritmSysId, c.ritmNumber must be set
+             explicitly by submitAction() in the client script after
+             a successful response — if omitted, these render blank. -->
+        <div class="alert alert-success m-t-md" ng-if="c.actionSuccess">
+          <strong>✓ Request submitted!</strong><br/>
+          Bruin Ticket: <strong>{{c.bruinTicketId}}</strong><br/>
           Request: <a ng-href="/sc_req_item.do?sys_id={{c.ritmSysId}}">{{c.ritmNumber}}</a>
+        </div>
+
+        <div class="alert alert-danger m-t-md" ng-if="c.actionError">
+          <strong>Error:</strong> {{c.actionError}}
         </div>
       </div>
     </div>
@@ -484,9 +753,13 @@
                 <td class="text-muted" style="width:200px">{{s.sku}}</td>
                 <td><strong>{{s.skuDescription}}</strong></td>
               </tr>
+              <!-- TODO: confirm attribute object shape from Bruin API.
+                   attributeTypeId is likely an internal ID, not a human-readable value.
+                   Expected pattern: attributeTypeName (label) + attributeValue or
+                   attributeTypeValue (display value). Verify before shipping. -->
               <tr ng-repeat="attr in c.product.attributes">
                 <td class="text-muted">{{attr.attributeTypeName}}</td>
-                <td><strong>{{attr.attributeTypeId}}</strong></td>
+                <td><strong>{{attr.attributeValue || attr.attributeTypeValue || attr.attributeTypeId}}</strong></td>
               </tr>
             </tbody>
           </table>

@@ -9,66 +9,106 @@
         <mobile_callable>false</mobile_callable>
         <name>BruinRepairHelper</name>
         <sandbox_callable>false</sandbox_callable>
-        <script><![CDATA[var BruinRepairHelper = Class.create();
+        <script><![CDATA[// Script Include: BruinRepairHelper
+// Scope: x_g_mtcm_bruin_m_1
+// Purpose: RMA eligibility check and repair ticket creation via Bruin API
+
+var BruinRepairHelper = Class.create();
 BruinRepairHelper.prototype = {
+
     initialize: function() {
-        this.baseUrl  = gs.getProperty('x_g_mtcm_bruin_m_1.api_base_url');
-        this.clientId = gs.getProperty('x_g_mtcm_bruin_m_1.client_id');
-        var auth      = new x_g_mtcm_bruin_m_1.BruinAuthHelper();
-        this.token    = auth.getValidToken();
+        this.baseUrl  = gs.getProperty('x_g_mtcm_bruin_m_1.api_base_url',
+                                       'https://api.devbruin.com');
+        // Property name aligned with rest of codebase: bruin_client_id, not client_id.
+        // Using client_id returns null → parseInt(null) = 0 → Bruin rejects with clientId=0.
+        this.clientId = gs.getProperty('x_g_mtcm_bruin_m_1.bruin_client_id', '9994');
+        this.auth     = new x_g_mtcm_bruin_m_1.BruinAuthHelper();
+        // Token is NOT cached here — getValidToken() is called per-request.
+        // Caching at construction time causes silent 401s if the token expires
+        // between construction and the API call. BruinAuthHelper handles caching internally.
     },
 
+    // ─────────────────────────────────────────────────────────────────────
+    // Check RMA eligibility for a service number.
+    // TODO: confirm whether this endpoint exists as a named REST Message record
+    //   or should be called directly. Currently uses a named record
+    //   ('Bruin Mobility API' / 'CheckRMAEligibility') — if that record is
+    //   absent from the instance this call fails silently with null.
+    //   If the endpoint is known, replace with a direct sn_ws.RESTMessageV2()
+    //   call consistent with the rest of the codebase.
+    // @param {string} serviceNumber
+    // @returns {object|null}
+    // ─────────────────────────────────────────────────────────────────────
     checkRMAEligibility: function(serviceNumber) {
         try {
-            var rm = new sn_ws.RESTMessageV2('Bruin Mobility API',
-                                              'CheckRMAEligibility');
-            rm.setStringParameterNoEscape('base_url', this.baseUrl);
-            rm.setStringParameterNoEscape('token', this.token);
-            rm.setStringParameterNoEscape('client_id', this.clientId);
+            var token = this.auth.getValidToken();
+            if (!token) { gs.error('BruinRepairHelper.checkRMAEligibility: auth failed'); return null; }
+
+            var rm = new sn_ws.RESTMessageV2('Bruin Mobility API', 'CheckRMAEligibility');
+            rm.setStringParameterNoEscape('base_url',       this.baseUrl);
+            rm.setStringParameterNoEscape('token',          token);
+            rm.setStringParameterNoEscape('client_id',      this.clientId);
             rm.setStringParameterNoEscape('service_number', serviceNumber);
             var resp = rm.execute();
-            if (resp.getStatusCode() == 200)
-                return JSON.parse(resp.getBody());
+            if (resp.getStatusCode() == 200) return JSON.parse(resp.getBody());
+            gs.warn('BruinRepairHelper.checkRMAEligibility: HTTP '
+                + resp.getStatusCode() + ' for svc=' + serviceNumber);
         } catch(e) {
-            gs.error('BruinRepairHelper: checkRMAEligibility — ' +
-                     e.getMessage());
+            gs.error('BruinRepairHelper.checkRMAEligibility: ' + e.getMessage());
         }
         return null;
     },
 
+    // ─────────────────────────────────────────────────────────────────────
+    // Create a repair ticket in Bruin.
+    // Uses direct REST call (not a named record) consistent with codebase pattern.
+    // @param {string} serviceNumber
+    // @param {string} description
+    // @param {string} contactEmail
+    // @param {string} contactName
+    // @param {string} [contactPhone]
+    // @returns {string|null} Bruin ticketId, or null on failure
+    // ─────────────────────────────────────────────────────────────────────
     createRepairTicket: function(serviceNumber, description,
-                                  contactEmail, contactName) {
+                                  contactEmail, contactName, contactPhone) {
         try {
+            var token = this.auth.getValidToken();
+            if (!token) { gs.error('BruinRepairHelper.createRepairTicket: auth failed'); return null; }
+
             var payload = {
-                clientId : parseInt(this.clientId),
-                category : 'Repair',
-                services : [{ serviceNumber: serviceNumber }],
-                notes    : [{
-                    noteType  : 'MTK',
-                    noteValue : description || 'Repair request from ServiceNow'
-                }],
-                contacts : [{
-                    email : contactEmail || '',
-                    name  : contactName  || '',
-                    type  : 'Site'
+                clientId: parseInt(this.clientId), // clientId=9994 (MetTel account ID, not OAuth)
+                // Category code 'REP' — not 'Repair'. Bruin expects the short code.
+                // 'Repair' (label) will likely be rejected or misrouted.
+                category: 'REP',
+                services: [{ serviceNumber: serviceNumber }],
+                notes:    [{ noteType: 'MTK', noteValue: description || 'Repair request from ServiceNow' }],
+                contacts: [{
+                    email: contactEmail || '',
+                    phone: contactPhone || '',
+                    name:  contactName  || '',
+                    type:  'Site'
                 }]
             };
-            var rm = new sn_ws.RESTMessageV2('Bruin Mobility API',
-                                              'CreateRepairTicket');
-            rm.setStringParameterNoEscape('base_url', this.baseUrl);
-            rm.setStringParameterNoEscape('token', this.token);
+
+            var rm = new sn_ws.RESTMessageV2();
+            rm.setEndpoint(this.baseUrl + '/api/Ticket/repair?clientId=' + this.clientId);
+            rm.setHttpMethod('POST');
+            rm.setRequestHeader('Authorization', 'Bearer ' + token);
+            rm.setRequestHeader('Content-Type', 'application/json');
             rm.setRequestBody(JSON.stringify(payload));
+
             var resp = rm.execute();
             if (resp.getStatusCode() == 200 || resp.getStatusCode() == 201) {
                 var result = JSON.parse(resp.getBody());
-                gs.info('BruinRepairHelper: Created repair ticket ' +
-                        result.ticketId);
-                return result.ticketId;
+                var ticketId = result.ticketId || result.TicketId;
+                gs.info('BruinRepairHelper.createRepairTicket: created ticket ' + ticketId
+                    + ' for svc=' + serviceNumber);
+                return ticketId ? String(ticketId) : null;
             }
-            gs.error('BruinRepairHelper: createRepairTicket failed — HTTP ' +
-                     resp.getStatusCode() + ' ' + resp.getBody());
+            gs.error('BruinRepairHelper.createRepairTicket: HTTP '
+                + resp.getStatusCode() + ' — ' + resp.getBody());
         } catch(e) {
-            gs.error('BruinRepairHelper: createRepairTicket — ' + e.getMessage());
+            gs.error('BruinRepairHelper.createRepairTicket: ' + e.getMessage());
         }
         return null;
     },
@@ -79,13 +119,13 @@ BruinRepairHelper.prototype = {
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-28 19:49:55</sys_created_on>
         <sys_id>8fb7cb5787f33ad0abc387f40cbb35ac</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>1</sys_mod_count>
         <sys_name>BruinRepairHelper</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy>read</sys_policy>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sys_script_include_8fb7cb5787f33ad0abc387f40cbb35ac</sys_update_name>
         <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-03-28 19:49:55</sys_updated_on>
+        <sys_updated_on>2026-03-30 16:42:45</sys_updated_on>
     </sys_script_include>
 </record_update>

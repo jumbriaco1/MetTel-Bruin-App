@@ -9,60 +9,87 @@
         <mobile_callable>false</mobile_callable>
         <name>BruinCatalogSync</name>
         <sandbox_callable>false</sandbox_callable>
-        <script><![CDATA[var BruinCatalogSync = Class.create();
+        <script><![CDATA[// Script Include: BruinCatalogSync
+// Scope: x_g_mtcm_bruin_m_1
+// Scheduled: Daily 2am via "Bruin Mobility — Catalog Sync" job
+
+var BruinCatalogSync = Class.create();
 BruinCatalogSync.prototype = {
+
     initialize: function() {
-        this.baseUrl  = gs.getProperty('x_g_mtcm_bruin_m_1.api_base_url');
-        this.clientId = gs.getProperty('x_g_mtcm_bruin_m_1.client_id');
-        var auth      = new x_g_mtcm_bruin_m_1.BruinAuthHelper();
-        this.token    = auth.getValidToken();
+        this.baseUrl  = gs.getProperty('x_g_mtcm_bruin_m_1.api_base_url',
+                                       'https://api.devbruin.com');
+        // bruin_client_id — NOT client_id. client_id returns null → ?clientId=null sent to API.
+        this.clientId = gs.getProperty('x_g_mtcm_bruin_m_1.bruin_client_id', '9994');
+        this.auth     = new x_g_mtcm_bruin_m_1.BruinAuthHelper();
+        // Token is NOT cached here — fetched per call via getValidToken().
+        // Caching at construction time causes 401s if the token expires mid-sync
+        // (catalog sync can take several minutes for 4,046 products).
     },
 
+    // ── Fetch full product catalog from Bruin ─────────────────────────────
+    // Returns array of product objects, or null on hard failure.
+    // Callers should treat null as "do not proceed" and [] as "empty but valid".
     _getProducts: function() {
         try {
+            var token = this.auth.getValidToken();
+            if (!token) { gs.error('BruinCatalogSync._getProducts: auth failed'); return null; }
+
             var rm = new sn_ws.RESTMessageV2();
-            rm.setEndpoint(this.baseUrl + '/api/Product/catalog?clientId=' +
-                           this.clientId + '&vendorName=MetTel');
+            rm.setEndpoint(this.baseUrl + '/api/Product/catalog?clientId='
+                         + this.clientId + '&vendorName=MetTel');
             rm.setHttpMethod('GET');
-            rm.setRequestHeader('Authorization', 'Bearer ' + this.token);
+            rm.setRequestHeader('Authorization', 'Bearer ' + token);
             var resp = rm.execute();
             if (resp.getStatusCode() == 200) {
-                var data = JSON.parse(resp.getBody());
-                return data.products || [];
+                return JSON.parse(resp.getBody()).products || [];
             }
-            gs.error('BruinCatalogSync: API failed — HTTP ' + resp.getStatusCode());
+            gs.error('BruinCatalogSync._getProducts: HTTP ' + resp.getStatusCode());
         } catch(e) {
-            gs.error('BruinCatalogSync: _getProducts — ' + e.toString());
+            gs.error('BruinCatalogSync._getProducts: ' + e.toString());
         }
         return null;
     },
 
-    syncCategories: function() {
-        var items = this._getProducts();
+    // ── Sync sc_category records from catalog ─────────────────────────────
+    // @param {Array} items  — pre-fetched product list from _getProducts()
+    syncCategories: function(items) {
         if (!items) return 0;
         var synced = 0;
         var seen   = {};
+
         for (var i = 0; i < items.length; i++) {
             var p = items[i];
-            if (p.productType == 'Template') continue;
-            if (seen[p.cartegoryId]) continue;
-            seen[p.cartegoryId] = true;
+            if (p.productType === 'Template') continue;
+
+            // TODO: confirm exact field names from a raw Bruin API response.
+            // These may be 'category'/'categoryId'/'subCategory' (standard spelling)
+            // or 'cartegory'/'cartegoryId'/'subCartegory' (as in the original).
+            // If the API returns standard spelling and this reads the wrong field,
+            // all category data will be silently written as empty strings every sync.
+            var catId   = p.categoryId   || p.cartegoryId   || '';
+            var catName = p.category     || p.cartegory     || '';
+            var subCat  = p.subCategory  || p.subCartegory  || '';
+
+            if (!catId || seen[catId]) continue;
+            seen[catId] = true;
 
             var existing = new GlideRecord('sc_category');
-            existing.addQuery('x_g_mtcm_bruin_m_1_u_bruin_category_id', p.cartegoryId + '');
+            existing.addQuery('x_g_mtcm_bruin_m_1_u_bruin_category_id', catId);
             existing.query();
+
             if (!existing.next()) {
                 var newCat = new GlideRecord('sc_category');
                 newCat.initialize();
-                newCat.setValue('title',                                    p.cartegory    || '');
-                newCat.setValue('description',                              p.subCartegory || '');
-                newCat.setValue('x_g_mtcm_bruin_m_1_u_bruin_category_id',  p.cartegoryId  + '');
-                newCat.setValue('active',                                   true);
+                newCat.setValue('title',                                   catName);
+                newCat.setValue('description',                             subCat);
+                newCat.setValue('x_g_mtcm_bruin_m_1_u_bruin_category_id', catId);
+                newCat.setValue('active',                                  true);
                 newCat.insert();
-                gs.info('BruinCatalogSync: Created category — ' + p.cartegory);
+                gs.info('BruinCatalogSync: Created category — ' + catName);
             } else {
-                existing.setValue('title',       p.cartegory    || '');
-                existing.setValue('description', p.subCartegory || '');
+                existing.setValue('title',       catName);
+                existing.setValue('description', subCat);
                 existing.update();
             }
             synced++;
@@ -71,20 +98,26 @@ BruinCatalogSync.prototype = {
         return synced;
     },
 
-    syncProducts: function() {
-        var items = this._getProducts();
+    // ── Sync sc_cat_item records from catalog ─────────────────────────────
+    // @param {Array} items  — pre-fetched product list from _getProducts()
+    syncProducts: function(items) {
         if (!items) return 0;
         var synced = 0;
 
         for (var i = 0; i < items.length; i++) {
             var p = items[i];
-            if (p.productType == 'Template') continue;
+            if (p.productType === 'Template') continue;
             if (!p.skus || p.skus.length === 0) continue;
 
+            // Same field name uncertainty — see TODO in syncCategories
+            var catId  = p.categoryId  || p.cartegoryId  || '';
+            var catName = p.category   || p.cartegory    || '';
+            var subCat  = p.subCategory || p.subCartegory || '';
+
             var catGR = new GlideRecord('sc_category');
-            catGR.addQuery('x_g_mtcm_bruin_m_1_u_bruin_category_id', p.cartegoryId + '');
+            catGR.addQuery('x_g_mtcm_bruin_m_1_u_bruin_category_id', catId);
             catGR.query();
-            var catSysId = catGR.next() ? catGR.sys_id + '' : '';
+            var catSysId = catGR.next() ? catGR.getUniqueValue() : '';
 
             var item = new GlideRecord('sc_cat_item');
             item.addQuery('x_g_mtcm_bruin_m_1_u_bruin_product_id', p.productId + '');
@@ -92,36 +125,51 @@ BruinCatalogSync.prototype = {
             var isNew = !item.next();
             if (isNew) item.initialize();
 
-            item.setValue('name',                                          p.productName  || '');
-            item.setValue('short_description',                             p.cartegory    || '');
-            item.setValue('description',                                   p.subCartegory || '');
-            item.setValue('category',                                      catSysId);
-            item.setValue('x_g_mtcm_bruin_m_1_u_bruin_product_id',        p.productId    + '');
-            item.setValue('x_g_mtcm_bruin_m_1_u_bruin_product_type',      p.cartegory    || '');
-            item.setValue('x_g_mtcm_bruin_m_1_u_bruin_subcategory',       p.subCartegory || '');
-            item.setValue('x_g_mtcm_bruin_m_1_u_bruin_brand',             p.vendorName   || '');
-            item.setValue('x_g_mtcm_bruin_m_1_u_bruin_sync_enabled',      true);
-            item.setValue('x_g_mtcm_bruin_m_1_u_bruin_last_synced',       new GlideDateTime().toString());
-            item.setValue('active',                                        true);
+            item.setValue('name',                                     p.productName || '');
+            item.setValue('short_description',                        catName);
+            item.setValue('description',                              subCat);
+            item.setValue('category',                                 catSysId);
+            item.setValue('x_g_mtcm_bruin_m_1_u_bruin_product_id',   p.productId + '');
+            item.setValue('x_g_mtcm_bruin_m_1_u_bruin_product_type', catName);
+            item.setValue('x_g_mtcm_bruin_m_1_u_bruin_subcategory',  subCat);
+            item.setValue('x_g_mtcm_bruin_m_1_u_bruin_brand',        p.vendorName || '');
+            item.setValue('x_g_mtcm_bruin_m_1_u_bruin_sync_enabled', true);
+            item.setValue('x_g_mtcm_bruin_m_1_u_bruin_last_synced',  new GlideDateTime());
+            item.setValue('active',                                   true);
 
-            if (p.skus && p.skus.length > 0) {
-                var skuList  = [];
-                var attrList = [];
-                for (var s = 0; s < p.skus.length; s++) {
-                    var sku = p.skus[s];
-                    skuList.push(sku.skuDescription || sku.sku || '');
-                    if (sku.skuAttributes) {
-                        for (var a = 0; a < sku.skuAttributes.length; a++) {
-                            var attr = sku.skuAttributes[a];
-                            if (attr.name && attr.value)
-                                attrList.push(attr.name + ': ' + attr.value);
+            // Store SKUs as a JSON array so the product detail widget can parse them.
+            // The widget server script does: JSON.parse(catGr.getValue('u_bruin_skus'))
+            // Storing as pipe-delimited string breaks the widget's SKU dropdown.
+            var skuObjects = [];
+            var colorSet   = {};
+            for (var s = 0; s < p.skus.length; s++) {
+                var sku = p.skus[s];
+                var skuObj = {
+                    sku:            sku.sku            || '',
+                    skuDescription: sku.skuDescription || sku.sku || ''
+                };
+                // Extract color from skuAttributes if present
+                if (sku.skuAttributes) {
+                    for (var a = 0; a < sku.skuAttributes.length; a++) {
+                        var attr = sku.skuAttributes[a];
+                        if ((attr.name || '').toLowerCase() === 'color' && attr.value) {
+                            skuObj.color = attr.value;
+                            colorSet[attr.value] = true;
                         }
                     }
                 }
-                item.setValue('x_g_mtcm_bruin_m_1_u_bruin_purchase_options', skuList.join(' | '));
-                item.setValue('x_g_mtcm_bruin_m_1_u_bruin_sku',              p.skus[0].sku || '');
-                if (attrList.length > 0)
-                    item.setValue('x_g_mtcm_bruin_m_1_u_bruin_colors', attrList.join(', '));
+                skuObjects.push(skuObj);
+            }
+            item.setValue('x_g_mtcm_bruin_m_1_u_bruin_skus',
+                          JSON.stringify(skuObjects));
+            // u_bruin_sku stores the primary/first SKU code for quick reference
+            item.setValue('x_g_mtcm_bruin_m_1_u_bruin_sku',
+                          p.skus[0].sku || '');
+            // u_bruin_colors stores pipe-delimited color list for the color dropdown
+            var colorList = Object.keys(colorSet);
+            if (colorList.length > 0) {
+                item.setValue('x_g_mtcm_bruin_m_1_u_bruin_colors',
+                              colorList.join(' | '));
             }
 
             if (isNew) { item.insert(); } else { item.update(); }
@@ -131,10 +179,17 @@ BruinCatalogSync.prototype = {
         return synced;
     },
 
+    // ── Full sync: fetch catalog once, pass to both sync methods ─────────
+    // Fetching once avoids two full API calls per scheduled run.
     syncAll: function() {
         gs.info('BruinCatalogSync: Starting full catalog sync');
-        var cats  = this.syncCategories();
-        var prods = this.syncProducts();
+        var items = this._getProducts();
+        if (!items) {
+            gs.error('BruinCatalogSync: Aborting — catalog fetch failed');
+            return;
+        }
+        var cats  = this.syncCategories(items);
+        var prods = this.syncProducts(items);
         gs.info('BruinCatalogSync: Done — ' + cats + ' categories, ' + prods + ' products');
     },
 
@@ -144,13 +199,13 @@ BruinCatalogSync.prototype = {
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-28 19:45:51</sys_created_on>
         <sys_id>bab603d387f33ad0abc387f40cbb3557</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>3</sys_mod_count>
         <sys_name>BruinCatalogSync</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy>read</sys_policy>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sys_script_include_bab603d387f33ad0abc387f40cbb3557</sys_update_name>
         <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-03-29 21:36:59</sys_updated_on>
+        <sys_updated_on>2026-03-30 16:42:17</sys_updated_on>
     </sys_script_include>
 </record_update>

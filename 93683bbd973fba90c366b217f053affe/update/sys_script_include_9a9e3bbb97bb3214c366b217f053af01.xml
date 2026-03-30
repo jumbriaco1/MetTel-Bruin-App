@@ -12,7 +12,7 @@
         <script><![CDATA[// Script Include: BruinCategoryHelper
 // Scope: x_g_mtcm_bruin_m_1
 // Purpose: Central map of Bruin ticket categories, API payloads,
-//          and SNOW label mappings for all supported ticket types.
+//          SNOW label mappings, and status translations.
 //          Add new ticket types here as they are onboarded.
 
 var BruinCategoryHelper = Class.create();
@@ -22,95 +22,87 @@ BruinCategoryHelper.prototype = {
 
     // ─────────────────────────────────────────────────────────────────────
     // CATEGORY DEFINITIONS
-    // Key    = Bruin category code stored on RITM
+    // Key    = Bruin category code stored on RITM u_bruin_category field
     // label  = Human-readable name shown in SP / SNOW
     // apiCat = Value sent in Bruin API payload "category" field
-    // endpoint = Which Bruin API endpoint to use
+    // endpoint = Which Bruin API endpoint handles this type
+    //
+    // snowState is defined per category for future use — currently all types
+    // share the same state mapping. If a category ever needs different terminal
+    // states, override snowState here and update bruinStatusToSnow accordingly.
     // ─────────────────────────────────────────────────────────────────────
     CATEGORIES: {
-        '010': {
-            label:      'New Order',
-            apiCat:     '010',
-            endpoint:   'FavoriteReorder',   // uses POST /api/Ticket/FavoriteReorder
-            snowState:  { open: 1, closed: 3, cancelled: 7 }
-        },
-        'SUS': {
-            label:      'Suspend',
-            apiCat:     'SUS',
-            endpoint:   'NewTicket',          // uses POST /api/Ticket
-            snowState:  { open: 1, closed: 3, cancelled: 7 }
-        },
-        'REP': {
-            label:      'Repair',
-            apiCat:     'REP',
-            endpoint:   'repair',             // uses POST /api/Ticket/repair
-            snowState:  { open: 1, closed: 3, cancelled: 7 }
-        },
-        'DIS': {
-            label:      'Disconnect',
-            apiCat:     'DIS',
-            endpoint:   'NewTicket',
-            snowState:  { open: 1, closed: 3, cancelled: 7 }
-        },
-        'UPG': {
-            label:      'Upgrade',
-            apiCat:     'UPG',
-            endpoint:   'NewTicket',
-            snowState:  { open: 1, closed: 3, cancelled: 7 }
-        }
+        '010': { label: 'New Order',   apiCat: '010', endpoint: 'FavoriteReorder', snowState: { open: 1, closed: 3, cancelled: 7 } },
+        'SUS': { label: 'Suspend',     apiCat: 'SUS', endpoint: 'NewTicket',       snowState: { open: 1, closed: 3, cancelled: 7 } },
+        'REP': { label: 'Repair',      apiCat: 'REP', endpoint: 'repair',          snowState: { open: 1, closed: 3, cancelled: 7 } },
+        'DIS': { label: 'Disconnect',  apiCat: 'DIS', endpoint: 'NewTicket',       snowState: { open: 1, closed: 3, cancelled: 7 } },
+        'UPG': { label: 'Upgrade',     apiCat: 'UPG', endpoint: 'NewTicket',       snowState: { open: 1, closed: 3, cancelled: 7 } }
     },
 
-    // ─────────────────────────────────────────────────────────────────────
-    // Get category definition by code
-    // @param {string} categoryCode  e.g. 'SUS', '010'
-    // @returns {object|null}
-    // ─────────────────────────────────────────────────────────────────────
     getCategory: function(categoryCode) {
         return this.CATEGORIES[categoryCode] || null;
     },
 
-    // ─────────────────────────────────────────────────────────────────────
-    // Get human label for a category code
-    // ─────────────────────────────────────────────────────────────────────
+    // Returns the human label for a category code, or the raw code if not found
     getLabel: function(categoryCode) {
         var cat = this.CATEGORIES[categoryCode];
-        return cat ? cat.label : categoryCode;
+        return cat ? cat.label : (categoryCode || 'Unknown');
     },
 
     // ─────────────────────────────────────────────────────────────────────
-    // Map Bruin detail status codes → SNOW RITM state integers
-    // Confirmed from API: detailStatus is single-letter
-    //   I = In Progress  → SNOW Open (1)
-    //   C = Cancelled    → SNOW Cancelled (7)
-    //   R = Resolved     → SNOW Closed Complete (3)
-    //   (others default to Open)
+    // Bruin detail status → SNOW RITM state
+    // Confirmed from API: detailStatus is a single-letter code
+    //   I = In Progress  → SNOW Open (1),       stage: Fulfillment
+    //   C = Cancelled    → SNOW Cancelled (7),   stage: Cancelled
+    //   R = Resolved     → SNOW Closed (3),      stage: Fulfillment
+    //   (others default to Open/Fulfillment)
+    //
+    // Note: stage 'Fulfillment' is used for all active and resolved states.
+    // In-progress RITMs could be staged differently depending on workflow
+    // configuration, but 'Fulfillment' is intentionally kept simple here.
     // ─────────────────────────────────────────────────────────────────────
     bruinStatusToSnow: function(detailStatus, currentTaskStatus) {
-        // currentTaskStatus = "Open" | "Closed" from Bruin
         if (detailStatus === 'C') return { state: 7, stage: 'Cancelled' };
         if (detailStatus === 'R') return { state: 3, stage: 'Fulfillment' };
         if (currentTaskStatus === 'Closed') return { state: 3, stage: 'Fulfillment' };
-        return { state: 1, stage: 'Fulfillment' }; // default: open/in-progress
+        return { state: 1, stage: 'Fulfillment' }; // default: open / in-progress
     },
 
     // ─────────────────────────────────────────────────────────────────────
-    // Map SNOW RITM state → Bruin action
+    // SNOW RITM state → Bruin action
+    // Returns: 'close' | 'cancel' | 'note_only' | 'none'
+    //
+    // NOTE: BruinTicketUpdateHelper.resolveAction() implements the same
+    // mapping per-table (sc_req_item vs sc_task) with additional state
+    // coverage. Business rules should call resolveAction() directly.
+    // This method is retained for callers that don't have a table context
+    // (e.g. ad-hoc scripts, reporting, future automation).
+    //
+    // sc_req_item: -5=Pending, 1=Open, 2=WIP, 3=Closed Complete,
+    //              4=Closed Incomplete, 7=Cancelled
     // ─────────────────────────────────────────────────────────────────────
     snowStateToBruinAction: function(snowState) {
         snowState = String(snowState);
-        if (snowState === '3') return 'close';
-        if (snowState === '4' || snowState === '7') return 'cancel';
-        return 'note_only';
+        if (snowState === '3')                        return 'close';
+        if (snowState === '4' || snowState === '7')   return 'cancel';
+        if (snowState === '1' || snowState === '2'
+            || snowState === '-5')                    return 'note_only';
+        return 'none';
     },
 
     // ─────────────────────────────────────────────────────────────────────
-    // Build the note prefix for SNOW→Bruin notes so we can detect
-    // and skip them on the Bruin→SNOW sync (loop prevention)
+    // Loop prevention: notes written by SNOW to Bruin are prefixed with
+    // SNOW_NOTE_PREFIX so the Bruin→SNOW sync job can detect and skip them.
+    //
+    // All callers writing notes to Bruin must prepend this prefix:
+    //   helper.addNote(ticketId, catHelper.SNOW_NOTE_PREFIX + ' ' + noteText);
+    //
+    // isSnowOriginatedNote() is used by the sync job to skip these on return.
     // ─────────────────────────────────────────────────────────────────────
     SNOW_NOTE_PREFIX: '[ServiceNow]',
 
     isSnowOriginatedNote: function(noteText) {
-        return noteText && noteText.indexOf(this.SNOW_NOTE_PREFIX) === 0;
+        return !!(noteText && noteText.indexOf(this.SNOW_NOTE_PREFIX) === 0);
     },
 
     type: 'BruinCategoryHelper'
@@ -119,13 +111,13 @@ BruinCategoryHelper.prototype = {
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-30 13:06:31</sys_created_on>
         <sys_id>9a9e3bbb97bb3214c366b217f053af01</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>1</sys_mod_count>
         <sys_name>BruinCategoryHelper</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy>read</sys_policy>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sys_script_include_9a9e3bbb97bb3214c366b217f053af01</sys_update_name>
         <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-03-30 13:06:31</sys_updated_on>
+        <sys_updated_on>2026-03-30 16:41:50</sys_updated_on>
     </sys_script_include>
 </record_update>
