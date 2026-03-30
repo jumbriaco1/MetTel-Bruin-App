@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>false</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>sc_req_item</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Bruin Mobility — Create Ticket on Order</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous /*null when async*/) {
+
+    // Only run for Bruin-enabled catalog items
+    if (!current.cat_item.u_bruin_sync_enabled) return;
+
+    gs.getSession().setStrictSecurity(false);
+
+    var api      = new x_g_mtcm_bruin_m_1.BruinApiHelper();
+    var ticketId = api.createTicket(current);
+
+    if (ticketId) {
+        var ritmUpdate = new GlideRecord('sc_req_item');
+        ritmUpdate.get(current.sys_id);
+        ritmUpdate.u_bruin_ticket_id     = ticketId;
+        ritmUpdate.u_bruin_ticket_status = 'New';
+        ritmUpdate.u_bruin_last_synced   = new GlideDateTime();
+        ritmUpdate.work_notes            = 'Bruin Ticket ID: ' + ticketId;
+        ritmUpdate.update();
+        gs.info('Bruin Mobility: Created ticket ' + ticketId +
+                ' for RITM ' + current.number);
+    } else {
+        gs.error('Bruin Mobility: Failed to create ticket for RITM ' + current.number);
+    }
+
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-03-25 20:11:47</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>2addaf92973332d0c366b217f053af2a</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Bruin Mobility — Create Ticket on Order</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_script_2addaf92973332d0c366b217f053af2a</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-03-28 21:58:44</sys_updated_on>
+        <template/>
+        <when>after</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=2addaf92973332d0c366b217f053af2a"/>
+</record_update>

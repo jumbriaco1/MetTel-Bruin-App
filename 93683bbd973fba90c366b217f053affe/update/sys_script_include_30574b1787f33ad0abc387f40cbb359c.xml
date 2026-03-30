@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_g_mtcm_bruin_m_1.BruinFulfillmentSync</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>BruinFulfillmentSync</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[// Scheduled Job: Bruin Mobility — Ticket Status & Notes Sync
+// Scope:    x_g_mtcm_bruin_m_1
+// Schedule: Every 5 minutes
+// Purpose:  Bruin → SNOW: sync status AND notes for ALL ticket types
+//           Matches RITMs by Bruin ticket ID (primary) and service number (fallback)
+
+(function syncBruinToSnow() {
+
+    var clientId    = gs.getProperty('x_g_mtcm_bruin_m_1.bruin_client_id', '9994');
+    var apiHelper   = new BruinApiHelper();
+    var catHelper   = new BruinCategoryHelper();
+
+    // ── Find all open RITMs with a Bruin ticket ID ────────────────────────
+    var ritmGr = new GlideRecord('sc_req_item');
+    ritmGr.addQuery('x_g_mtcm_bruin_m_1_u_bruin_ticket_id', '!=', '');
+    ritmGr.addQuery('state', 'NOT IN', '3,4,7'); // exclude closed/cancelled
+    ritmGr.query();
+
+    gs.setProperty('x_g_mtcm_bruin_m_1.sync_in_progress', 'true');
+
+    try {
+        while (ritmGr.next()) {
+            var bruinTicketId = ritmGr.getValue('x_g_mtcm_bruin_m_1_u_bruin_ticket_id');
+            if (!bruinTicketId) continue;
+
+            try {
+                _syncTicket(ritmGr, bruinTicketId, apiHelper, catHelper, clientId);
+            } catch(e) {
+                gs.error('BruinSync: Error on RITM '
+                    + ritmGr.getValue('number') + ': ' + e.message);
+            }
+        }
+    } finally {
+        gs.setProperty('x_g_mtcm_bruin_m_1.sync_in_progress', 'false');
+    }
+
+})();
+
+// ─────────────────────────────────────────────────────────────────────────────
+function _syncTicket(ritmGr, bruinTicketId, apiHelper, catHelper, clientId) {
+
+    var ritmSysId = ritmGr.getUniqueValue();
+    var ritmNum   = ritmGr.getValue('number');
+
+    // ── Fetch details + notes from Bruin in one call ──────────────────────
+    var detailsResp = apiHelper.makeRequest(
+        'GET',
+        '/api/Ticket/' + bruinTicketId + '/details?clientId=' + clientId,
+        null
+    );
+    if (!detailsResp) return;
+
+    var details    = detailsResp.ticketDetails || [];
+    var bruinNotes = detailsResp.ticketNotes   || [];
+
+    // ── 1. STATUS SYNC ────────────────────────────────────────────────────
+    if (details.length > 0) {
+        var d          = details[0]; // primary detail drives RITM state
+        var snowStatus = catHelper.bruinStatusToSnow(d.detailStatus, d.currentTaskStatus);
+        var curState   = parseInt(ritmGr.getValue('state'));
+
+        if (snowStatus.state !== curState) {
+            var upd = new GlideRecord('sc_req_item');
+            if (upd.get(ritmSysId)) {
+                upd.state = snowStatus.state;
+                upd.stage = snowStatus.stage;
+                // Store current Bruin task name for visibility
+                upd.setValue('x_g_mtcm_bruin_m_1_u_bruin_line_status',
+                             d.currentTaskName || d.detailStatus);
+                upd.update();
+                gs.info('BruinSync: RITM ' + ritmNum + ' state → ' + snowStatus.state
+                      + ' (Bruin detailStatus=' + d.detailStatus
+                      + ' taskName=' + d.currentTaskName + ')');
+            }
+        }
+    }
+
+    // ── 2. NOTES SYNC ─────────────────────────────────────────────────────
+    if (bruinNotes.length === 0) return;
+
+    // Load already-synced note IDs
+    var syncedStr = ritmGr.getValue('x_g_mtcm_bruin_m_1_u_bruin_synced_note_ids') || '';
+    var synced    = syncedStr ? syncedStr.split(',') : [];
+    var newSynced = synced.slice();
+    var hasNew    = false;
+
+    for (var i = 0; i < bruinNotes.length; i++) {
+        var note      = bruinNotes[i];
+        var noteIdStr = String(note.noteId);
+
+        // Skip already-synced
+        if (synced.indexOf(noteIdStr) !== -1) continue;
+
+        // Skip notes that originated from SNOW (loop prevention)
+        var noteText = note.noteValue || '';
+        if (catHelper.isSnowOriginatedNote(noteText)) {
+            newSynced.push(noteIdStr);
+            continue;
+        }
+
+        // Format the note
+        var formatted = '[Bruin | ' + (note.creator || 'System') + ' | '
+                      + _fmtDate(note.createdDate) + ' | Type: ' + (note.noteType || '') + ']\n'
+                      + noteText;
+
+        // Write as both work_notes and comments on RITM
+        var noteUpd = new GlideRecord('sc_req_item');
+        if (noteUpd.get(ritmSysId)) {
+            noteUpd.work_notes = formatted;
+            noteUpd.comments   = formatted;
+            noteUpd.update();
+        }
+
+        // Also write to any linked sc_task records
+        var taskGr = new GlideRecord('sc_task');
+        taskGr.addQuery('request_item', ritmSysId);
+        taskGr.addQuery('state', 'NOT IN', '3,4');
+        taskGr.query();
+        while (taskGr.next()) {
+            taskGr.work_notes = formatted;
+            taskGr.update();
+        }
+
+        newSynced.push(noteIdStr);
+        hasNew = true;
+    }
+
+    // Persist updated note ID list (cap at 300)
+    if (hasNew) {
+        if (newSynced.length > 300) newSynced = newSynced.slice(newSynced.length - 300);
+        var saveGr = new GlideRecord('sc_req_item');
+        if (saveGr.get(ritmSysId)) {
+            saveGr.setValue('x_g_mtcm_bruin_m_1_u_bruin_synced_note_ids', newSynced.join(','));
+            saveGr.update();
+        }
+        gs.info('BruinSync: Synced '
+            + (newSynced.length - synced.length) + ' note(s) to RITM ' + ritmNum);
+    }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// FALLBACK: match by service number when no RITM has the Bruin ticket ID
+// Called separately if needed (e.g. for tickets created outside SNOW)
+// ─────────────────────────────────────────────────────────────────────────────
+function _findRitmByServiceNumber(serviceNumber) {
+    if (!serviceNumber) return null;
+    var gr = new GlideRecord('sc_req_item');
+    gr.addQuery('x_g_mtcm_bruin_m_1_u_bruin_service_number', serviceNumber);
+    gr.addQuery('state', 'NOT IN', '3,4,7');
+    gr.orderByDesc('sys_created_on');
+    gr.setLimit(1);
+    gr.query();
+    return gr.next() ? gr : null;
+}
+
+function _fmtDate(iso) {
+    if (!iso) return '';
+    try { return iso.substring(0, 16).replace('T', ' '); } catch(e) { return iso; }
+}]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-03-28 19:48:07</sys_created_on>
+        <sys_id>30574b1787f33ad0abc387f40cbb359c</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>BruinFulfillmentSync</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_script_include_30574b1787f33ad0abc387f40cbb359c</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-03-30 13:06:54</sys_updated_on>
+    </sys_script_include>
+</record_update>

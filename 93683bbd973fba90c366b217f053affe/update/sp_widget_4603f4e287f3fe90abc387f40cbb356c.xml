@@ -1,0 +1,500 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[function(c) {
+
+    c.loading = true;
+    c.activeAction = null;
+    c.submitting = false;
+    c.actionSuccess = false;
+    c.actionError = null;
+    c.selected = { sku: '', color: '', quantity: 1, serviceNumber: '', siteName: '', shippingAddress: '', contactName: '', contactEmail: '', contactPhone: '', reason: '', issueDescription: '', additionalNotes: '' };
+    var params = {};
+    try { var qs = window.location.search.replace('?', ''); qs.split('&').forEach(function (p) { var kv = p.split('='); if (kv[0]) params[kv[0]] = decodeURIComponent(kv[1] || ''); }); } catch (e) { }
+    var productId = params.bruin_product_id || '';
+    if (params.service_number) c.selected.serviceNumber = params.service_number;
+    if (params.action) c.activeAction = params.action;
+    if (params.contact_name) c.selected.contactName = params.contact_name;
+    if (params.contact_email) c.selected.contactEmail = params.contact_email;
+    if (params.contact_phone) c.selected.contactPhone = params.contact_phone;
+    c.catIcon = function (cat) { var m = { 'Wireless': ']]>📱<![CDATA[', 'Voice': ']]>📞<![CDATA[', 'Internet': ']]>🌐<![CDATA[', 'SD-WAN': ']]>📡<![CDATA[', 'Equipment': ']]>💻<![CDATA[', 'Cloud Services': '☁️' }; return m[cat] || ']]>📦<![CDATA['; };
+    c.getProductImage = function () { return (c.data && c.data.imageUrl) ? c.data.imageUrl : null; };
+    c.server.get({ action: 'getProductDetails', productId: productId }).then(function (r) { c.loading = false; if (r.data.error) { c.error = r.data.error; return; } if (r.data.product) { var p = r.data.product; c.product = p; c.colors = []; if (p.skus) { p.skus.forEach(function (s) { if (s.color && c.colors.indexOf(s.color) === -1) c.colors.push(s.color); }); if (p.skus.length) c.selected.sku = p.skus[0].sku; } } });
+    c.setAction = function (action) { c.activeAction = action; c.actionSuccess = false; c.actionError = null; c.submitting = false; var svc = c.selected.serviceNumber, cn = c.selected.contactName, ce = c.selected.contactEmail, cp = c.selected.contactPhone, sk = c.selected.sku; c.selected = { sku: sk, color: '', quantity: 1, serviceNumber: svc, siteName: '', shippingAddress: '', contactName: cn, contactEmail: ce, contactPhone: cp, reason: '', issueDescription: '', additionalNotes: '' }; };
+    c.submitAction = function () { c.submitting = true; c.actionSuccess = false; c.actionError = null; c.server.update({ action: c.activeAction, productId: productId, sku: c.selected.sku, color: c.selected.color, quantity: c.selected.quantity, serviceNumber: c.selected.serviceNumber, siteName: c.selected.siteName, shippingAddress: c.selected.shippingAddress, contactName: c.selected.contactName, contactEmail: c.selected.contactEmail, contactPhone: c.selected.contactPhone, reason: c.selected.reason, issueDescription: c.selected.issueDescription, additionalNotes: c.selected.additionalNotes }).then(function (r) { c.submitting = false; if (r.data.serverError) { c.actionError = r.data.serverError; } else if (r.data.success) { c.actionSuccess = true; c.bruinTicketId = r.data.bruinTicketId; c.ritmNumber = r.data.ritmNumber; c.ritmSysId = r.data.ritmSysId; } }); };
+    c.addToCart = function () { c.activeAction = 'order'; c.submitAction(); };
+
+}]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.bruin-product { padding: 20px 0; }&#13;
+.product-title { font-size: 24px; font-weight: 600; color: #1a1a2e; margin-bottom: 4px; }&#13;
+.product-brand { font-size: 14px; margin-bottom: 12px; }&#13;
+.price-block   { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }&#13;
+.product-price { font-size: 28px; font-weight: 700; color: #0057B8; }&#13;
+.stock-badge   { font-size: 12px; padding: 4px 10px; border-radius: 12px; }&#13;
+.btn-option    { border-radius: 6px; padding: 6px 16px; font-size: 13px; margin-bottom: 6px; }&#13;
+.btn-option.btn-primary { background: #00857d; border-color: #00857d; }&#13;
+.product-img   { max-height: 300px; border-radius: 8px; }&#13;
+.no-image-placeholder {&#13;
+    height: 280px;&#13;
+    display: flex;&#13;
+    flex-direction: column;&#13;
+    align-items: center;&#13;
+    justify-content: center;&#13;
+    background: #f8f9fa;&#13;
+    border-radius: 12px;&#13;
+    border: 2px dashed #dee2e6;&#13;
+}&#13;
+.bruin-cat-icon-large { font-size: 80px; }&#13;
+.w-100 { width: 100px; }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>bruin-product-detail</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Bruin Product Detail</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+
+    // ── HELPER: Get product image from iTunes API ────────────────────
+    function getProductImage(productName) {
+        try {
+            var searchTerm = encodeURIComponent(productName.replace(/\(.*?\)/g, '').trim());
+            var rm = new sn_ws.RESTMessageV2();
+            rm.setEndpoint('https://itunes.apple.com/search?term=' + searchTerm +
+                           '&entity=software&limit=1&media=software');
+            rm.setHttpMethod('GET');
+            var resp = rm.execute();
+            if (resp.getStatusCode() == 200) {
+                var body = JSON.parse(resp.getBody());
+                if (body.results && body.results.length > 0) {
+                    return body.results[0].artworkUrl512 ||
+                           body.results[0].artworkUrl100 || null;
+                }
+            }
+        } catch(e) {
+            gs.warn('Image lookup failed: ' + e.getMessage());
+        }
+        return null;
+    }
+
+    // ── HELPER: Build image URL from product name ────────────────────
+    function buildImageUrl(productName, productType, sku) {
+        var name = (productName || '').toLowerCase();
+
+        // Apple products — use Apple's official product images CDN
+        if (name.indexOf('iphone 16 pro max') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-16-pro-finish-select-202409-6-9inch-blacktitanium?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 16 pro') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-16-pro-finish-select-202409-6-3inch-blacktitanium?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 16') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-16-finish-select-202409-6-1inch-black?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 15 pro max') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-pro-finish-select-202309-6-7inch-blacktitanium?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 15 pro') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-pro-finish-select-202309-6-1inch-blacktitanium?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 15') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-finish-select-202309-6-1inch-black?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 14 pro max') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-14-pro-finish-select-202209-6-7inch-deeppurple?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 14 pro') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-14-pro-finish-select-202209-6-1inch-deeppurple?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 14') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-14-finish-select-202209-6-1inch-midnight?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 13 pro max') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-13-pro-finish-select-202207-6-7inch-sierrablue?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 13 pro') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-13-pro-finish-select-202207-6-1inch-sierrablue?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 13') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-13-finish-select-202207-6-1inch-midnight?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 12 pro max') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-12-pro-max-pacific-blue-select?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 12 pro') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-12-pro-pacific-blue-select?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 12') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-12-black-select-2020?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 11 pro max') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-11-pro-max-midnight-green-select-2019?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 11 pro') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-11-pro-midnight-green-select-2019?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 11') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-11-black-select-2019?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone xs max') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-xs-max-black-select-2018?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone xs') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-xs-black-select-2018?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone xr') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-xr-black-select-201809?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone x') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-x-black-select-2017?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone se') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-se-finish-select-202203-6-1inch-midnight?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 8 plus') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-8-plus-silver-select?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 8') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-8-silver-select-2018?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 7 plus') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone7-silver-select-2016?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 7') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone7-silver-select-2016?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 6s plus') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone6splus-silver-select-2015?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 6s') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone6s-silver-select-2015?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 6 plus') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone6plus-silver-select-2014?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 6') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone6-silver-select-2014?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 5s') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone5s-silver-select-2013?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 5c') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone5c-white-select-2013?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 5') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone5-black-select-2012?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('iphone 4s') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone4s-black-select-2011?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('ipad pro') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/ipad-pro-13-select-wifi-spacegray-202405?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('ipad air') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/ipad-air-select-wifi-blue-202203?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('ipad mini') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/ipad-mini-finish-select-202309-purple-wifi?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('ipad') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/ipad-10th-gen-finish-select-202212-blue-wifi?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('apple watch ultra') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MT3Q3ref_VW_34FR+watch-case-49-titanium-natural-nc-s9_VW_34FR?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('apple watch') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MT3Q3ref_VW_34FR+watch-case-45-aluminum-midnight-nc-s10_VW_34FR?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('macbook pro') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp-spacegray-select-202206?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('macbook air') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba-starlight-select-202402?wid=400&hei=400&fmt=jpeg';
+        if (name.indexOf('macbook') > -1)
+            return 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp-spacegray-select-202206?wid=400&hei=400&fmt=jpeg';
+
+        // Samsung products
+        if (name.indexOf('samsung') > -1 && name.indexOf('s24 ultra') > -1)
+            return 'https://image-us.samsung.com/SamsungUS/home/mobile/galaxy-s/s24/all-gallery/01172024/gallery-s24-ultra-titanium-black.jpg';
+        if (name.indexOf('samsung') > -1 && name.indexOf('s24+') > -1)
+            return 'https://image-us.samsung.com/SamsungUS/home/mobile/galaxy-s/s24/all-gallery/01192024/gallery-s24-plus-onyx-black.jpg';
+        if (name.indexOf('samsung') > -1 && name.indexOf('s24') > -1)
+            return 'https://image-us.samsung.com/SamsungUS/home/mobile/galaxy-s/s24/all-gallery/01192024/gallery-s24-phantom-black.jpg';
+        if (name.indexOf('samsung') > -1 && name.indexOf('s23 ultra') > -1)
+            return 'https://image-us.samsung.com/SamsungUS/home/mobile/galaxy-s/s23/all-gallery/01172023/01_S23_Ultra_Phantom_Black_Front.jpg';
+        if (name.indexOf('samsung') > -1 && name.indexOf('s23') > -1)
+            return 'https://image-us.samsung.com/SamsungUS/home/mobile/galaxy-s/s23/all-gallery/01172023/01_S23_Phantom_Black_Front.jpg';
+        if (name.indexOf('samsung') > -1 && name.indexOf('s22') > -1)
+            return 'https://image-us.samsung.com/SamsungUS/home/mobile/all-products/01152021/SM-G998UZKAXAA.jpg';
+        if (name.indexOf('samsung') > -1 && name.indexOf('fold') > -1)
+            return 'https://image-us.samsung.com/SamsungUS/home/mobile/galaxy-z-fold/all-gallery/07262023/gallery-fold5-phantom-black-front.jpg';
+        if (name.indexOf('samsung') > -1 && name.indexOf('flip') > -1)
+            return 'https://image-us.samsung.com/SamsungUS/home/mobile/galaxy-z-flip/all-gallery/07262023/gallery-flip5-graphite-front.jpg';
+        if (name.indexOf('samsung') > -1 && name.indexOf('tab') > -1)
+            return 'https://image-us.samsung.com/SamsungUS/home/mobile/galaxy-tab-s/all-gallery/02012023/gallery-tab-s8-graphite-front.jpg';
+        if (name.indexOf('samsung') > -1)
+            return 'https://image-us.samsung.com/SamsungUS/home/mobile/all-products/01152021/SM-G998UZKAXAA.jpg';
+
+        // Google Pixel
+        if (name.indexOf('pixel 8 pro') > -1)
+            return 'https://lh3.googleusercontent.com/Nu3a6F80WfixUqf_ec_vgXy_c0-0r4VLJRXjVFF_X_CIilEu8B9fT-T5_GJDcHwNlY=w400';
+        if (name.indexOf('pixel 8') > -1)
+            return 'https://lh3.googleusercontent.com/n7KFkAl-iVBz4kQmkuMrUKW8yzmqLOfJHI3SYDi7KSKzBsFkHJLPRIAbRDJPl5k=w400';
+        if (name.indexOf('pixel 7 pro') > -1)
+            return 'https://lh3.googleusercontent.com/Nu3a6F80WfixUqf_ec_vgXy_c0-0r4VLJRXjVFF_X_CIilEu8B9fT-T5_GJDcHwNlY=w400';
+        if (name.indexOf('pixel') > -1)
+            return 'https://lh3.googleusercontent.com/n7KFkAl-iVBz4kQmkuMrUKW8yzmqLOfJHI3SYDi7KSKzBsFkHJLPRIAbRDJPl5k=w400';
+
+        // Motorola
+        if (name.indexOf('motorola') > -1 || name.indexOf('moto g') > -1)
+            return 'https://motorola-global-portal.custhelp.com/ci/fattach/get/122438/0/filename/moto-g-stylus-2022.png';
+
+        // Hotspot / MiFi
+        if (name.indexOf('jetpack') > -1 || name.indexOf('mifi') > -1 || name.indexOf('hotspot') > -1 || name.indexOf('aircard') > -1)
+            return 'https://ss7.vzw.com/is/image/VerizonWireless/jetpack-mifi-8800l-silver-hero?fmt=png-alpha&wid=400';
+
+        // Nokia
+        if (name.indexOf('nokia') > -1)
+            return 'https://www.nokia.com/sites/default/files/styles/scale_400_400/public/2022-02/nokia-g11-charcoal-front.png';
+
+        // BlackBerry
+        if (name.indexOf('blackberry') > -1)
+            return 'https://ca.blackberry.com/content/dam/blackberry-com/images/devices/blackberry-key2/bbkey2-black-front.png';
+
+        // LG
+        if (name.indexOf('lg ') > -1)
+            return 'https://www.lg.com/us/images/cell-phones/md07531395/gallery/medium01.jpg';
+
+        return null;
+    }
+
+    // ── GET PRODUCT DETAILS ──────────────────────────────────────────
+    if (input && input.action === 'getProductDetails') {
+        var productId = input.productId + '';
+        if (!productId) { data.error = 'No product ID specified.'; return; }
+
+        var baseUrl  = gs.getProperty('x_g_mtcm_bruin_m_1.api_base_url');
+        var clientId = gs.getProperty('x_g_mtcm_bruin_m_1.client_id');
+        var auth     = new x_g_mtcm_bruin_m_1.BruinAuthHelper();
+        var token    = auth.getValidToken();
+
+        if (!token) { data.error = 'Authentication failed.'; return; }
+
+        try {
+            var rm = new sn_ws.RESTMessageV2();
+            rm.setEndpoint(baseUrl + '/api/Product/catalog?clientId=' +
+                           clientId + '&vendorName=MetTel');
+            rm.setHttpMethod('GET');
+            rm.setRequestHeader('Authorization', 'Bearer ' + token);
+            var resp = rm.execute();
+
+            if (resp.getStatusCode() == 200) {
+                var products = JSON.parse(resp.getBody()).products || [];
+                for (var i = 0; i < products.length; i++) {
+                    if (products[i].productId == productId) {
+                        var p = products[i];
+                        data.product  = p;
+                        data.imageUrl = buildImageUrl(
+                            p.productName, p.productType,
+                            p.skus && p.skus[0] ? p.skus[0].sku : '');
+                        break;
+                    }
+                }
+                if (!data.product) data.error = 'Product not found.';
+            } else {
+                data.error = 'API error: ' + resp.getStatusCode();
+            }
+        } catch(e) {
+            data.error = 'Exception: ' + e.getMessage();
+        }
+    }
+
+    // ── SUBMIT ORDER ─────────────────────────────────────────────────
+    if (input && input.action === 'submitOrder') {
+        try {
+            var auth     = new x_g_mtcm_bruin_m_1.BruinAuthHelper();
+            var clientId = gs.getProperty('x_g_mtcm_bruin_m_1.client_id');
+
+            var catItem = new GlideRecordSecure('sc_cat_item');
+            catItem.addQuery('u_bruin_product_id', input.productId + '');
+            catItem.query();
+
+            if (!catItem.next()) {
+                data.error = 'Catalog item not found for product ID: ' + input.productId;
+                return;
+            }
+
+            var req = new GlideRecordSecure('sc_request');
+            req.initialize();
+            req.requested_for     = gs.getUserID();
+            req.short_description = 'Bruin Order — ' + catItem.name;
+            var reqSysId = req.insert();
+
+            var ritm = new GlideRecordSecure('sc_req_item');
+            ritm.initialize();
+            ritm.request           = reqSysId;
+            ritm.cat_item          = catItem.sys_id + '';
+            ritm.short_description = 'Bruin Order — ' + catItem.name;
+            ritm.requested_for     = gs.getUserID();
+            ritm.quantity          = input.quantity || 1;
+            ritm.work_notes =
+                'Bruin Product Order\n' +
+                'Product: '          + catItem.name          + '\n' +
+                'Product ID: '       + input.productId       + '\n' +
+                'SKU: '              + (input.sku             || '') + '\n' +
+                'Color: '            + (input.color           || '') + '\n' +
+                'Quantity: '         + (input.quantity        || 1)  + '\n' +
+                'Service Number: '   + (input.serviceNumber   || '') + '\n' +
+                'Site Name: '        + (input.siteName        || '') + '\n' +
+                'Shipping Address: ' + (input.shippingAddress || '');
+
+            var ritmSysId = ritm.insert();
+
+            var ritmRec = new GlideRecordSecure('sc_req_item');
+            ritmRec.get(ritmSysId);
+
+            var api      = new x_g_mtcm_bruin_m_1.BruinApiHelper();
+            var ticketId = api.createTicket(ritmRec);
+
+            if (ticketId) {
+                var ritmUpdate = new GlideRecordSecure('sc_req_item');
+                ritmUpdate.get(ritmSysId);
+                ritmUpdate.u_bruin_ticket_id     = ticketId + '';
+                ritmUpdate.u_bruin_ticket_status = 'New';
+                ritmUpdate.u_bruin_last_synced   = new GlideDateTime();
+                ritmUpdate.work_notes            = 'Bruin Ticket ID: ' + ticketId;
+                ritmUpdate.update();
+            }
+
+            data.success       = true;
+            data.ritmSysId     = ritmSysId;
+            data.ritmNumber    = ritmRec.number + '';
+            data.bruinTicketId = ticketId ? ticketId + '' : 'Pending';
+
+        } catch(e) {
+            data.error = e.getMessage();
+        }
+    }
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-03-26 01:04:50</sys_created_on>
+        <sys_id>4603f4e287f3fe90abc387f40cbb356c</sys_id>
+        <sys_mod_count>10</sys_mod_count>
+        <sys_name>Bruin Product Detail</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sp_widget_4603f4e287f3fe90abc387f40cbb356c</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-03-30 13:32:13</sys_updated_on>
+        <template><![CDATA[<div class="bruin-product">
+
+  <div class="text-center pad-20" ng-if="c.loading">
+    <img src="/images/loading_animation.gif" />
+    <p>Loading product details from Bruin...</p>
+  </div>
+
+  <div class="alert alert-danger" ng-if="c.error">
+    {{c.error}}
+  </div>
+
+  <div ng-if="c.product">
+    <div class="row">
+
+      <!-- Left: Image -->
+      <div class="col-md-5">
+        <div class="bruin-product-image text-center">
+          <img ng-if="c.getProductImage(c.product)"
+               ng-src="{{c.getProductImage(c.product)}}"
+               class="img-responsive product-img"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"/>
+          <div class="no-image-placeholder"
+               ng-if="!c.getProductImage(c.product)">
+            <div class="bruin-cat-icon-large">{{c.catIcon(c.product.category)}}</div>
+            <p class="text-muted m-t-sm">{{c.product.category}}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Details -->
+      <div class="col-md-7">
+        <h2 class="product-title">{{c.product.name}}</h2>
+        <p class="product-brand text-muted">{{c.product.brand}}</p>
+        <p class="text-muted small m-b-sm">
+          {{c.product.category}} › {{c.product.subcategory}}
+        </p>
+
+        <!-- SKU Dropdown -->
+        <div class="form-group" ng-if="c.product.skus.length">
+          <label class="control-label">SKU / Plan Option</label>
+          <select class="form-control" ng-model="c.selected.sku">
+            <option ng-repeat="s in c.product.skus"
+                    value="{{s.sku}}">
+              {{s.skuDescription || s.sku}}
+            </option>
+          </select>
+        </div>
+
+        <!-- Color Dropdown -->
+        <div class="form-group" ng-if="c.colors.length">
+          <label class="control-label">Color</label>
+          <select class="form-control" ng-model="c.selected.color">
+            <option ng-repeat="col in c.colors" value="{{col}}">{{col}}</option>
+          </select>
+        </div>
+
+        <!-- Quantity -->
+        <div class="form-group">
+          <label class="control-label">Quantity</label>
+          <input type="number" class="form-control input-sm w-100"
+                 ng-model="c.selected.quantity" min="1" max="99" />
+        </div>
+
+        <!-- Service Number -->
+        <div class="form-group">
+          <label class="control-label">
+            Service Number
+            <small class="text-muted">(for existing line upgrade — optional)</small>
+          </label>
+          <input type="text" class="form-control"
+                 placeholder="e.g. 2129821821"
+                 ng-model="c.selected.serviceNumber" />
+        </div>
+
+        <!-- Site Name -->
+        <div class="form-group">
+          <label class="control-label">Site Name</label>
+          <input type="text" class="form-control"
+                 placeholder="e.g. New York HQ"
+                 ng-model="c.selected.siteName" />
+        </div>
+
+        <!-- Shipping Address -->
+        <div class="form-group">
+          <label class="control-label">Shipping Address</label>
+          <textarea class="form-control" rows="3"
+                    placeholder="Street, City, State, Zip"
+                    ng-model="c.selected.shippingAddress"></textarea>
+        </div>
+
+        <!-- Order Button -->
+        <button class="btn btn-primary btn-lg btn-block m-t-md"
+                ng-click="c.addToCart()"
+                ng-disabled="c.ordering">
+          <span ng-if="!c.ordering">&#128722; Order Now</span>
+          <span ng-if="c.ordering">Submitting order...</span>
+        </button>
+
+        <!-- Success -->
+        <div class="alert alert-success m-t-md" ng-if="c.orderSuccess">
+          &#10003; Order submitted! Bruin Ticket: <strong>{{c.bruinTicketId}}</strong><br/>
+          Request: <a ng-href="/sc_req_item.do?sys_id={{c.ritmSysId}}">{{c.ritmNumber}}</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="m-t-lg">
+      <ul class="nav nav-tabs" role="tablist">
+        <li role="presentation" class="active">
+          <a href="#tab-desc" data-toggle="tab">Description</a>
+        </li>
+        <li role="presentation">
+          <a href="#tab-specs" data-toggle="tab">Specifications</a>
+        </li>
+      </ul>
+      <div class="tab-content p-t-md">
+        <div class="tab-pane active" id="tab-desc">
+          <p>{{c.product.subcategory || 'No description available.'}}</p>
+        </div>
+        <div class="tab-pane" id="tab-specs">
+          <table class="table table-condensed" ng-if="c.product.skus.length">
+            <tbody>
+              <tr ng-repeat="s in c.product.skus">
+                <td class="text-muted" style="width:200px">{{s.sku}}</td>
+                <td><strong>{{s.skuDescription}}</strong></td>
+              </tr>
+              <tr ng-repeat="attr in c.product.attributes">
+                <td class="text-muted">{{attr.attributeTypeName}}</td>
+                <td><strong>{{attr.attributeTypeId}}</strong></td>
+              </tr>
+            </tbody>
+          </table>
+          <p ng-if="!c.product.skus.length">No specifications available.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

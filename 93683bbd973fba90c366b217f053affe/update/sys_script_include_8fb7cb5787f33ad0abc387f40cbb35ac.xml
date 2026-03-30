@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_g_mtcm_bruin_m_1.BruinRepairHelper</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>BruinRepairHelper</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var BruinRepairHelper = Class.create();
+BruinRepairHelper.prototype = {
+    initialize: function() {
+        this.baseUrl  = gs.getProperty('x_g_mtcm_bruin_m_1.api_base_url');
+        this.clientId = gs.getProperty('x_g_mtcm_bruin_m_1.client_id');
+        var auth      = new x_g_mtcm_bruin_m_1.BruinAuthHelper();
+        this.token    = auth.getValidToken();
+    },
+
+    checkRMAEligibility: function(serviceNumber) {
+        try {
+            var rm = new sn_ws.RESTMessageV2('Bruin Mobility API',
+                                              'CheckRMAEligibility');
+            rm.setStringParameterNoEscape('base_url', this.baseUrl);
+            rm.setStringParameterNoEscape('token', this.token);
+            rm.setStringParameterNoEscape('client_id', this.clientId);
+            rm.setStringParameterNoEscape('service_number', serviceNumber);
+            var resp = rm.execute();
+            if (resp.getStatusCode() == 200)
+                return JSON.parse(resp.getBody());
+        } catch(e) {
+            gs.error('BruinRepairHelper: checkRMAEligibility — ' +
+                     e.getMessage());
+        }
+        return null;
+    },
+
+    createRepairTicket: function(serviceNumber, description,
+                                  contactEmail, contactName) {
+        try {
+            var payload = {
+                clientId : parseInt(this.clientId),
+                category : 'Repair',
+                services : [{ serviceNumber: serviceNumber }],
+                notes    : [{
+                    noteType  : 'MTK',
+                    noteValue : description || 'Repair request from ServiceNow'
+                }],
+                contacts : [{
+                    email : contactEmail || '',
+                    name  : contactName  || '',
+                    type  : 'Site'
+                }]
+            };
+            var rm = new sn_ws.RESTMessageV2('Bruin Mobility API',
+                                              'CreateRepairTicket');
+            rm.setStringParameterNoEscape('base_url', this.baseUrl);
+            rm.setStringParameterNoEscape('token', this.token);
+            rm.setRequestBody(JSON.stringify(payload));
+            var resp = rm.execute();
+            if (resp.getStatusCode() == 200 || resp.getStatusCode() == 201) {
+                var result = JSON.parse(resp.getBody());
+                gs.info('BruinRepairHelper: Created repair ticket ' +
+                        result.ticketId);
+                return result.ticketId;
+            }
+            gs.error('BruinRepairHelper: createRepairTicket failed — HTTP ' +
+                     resp.getStatusCode() + ' ' + resp.getBody());
+        } catch(e) {
+            gs.error('BruinRepairHelper: createRepairTicket — ' + e.getMessage());
+        }
+        return null;
+    },
+
+    type: 'BruinRepairHelper'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-03-28 19:49:55</sys_created_on>
+        <sys_id>8fb7cb5787f33ad0abc387f40cbb35ac</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>BruinRepairHelper</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_script_include_8fb7cb5787f33ad0abc387f40cbb35ac</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-03-28 19:49:55</sys_updated_on>
+    </sys_script_include>
+</record_update>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_g_mtcm_bruin_m_1.BruinAuthHelper</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>BruinAuthHelper</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var BruinAuthHelper = Class.create();
+BruinAuthHelper.prototype = {
+    initialize: function() {
+        this.authUrl      = gs.getProperty('x_g_mtcm_bruin_m_1.auth_url');
+        this.apiBaseUrl   = gs.getProperty('x_g_mtcm_bruin_m_1.api_base_url');
+        this.clientId     = gs.getProperty('x_g_mtcm_bruin_m_1.oauth_client_id');
+        this.clientSecret = gs.getProperty('x_g_mtcm_bruin_m_1.oauth_client_secret');
+    },
+
+    getToken: function() {
+        try {
+            var rm = new sn_ws.RESTMessageV2('Bruin Mobility API', 'GetToken');
+            rm.setStringParameterNoEscape('auth_url', this.authUrl);
+            rm.setStringParameterNoEscape('client_id', this.clientId);
+            rm.setStringParameterNoEscape('client_secret', this.clientSecret);
+            var response = rm.execute();
+            var status   = response.getStatusCode();
+            var body     = JSON.parse(response.getBody());
+            if (status == 200 && body.access_token) {
+                var expiry = new GlideDateTime();
+                expiry.addSeconds(body.expires_in || 3600);
+                gs.setProperty('x_g_mtcm_bruin_m_1.token_expiry',
+                               expiry.toString());
+                gs.setProperty('x_g_mtcm_bruin_m_1.cached_token',
+                               body.access_token);
+                gs.info('BruinMobility: Token retrieved successfully');
+                return body.access_token;
+            }
+            gs.error('BruinMobility: getToken failed — HTTP ' +
+                     status + ' ' + response.getBody());
+            return null;
+        } catch(ex) {
+            gs.error('BruinMobility: getToken exception — ' + ex.getMessage());
+            return null;
+        }
+    },
+
+    getValidToken: function() {
+        var cachedToken  = gs.getProperty('x_g_mtcm_bruin_m_1.cached_token');
+        var cachedExpiry = gs.getProperty('x_g_mtcm_bruin_m_1.token_expiry');
+        if (cachedToken && cachedExpiry) {
+            var expiry = new GlideDateTime(cachedExpiry);
+            var now    = new GlideDateTime();
+            if (now.before(expiry)) return cachedToken;
+        }
+        return this.getToken();
+    },
+
+    getBSSToken: function() {
+        try {
+            var bssClientId     = gs.getProperty(
+                                  'x_g_mtcm_bruin_m_1.bss_client_id');
+            var bssClientSecret = gs.getProperty(
+                                  'x_g_mtcm_bruin_m_1.bss_client_secret');
+            if (!bssClientId || !bssClientSecret) {
+                gs.warn('BruinMobility: BSS credentials not configured');
+                return null;
+            }
+            var rm = new sn_ws.RESTMessageV2('Bruin Mobility API', 'GetBSSToken');
+            rm.setStringParameterNoEscape('auth_url', this.authUrl);
+            rm.setStringParameterNoEscape('bss_client_id', bssClientId);
+            rm.setStringParameterNoEscape('bss_client_secret', bssClientSecret);
+            var response = rm.execute();
+            var status   = response.getStatusCode();
+            var body     = JSON.parse(response.getBody());
+            if (status == 200 && body.access_token) {
+                var expiry = new GlideDateTime();
+                expiry.addSeconds(body.expires_in || 3600);
+                gs.setProperty('x_g_mtcm_bruin_m_1.bss_token_expiry',
+                               expiry.toString());
+                gs.setProperty('x_g_mtcm_bruin_m_1.bss_cached_token',
+                               body.access_token);
+                gs.info('BruinMobility: BSS token retrieved successfully');
+                return body.access_token;
+            }
+            gs.error('BruinMobility: getBSSToken failed — HTTP ' + status);
+            return null;
+        } catch(ex) {
+            gs.error('BruinMobility: getBSSToken exception — ' +
+                     ex.getMessage());
+            return null;
+        }
+    },
+
+    getValidBSSToken: function() {
+        var cachedToken  = gs.getProperty('x_g_mtcm_bruin_m_1.bss_cached_token');
+        var cachedExpiry = gs.getProperty('x_g_mtcm_bruin_m_1.bss_token_expiry');
+        if (cachedToken && cachedExpiry) {
+            var expiry = new GlideDateTime(cachedExpiry);
+            var now    = new GlideDateTime();
+            if (now.before(expiry)) return cachedToken;
+        }
+        return this.getBSSToken();
+    },
+
+    type: 'BruinAuthHelper'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-03-24 20:12:51</sys_created_on>
+        <sys_id>35b4e24e977b3e90c366b217f053af01</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>BruinAuthHelper</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_script_include_35b4e24e977b3e90c366b217f053af01</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-03-28 19:44:20</sys_updated_on>
+    </sys_script_include>
+</record_update>

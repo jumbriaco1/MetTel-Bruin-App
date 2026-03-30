@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_g_mtcm_bruin_m_1.BruinApiHelper</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>BruinApiHelper</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var BruinApiHelper = Class.create();
+BruinApiHelper.prototype = {
+    initialize: function() {
+        this.baseUrl  = gs.getProperty('x_g_mtcm_bruin_m_1.api_base_url');
+        this.clientId = gs.getProperty('x_g_mtcm_bruin_m_1.client_id');
+        var auth      = new x_g_mtcm_bruin_m_1.BruinAuthHelper();
+        this.token    = auth.getValidToken();
+    },
+
+    getAllProducts: function() {
+        try {
+            var rm = new sn_ws.RESTMessageV2('Bruin Mobility API', 'GetAllProducts');
+            rm.setStringParameterNoEscape('base_url', this.baseUrl);
+            rm.setStringParameterNoEscape('token', this.token);
+            rm.setStringParameterNoEscape('client_id', this.clientId);
+            var resp = rm.execute();
+            if (resp.getStatusCode() == 200)
+                return JSON.parse(resp.getBody());
+            gs.error('BruinApiHelper: getAllProducts — HTTP ' +
+                     resp.getStatusCode() + ' ' + resp.getBody());
+        } catch(e) {
+            gs.error('BruinApiHelper: getAllProducts — ' + e.getMessage());
+        }
+        return null;
+    },
+
+    getFavoriteOrders: function() {
+        try {
+            var rm = new sn_ws.RESTMessageV2();
+            rm.setEndpoint(this.baseUrl + '/api/Ticket/FavoriteOrders?clientId=' +
+                           this.clientId);
+            rm.setHttpMethod('GET');
+            rm.setRequestHeader('Authorization', 'Bearer ' + this.token);
+            var resp = rm.execute();
+            if (resp.getStatusCode() == 200) {
+                var body = JSON.parse(resp.getBody());
+                return body.responses || [];
+            }
+            gs.error('BruinApiHelper: getFavoriteOrders — HTTP ' +
+                     resp.getStatusCode());
+        } catch(e) {
+            gs.error('BruinApiHelper: getFavoriteOrders — ' + e.getMessage());
+        }
+        return [];
+    },
+
+    findFavoriteOrderBySku: function(sku) {
+        try {
+            var orders = this.getFavoriteOrders();
+            for (var i = 0; i < orders.length; i++) {
+                var o = orders[i];
+                var products = o.productName || [];
+                for (var j = 0; j < products.length; j++) {
+                    if (products[j].sku &&
+                        products[j].sku.toLowerCase() === sku.toLowerCase()) {
+                        return o;
+                    }
+                }
+            }
+            // If no SKU match, return first "New Order" topic as fallback
+            for (var k = 0; k < orders.length; k++) {
+                if (orders[k].ticketTopic === 'New Order') {
+                    gs.warn('BruinApiHelper: No SKU match found for ' + sku +
+                            ', using fallback favorite order ' +
+                            orders[k].favoriteOrderId);
+                    return orders[k];
+                }
+            }
+        } catch(e) {
+            gs.error('BruinApiHelper: findFavoriteOrderBySku — ' + e.getMessage());
+        }
+        return null;
+    },
+
+    createTicket: function(ritmGR) {
+        try {
+            var sku = ritmGR.cat_item.u_bruin_sku + '';
+
+            // Find matching favorite order by SKU
+            var favoriteOrder = this.findFavoriteOrderBySku(sku);
+            if (!favoriteOrder) {
+                gs.error('BruinApiHelper: No favorite order found for SKU ' + sku);
+                return null;
+            }
+
+            gs.info('BruinApiHelper: Using favoriteOrderId ' +
+                    favoriteOrder.favoriteOrderId + ' for SKU ' + sku);
+
+            var payload = {
+                favoriteOrderId              : favoriteOrder.favoriteOrderId,
+                clientId                     : parseInt(this.clientId),
+                originalFavoriteOrderCreator : favoriteOrder.createdByemail
+            };
+
+            var rm = new sn_ws.RESTMessageV2();
+            rm.setEndpoint(this.baseUrl + '/api/Ticket/FavoriteReorder');
+            rm.setHttpMethod('POST');
+            rm.setRequestHeader('Authorization', 'Bearer ' + this.token);
+            rm.setRequestHeader('Content-Type', 'application/json');
+            rm.setRequestBody(JSON.stringify(payload));
+            var resp = rm.execute();
+
+            if (resp.getStatusCode() == 200 || resp.getStatusCode() == 201) {
+                var result = JSON.parse(resp.getBody());
+                gs.info('BruinApiHelper: Created ticket ' + result.ticketId +
+                        ' via FavoriteReorder');
+                return result.ticketId;
+            }
+            gs.error('BruinApiHelper: createTicket failed — HTTP ' +
+                     resp.getStatusCode() + ' ' + resp.getBody());
+        } catch(e) {
+            gs.error('BruinApiHelper: createTicket — ' + e.getMessage());
+        }
+        return null;
+    },
+
+    getTicketDetails: function(bruinTicketId) {
+        try {
+            var rm = new sn_ws.RESTMessageV2('Bruin Mobility API', 'GetTicketDetails');
+            rm.setStringParameterNoEscape('base_url', this.baseUrl);
+            rm.setStringParameterNoEscape('token', this.token);
+            rm.setStringParameterNoEscape('ticket_id', bruinTicketId + '');
+            var resp = rm.execute();
+            if (resp.getStatusCode() == 200)
+                return JSON.parse(resp.getBody());
+            gs.error('BruinApiHelper: getTicketDetails — HTTP ' +
+                     resp.getStatusCode());
+        } catch(e) {
+            gs.error('BruinApiHelper: getTicketDetails — ' + e.getMessage());
+        }
+        return null;
+    },
+
+    getInventory: function() {
+        try {
+            var rm = new sn_ws.RESTMessageV2('Bruin Mobility API', 'GetInventory');
+            rm.setStringParameterNoEscape('base_url', this.baseUrl);
+            rm.setStringParameterNoEscape('token', this.token);
+            rm.setStringParameterNoEscape('client_id', this.clientId);
+            var resp = rm.execute();
+            if (resp.getStatusCode() == 200)
+                return JSON.parse(resp.getBody());
+            gs.error('BruinApiHelper: getInventory — HTTP ' +
+                     resp.getStatusCode());
+        } catch(e) {
+            gs.error('BruinApiHelper: getInventory — ' + e.getMessage());
+        }
+        return null;
+    },
+
+    getSubcategories: function() {
+        try {
+            var rm = new sn_ws.RESTMessageV2('Bruin Mobility API', 'GetSubcategory');
+            rm.setStringParameterNoEscape('base_url', this.baseUrl);
+            rm.setStringParameterNoEscape('token', this.token);
+            rm.setStringParameterNoEscape('client_id', this.clientId);
+            var resp = rm.execute();
+            if (resp.getStatusCode() == 200)
+                return JSON.parse(resp.getBody());
+        } catch(e) {
+            gs.error('BruinApiHelper: getSubcategories — ' + e.getMessage());
+        }
+        return null;
+    },
+
+    type: 'BruinApiHelper'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-03-24 20:14:26</sys_created_on>
+        <sys_id>edf6a28a97bb3e90c366b217f053afb4</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_name>BruinApiHelper</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_script_include_edf6a28a97bb3e90c366b217f053afb4</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-03-29 03:33:48</sys_updated_on>
+    </sys_script_include>
+</record_update>

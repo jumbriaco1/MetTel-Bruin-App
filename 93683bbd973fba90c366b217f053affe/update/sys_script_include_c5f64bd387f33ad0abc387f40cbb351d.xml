@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_g_mtcm_bruin_m_1.BruinInventorySync</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>BruinInventorySync</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var BruinInventorySync = Class.create();
+BruinInventorySync.prototype = {
+    initialize: function() {
+        this.baseUrl  = gs.getProperty('x_g_mtcm_bruin_m_1.api_base_url');
+        this.clientId = gs.getProperty('x_g_mtcm_bruin_m_1.client_id');
+        var auth      = new x_g_mtcm_bruin_m_1.BruinAuthHelper();
+        this.token    = auth.getValidToken();
+    },
+
+    syncInventory: function() {
+        try {
+            var rm = new sn_ws.RESTMessageV2();
+            rm.setEndpoint(this.baseUrl + '/api/Inventory?clientId=' + this.clientId);
+            rm.setHttpMethod('GET');
+            rm.setRequestHeader('Authorization', 'Bearer ' + this.token);
+            var resp = rm.execute();
+            if (resp.getStatusCode() != 200) {
+                gs.error('BruinInventorySync: GetInventory failed — HTTP ' +
+                         resp.getStatusCode() + ' ' + resp.getBody());
+                return 0;
+            }
+            var body   = JSON.parse(resp.getBody());
+            var items  = body.documents || [];
+            var synced = 0;
+            for (var i = 0; i < items.length; i++) {
+                this.upsertCMDBItem(items[i]);
+                synced++;
+            }
+            gs.setProperty('x_g_mtcm_bruin_m_1.last_inventory_sync',
+                           new GlideDateTime().toString());
+            gs.info('BruinInventorySync: Synced ' + synced + ' items to CMDB');
+            return synced;
+        } catch(e) {
+            gs.error('BruinInventorySync: syncInventory — ' + e.toString());
+            return 0;
+        }
+    },
+
+    upsertCMDBItem: function(inv) {
+        try {
+            var ci = new GlideRecord('cmdb_ci_hardware');
+            ci.addQuery('x_g_mtcm_bruin_m_1_u_bruin_inventory_id', inv.inventoryID + '');
+            ci.query();
+            var isNew = !ci.next();
+            if (isNew) ci.initialize();
+
+            ci.setValue('name',                                       inv.serviceNumber || inv.inventoryID + '');
+            ci.setValue('serial_number',                              inv.imei          || '');
+            ci.setValue('model_number',                               inv.deviceModel   || '');
+            ci.setValue('x_g_mtcm_bruin_m_1_u_bruin_inventory_id',   inv.inventoryID   + '');
+            ci.setValue('x_g_mtcm_bruin_m_1_u_bruin_service_number', inv.serviceNumber || '');
+            ci.setValue('x_g_mtcm_bruin_m_1_u_bruin_imei',           inv.imei          || '');
+            ci.setValue('x_g_mtcm_bruin_m_1_u_bruin_iccid',          inv.iccid         || '');
+            ci.setValue('x_g_mtcm_bruin_m_1_u_bruin_network',        inv.network       || '');
+            ci.setValue('x_g_mtcm_bruin_m_1_u_bruin_line_status',    inv.status        || '');
+            ci.setValue('x_g_mtcm_bruin_m_1_u_bruin_last_synced',    new GlideDateTime().toString());
+            ci.setValue('operational_status',                         inv.status == 'Active' ? '1' : '2');
+
+            if (isNew) { ci.insert(); } else { ci.update(); }
+        } catch(e) {
+            gs.error('BruinInventorySync: upsertCMDBItem — ' + e.toString());
+        }
+    },
+
+    type: 'BruinInventorySync'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-03-28 19:46:23</sys_created_on>
+        <sys_id>c5f64bd387f33ad0abc387f40cbb351d</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>BruinInventorySync</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_script_include_c5f64bd387f33ad0abc387f40cbb351d</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-03-29 21:28:51</sys_updated_on>
+    </sys_script_include>
+</record_update>

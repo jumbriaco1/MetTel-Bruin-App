@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_g_mtcm_bruin_m_1.BruinTicketUpdateHelper</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>BruinTicketUpdateHelper</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[// Script Include: BruinTicketUpdateHelper
+// Scope: x_g_mtcm_bruin_m_1
+// Purpose: Push status changes and notes from SNOW → Bruin (all tickets)
+//
+// CONFIRMED from API response on 2026-03-30:
+//   detailStatus values are single-letter codes:
+//     "I" = In Progress (active)
+//     "C" = Cancelled
+//     "R" = Resolved  (assumed — verify if needed)
+//   currentTaskStatus: "Open", "Closed", etc.
+//   Cancel action sets detailStatus → "C"
+
+var BruinTicketUpdateHelper = Class.create();
+BruinTicketUpdateHelper.prototype = {
+
+    initialize: function() {
+        this.apiHelper = new BruinApiHelper();
+        this.clientId  = gs.getProperty('x_g_mtcm_bruin_m_1.bruin_client_id', '9994');
+        this.apiBase   = 'https://api.devbruin.com';
+    },
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // Add a note to a Bruin ticket
+    // @param {string} bruinTicketId
+    // @param {string} noteText
+    // ─────────────────────────────────────────────────────────────────────────
+    addNote: function(bruinTicketId, noteText) {
+        if (!bruinTicketId || !noteText) return null;
+        var endpoint = '/api/Ticket/' + bruinTicketId + '/notes?clientId=' + this.clientId;
+        var body = { noteText: noteText, noteType: 'Note' };
+        return this._call('POST', endpoint, body, 'addNote t=' + bruinTicketId);
+    },
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // Cancel all active details on a Bruin ticket
+    // detailStatus "I" = In Progress (active) — only cancel these
+    // detailStatus "C" = Cancelled, "R" = Resolved — skip these
+    // @param {string} bruinTicketId
+    // ─────────────────────────────────────────────────────────────────────────
+    cancelActiveDetails: function(bruinTicketId) {
+        if (!bruinTicketId) return;
+        var details = this.getTicketDetails(bruinTicketId);
+        for (var i = 0; i < details.length; i++) {
+            var d = details[i];
+            // Only cancel details still In Progress (status "I")
+            // Skip already Cancelled ("C"), Resolved ("R"), or any other terminal state
+            if (d.detailID && d.detailStatus === 'I') {
+                var endpoint = '/api/Ticket/' + bruinTicketId + '/details/' + d.detailID
+                             + '/status?clientId=' + this.clientId;
+                this._call('PUT', endpoint, { status: 'Cancelled' },
+                           'cancelDetail t=' + bruinTicketId + ' d=' + d.detailID);
+            }
+        }
+    },
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // Close a Bruin ticket entirely
+    // Bruin will reject if details are not yet resolved — handled gracefully
+    // @param {string} bruinTicketId
+    // @param {string} closeReason
+    // ─────────────────────────────────────────────────────────────────────────
+    closeTicket: function(bruinTicketId, closeReason) {
+        if (!bruinTicketId) return null;
+        var endpoint = '/api/Ticket/' + bruinTicketId + '/close?clientId=' + this.clientId;
+        var body = { closeReason: closeReason || 'Closed via ServiceNow' };
+        return this._call('PUT', endpoint, body, 'closeTicket t=' + bruinTicketId);
+    },
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // Get ticket details — returns array of detail objects
+    // Confirmed response shape:
+    //   { ticketDetails: [{ detailID, detailStatus, currentTaskName,
+    //                       currentTaskStatus, detailType, ... }] }
+    // @param {string} bruinTicketId
+    // @returns {Array}
+    // ─────────────────────────────────────────────────────────────────────────
+    getTicketDetails: function(bruinTicketId) {
+        if (!bruinTicketId) return [];
+        var endpoint = '/api/Ticket/' + bruinTicketId + '/details?clientId=' + this.clientId;
+        var resp = this._call('GET', endpoint, null, 'getDetails t=' + bruinTicketId);
+        if (resp && resp.ticketDetails) return resp.ticketDetails;
+        if (resp && Array.isArray(resp)) return resp;
+        return [];
+    },
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // Determine what action to take based on SNOW state
+    // Returns: 'note_only' | 'cancel' | 'close' | 'none'
+    // ─────────────────────────────────────────────────────────────────────────
+    resolveAction: function(snowState, tableName) {
+        snowState = String(snowState);
+        if (tableName === 'sc_req_item') {
+            if (snowState === '3')  return 'close';      // Closed Complete
+            if (snowState === '4')  return 'cancel';     // Closed Incomplete
+            if (snowState === '7')  return 'cancel';     // Cancelled
+            if (snowState === '1' || snowState === '2' || snowState === '-5')
+                                    return 'note_only';
+        }
+        if (tableName === 'sc_task') {
+            if (snowState === '3')  return 'close';
+            if (snowState === '4')  return 'cancel';
+            if (snowState === '-1' || snowState === '0' || snowState === '2')
+                                    return 'note_only';
+        }
+        return 'none';
+    },
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // PRIVATE: wrapped API call with error handling
+    // ─────────────────────────────────────────────────────────────────────────
+    _call: function(method, endpoint, body, label) {
+        try {
+            var resp = this.apiHelper.makeRequest(method, endpoint, body);
+            gs.info('BruinTicketUpdateHelper [' + label + ']: ' + JSON.stringify(resp));
+            return resp;
+        } catch(e) {
+            gs.error('BruinTicketUpdateHelper [' + label + '] ERROR: ' + e.message);
+            return null;
+        }
+    },
+
+    type: 'BruinTicketUpdateHelper'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-03-30 13:03:38</sys_created_on>
+        <sys_id>3ecd337b97bb3214c366b217f053af5a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>BruinTicketUpdateHelper</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_script_include_3ecd337b97bb3214c366b217f053af5a</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-03-30 13:03:38</sys_updated_on>
+    </sys_script_include>
+</record_update>

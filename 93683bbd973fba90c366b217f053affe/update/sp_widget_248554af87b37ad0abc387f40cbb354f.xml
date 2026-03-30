@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope) {
+    var c = this;
+    c.loading     = true;
+    c.search      = '';
+    c.selectedCat = '';
+    c.pageSize    = 48;
+    c.products    = [];
+    c.filtered    = [];
+    c.categories  = [];
+
+    var catMeta = {
+        'Wireless'      : { icon: ']]>📶<![CDATA[', color: '#0057B8' },
+        'Voice'         : { icon: ']]>📞<![CDATA[', color: '#7c3aed' },
+        'EIS'           : { icon: ']]>🌐<![CDATA[', color: '#0891b2' },
+        'SD-WAN'        : { icon: ']]>📡<![CDATA[', color: '#059669' },
+        'Broadband'     : { icon: ']]>🔌<![CDATA[', color: '#d97706' },
+        'Equipment'     : { icon: ']]>🖥<![CDATA[️', color: '#dc2626' },
+        'Cloud Services': { icon: '☁️', color: '#2563eb' },
+        'SGA'           : { icon: ']]>🔒<![CDATA[', color: '#7c3aed' },
+        'Data & Network': { icon: ']]>🔗<![CDATA[', color: '#0891b2' },
+        'IP Voice'      : { icon: '☎️', color: '#6366f1' },
+        'Lookups'       : { icon: ']]>🔍<![CDATA[', color: '#6b7280' },
+        'default'       : { icon: ']]>📋<![CDATA[', color: '#6b7280' }
+    };
+
+    c.catIcon = function(type) {
+        return (catMeta[type] || catMeta['default']).icon;
+    };
+    c.catColor = function(type) {
+        return (catMeta[type] || catMeta['default']).color;
+    };
+
+    // Categories to hide (test/dev/QA)
+    var hiddenCats = ['CTEST','QA','QA QA','QA TEST','DEV TEST','DEV TEST 02',
+                      'DEV_Category','Cigniti','Cigniti_Test','Cigniti_QA',
+                      'TEST_Category','TEST_Managed Services','Test1','SRE',
+                      'IPVS','UCS','Phones','Special Services','Call Center',
+                      'Software Licenses'];
+
+    c.server.get({ action: 'getProducts' }).then(function(r) {
+        c.loading  = false;
+        c.products = r.data.products || [];
+
+        // Build category list — exclude test/dev categories
+        var catMap = {};
+        c.products.forEach(function(p) {
+            var t = p.u_bruin_product_type || 'General';
+            if (hiddenCats.indexOf(t) > -1) return;
+            if (!catMap[t]) catMap[t] = 0;
+            catMap[t]++;
+        });
+        c.categories = Object.keys(catMap).sort().map(function(k) {
+            return { name: k, count: catMap[k], icon: c.catIcon(k) };
+        });
+
+        c.filterProducts();
+    });
+
+    c.selectCat = function(cat) {
+        c.selectedCat = cat;
+        c.pageSize    = 48;
+        c.filterProducts();
+    };
+
+    c.filterProducts = function() {
+        var s   = (c.search || '').toLowerCase();
+        var cat = c.selectedCat;
+        c.filtered = c.products.filter(function(p) {
+            var t = p.u_bruin_product_type || 'General';
+            // Hide test categories unless explicitly selected
+            if (!cat && hiddenCats.indexOf(t) > -1) return false;
+            var matchCat  = !cat || t === cat;
+            var matchText = !s ||
+                (p.name || '').toLowerCase().indexOf(s) > -1 ||
+                (p.u_bruin_subcategory || '').toLowerCase().indexOf(s) > -1 ||
+                (p.u_bruin_sku || '').toLowerCase().indexOf(s) > -1;
+            return matchCat && matchText;
+        });
+    };
+
+    c.orderItem = function(item) {
+        window.location.href = '/sp?id=bruin_product&bruin_product_id=' + item.u_bruin_product_id;
+    };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.bruin-catalog { font-family: 'Source Sans Pro', Arial, sans-serif; background: #f4f5f7; min-height: 80vh; padding-bottom: 40px; }&#13;
+&#13;
+.bruin-header { background: #00857d; padding: 20px 32px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }&#13;
+.bruin-logo { background: #fff; color: #00857d; font-size: 22px; font-weight: 900; padding: 4px 14px; border-radius: 6px; flex-shrink: 0; letter-spacing: -1px; }&#13;
+.bruin-header-text h2 { color: #fff; font-size: 18px; font-weight: 600; margin: 0; }&#13;
+.bruin-header-text p { color: #b2ebe8; font-size: 12px; margin: 2px 0 0; }&#13;
+.bruin-header-right { margin-left: auto; }&#13;
+.bruin-search { padding: 8px 16px; border-radius: 20px; border: none; font-size: 14px; width: 260px; outline: none; }&#13;
+&#13;
+.bruin-cats { background: #fff; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 4px rgba(0,0,0,0.06); }&#13;
+.bruin-cat-pill { padding: 6px 14px; border-radius: 20px; border: 1px solid #d1d5db; background: #f9fafb; font-size: 13px; cursor: pointer; color: #374151; font-weight: 500; transition: all .2s; }&#13;
+.bruin-cat-pill:hover { border-color: #00857d; color: #00857d; }&#13;
+.bruin-cat-pill.active { background: #00857d; color: #fff; border-color: #00857d; }&#13;
+.bruin-cat-count { background: #e5e7eb; color: #6b7280; border-radius: 10px; padding: 1px 6px; font-size: 11px; margin-left: 4px; }&#13;
+.bruin-cat-pill.active .bruin-cat-count { background: rgba(255,255,255,0.3); color: #fff; }&#13;
+&#13;
+.bruin-results-bar { padding: 12px 32px; font-size: 13px; color: #6b7280; display: flex; align-items: center; gap: 12px; }&#13;
+.bruin-active-filter { background: #e0f5f4; color: #00857d; padding: 2px 10px; border-radius: 12px; font-weight: 600; }&#13;
+.bruin-active-filter a { color: #00857d; text-decoration: none; margin-left: 4px; }&#13;
+&#13;
+.bruin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; padding: 16px 32px; }&#13;
+&#13;
+.bruin-product-card { background: #fff; border-radius: 12px; border: 1px solid #e5e7eb; overflow: hidden; cursor: pointer; transition: transform .2s, box-shadow .2s; display: flex; flex-direction: column; }&#13;
+.bruin-product-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,133,125,0.15); border-color: #00857d; }&#13;
+.bruin-card-banner { height: 80px; display: flex; align-items: center; justify-content: center; }&#13;
+.bruin-card-icon { font-size: 36px; }&#13;
+.bruin-card-body { padding: 12px 16px; flex: 1; }&#13;
+.bruin-card-cat { font-size: 11px; font-weight: 600; color: #00857d; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 4px; }&#13;
+.bruin-card-name { font-size: 14px; font-weight: 600; color: #111827; line-height: 1.3; margin-bottom: 4px; }&#13;
+.bruin-card-sub { font-size: 12px; color: #6b7280; margin-bottom: 4px; }&#13;
+.bruin-card-sku { font-size: 11px; color: #9ca3af; font-family: monospace; }&#13;
+.bruin-card-footer { padding: 10px 16px; border-top: 1px solid #f3f4f6; display: flex; align-items: center; justify-content: space-between; }&#13;
+.bruin-card-brand { font-size: 11px; color: #9ca3af; font-weight: 600; text-transform: uppercase; }&#13;
+.bruin-order-btn { background: #00857d; color: #fff; border: none; padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; transition: background .2s; }&#13;
+.bruin-order-btn:hover { background: #006d66; }&#13;
+&#13;
+.bruin-load-more { text-align: center; padding: 24px; }&#13;
+.bruin-loadmore-btn { background: #fff; border: 2px solid #00857d; color: #00857d; padding: 10px 32px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all .2s; }&#13;
+.bruin-loadmore-btn:hover { background: #00857d; color: #fff; }&#13;
+&#13;
+.bruin-empty { text-align: center; padding: 60px 24px; color: #9ca3af; }&#13;
+.bruin-empty p { margin-top: 12px; font-size: 16px; }&#13;
+.bruin-spinner { width: 40px; height: 40px; border: 4px solid #e5e7eb; border-top-color: #00857d; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto; }&#13;
+@keyframes spin { to { transform: rotate(360deg); } }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>bruin_product_catalog</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Bruin Product Catalog</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+    if (input && input.action === 'getProducts') {
+        var products = [];
+        var item = new GlideRecordSecure('sc_cat_item');
+        item.addQuery('u_bruin_sync_enabled', true);
+        item.addQuery('active', true);
+        item.orderBy('name');
+        item.query();
+        while (item.next()) {
+            products.push({
+                sys_id               : item.getValue('sys_id')               || '',
+                name                 : item.getValue('name')                 || '',
+                u_bruin_product_type : item.getValue('u_bruin_product_type') || '',
+                u_bruin_subcategory  : item.getValue('u_bruin_subcategory')  || '',
+                u_bruin_sku          : item.getValue('u_bruin_sku')          || '',
+                u_bruin_brand        : item.getValue('u_bruin_brand')        || '',
+                u_bruin_product_id   : item.getValue('u_bruin_product_id')   || ''
+            });
+        }
+        data.products = products;
+        data.count    = products.length;
+    }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-03-29 01:45:44</sys_created_on>
+        <sys_id>248554af87b37ad0abc387f40cbb354f</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Bruin Product Catalog</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sp_widget_248554af87b37ad0abc387f40cbb354f</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-03-29 02:02:07</sys_updated_on>
+        <template><![CDATA[<div class="bruin-catalog">
+  <div class="bruin-header">
+    <div class="bruin-logo">bruin</div>
+    <div class="bruin-header-text">
+      <h2>Bruin Product Catalog</h2>
+      <p>Wireless · Voice · Internet · SD-WAN · Equipment · Cloud</p>
+    </div>
+    <div class="bruin-header-right">
+      <input type="text" class="bruin-search" placeholder="Search products..."
+             ng-model="c.search" ng-change="c.filterProducts()"/>
+    </div>
+  </div>
+
+  <div class="bruin-cats">
+    <button class="bruin-cat-pill" ng-class="{'active': c.selectedCat === ''}" ng-click="c.selectCat('')">All</button>
+    <button class="bruin-cat-pill" ng-repeat="cat in c.categories"
+            ng-class="{'active': c.selectedCat === cat.name}"
+            ng-click="c.selectCat(cat.name)">
+      {{cat.icon}} {{cat.name}} <span class="bruin-cat-count">{{cat.count}}</span>
+    </button>
+  </div>
+
+  <div class="bruin-results-bar">
+    <span>{{c.filtered.length}} products</span>
+    <span ng-if="c.selectedCat" class="bruin-active-filter">
+      {{c.selectedCat}} &nbsp;
+      <a href="javascript:void(0)" ng-click="c.selectCat('')">&#x2715;</a>
+    </span>
+  </div>
+
+  <div class="bruin-empty" ng-if="c.loading">
+    <div class="bruin-spinner"></div>
+    <p>Loading Bruin catalog...</p>
+  </div>
+
+  <div class="bruin-grid" ng-if="!c.loading">
+    <div class="bruin-product-card"
+         ng-repeat="item in c.filtered | limitTo: c.pageSize"
+         ng-click="c.orderItem(item)">
+      <div class="bruin-card-banner" ng-style="{'background': c.catColor(item.u_bruin_product_type)}">
+        <span class="bruin-card-icon">{{c.catIcon(item.u_bruin_product_type)}}</span>
+      </div>
+      <div class="bruin-card-body">
+        <div class="bruin-card-cat">{{item.u_bruin_product_type || 'General'}}</div>
+        <div class="bruin-card-name">{{item.name}}</div>
+        <div class="bruin-card-sub">{{item.u_bruin_subcategory}}</div>
+        <div class="bruin-card-sku" ng-if="item.u_bruin_sku">SKU: {{item.u_bruin_sku}}</div>
+      </div>
+      <div class="bruin-card-footer">
+        <span class="bruin-card-brand">{{item.u_bruin_brand}}</span>
+        <button class="bruin-order-btn">Order ›</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bruin-load-more" ng-if="c.filtered.length > c.pageSize">
+    <button class="bruin-loadmore-btn" ng-click="c.pageSize = c.pageSize + 48">
+      Load More ({{c.filtered.length - c.pageSize}} remaining)
+    </button>
+  </div>
+
+  <div class="bruin-empty" ng-if="c.filtered.length === 0 && !c.loading">
+    <p style="font-size:48px">&#128269;</p>
+    <p>No products found for "{{c.search}}"</p>
+    <button class="bruin-order-btn" ng-click="c.search=''; c.filterProducts()">Clear Search</button>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>
