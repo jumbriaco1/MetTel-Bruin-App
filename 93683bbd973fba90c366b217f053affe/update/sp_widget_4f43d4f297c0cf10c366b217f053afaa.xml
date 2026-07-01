@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {};]]></client_script>
+        <controller_as>c</controller_as>
+        <css/>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>bruin_css_injector</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Bruin CSS Injector</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {  /* populate the 'data' object */  /* e.g., data.table = $sp.getValue('table'); */})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-04-08 03:39:54</sys_created_on>
+        <sys_id>4f43d4f297c0cf10c366b217f053afaa</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Bruin CSS Injector</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sp_widget_4f43d4f297c0cf10c366b217f053afaa</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-04-08 03:39:54</sys_updated_on>
+        <template><![CDATA[<style>
+.bp-shell { position: fixed !important; top: 0 !important; left: 0 !important; width: 100vw !important; height: 100vh !important; z-index: 9999 !important; display: flex !important; flex-direction: column !important; overflow: hidden !important; background: #f7f8fa !important; }
+.bp-topbar { height: 50px !important; background: #092340 !important; display: flex !important; align-items: center !important; justify-content: space-between !important; padding: 0 20px !important; border-bottom: 3px solid #00B2AC !important; flex-shrink: 0 !important; }
+.bp-body { display: flex !important; flex: 1 !important; overflow: hidden !important; }
+.bp-sidebar { width: 200px !important; background: #f7f8fa !important; border-right: 1px solid #e2e4e8 !important; padding: 12px 0 !important; flex-shrink: 0 !important; display: flex !important; flex-direction: column !important; }
+.bp-main { flex: 1 !important; overflow-y: auto !important; padding: 24px !important; background: #f7f8fa !important; }
+.navbar, .navbar-default, header, .sp-header { display: none !important; }
+</style>]]></template>
+    </sp_widget>
+</record_update>

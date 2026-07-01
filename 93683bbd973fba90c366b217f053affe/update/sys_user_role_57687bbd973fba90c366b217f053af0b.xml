@@ -4,7 +4,8 @@
         <can_delegate>true</can_delegate>
         <description>Bruin Mobility read-only — can view ticket status but cannot place orders</description>
         <elevated_privilege>false</elevated_privilege>
-        <federated_id/>
+        <encryption_context/>
+        <federated_id>gk6GYNor4T5RmTHPER9b/Ci5sZlw0ouVC0KkZ0/xTGc=</federated_id>
         <grantable>true</grantable>
         <includes_roles/>
         <name>x_g_mtcm_bruin_m_1.readonly</name>

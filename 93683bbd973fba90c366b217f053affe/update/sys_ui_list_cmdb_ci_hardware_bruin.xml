@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_list parent="" relationship="" sys_domain="global" table="cmdb_ci_hardware" version="2" view="bruin">
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>Name</element>
+            <list_id display_value="cmdb_ci_hardware" element="NULL" name="cmdb_ci_hardware" parent="NULL" relationship="NULL" sys_domain="global" view="87ff498897884314c366b217f053afe8">9c13d50497c84314c366b217f053afc8</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>0</position>
+            <sum>false</sum>
+            <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+            <sys_created_on>2026-03-30 19:18:21</sys_created_on>
+            <sys_id>33b3d58497c84314c366b217f053af70</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+            <sys_updated_on>2026-03-30 19:18:21</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>serial_number</element>
+            <list_id display_value="cmdb_ci_hardware" element="NULL" name="cmdb_ci_hardware" parent="NULL" relationship="NULL" sys_domain="global" view="87ff498897884314c366b217f053afe8">9c13d50497c84314c366b217f053afc8</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>8</position>
+            <sum>false</sum>
+            <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+            <sys_created_on>2026-03-30 19:22:37</sys_created_on>
+            <sys_id>6db4d94897c84314c366b217f053aff8</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+            <sys_updated_on>2026-03-30 19:22:37</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element/>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <name>cmdb_ci_hardware</name>
+            <parent/>
+            <position/>
+            <relationship/>
+            <sum>false</sum>
+            <sys_class_name>sys_ui_list</sys_class_name>
+            <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+            <sys_created_on>2026-03-30 19:16:07</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>9c13d50497c84314c366b217f053afc8</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>cmdb_ci_hardware</sys_name>
+            <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+            <sys_update_name>sys_ui_list_cmdb_ci_hardware_bruin</sys_update_name>
+            <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+            <sys_updated_on>2026-03-30 19:16:07</sys_updated_on>
+            <sys_user/>
+            <view display_value="Bruin" name="bruin">87ff498897884314c366b217f053afe8</view>
+            <view_name/>
+        </sys_ui_list>
+    </sys_ui_list>
+</record_update>

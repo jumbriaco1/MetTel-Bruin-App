@@ -30,6 +30,8 @@
         <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
         <sys_updated_on>2026-03-24 20:20:48</sys_updated_on>
         <title>Bruin Mobility</title>
+        <u_bruin_category_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_category_code/>
     </sc_category>
     <sys_translated_text action="delete_multiple" query="documentkey=5858e28e97bb3e90c366b217f053af25"/>
     <sys_attachment action="INSERT_OR_UPDATE">
@@ -37,6 +39,7 @@
         <chunk_size_bytes>700000</chunk_size_bytes>
         <compressed>true</compressed>
         <content_type>image/png</content_type>
+        <encryption_context/>
         <file_name>homepage_image</file_name>
         <hash>beb552d15cc97ecfaebaafbb9ee51cfcb4472e410ba0711a5182d9c724845734</hash>
         <image_height>124</image_height>

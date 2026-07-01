@@ -1,235 +1,681 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
     <sp_widget action="INSERT_OR_UPDATE">
         <category>custom</category>
-        <client_script><![CDATA[api.controller = function($scope, $http, spUtil) {
-    var c = this;
+        <client_script><![CDATA[api.controller = function($scope, spUtil, $location, $window) {
+  var c = this;
 
-    c.loading      = true;
-    c.error        = null;
-    c.product      = null;
-    c.ordering     = false;
-    c.orderSuccess = false;
-    c.colors       = [];
+  // ── Page state ───────────────────────────────────────────
+  c.page           = 'home';
+  c.selectedDevice = null;
+  c.activeAction   = null;
+  c.form           = {};
+  c.submitting     = false;
+  c.successMessage = null;
+  c.bruinTicketId  = null;
+  c.ritmLink       = null;
 
-    c.selected = {
-        sku             : '',
-        color           : '',
-        quantity        : 1,
-        serviceNumber   : '',
-        siteName        : '',
-        shippingAddress : ''
-    };
+  // ── Legacy URL param routing ─────────────────────────────
+  var legacyId = $location.search()['id'];
+  var legacyMap = {
+    'bruin_devices': 'devices',
+    'bruin_device':  'devices',
+    'bruin_catalog': 'catalog',
+    'bruin_product': 'catalog',
+    'bruin_portal':  'home'
+  };
+  if (legacyId && legacyMap[legacyId]) {
+    c.page = legacyMap[legacyId];
+    if (c.page === 'catalog') c.catLoad();
+  }
 
-    var catMeta = {
-        'Wireless'      : ']]>📶<![CDATA[',
-        'Voice'         : ']]>📞<![CDATA[',
-        'EIS'           : ']]>🌐<![CDATA[',
-        'SD-WAN'        : ']]>📡<![CDATA[',
-        'Broadband'     : ']]>🔌<![CDATA[',
-        'Equipment'     : ']]>🖥<![CDATA[️',
-        'Cloud Services': '☁️',
-        'SGA'           : ']]>🔒<![CDATA[',
-        'Data & Network': ']]>🔗<![CDATA[',
-        'IP Voice'      : '☎️',
-        'default'       : ']]>📋<![CDATA['
-    };
+  // New Request
+  c.activeSub       = null;
+  c.orderForm       = {};
+  c.orderSubmitting = false;
+  c.orderDone       = false;
+  c.orderTicketId   = null;
+  c.orderRitm       = null;
 
-    c.catIcon = function(type) {
-        return catMeta[type] || catMeta['default'];
-    };
+  // Device Care
+  c.activeCare      = null;
+  c.careForm        = {};
+  c.careSubmitting  = false;
+  c.careDone        = false;
+  c.careTicketId    = null;
+  c.careRitm        = null;
 
-    var urlParams = new URLSearchParams(window.location.search);
-    var productId = urlParams.get('bruin_product_id') ||
-                    (c.options && c.options.productId) || '';
+  // Upgrade state
+  c.devicePickerOpen      = false;
+  c.devicePickerLoading   = false;
+  c.devicePickerError     = null;
+  c.availableDevices      = [];
+  c.upgradeSelectedDevice = null;
+  c.upgradeLoading        = false;
+  c.upgradeError          = null;
+  c.upgradeData           = null;
+  c.upgradeSpecs          = {};
+  c.upgradeSelected       = {};
+  c.upgradeSku            = null;
+  c.upgradePlanSections   = [];
+  c.upgradeSelectedPlan   = null;
+  c.upgradeQty            = 1;
 
-    if (!productId) {
-        c.loading = false;
-        c.error   = 'No product ID specified.';
-        return;
-    }
+  // ── Catalog state ────────────────────────────────────────
+  c.catLoading    = false;
+  c.catSearch     = '';
+  c.catSelected   = '';
+  c.catPageSize   = 48;
+  c.catProducts   = [];
+  c.catFiltered   = [];
+  c.catCategories = [];
+  c.catLoaded     = false;
 
-    c.server.get({
-        action    : 'getProductDetails',
-        productId : productId
-    }).then(function(r) {
-        c.loading = false;
+  var catMeta = {
+    'Wireless'      : { icon: ']]>📶<![CDATA[', color: '#0057B8' },
+    'Voice'         : { icon: ']]>📞<![CDATA[', color: '#7c3aed' },
+    'EIS'           : { icon: ']]>🌐<![CDATA[', color: '#0891b2' },
+    'SD-WAN'        : { icon: ']]>📡<![CDATA[', color: '#059669' },
+    'Broadband'     : { icon: ']]>🔌<![CDATA[', color: '#d97706' },
+    'Equipment'     : { icon: ']]>🖥<![CDATA[️', color: '#dc2626' },
+    'Cloud Services': { icon: '☁️', color: '#2563eb' },
+    'SGA'           : { icon: ']]>🔒<![CDATA[', color: '#7c3aed' },
+    'Data & Network': { icon: ']]>🔗<![CDATA[', color: '#0891b2' },
+    'IP Voice'      : { icon: '☎️', color: '#6366f1' },
+    'Lookups'       : { icon: ']]>🔍<![CDATA[', color: '#6b7280' },
+    'default'       : { icon: ']]>📋<![CDATA[', color: '#6b7280' }
+  };
 
-        if (r.data.error) {
-            c.error = r.data.error;
-            return;
-        }
+  var catHidden = ['CTEST','QA','QA QA','QA TEST','DEV TEST','DEV TEST 02',
+                   'DEV_Category','Cigniti','Cigniti_Test','Cigniti_QA',
+                   'TEST_Category','TEST_Managed Services','Test1','SRE',
+                   'IPVS','UCS','Phones','Special Services','Call Center',
+                   'Software Licenses'];
 
-        var p = r.data.product;
-        if (!p) {
-            c.error = 'Product not found.';
-            return;
-        }
+  c.catIcon  = function(type) { return (catMeta[type] || catMeta['default']).icon; };
+  c.catColor = function(type) { return (catMeta[type] || catMeta['default']).color; };
 
-        c.product = {
-            productId   : p.productId,
-            name        : p.productName    || 'Unknown Product',
-            category    : p.cartegory      || '',
-            subcategory : p.subCartegory   || '',
-            brand       : p.vendorName     || 'MetTel',
-            productType : p.productType    || '',
-            skus        : p.skus           || [],
-            attributes  : p.itemAttributes || []
-        };
-
-        // Extract colors from SKU attributes
-        c.colors = [];
-        c.product.skus.forEach(function(sku) {
-            if (sku.skuAttributes) {
-                sku.skuAttributes.forEach(function(attr) {
-                    if (attr.name && attr.name.toLowerCase() === 'color') {
-                        if (c.colors.indexOf(attr.value) === -1) {
-                            c.colors.push(attr.value);
-                        }
-                    }
-                });
-            }
-        });
-
-        if (c.product.skus.length > 0) {
-            c.selected.sku = c.product.skus[0].sku;
-        }
-        if (c.colors.length > 0) {
-            c.selected.color = c.colors[0];
-        }
+  c.catLoad = function() {
+    if (c.catLoaded) return;
+    c.catLoading = true;
+    c.server.get({ action: 'getProducts' }).then(function(r) {
+      c.catLoading  = false;
+      c.catLoaded   = true;
+      c.catProducts = r.data.products || [];
+      var catMap = {};
+      c.catProducts.forEach(function(p) {
+        var t = p.u_bruin_product_type || 'General';
+        if (catHidden.indexOf(t) > -1) return;
+        if (!catMap[t]) catMap[t] = 0;
+        catMap[t]++;
+      });
+      c.catCategories = Object.keys(catMap).sort().map(function(k) {
+        return { name: k, count: catMap[k], icon: c.catIcon(k) };
+      });
+      c.catFilter();
+    }, function() {
+      c.catLoading = false;
+      spUtil.addErrorMessage('Failed to load catalog. Please try again.');
     });
+  };
 
-    c.selectSku = function(sku) {
-        c.selected.sku = sku;
-    };
+  c.catSelectCat = function(cat) { c.catSelected = cat; c.catPageSize = 48; c.catFilter(); };
 
-    c.selectColor = function(color) {
-        c.selected.color = color;
-    };
+  c.catFilter = function() {
+    var s   = (c.catSearch || '').toLowerCase();
+    var cat = c.catSelected;
+    c.catFiltered = c.catProducts.filter(function(p) {
+      var t = p.u_bruin_product_type || 'General';
+      if (!cat && catHidden.indexOf(t) > -1) return false;
+      var matchCat  = !cat || t === cat;
+      var matchText = !s ||
+        (p.name || '').toLowerCase().indexOf(s) > -1 ||
+        (p.u_bruin_subcategory || '').toLowerCase().indexOf(s) > -1 ||
+        (p.u_bruin_sku || '').toLowerCase().indexOf(s) > -1;
+      return matchCat && matchText;
+    });
+    c.catFiltered.sort(function(a, b) {
+      if (b.tier !== a.tier) return b.tier - a.tier;
+      return (a.name || '').toLowerCase() > (b.name || '').toLowerCase() ? 1 : -1;
+    });
+  };
 
-    c.addToCart = function() {
-        if (!c.selected.siteName) {
-            spUtil.addErrorMessage('Please enter a Site Name');
-            return;
-        }
-        c.ordering = true;
-        c.server.get({
-            action          : 'submitOrder',
-            productId       : productId,
-            sku             : c.selected.sku,
-            color           : c.selected.color,
-            quantity        : c.selected.quantity,
-            serviceNumber   : c.selected.serviceNumber,
-            siteName        : c.selected.siteName,
-            shippingAddress : c.selected.shippingAddress
-        }).then(function(r) {
-            c.ordering = false;
-            if (r.data.success) {
-                c.orderSuccess  = true;
-                c.bruinTicketId = r.data.bruinTicketId;
-                c.ritmNumber    = r.data.ritmNumber;
-                c.ritmSysId     = r.data.ritmSysId;
-                spUtil.addInfoMessage('Order submitted! Bruin Ticket: ' + r.data.bruinTicketId);
-            } else {
-                spUtil.addErrorMessage('Order failed: ' + (r.data.error || 'Unknown error'));
-            }
-        });
+  // ── Product Detail state ─────────────────────────────────
+  c.pdLoading       = false;
+  c.pdError         = null;
+  c.pdProduct       = null;
+  c.pdImageError    = false;
+  c.pdActiveAction  = null;
+  c.pdSubmitting    = false;
+  c.pdActionSuccess = false;
+  c.pdBruinTicketId = '';
+  c.pdRitmNumber    = '';
+  c.pdRitmSysId     = '';
+  c.pdCarriers      = [];
+  c.pdPlans         = [];
+  c.pdFeatures      = [];
+  c.pdIntlPlans     = [];
+  c.pdSpecs         = [];
+  c.pdSelectedSkuKey= '';
+  c.pdBssSkus       = [];
+  c.pdSelected      = {
+    carrierId: '', carrierGroupId: null, carrierName: '',
+    sku: '', skuId: '', price: 0, inStock: null, availableQty: null,
+    selectedPlan: null, selectedPlanOpt: null,
+    selectedFeatures: {}, selectedIntlPlan: null,
+    quantity: 1, serviceNumber: '', siteName: '',
+    shippingAddress: '', contactName: '', contactEmail: '', contactPhone: ''
+  };
+
+  c.pdGetImage = function() { return c.pdProduct && c.pdProduct.bssImageUrl || null; };
+
+  c.pdAllSkus = function() {
+    if (c.pdProduct && c.pdProduct.bssLoaded && c.pdBssSkus.length) {
+      return c.pdBssSkus.map(function(s) {
+        var specs = s.specs || {}, parts = [];
+        if (specs['Color'])   parts.push(specs['Color']);
+        if (specs['Memory'])  parts.push(specs['Memory']);
+        if (specs['Storage']) parts.push(specs['Storage']);
+        return { sku: s.sku, label: parts.length ? parts.join(', ') : (s.name || s.sku),
+                 price: s.price, specs: specs, bruinSkuId: s.bruinSkuId,
+                 inStock: s.inStock, availableQty: s.availableQty };
+      });
+    }
+    if (c.pdProduct && c.pdProduct.skus && c.pdProduct.skus.length) {
+      return c.pdProduct.skus.map(function(s) {
+        return { sku: s.sku, label: s.skuDescription || s.sku, price: 0,
+                 specs: {}, bruinSkuId: s.skuId || '', inStock: null, availableQty: null };
+      });
+    }
+    return [];
+  };
+
+  c.pdOnSkuChange = function() {
+    var list = c.pdAllSkus();
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].sku === c.pdSelectedSkuKey) {
+        var s = list[i];
+        c.pdSelected.sku          = s.sku;
+        c.pdSelected.skuId        = s.bruinSkuId || '';
+        c.pdSelected.price        = s.price      || 0;
+        c.pdSelected.inStock      = s.inStock;
+        c.pdSelected.availableQty = s.availableQty;
+        return;
+      }
+    }
+  };
+
+  c.pdSelectCarrier = function(car) {
+    c.pdSelected.carrierId      = car.id;
+    c.pdSelected.carrierGroupId = car.itemCarrierGroupId;
+    c.pdSelected.carrierName    = car.name;
+    c.pdPlans     = c.pdProduct.bssPlans     || [];
+    c.pdFeatures  = c.pdProduct.bssFeatures  || [];
+    c.pdIntlPlans = c.pdProduct.bssIntlPlans || [];
+    c.pdSelected.selectedPlan     = null;
+    c.pdSelected.selectedPlanOpt  = null;
+    c.pdSelected.selectedFeatures = {};
+    c.pdSelected.selectedIntlPlan = null;
+  };
+
+  c.pdSelectPlan     = function(plan, opt) { c.pdSelected.selectedPlan = plan; c.pdSelected.selectedPlanOpt = opt; };
+  c.pdSelectFeature  = function(name, opt) { if (!opt) delete c.pdSelected.selectedFeatures[name]; else c.pdSelected.selectedFeatures[name] = opt; };
+  c.pdSelectIntlPlan = function(opt)       { c.pdSelected.selectedIntlPlan = opt; };
+  c.pdSetAction      = function(a)         { c.pdActiveAction = a; c.pdActionSuccess = false; };
+
+  c.pdRecurringTotal = function() {
+    var t = 0;
+    if (c.pdSelected.selectedPlanOpt)  t += parseFloat(c.pdSelected.selectedPlanOpt.price  || 0);
+    if (c.pdSelected.selectedIntlPlan) t += parseFloat(c.pdSelected.selectedIntlPlan.price || 0);
+    Object.keys(c.pdSelected.selectedFeatures).forEach(function(k) {
+      var f = c.pdSelected.selectedFeatures[k]; if (f) t += parseFloat(f.price || 0);
+    });
+    return t;
+  };
+  c.pdHasRecurring   = function() { return c.pdRecurringTotal() > 0; };
+  c.pdRecurringItems = function() {
+    var items = [];
+    if (c.pdSelected.selectedPlan && c.pdSelected.selectedPlanOpt)
+      items.push({ name: c.pdSelected.selectedPlan.name, price: c.pdSelected.selectedPlanOpt.price });
+    if (c.pdSelected.selectedIntlPlan)
+      items.push({ name: 'International Plan', price: c.pdSelected.selectedIntlPlan.price });
+    Object.keys(c.pdSelected.selectedFeatures).forEach(function(k) {
+      var f = c.pdSelected.selectedFeatures[k]; if (f) items.push({ name: k, price: f.price });
+    });
+    return items;
+  };
+
+  c.openProduct = function(productId) {
+    if (!productId) return;
+    c.pdLoading       = true;
+    c.pdError         = null;
+    c.pdProduct       = null;
+    c.pdActionSuccess = false;
+    c.pdImageError    = false;
+    c.pdBssSkus       = [];
+    c.pdCarriers      = [];
+    c.pdPlans         = [];
+    c.pdFeatures      = [];
+    c.pdIntlPlans     = [];
+    c.pdSpecs         = [];
+    c.pdSelected      = {
+      carrierId: '', carrierGroupId: null, carrierName: '',
+      sku: '', skuId: '', price: 0, inStock: null, availableQty: null,
+      selectedPlan: null, selectedPlanOpt: null,
+      selectedFeatures: {}, selectedIntlPlan: null,
+      quantity: 1, serviceNumber: '', siteName: '',
+      shippingAddress: '', contactName: '', contactEmail: '', contactPhone: ''
     };
+    c.page = 'product-detail';
+    c.server.get({ action: 'getProductDetails', productId: productId }).then(function(r) {
+      c.pdLoading = false;
+      if (r.data.error) { c.pdError = r.data.error; return; }
+      var p = r.data.product;
+      if (!p) { c.pdError = 'Product not found.'; return; }
+      c.pdProduct = p;
+      if (p.bssLoaded) {
+        c.pdBssSkus  = p.bssSkus     || [];
+        c.pdSpecs    = p.bssSpecs    || [];
+        c.pdCarriers = p.bssCarriers || [];
+        if (c.pdCarriers.length) c.pdSelectCarrier(c.pdCarriers[0]);
+      }
+      var list = c.pdAllSkus();
+      if (list.length) {
+        c.pdSelectedSkuKey = list[0].sku;
+        c.pdSelected.sku   = list[0].sku;
+        c.pdSelected.price = list[0].price || 0;
+        c.pdSelected.inStock = list[0].inStock;
+      }
+    }, function() {
+      c.pdLoading = false;
+      c.pdError   = 'Failed to load product. Please try again.';
+    });
+  };
+
+  c.pdSubmit = function() {
+    c.pdSubmitting = true;
+    var planSummary = [];
+    if (c.pdSelected.selectedPlan && c.pdSelected.selectedPlanOpt)
+      planSummary.push(c.pdSelected.selectedPlan.name + ' / ' + c.pdSelected.selectedPlanOpt.name);
+    if (c.pdSelected.selectedIntlPlan)
+      planSummary.push('Intl: ' + c.pdSelected.selectedIntlPlan.name);
+    c.server.get({
+      action: 'order', productId: c.pdProduct.productId,
+      sku: c.pdSelected.sku, skuId: c.pdSelected.skuId,
+      network: c.pdSelected.carrierName, plans: planSummary.join('; '),
+      quantity: c.pdSelected.quantity || 1,
+      serviceNumber: c.pdSelected.serviceNumber || '',
+      siteName: c.pdSelected.siteName || '',
+      shippingAddress: c.pdSelected.shippingAddress || '',
+      contactName: c.pdSelected.contactName || '',
+      contactEmail: c.pdSelected.contactEmail || '',
+      contactPhone: c.pdSelected.contactPhone || ''
+    }).then(function(r) {
+      c.pdSubmitting = false;
+      if (r.data.success) {
+        c.pdActionSuccess = true;
+        c.pdBruinTicketId = r.data.bruinTicketId || 'Pending';
+        c.pdRitmNumber    = r.data.ritmNumber    || '';
+        c.pdRitmSysId     = r.data.ritmSysId     || '';
+        c.pdActiveAction  = null;
+      } else {
+        spUtil.addErrorMessage(r.data.serverError || 'Submission failed. Please try again.');
+      }
+    }, function() {
+      c.pdSubmitting = false;
+      spUtil.addErrorMessage('Submission failed. Please try again.');
+    });
+  };
+
+  // ── Request type definitions ─────────────────────────────
+  c.reqTypes = [
+    { id: 'new-order',  label: 'Order New Device & Number', icon: ']]>🛒<![CDATA[',  desc: 'Request a new device and mobile service' },
+    { id: 'upgrade',    label: 'Upgrade Device',            icon: '⬆️',  desc: 'Upgrade your corporate device or replace broken/lost' },
+    { id: 'change',     label: 'Change Device',             icon: ']]>🔄<![CDATA[',  desc: 'Swap device on an existing line' },
+    { id: 'repair',     label: 'Repair / RMA',              icon: ']]>🔧<![CDATA[',  desc: 'Submit repair or return authorization' },
+    { id: 'suspend',    label: 'Suspend Line',              icon: '⏸',   desc: 'Temporarily suspend a mobile line' },
+    { id: 'disconnect', label: 'Disconnect',                icon: ']]>🔌<![CDATA[',  desc: 'Permanently disconnect a line' },
+    { id: 'byod',       label: 'Bring Your Own Device',     icon: ']]>📦<![CDATA[',  desc: 'Register a personal device for BYOD' },
+    { id: 'sim',        label: 'SIM/eSIM Activation',       icon: ']]>💳<![CDATA[',  desc: 'Request SIM or eSIM activation' },
+    { id: 'outage',     label: 'Service Affecting Outage',  icon: ']]>🚨<![CDATA[',  desc: 'Report a mobile service outage' }
+  ];
+
+  c.careTypes = [
+    { id: 'care-repair',     label: 'Submit Repair',        icon: ']]>🔧<![CDATA[', desc: 'Report a broken device for repair',               color: '#F06B51' },
+    { id: 'care-replace',    label: 'Request Replacement',  icon: ']]>🔄<![CDATA[', desc: 'Replace a damaged or lost device',                color: '#2F67AA' },
+    { id: 'care-suspend',    label: 'Suspend Line',         icon: '⏸',  desc: 'Temporarily suspend a line',                     color: '#612467' },
+    { id: 'care-disconnect', label: 'Disconnect Service',   icon: ']]>🔌<![CDATA[', desc: 'Permanently disconnect a line',                   color: '#092340' },
+    { id: 'care-retrieval',  label: 'Request Retrieval',    icon: ']]>📦<![CDATA[', desc: 'Retrieve device from departing employee',         color: '#00A56A' },
+    { id: 'care-stolen',     label: 'Report Lost / Stolen', icon: ']]>🚫<![CDATA[', desc: 'Flag device lost/stolen for immediate suspension', color: '#e53e3e' }
+  ];
+
+  // ── Navigation ───────────────────────────────────────────
+  c.nav = function(page) {
+    c.page           = page;
+    c.activeSub      = null;
+    c.activeCare     = null;
+    c.orderDone      = false;
+    c.careDone       = false;
+    c.successMessage = null;
+    if (page !== 'device-detail')  c.selectedDevice = null;
+    if (page !== 'product-detail') { c.pdProduct = null; c.pdError = null; }
+    c.clearAction();
+    if (page === 'catalog') c.catLoad();
+  };
+
+  c.navOrdersTo = function(subId) {
+    c.page      = 'orders';
+    c.activeSub = c.reqTypes.filter(function(t) { return t.id === subId; })[0] || null;
+  };
+
+  c.setSub = function(t) { c.activeSub = t; c.orderForm = {}; c.orderDone = false; c.orderTicketId = null; c.orderRitm = null; };
+
+  // ── Device list helpers ──────────────────────────────────
+  c.statusClass = function(s) {
+    return { A:'bp-status-active', D:'bp-status-disconnected', S:'bp-status-suspended',
+             P:'bp-status-pending', T:'bp-status-terminated' }[s] || 'bp-status-unknown';
+  };
+  c.statusLabel = function(s) {
+    return { A:'Active', D:'Disconnected', S:'Suspended', P:'Pending', T:'Terminated' }[s] || (s || 'Unknown');
+  };
+  c.categories = function() {
+    var order = ['Wireless','Smartphones','Broadband','Tablets','Devices','Other'];
+    var keys  = Object.keys(c.data.grouped || {});
+    keys.sort(function(a, b) {
+      var ai = order.indexOf(a), bi = order.indexOf(b);
+      return (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi);
+    });
+    return keys;
+  };
+
+  c.openDevice = function(d) {
+    c.server.get({ action: 'getDevice', sysId: d.sys_id }).then(function(r) {
+      if (r.data.device) { c.selectedDevice = r.data.device; c.page = 'device-detail'; c.clearAction(); }
+      else spUtil.addErrorMessage('Could not load device details.');
+    });
+  };
+
+  // ── Action tiles ─────────────────────────────────────────
+  c.setAction = function(action) { c.activeAction = action; c.form = {}; c.submitting = false; c.successMessage = null; };
+
+  c.clearAction = function() {
+    c.activeAction          = null;
+    c.devicePickerOpen      = false;
+    c.devicePickerError     = null;
+    c.availableDevices      = [];
+    c.upgradeSelectedDevice = null;
+    c.upgradeData           = null;
+    c.upgradeError          = null;
+    c.upgradeSku            = null;
+    c.upgradeSpecs          = {};
+    c.upgradeSelected       = {};
+    c.upgradePlanSections   = [];
+    c.upgradeSelectedPlan   = null;
+    c.upgradeQty            = 1;
+  };
+
+  // ── Device picker ────────────────────────────────────────
+  c.openDevicePicker = function() {
+    c.devicePickerOpen    = true;
+    c.devicePickerLoading = true;
+    c.devicePickerError   = null;
+    c.availableDevices    = [];
+    c.server.get({ action: 'get_available_devices' }).then(function(r) {
+      c.devicePickerLoading = false;
+      c.availableDevices    = r.data.availableDevices || [];
+      if (r.data.devicePickerError) c.devicePickerError = r.data.devicePickerError;
+    }, function() {
+      c.devicePickerLoading = false;
+      c.devicePickerError   = 'Failed to load available devices. Please try again.';
+    });
+  };
+
+  c.closeDevicePicker   = function() { c.devicePickerOpen = false; c.devicePickerError = null; c.availableDevices = []; };
+  c.selectUpgradeDevice = function(dev) { c.upgradeSelectedDevice = dev; c.devicePickerOpen = false; c.availableDevices = []; c._loadBssForDevice(dev.productId); };
+  c.changeUpgradeDevice = function() { c.upgradeSelectedDevice = null; c.upgradeData = null; c.upgradeError = null; c.upgradeSku = null; c.upgradeSpecs = {}; c.upgradeSelected = {}; c.upgradePlanSections = []; c.upgradeSelectedPlan = null; c.openDevicePicker(); };
+
+  c._loadBssForDevice = function(productId) {
+    c.upgradeLoading = true; c.upgradeError = null; c.upgradeData = null;
+    c.server.get({ action: 'get_upgrade_options', product_id: productId }).then(function(r) {
+      c.upgradeLoading = false;
+      if (r.data.upgradeError) { c.upgradeError = r.data.upgradeError; return; }
+      if (!r.data.upgradeData) { c.upgradeError = 'No upgrade options available for this device.'; return; }
+      c.upgradeData = r.data.upgradeData;
+      c._buildUpgradeSpecs();
+      c._buildUpgradePlanSections();
+    }, function() { c.upgradeLoading = false; c.upgradeError = 'Failed to load upgrade options. Please try again.'; });
+  };
+
+  c._buildUpgradeSpecs = function() {
+    var specs = {}, skus = (c.upgradeData && c.upgradeData.skus) || [];
+    skus.forEach(function(s) {
+      (s.specs || []).forEach(function(sp) {
+        if (!specs[sp.name]) specs[sp.name] = [];
+        if (specs[sp.name].indexOf(sp.value) === -1) specs[sp.name].push(sp.value);
+      });
+    });
+    c.upgradeSpecs = specs;
+    Object.keys(specs).forEach(function(k) { c.upgradeSelected[k] = specs[k][0]; });
+    c._matchUpgradeSku();
+  };
+
+  c.selectUpgradeSpec = function(specName, val) { c.upgradeSelected[specName] = val; c._matchUpgradeSku(); };
+
+  c._matchUpgradeSku = function() {
+    var skus = (c.upgradeData && c.upgradeData.skus) || [];
+    c.upgradeSku = null;
+    for (var i = 0; i < skus.length; i++) {
+      var s = skus[i], match = true;
+      (s.specs || []).forEach(function(sp) {
+        if (c.upgradeSelected[sp.name] !== undefined && c.upgradeSelected[sp.name] !== sp.value) match = false;
+      });
+      if (match) { c.upgradeSku = s; break; }
+    }
+  };
+
+  c._buildUpgradePlanSections = function() {
+    c.upgradePlanSections = ((c.upgradeData && c.upgradeData.planSections) || []).filter(function(s) {
+      return s.typeId === 1 && !s.isSecondaryNetwork;
+    });
+  };
+
+  c.selectUpgradePlan = function(opt) { c.upgradeSelectedPlan = opt.sku; };
+
+  // ── Submit device action ─────────────────────────────────
+  c.submitAction = function(action) {
+    c.submitting = true;
+    c.server.get({
+      action: action, sys_id: c.selectedDevice.sysId,
+      service_number: c.selectedDevice.serviceNumber,
+      description: c.form.description || '',
+      sku: c.upgradeSku ? c.upgradeSku.sku : '',
+      plan_sku: c.upgradeSelectedPlan || '',
+      quantity: c.upgradeQty || 1,
+      upgrade_product_id: c.upgradeSelectedDevice ? c.upgradeSelectedDevice.productId : ''
+    }).then(function(r) {
+      c.submitting = false;
+      if (r.data.submitError) { spUtil.addErrorMessage(r.data.submitError); return; }
+      c.successMessage = r.data.successMessage;
+      c.bruinTicketId  = r.data.bruinTicketId;
+      c.ritmLink       = r.data.ritmLink;
+      c.clearAction();
+    }, function() { c.submitting = false; spUtil.addErrorMessage('Submission failed. Please try again.'); });
+  };
+
+  // ── Submit New Request ───────────────────────────────────
+  c.submitOrder = function() {
+    c.orderSubmitting = true;
+    c.server.get({ action: 'submit_order', sub_type: c.activeSub.id, notes: c.orderForm.notes || '' }).then(function(r) {
+      c.orderSubmitting = false;
+      if (r.data.submitError) { spUtil.addErrorMessage(r.data.submitError); return; }
+      c.orderDone = true; c.orderTicketId = r.data.bruinTicketId; c.orderRitm = r.data.ritmNumber;
+    }, function() { c.orderSubmitting = false; spUtil.addErrorMessage('Submission failed. Please try again.'); });
+  };
+
+  c.resetOrder = function() { c.activeSub = null; c.orderDone = false; c.orderForm = {}; c.orderTicketId = null; c.orderRitm = null; };
+
+  // ── Submit Device Care ───────────────────────────────────
+  c.submitCare = function() {
+    c.careSubmitting = true;
+    var careActionMap = {
+      'care-repair': 'repair', 'care-replace': 'disconnect', 'care-suspend': 'suspend',
+      'care-disconnect': 'disconnect', 'care-retrieval': 'disconnect', 'care-stolen': 'suspend'
+    };
+    c.server.get({
+      action: careActionMap[c.activeCare.id] || 'repair',
+      service_number: c.careForm.device || '',
+      description: c.careForm.notes || c.activeCare.label
+    }).then(function(r) {
+      c.careSubmitting = false;
+      if (r.data.submitError) { spUtil.addErrorMessage(r.data.submitError); return; }
+      c.careDone = true; c.careTicketId = r.data.bruinTicketId; c.careRitm = r.data.ritmNumber;
+    }, function() { c.careSubmitting = false; spUtil.addErrorMessage('Submission failed. Please try again.'); });
+  };
 };]]></client_script>
         <controller_as>c</controller_as>
-        <css>/* ── Product detail layout ───────────────────────────────────── */&#13;
-.bruin-product    { padding: 20px 0; }&#13;
-.product-title    { font-size: 24px; font-weight: 600; color: #1a1a2e; margin-bottom: 4px; }&#13;
-.product-brand    { font-size: 14px; margin-bottom: 12px; }&#13;
-.product-img      { max-height: 300px; border-radius: 8px; }&#13;
+        <css>/* ================================================================&#13;
+   BRUIN MOBILITY — Shared Theme CSS&#13;
+   Apply to: bruin-product-detail, bruin_device (and all future&#13;
+   Bruin widgets). Paste into each widget's CSS field.&#13;
+   ================================================================ */&#13;
 &#13;
-.no-image-placeholder {&#13;
-    height: 280px;&#13;
-    display: flex;&#13;
-    flex-direction: column;&#13;
-    align-items: center;&#13;
-    justify-content: center;&#13;
-    background: #f8f9fa;&#13;
-    border-radius: 8px;               /* unified with product-img and tiles */&#13;
-    border: 2px dashed #dee2e6;&#13;
+/* ── Layout ─────────────────────────────────────────────────────── */&#13;
+.bruin-breadcrumb { margin-bottom:8px; }&#13;
+.bruin-breadcrumb a { color:#0063a3; }&#13;
+.bruin-breadcrumb a:hover { text-decoration:underline; }&#13;
+.bruin-product  { padding:16px 0; }&#13;
+.bruin-device   { padding:16px 0; }&#13;
+&#13;
+/* ── Product image ──────────────────────────────────────────────── */&#13;
+.bruin-product-image { min-height:200px; display:flex; align-items:center; justify-content:center; }&#13;
+.product-img         { max-height:260px; border-radius:8px; max-width:100%; }&#13;
+.no-image-placeholder{ text-align:center; padding:40px 20px; }&#13;
+.bruin-cat-icon-large{ font-size:64px; }&#13;
+&#13;
+/* ── Product header ─────────────────────────────────────────────── */&#13;
+.product-title { font-size:20px; font-weight:600; margin-bottom:2px; }&#13;
+.product-brand { font-size:13px; margin-bottom:8px; }&#13;
+&#13;
+/* ── Selectors ──────────────────────────────────────────────────── */&#13;
+.selector-group   { margin-bottom:12px; }&#13;
+.selector-label   { display:block; font-size:11px; font-weight:700; letter-spacing:.08em;&#13;
+                    color:#555; margin-bottom:5px; text-transform:uppercase; }&#13;
+.selector-buttons { display:flex; flex-wrap:wrap; gap:5px; }&#13;
+.selector-btn {&#13;
+  padding:5px 12px; border:1.5px solid #c8d0d8; border-radius:5px;&#13;
+  background:#fff; cursor:pointer; font-size:12px; color:#333;&#13;
+  transition:all .15s; display:inline-flex; align-items:center; gap:3px;&#13;
 }&#13;
-.bruin-cat-icon-large { font-size: 80px; }&#13;
+.selector-btn:hover  { border-color:#0063a3; color:#0063a3; }&#13;
+.selector-btn.active { background:#0063a3; color:#fff; border-color:#0063a3; font-weight:600; }&#13;
+.selector-btn-color  { padding:5px 10px; }&#13;
+.selector-btn-carrier{ max-width:140px; }&#13;
+.selector-btn-sm     { padding:3px 8px; font-size:11px; }&#13;
+.bruin-region-select { max-width:220px; margin-top:2px; }&#13;
 &#13;
-/* Was `width: 100px` — renamed to avoid confusion with Bootstrap's w-100 (100%) utility */&#13;
-.w-100px { width: 100px; }&#13;
+/* ── SKU/Price inline box ───────────────────────────────────────── */&#13;
+.bruin-sku-price-box { background:#f8f9fa; border:1px solid #e5e9ef;&#13;
+                       border-radius:6px; padding:10px 14px; margin:12px 0; }&#13;
+.bspb-price          { font-size:22px; font-weight:700; color:#333; }&#13;
+.bspb-label          { font-size:12px; }&#13;
 &#13;
-/* ── Action tile grid ─────────────────────────────────────────── */&#13;
-.action-tiles-label {&#13;
-    font-size: 12px;&#13;
-    font-weight: 600;&#13;
-    color: #6c757d;&#13;
-    text-transform: uppercase;&#13;
-    letter-spacing: .06em;&#13;
-    margin-bottom: 10px;&#13;
+/* ── Section blocks (Plans / Features / Dual SIM / Intl) ────────── */&#13;
+.bruin-section        { }&#13;
+.bruin-section-header { font-size:11px; font-weight:700; letter-spacing:.1em;&#13;
+                        text-transform:uppercase; color:#555;&#13;
+                        border-bottom:1px solid #e5e9ef; padding-bottom:6px;&#13;
+                        margin-bottom:8px; }&#13;
+.bruin-section-count  { background:#0063a3; color:#fff; border-radius:10px;&#13;
+                        padding:1px 7px; font-size:10px; margin-left:6px; }&#13;
+&#13;
+/* ── Plan tables ────────────────────────────────────────────────── */&#13;
+.bruin-plan-table              { margin-bottom:4px; }&#13;
+.bruin-plan-table thead th     { font-size:11px; color:#888; font-weight:600;&#13;
+                                  border-bottom:1px solid #dee2e6 !important; padding:4px 8px; }&#13;
+.bruin-plan-table tbody td     { padding:6px 8px; vertical-align:middle; font-size:13px; }&#13;
+.bruin-plan-table .plan-row    { cursor:pointer; }&#13;
+.bruin-plan-table .plan-row:hover    { background:#f0f6fb; }&#13;
+.bruin-plan-table .plan-row.selected { background:#e8f0fe; }&#13;
+.bruin-suboption-table         { background:#f8f9fa; margin-top:4px; }&#13;
+.bruin-suboption-table td      { padding:4px 8px; font-size:12px; }&#13;
+.bruin-add-option              { padding-left:16px; }&#13;
+&#13;
+/* ── Right price panel ──────────────────────────────────────────── */&#13;
+.bruin-price-panel      { background:#fff; border:1px solid #e5e9ef;&#13;
+                           border-radius:8px; padding:14px; position:sticky; top:80px; }&#13;
+.price-panel-section    { }&#13;
+.price-panel-header     { font-size:11px; font-weight:700; letter-spacing:.08em;&#13;
+                           text-transform:uppercase; color:#555; margin-bottom:8px; }&#13;
+.price-panel-row        { display:flex; justify-content:space-between;&#13;
+                           align-items:flex-start; margin-bottom:4px; }&#13;
+.price-panel-item       { flex:1; padding-right:8px; font-size:12px; color:#333; }&#13;
+.price-panel-amount     { font-weight:600; font-size:12px; white-space:nowrap; }&#13;
+.price-panel-total      { display:flex; justify-content:space-between;&#13;
+                           border-top:1px solid #dde3ea; margin-top:6px;&#13;
+                           padding-top:6px; font-size:12px; }&#13;
+&#13;
+/* ── Action tiles — compact (product widget right panel) ────────── */&#13;
+.action-tiles-label  { font-size:11px; font-weight:600; text-transform:uppercase;&#13;
+                        letter-spacing:.06em; color:#666; margin-bottom:8px; }&#13;
+.action-tile-grid-sm { display:grid; grid-template-columns:1fr 1fr; gap:6px; }&#13;
+&#13;
+/* ── Action tiles — full size (device widget) ───────────────────── */&#13;
+.action-tile-grid    { display:grid; grid-template-columns:repeat(4,1fr); gap:12px;&#13;
+                        margin-bottom:24px; }&#13;
+@media (max-width:768px) {&#13;
+  .action-tile-grid  { grid-template-columns:repeat(2,1fr); }&#13;
 }&#13;
 &#13;
-/* 2-column grid.&#13;
-   With 5 tiles, row layout is:&#13;
-     [order]      [repair]&#13;
-     [suspend]    [upgrade]&#13;
-     [disconnect — full width]&#13;
-   upgrade intentionally goes full-width alongside disconnect to avoid an&#13;
-   orphaned left-aligned cell. See .action-upgrade rule below. */&#13;
-.action-tile-grid {&#13;
-    display: grid;&#13;
-    grid-template-columns: 1fr 1fr;&#13;
-    gap: 8px;&#13;
-}&#13;
-&#13;
+/* ── Action tile base ───────────────────────────────────────────── */&#13;
 .action-tile {&#13;
-    display: flex;&#13;
-    flex-direction: column;&#13;
-    align-items: center;&#13;
-    justify-content: center;&#13;
-    padding: 14px 8px;&#13;
-    border: 1px solid #dee2e6;&#13;
-    border-radius: 8px;               /* unified radius */&#13;
-    background: #fff;&#13;
-    cursor: pointer;&#13;
-    transition: all .15s;&#13;
-    text-align: center;&#13;
+  display:flex; flex-direction:column; align-items:center; padding:16px 8px;&#13;
+  border:1.5px solid #dde3ea; border-radius:8px; background:#fff;&#13;
+  cursor:pointer; transition:all .15s; text-align:center; width:100%;&#13;
 }&#13;
-.action-tile:hover    { border-color: #00857d; background: #f0faf9; }&#13;
-.action-tile .tile-icon { font-size: 22px; margin-bottom: 5px; display: block; }&#13;
-.action-tile .tile-name { font-size: 12px; font-weight: 600; color: #1a1a2e; }&#13;
+.action-tile-grid-sm .action-tile { padding:10px 6px; }&#13;
+.action-tile:hover   { border-color:#0063a3; background:#f0f6fb; }&#13;
+.tile-icon           { font-size:22px; margin-bottom:4px; }&#13;
+.action-tile-grid-sm .tile-icon { font-size:18px; margin-bottom:2px; }&#13;
+.tile-name           { font-size:12px; font-weight:600; color:#333; }&#13;
+.action-tile-grid-sm .tile-name { font-size:11px; }&#13;
 &#13;
-.action-order:hover    { border-color: #0057B8; background: #f0f5ff; }&#13;
-.action-repair:hover   { border-color: #1D9E75; background: #f0faf5; }&#13;
-.action-suspend:hover  { border-color: #BA7517; background: #fffbf0; }&#13;
-.action-upgrade:hover  { border-color: #534AB7; background: #f5f0ff; }&#13;
+/* ── Action tile hover colours ──────────────────────────────────── */&#13;
+.action-repair:hover     { border-color:#28a745; background:#f0fff4; }&#13;
+.action-suspend:hover    { border-color:#fd7e14; background:#fff8f0; }&#13;
+.action-upgrade:hover    { border-color:#6f42c1; background:#f8f4ff; }&#13;
+.action-disconnect:hover { border-color:#dc3545; background:#fff4f4; }&#13;
+.action-disconnect .tile-name { color:#dc3545; }&#13;
 &#13;
-/* upgrade + disconnect both span full width so neither sits orphaned&#13;
-   in a half-empty row */&#13;
-.action-upgrade    { grid-column: 1 / -1; }&#13;
-.action-disconnect { grid-column: 1 / -1; }&#13;
-.action-disconnect:hover    { border-color: #dc3545; background: #fff5f5; }&#13;
-.action-disconnect .tile-name { color: #dc3545; }&#13;
-&#13;
-/* ── Form section header ──────────────────────────────────────── */&#13;
+/* ── Form headers ───────────────────────────────────────────────── */&#13;
 .bruin-form-header {&#13;
-    font-size: 16px;&#13;
-    font-weight: 600;&#13;
-    color: #1a1a2e;&#13;
-    margin-bottom: 16px;&#13;
-    padding-bottom: 10px;&#13;
-    border-bottom: 2px solid #e9ecef;&#13;
+  font-size:16px; font-weight:700; margin-bottom:16px;&#13;
+  padding-bottom:8px; border-bottom:2px solid #e5e9ef; color:#0063a3;&#13;
 }&#13;
-.bruin-form-header-danger { color: #dc3545; border-color: #f5c6cb; }&#13;
+.bruin-form-header-danger { color:#dc3545; border-color:#dc3545; }&#13;
+.config-summary .label    { font-size:12px; padding:4px 8px; margin-right:4px; }&#13;
 &#13;
-/* ── Buttons ─────────────────────────────────────────────────── */&#13;
-.btn-option { border-radius: 6px; padding: 6px 16px; font-size: 13px; margin-bottom: 6px; }&#13;
-.btn-option.btn-primary { background: #00857d; border-color: #00857d; }&#13;
+/* ── Device detail table ────────────────────────────────────────── */&#13;
+.bruin-detail-table        { margin-bottom:0; }&#13;
+.bruin-detail-table td     { padding:5px 6px; font-size:13px;&#13;
+                              border-top:1px solid #f0f2f5 !important; }&#13;
+.bruin-detail-table td:first-child { width:120px; font-size:11px;&#13;
+                                      font-weight:600; color:#777;&#13;
+                                      text-transform:uppercase;&#13;
+                                      letter-spacing:.04em; }&#13;
 &#13;
-/* ── Pricing / stock (reserved — not yet rendered in template) ───&#13;
-   These styles are placeholders for the pricing section pending BSS&#13;
-   credentials. Remove this block if that feature is descoped. ── */&#13;
-.price-block   { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }&#13;
-.product-price { font-size: 28px; font-weight: 700; color: #0057B8; }&#13;
-.stock-badge   { font-size: 12px; padding: 4px 10px; border-radius: 12px; }</css>
+/* ── Device status badge ────────────────────────────────────────── */&#13;
+.bruin-status-row { margin-bottom:10px; }&#13;
+&#13;
+/* ── Add to Cart button ─────────────────────────────────────────── */&#13;
+.bruin-price-panel .btn-primary {&#13;
+  background-color:#0a8754 !important; border-color:#0a8754 !important;&#13;
+  font-weight:600;&#13;
+}&#13;
+.bruin-price-panel .btn-primary:hover {&#13;
+  background-color:#097a4b !important; border-color:#097a4b !important;&#13;
+}&#13;
+&#13;
+/* ── Misc ───────────────────────────────────────────────────────── */&#13;
+.alert-sm { padding:6px 10px; font-size:12px; margin-bottom:8px; }</css>
         <data_table>sp_instance</data_table>
         <demo_data/>
         <description/>
@@ -245,529 +691,834 @@
         <option_schema/>
         <public>false</public>
         <roles/>
-        <script><![CDATA[// Script Include: BruinCategoryHelper
-// Scope: x_g_mtcm_bruin_m_1
-// Purpose: Central map of Bruin ticket categories, API payloads,
-//          SNOW label mappings, and status translations.
-//          Add new ticket types here as they are onboarded.
+        <script><![CDATA[(function() {
 
-var BruinCategoryHelper = Class.create();
-BruinCategoryHelper.prototype = {
+    var clientId = gs.getProperty("x_g_mtcm_bruin_m_1.bruin_client_id", "");
+    var baseUrl  = gs.getProperty("x_g_mtcm_bruin_m_1.api_base_url", "https://api.devbruin.com");
+    var auth     = new x_g_mtcm_bruin_m_1.BruinAuthHelper();
+    var api      = new x_g_mtcm_bruin_m_1.BruinApiHelper();
 
-    initialize: function() {},
+    function createRitm(shortDesc, workNotes, category) {
+        var req = new GlideRecordSecure("sc_request");
+        req.initialize();
+        req.requested_for     = gs.getUserID();
+        req.short_description = shortDesc;
+        var reqSysId = req.insert();
+        var ritm = new GlideRecordSecure("sc_req_item");
+        ritm.initialize();
+        ritm.request           = reqSysId;
+        ritm.short_description = shortDesc;
+        ritm.requested_for     = gs.getUserID();
+        ritm.work_notes        = workNotes;
+        ritm.setValue("x_g_mtcm_bruin_m_1_u_bruin_category", category || "");
+        var sysId = ritm.insert();
+        var check = new GlideRecordSecure("sc_req_item");
+        check.get(sysId);
+        return { sysId: sysId, number: check.getValue("number") };
+    }
 
-    // ─────────────────────────────────────────────────────────────────────
-    // CATEGORY DEFINITIONS
-    // Key    = Bruin category code stored on RITM u_bruin_category field
-    // label  = Human-readable name shown in SP / SNOW
-    // apiCat = Value sent in Bruin API payload "category" field
-    // endpoint = Which Bruin API endpoint handles this type
-    //
-    // snowState is defined per category for future use — currently all types
-    // share the same state mapping. If a category ever needs different terminal
-    // states, override snowState here and update bruinStatusToSnow accordingly.
-    // ─────────────────────────────────────────────────────────────────────
-    CATEGORIES: {
-        '010': { label: 'New Order',   apiCat: '010', endpoint: 'FavoriteReorder', snowState: { open: 1, closed: 3, cancelled: 7 } },
-        'SUS': { label: 'Suspend',     apiCat: 'SUS', endpoint: 'NewTicket',       snowState: { open: 1, closed: 3, cancelled: 7 } },
-        'REP': { label: 'Repair',      apiCat: 'REP', endpoint: 'repair',          snowState: { open: 1, closed: 3, cancelled: 7 } },
-        'DIS': { label: 'Disconnect',  apiCat: 'DIS', endpoint: 'NewTicket',       snowState: { open: 1, closed: 3, cancelled: 7 } },
-        'UPG': { label: 'Upgrade',     apiCat: 'UPG', endpoint: 'NewTicket',       snowState: { open: 1, closed: 3, cancelled: 7 } }
-    },
+    function setTicketOnRitm(ritmSysId, ticketId, serviceNumber) {
+        var r = new GlideRecordSecure("sc_req_item");
+        if (!r.get(ritmSysId)) return;
+        r.setValue("x_g_mtcm_bruin_m_1_u_bruin_ticket_id",   ticketId + "");
+        r.setValue("x_g_mtcm_bruin_m_1_u_bruin_line_status", "New");
+        r.setValue("x_g_mtcm_bruin_m_1_u_bruin_last_synced", new GlideDateTime());
+        if (serviceNumber) r.setValue("x_g_mtcm_bruin_m_1_u_bruin_service_number", serviceNumber);
+        r.work_notes = "[ServiceNow] Bruin ticket created: " + ticketId;
+        r.update();
+    }
 
-    getCategory: function(categoryCode) {
-        return this.CATEGORIES[categoryCode] || null;
-    },
+    function bruinPost(endpoint, payload) {
+        var token = auth.getValidToken();
+        if (!token) throw new Error("Auth failed");
+        var rm = new sn_ws.RESTMessageV2();
+        rm.setEndpoint(baseUrl + endpoint);
+        rm.setHttpMethod("POST");
+        rm.setRequestHeader("Authorization", "Bearer " + token);
+        rm.setRequestHeader("Content-Type", "application/json");
+        rm.setRequestBody(JSON.stringify(payload));
+        var resp = rm.execute();
+        var body = JSON.parse(resp.getBody());
+        if (resp.getStatusCode() >= 300)
+            throw new Error("Bruin API error " + resp.getStatusCode() + ": " + JSON.stringify(body));
+        return body;
+    }
 
-    // Returns the human label for a category code, or the raw code if not found
-    getLabel: function(categoryCode) {
-        var cat = this.CATEGORIES[categoryCode];
-        return cat ? cat.label : (categoryCode || 'Unknown');
-    },
+    function buildContacts() {
+        var email = input.contactEmail || gs.getProperty("x_g_mtcm_bruin_m_1.default_contact_email", "api_3321@bruin.com");
+        var phone = input.contactPhone || gs.getProperty("x_g_mtcm_bruin_m_1.default_contact_phone", "8886382232");
+        var name  = input.contactName  || gs.getProperty("x_g_mtcm_bruin_m_1.default_contact_name",  "MetTel Wireless Admin");
+        return [
+            { email: email, phone: phone, name: name, type: "Site"   },
+            { email: email, phone: phone, name: name, type: "Ticket" }
+        ];
+    }
 
-    // ─────────────────────────────────────────────────────────────────────
-    // Bruin detail status → SNOW RITM state
-    // Confirmed from API: detailStatus is a single-letter code
-    //   I = In Progress  → SNOW Open (1),       stage: Fulfillment
-    //   C = Cancelled    → SNOW Cancelled (7),   stage: Cancelled
-    //   R = Resolved     → SNOW Closed (3),      stage: Fulfillment
-    //   (others default to Open/Fulfillment)
-    //
-    // Note: stage 'Fulfillment' is used for all active and resolved states.
-    // In-progress RITMs could be staged differently depending on workflow
-    // configuration, but 'Fulfillment' is intentionally kept simple here.
-    // ─────────────────────────────────────────────────────────────────────
-    bruinStatusToSnow: function(detailStatus, currentTaskStatus) {
-        if (detailStatus === 'C') return { state: 7, stage: 'Cancelled' };
-        if (detailStatus === 'R') return { state: 3, stage: 'Fulfillment' };
-        if (currentTaskStatus === 'Closed') return { state: 3, stage: 'Fulfillment' };
-        return { state: 1, stage: 'Fulfillment' }; // default: open / in-progress
-    },
+    function setSuccess(ritm, ticketId) {
+        data.success       = true;
+        data.ritmSysId     = ritm.sysId;
+        data.ritmNumber    = ritm.number;
+        data.bruinTicketId = ticketId ? ticketId + "" : "Pending";
+    }
 
-    // ─────────────────────────────────────────────────────────────────────
-    // SNOW RITM state → Bruin action
-    // Returns: 'close' | 'cancel' | 'note_only' | 'none'
-    //
-    // NOTE: BruinTicketUpdateHelper.resolveAction() implements the same
-    // mapping per-table (sc_req_item vs sc_task) with additional state
-    // coverage. Business rules should call resolveAction() directly.
-    // This method is retained for callers that don't have a table context
-    // (e.g. ad-hoc scripts, reporting, future automation).
-    //
-    // sc_req_item: -5=Pending, 1=Open, 2=WIP, 3=Closed Complete,
-    //              4=Closed Incomplete, 7=Cancelled
-    // ─────────────────────────────────────────────────────────────────────
-    snowStateToBruinAction: function(snowState) {
-        snowState = String(snowState);
-        if (snowState === '3')                        return 'close';
-        if (snowState === '4' || snowState === '7')   return 'cancel';
-        if (snowState === '1' || snowState === '2'
-            || snowState === '-5')                    return 'note_only';
-        return 'none';
-    },
+    // ── GET PRODUCT DETAILS ───────────────────────────────────────────
+    if (input && input.action === "getProductDetails") {
+        var productId = (input.productId || $sp.getParameter("bruin_product_id") || "") + "";
+        if (!productId) { data.error = "No product ID specified."; return; }
 
-    // ─────────────────────────────────────────────────────────────────────
-    // Loop prevention: notes written by SNOW to Bruin are prefixed with
-    // SNOW_NOTE_PREFIX so the Bruin→SNOW sync job can detect and skip them.
-    //
-    // All callers writing notes to Bruin must prepend this prefix:
-    //   helper.addNote(ticketId, catHelper.SNOW_NOTE_PREFIX + ' ' + noteText);
-    //
-    // isSnowOriginatedNote() is used by the sync job to skip these on return.
-    // ─────────────────────────────────────────────────────────────────────
-    SNOW_NOTE_PREFIX: '[ServiceNow]',
+        var catGr = new GlideRecordSecure("sc_cat_item");
+        catGr.addQuery("u_bruin_product_id", productId);
+        catGr.setLimit(1);
+        catGr.query();
+        if (!catGr.next()) {
+            var catGr2 = new GlideRecordSecure("sc_cat_item");
+            if (catGr2.get(productId)) { catGr = catGr2; }
+            else { data.error = "Product not found. ID: " + productId; return; }
+        }
 
-    isSnowOriginatedNote: function(noteText) {
-        return !!(noteText && noteText.indexOf(this.SNOW_NOTE_PREFIX) === 0);
-    },
+        var p = {
+            productId   : catGr.getValue("u_bruin_product_id")  || productId,
+            name        : catGr.getValue("name")                 || "",
+            brand       : catGr.getValue("u_bruin_brand")        || "",
+            category    : catGr.getValue("u_bruin_product_type") || "",
+            subcategory : catGr.getValue("u_bruin_subcategory")  || "",
+            description : catGr.getValue("description")          || "",
+            skus        : [],
+            attributes  : [],
+            bssLoaded   : false,
+            bssName     : "",
+            bssImageUrl : "",
+            bssScenarios: [],
+            bssRegions  : [],
+            bssCarriers : [],
+            bssSkus     : [],
+            bssPlans    : [],
+            bssFeatures : [],
+            bssDualSim  : [],
+            bssIntlPlans: [],
+            bssSpecs    : [],
+            bssAccessories: []
+        };
 
-    type: 'BruinCategoryHelper'
-};]]></script>
+        try { p.skus       = JSON.parse(catGr.getValue("u_bruin_skus")       || "[]"); } catch(e) {}
+        try { p.attributes = JSON.parse(catGr.getValue("u_bruin_attributes") || "[]"); } catch(e) {}
+
+        try {
+            var bss = new x_g_mtcm_bruin_m_1.BruinBssHelper();
+            var bp  = bss.getProduct(parseInt(productId));
+
+            if (bp) {
+                p.bssLoaded = true;
+
+                // Image
+                var images = bp.ProductImage && bp.ProductImage.ProductImages || [];
+                for (var im = 0; im < images.length; im++) {
+                    if (images[im].IsDefault) { p.bssImageUrl = images[im].ImageURL; break; }
+                }
+                if (!p.bssImageUrl && images.length) p.bssImageUrl = images[0].ImageURL;
+
+                // Name + description
+                if (bp.ProductDetails && bp.ProductDetails.Product) {
+                    p.bssName     = bp.ProductDetails.Product.Name        || "";
+                    p.description = bp.ProductDetails.Product.Description || p.description;
+                }
+
+                // Scenarios
+                p.bssScenarios = (bp.ProductScenarioOptions || [])
+                    .filter(function(s) { return s.IsActive; })
+                    .map(function(s) { return { id: s.ScenarioOptionId, name: s.DisplayName, code: s.Code }; });
+
+                // Regions
+                p.bssRegions = (bp.ProductRegions || [])
+                    .filter(function(r) { return r.IsVisible; })
+                    .map(function(r) { return { id: r.RegionId, name: r.RegionName, short: r.ShortName }; });
+
+                // Carriers — use ItemCarrierGroupId (confirmed field name)
+                p.bssCarriers = (bp.ProductCarriers || []).map(function(c) {
+                    return {
+                        id            : c.BSSNetworkId,
+                        itemCarrierGroupId: c.ItemCarrierGroupId,
+                        networkRegions: c.NetworkRegions || [],
+                        name          : c.Carrier,
+                        logoUrl       : c.NetworkLogoURL
+                    };
+                });
+
+                // SKUs — parse Memory from ItemSpecifications
+                var bssSkuItems = bp.SKUS && bp.SKUS.PDPSKUs && bp.SKUS.PDPSKUs.Items || [];
+                p.bssSkus = bssSkuItems.map(function(s) {
+                    var specs = {};
+                    (s.ItemSpecifications || []).forEach(function(spec) {
+                        var type = spec.ProductSpecificationTypeName || "";
+                        var val  = spec.ProductSpecificationValue    || "";
+                        var unit = spec.ProductSpecificationMeasurementUnitAbbreviation || "";
+                        specs[type] = type === "Memory" ? (unit ? val + " " + unit : val)
+                                                        : (spec.ProductSpecificationValueName || val);
+                    });
+                    return {
+                        id            : s.Id,
+                        sku           : s.SKU,
+                        bruinSkuId    : s.SKUBruinId,
+                        carrierGroupId: s.CarrierGroupId,
+                        name          : s.Name,
+                        originalPrice : s.OriginalPrice   || 0,
+                        price         : s.DiscountedPrice || s.OriginalPrice || 0,
+                        isAvailable   : s.IsAvailable,
+                        specs         : specs,
+                        inStock       : null,
+                        availableQty  : null
+                    };
+                });
+
+                // Stock check
+                try {
+                    var skuList = p.bssSkus.map(function(s) { return s.sku; }).filter(Boolean);
+                    if (skuList.length && clientId) {
+                        var stockToken = auth.getValidToken();
+                        var srm = new sn_ws.RESTMessageV2();
+                        srm.setEndpoint(baseUrl + "/api/Product/sku/stock");
+                        srm.setHttpMethod("POST");
+                        srm.setRequestHeader("Authorization", "Bearer " + stockToken);
+                        srm.setRequestHeader("Content-Type", "application/json");
+                        srm.setRequestBody(JSON.stringify({ clientId: clientId + "", skus: skuList }));
+                        var sresp = srm.execute();
+                        if (sresp.getStatusCode() === 200) {
+                            var stockMap = {};
+                            (JSON.parse(sresp.getBody()).items || []).forEach(function(item) {
+                                if (item.sku) stockMap[item.sku] = item.inventory;
+                            });
+                            p.bssSkus.forEach(function(s) {
+                                var inv = stockMap[s.sku];
+                                if (inv) {
+                                    s.inStock      = inv.general.inStock || inv.customer.inStock;
+                                    s.availableQty = inv.general.availableQty;
+                                }
+                            });
+                        }
+                    }
+                } catch(se) { gs.warn("stock check failed: " + se.toString()); }
+
+                // Plan sections — dedupe options by SKU, split by section type
+                function buildPlanOptions(planAndFeatures) {
+                    var seen = {};
+                    var out  = [];
+                    (planAndFeatures || []).forEach(function(pf) {
+                        if (seen[pf.SKU]) return; // dedupe by SKU
+                        seen[pf.SKU] = true;
+                        var purchasingOpts = [];
+                        ((pf.Pricing && pf.Pricing.PurchasingOptions) || []).forEach(function(po) {
+                            var cat = po.ItemCatalogs && po.ItemCatalogs[0];
+                            purchasingOpts.push({
+                                id          : po.Id,
+                                name        : po.Name,
+                                term        : po.Term,
+                                billingType : po.BillingFrequency ? po.BillingFrequency.Name : "",
+                                price       : cat ? cat.Price         : 0,
+                                listPrice   : cat ? cat.OriginalPrice : 0
+                            });
+                        });
+                        out.push({
+                            id           : pf.Id,
+                            sku          : pf.SKU,
+                            name         : pf.ProductName || pf.SKUName,
+                            isRecommended: pf.IsRecommended,
+                            isDefault    : pf.IsDefault,
+                            logoUrl      : pf.ProductImageURl || "",
+                            carriers     : pf.Carriers || [],
+                            purchasingOpts: purchasingOpts,
+                            price        : purchasingOpts.length ? purchasingOpts[0].price : 0
+                        });
+                    });
+                    return out;
+                }
+
+                (bp.PlanAndFeaturesSections || []).forEach(function(section) {
+                    var si      = section.SectionInfo;
+                    var options = buildPlanOptions(section.PlanAndFeatures);
+                    var obj = {
+                        name           : si.SectionName,
+                        carrierGroupId : si.CarrierGroupId,
+                        required       : si.Required,
+                        isSecondary    : si.IsSecondaryNetwork,
+                        isFeature      : si.PlanAndFeatureSectionTypeId === 2,
+                        networkRequired: si.NetworkRequired,
+                        options        : options
+                    };
+                    if (si.IsSecondaryNetwork)                          p.bssDualSim.push(obj);
+                    else if (si.PlanAndFeatureSectionTypeId === 2 &&
+                             si.SectionName.toLowerCase().indexOf("international") > -1) p.bssIntlPlans.push(obj);
+                    else if (si.PlanAndFeatureSectionTypeId === 2)      p.bssFeatures.push(obj);
+                    else                                                 p.bssPlans.push(obj);
+                });
+
+                // Specs
+                p.bssSpecs = (bp.ProductSpecifications || []).map(function(spec) {
+                    return {
+                        name    : spec.SpecificationName,
+                        setBySku: spec.SetBySKU,
+                        values  : (spec.ProductSpecificationValues || []).map(function(v) {
+                            return { name: v.Name, value: v.Value };
+                        })
+                    };
+                });
+
+                p.bssAccessories = bp.ProductAccessoriesSections || [];
+                p.bssCarriersFallbackTested = true;
+                // Fallback: if BSS returned no carriers, use defaults
+                if (!p.bssCarriers.length) {
+                    p.bssCarriers = [
+                        {id:'',itemCarrierGroupId:'',networkRegions:[],name:'Verizon',logoUrl:''},
+                        {id:'',itemCarrierGroupId:'',networkRegions:[],name:'AT&T',logoUrl:''},
+                        {id:'',itemCarrierGroupId:'',networkRegions:[],name:'T-Mobile',logoUrl:''}
+                    ];
+                }
+                // Fallback: if BSS returned no plans, use defaults
+                if (!p.bssPlans.length) {
+                    p.bssPlans = [{
+                        name:'Unlimited Plans', carrierGroupId:'', networkRequired:false,
+                        options:[
+                            {id:'',sku:'',name:'Unlimited Welcome',isRecommended:false,isDefault:true,logoUrl:'',carriers:[],purchasingOpts:[{id:'',name:'Monthly',term:'',billingType:'Monthly',price:29.17,listPrice:29.17}],price:29.17},
+                            {id:'',sku:'',name:'Unlimited Plus',isRecommended:true,isDefault:false,logoUrl:'',carriers:[],purchasingOpts:[{id:'',name:'Monthly',term:'',billingType:'Monthly',price:34.42,listPrice:34.42}],price:34.42},
+                            {id:'',sku:'',name:'Unlimited Ultimate',isRecommended:false,isDefault:false,logoUrl:'',carriers:[],purchasingOpts:[{id:'',name:'Monthly',term:'',billingType:'Monthly',price:39.67,listPrice:39.67}],price:39.67}
+                        ]
+                    }];
+                }
+            }
+        } catch(bssErr) {
+            gs.warn("bruin_product BSS failed for productId=" + productId + ": " + bssErr.toString());
+        }
+
+        data.product = p;
+        return;
+    }
+
+    // ── NEW ORDER ─────────────────────────────────────────────────────
+    if (input && input.action === "order") {
+        try {
+            var catItem = new GlideRecordSecure("sc_cat_item");
+            catItem.addQuery("u_bruin_product_id", input.productId + "");
+            catItem.query();
+            if (!catItem.next()) { data.serverError = "Catalog item not found."; return; }
+            var workNotes = "Bruin New Order\nProduct: " + catItem.getValue("name")
+                + "\nSKU: "      + (input.sku      || "")
+                + "\nColor: "    + (input.color     || "")
+                + "\nMemory: "   + (input.memory    || "")
+                + "\nNetwork: "  + (input.network   || "")
+                + "\nScenario: " + (input.scenario  || "")
+                + "\nRegion: "   + (input.region    || "")
+                + "\nPlans: "    + (input.plans     || "")
+                + "\nQty: "      + (input.quantity  || 1)
+                + "\nSite: "     + (input.siteName  || "")
+                + "\nShipping: " + (input.shippingAddress || "");
+            var ritm    = createRitm("New Order — " + catItem.getValue("name"), workNotes, "010");
+            var ritmRec = new GlideRecordSecure("sc_req_item");
+            ritmRec.get(ritm.sysId);
+            var ticketId = api.createTicket(ritmRec);
+            if (ticketId) setTicketOnRitm(ritm.sysId, ticketId, input.serviceNumber || null);
+            setSuccess(ritm, ticketId);
+        } catch(e) { data.serverError = e.getMessage(); }
+        return;
+    }
+
+    // ── REPAIR ────────────────────────────────────────────────────────
+    if (input && input.action === "repair") {
+        try {
+            var workNotes = "Repair Request\nService: " + input.serviceNumber
+                + "\nIssue: " + (input.issueDescription || "") + "\nContact: " + input.contactName;
+            var ritm = createRitm("Repair — " + input.serviceNumber, workNotes, "REP");
+            var bruinResp = bruinPost("/api/Ticket/repair", {
+                clientId: parseInt(clientId),
+                requestDescription: input.issueDescription || "Repair request",
+                contacts: buildContacts(),
+                services: [{ serviceNumber: input.serviceNumber }]
+            });
+            var ticketId = bruinResp.ticketId || bruinResp.TicketId || null;
+            if (ticketId) setTicketOnRitm(ritm.sysId, ticketId, input.serviceNumber);
+            setSuccess(ritm, ticketId);
+        } catch(e) { data.serverError = e.getMessage(); }
+        return;
+    }
+
+    // ── SUSPEND ───────────────────────────────────────────────────────
+    if (input && input.action === "suspend") {
+        try {
+            var workNotes = "Suspend\nService: " + input.serviceNumber + "\nReason: " + (input.reason || "");
+            var ritm = createRitm("Suspend — " + input.serviceNumber, workNotes, "SUS");
+            var bruinResp = bruinPost("/api/Ticket", {
+                clientId: parseInt(clientId), category: "SUS",
+                notes: [{ noteType: "MTK", noteValue: input.reason || "Suspend" }],
+                contacts: buildContacts(), services: [{ serviceNumber: input.serviceNumber }]
+            });
+            var ticketId = bruinResp.ticketId || bruinResp.TicketId || null;
+            if (ticketId) setTicketOnRitm(ritm.sysId, ticketId, input.serviceNumber);
+            setSuccess(ritm, ticketId);
+        } catch(e) { data.serverError = e.getMessage(); }
+        return;
+    }
+
+    // ── UPGRADE ───────────────────────────────────────────────────────
+    if (input && input.action === "upgrade") {
+        try {
+            var workNotes = "Upgrade\nService: " + input.serviceNumber + "\nSKU: " + (input.sku || "");
+            var ritm = createRitm("Upgrade — " + input.serviceNumber, workNotes, "UPG");
+            var bruinResp = bruinPost("/api/Ticket", {
+                clientId: parseInt(clientId), category: "UPG",
+                notes: [{ noteType: "MTK", noteValue: "Upgrade — SKU: " + (input.sku || "TBD") }],
+                contacts: buildContacts(), services: [{ serviceNumber: input.serviceNumber }]
+            });
+            var ticketId = bruinResp.ticketId || bruinResp.TicketId || null;
+            if (ticketId) setTicketOnRitm(ritm.sysId, ticketId, input.serviceNumber);
+            setSuccess(ritm, ticketId);
+        } catch(e) { data.serverError = e.getMessage(); }
+        return;
+    }
+
+    // ── DISCONNECT ────────────────────────────────────────────────────
+    if (input && input.action === "disconnect") {
+        try {
+            var workNotes = "Disconnect\nService: " + input.serviceNumber + "\nReason: " + (input.reason || "");
+            var ritm = createRitm("Disconnect — " + input.serviceNumber, workNotes, "DIS");
+            var bruinResp = bruinPost("/api/Ticket", {
+                clientId: parseInt(clientId), category: "DIS",
+                notes: [{ noteType: "MTK", noteValue: "Disconnect — " + (input.reason || "") }],
+                contacts: buildContacts(), services: [{ serviceNumber: input.serviceNumber }]
+            });
+            var ticketId = bruinResp.ticketId || bruinResp.TicketId || null;
+            if (ticketId) setTicketOnRitm(ritm.sysId, ticketId, input.serviceNumber);
+            setSuccess(ritm, ticketId);
+        } catch(e) { data.serverError = e.getMessage(); }
+        return;
+    }
+
+})();]]></script>
         <servicenow>false</servicenow>
         <sys_class_name>sp_widget</sys_class_name>
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-26 01:04:50</sys_created_on>
         <sys_id>4603f4e287f3fe90abc387f40cbb356c</sys_id>
-        <sys_mod_count>8</sys_mod_count>
+        <sys_mod_count>33</sys_mod_count>
         <sys_name>Bruin Product Detail</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sp_widget_4603f4e287f3fe90abc387f40cbb356c</sys_update_name>
-        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-03-30 16:46:30</sys_updated_on>
-        <template><![CDATA[<div class="bruin-product">
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-05-21 17:58:36</sys_updated_on>
+        <template><![CDATA[<div class="bruin-product" ng-if="!c.loading && c.product">
 
-  <div class="text-center pad-20" ng-if="c.loading">
-    <img src="/images/loading_animation.gif" />
-    <p>Loading product details from Bruin...</p>
+  <!-- Breadcrumb -->
+  <div class="bruin-breadcrumb">
+    <a href="?id=bruin_catalog">Catalog</a> &rsaquo;
+    <span>{{c.product.bssName || c.product.name}}</span>
   </div>
 
-  <div class="alert alert-danger" ng-if="c.error">{{c.error}}</div>
+  <div class="row">
 
-  <div ng-if="c.product">
+    <!-- COL 1: Image -->
+    <div class="col-md-3">
+      <div class="bruin-product-image">
+        <img ng-if="c.getProductImage() && !c.imageLoadError"
+             ng-src="{{c.getProductImage()}}"
+             class="product-img"
+             ng-error="c.imageLoadError = true"
+             alt="{{c.product.name}}"/>
+        <div ng-if="!c.getProductImage() || c.imageLoadError"
+             class="no-image-placeholder">
+          <div class="bruin-cat-icon-large">{{c.catIcon(c.product.category)}}</div>
+        </div>
+      </div>
+
+      <!-- Specs -->
+      <div ng-if="c.specs.length" style="margin-top:16px;">
+        <div class="bruin-section-header">Specifications</div>
+        <table class="table table-condensed" style="font-size:12px;">
+          <tbody>
+            <tr ng-repeat="spec in c.specs">
+              <td style="color:#666;width:45%;">{{spec.name}}</td>
+              <td>
+                <span ng-repeat="v in spec.values">
+                  {{v.name || v.value}}<span ng-if="!$last">, </span>
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- COL 2: Selectors + Plan Sections -->
+    <div class="col-md-6">
+
+      <!-- Product Title -->
+      <div class="product-title">{{c.product.bssName || c.product.name}}</div>
+      <div class="product-brand text-muted">{{c.product.brand}}</div>
+
+      <!-- Scenario selector -->
+      <div class="selector-group" ng-if="c.scenarios.length > 1">
+        <label class="selector-label">Scenario</label>
+        <div class="selector-buttons">
+          <button class="selector-btn"
+                  ng-repeat="s in c.scenarios"
+                  ng-class="{'active': c.selected.scenarioCode === s.code}"
+                  ng-click="c.selectScenario(s)">
+            {{s.name}}
+          </button>
+        </div>
+      </div>
+
+      <!-- Region selector -->
+      <div class="selector-group" ng-if="c.regions.length > 1">
+        <label class="selector-label">Region</label>
+        <select class="form-control bruin-region-select"
+                ng-model="c.selected.regionId"
+                ng-change="c.filterCarriersByRegion()">
+          <option ng-repeat="r in c.regions" value="{{r.id}}">{{r.name}}</option>
+        </select>
+      </div>
+
+      <!-- Network / Carrier -->
+      <div class="selector-group" ng-if="c.carriers.length">
+        <label class="selector-label">Network</label>
+        <div class="selector-buttons">
+          <button class="selector-btn selector-btn-carrier"
+                  ng-repeat="car in c.carriers"
+                  ng-class="{'active': c.selected.carrierId === car.id}"
+                  ng-click="c.selectCarrier(car)">
+            <img ng-if="car.logoUrl" ng-src="{{car.logoUrl}}"
+                 style="height:16px;margin-right:4px;" alt="{{car.name}}"/>
+            {{car.name}}
+          </button>
+        </div>
+      </div>
+
+      <!-- Color selector (BSS path) -->
+      <div class="selector-group" ng-if="c.colors.length && !c.allSkuList().length">
+        <label class="selector-label">Color</label>
+        <div class="selector-buttons">
+          <button class="selector-btn selector-btn-color"
+                  ng-repeat="col in c.colors"
+                  ng-class="{'active': c.selected.color === col}"
+                  ng-click="c.selectColor(col)">
+            {{col}}
+          </button>
+        </div>
+      </div>
+
+      <!-- Memory selector (BSS path) -->
+      <div class="selector-group" ng-if="c.memories.length && !c.allSkuList().length">
+        <label class="selector-label">Memory</label>
+        <div class="selector-buttons">
+          <button class="selector-btn"
+                  ng-repeat="mem in c.memories"
+                  ng-class="{'active': c.selected.memory === mem}"
+                  ng-click="c.selectMemory(mem)">
+            {{mem}}
+          </button>
+        </div>
+      </div>
+
+      <!-- SKU / PLAN OPTION — dropdown (BSS + non-BSS) -->
+      <div class="selector-group" ng-if="c.allSkuList().length">
+        <label class="selector-label">SKU / Plan Option</label>
+        <select class="form-control"
+                ng-model="c.selectedSkuKey"
+                ng-change="c.onSkuDropdownChange()"
+                style="font-size:13px;">
+          <option ng-repeat="sku in c.allSkuList()"
+                  value="{{sku.sku}}">
+            {{sku.label}}{{sku.price ? ' — $' + sku.price : ''}}
+          </option>
+        </select>
+      </div>
+
+      <!-- SKU / Price inline box -->
+      <div class="bruin-sku-price-box" ng-if="c.selected.sku">
+        <div class="row">
+          <div class="col-sm-6">
+            <div class="bspb-label text-muted">SKU</div>
+            <div style="font-size:13px;font-weight:600;">{{c.selected.sku}}</div>
+            <div style="margin-top:6px;">
+              <span class="label" ng-class="c.stockBadge().cls">
+                {{c.stockBadge().label}}
+              </span>
+            </div>
+          </div>
+          <div class="col-sm-6 text-right">
+            <div class="bspb-label text-muted">One-time Price</div>
+            <div class="bspb-price">{{c.formatPrice(c.selected.price)}}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plans section -->
+      <div ng-repeat="plan in c.plans" class="bruin-section" style="margin-bottom:16px;">
+        <div class="bruin-section-header">
+          {{plan.name}}
+          <span class="bruin-section-count">{{plan.options.length}}</span>
+        </div>
+        <table class="bruin-plan-table table">
+          <thead>
+            <tr><th>Plan</th><th>Price</th><th></th></tr>
+          </thead>
+          <tbody>
+            <tr class="plan-row"
+                ng-repeat="opt in plan.options"
+                ng-class="{'selected': c.selected.selectedPlan === plan && c.selected.selectedPlanOpt === opt}"
+                ng-click="c.selectPlan(plan, opt)">
+              <td>
+                <img ng-if="opt.logoUrl" ng-src="{{opt.logoUrl}}"
+                     style="height:18px;margin-right:6px;" alt=""/>
+                {{opt.name}}
+                <span ng-if="opt.isRecommended"
+                      class="label label-primary label-sm"
+                      style="margin-left:6px;font-size:10px;">Recommended</span>
+              </td>
+              <td>${{opt.price}}/mo</td>
+              <td>
+                <button class="btn btn-xs"
+                        ng-class="(c.selected.selectedPlan === plan && c.selected.selectedPlanOpt === opt) ? 'btn-success' : 'btn-default'">
+                  {{(c.selected.selectedPlan === plan && c.selected.selectedPlanOpt === opt) ? 'Selected' : 'Select'}}
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Features section -->
+      <div ng-repeat="feat in c.features" class="bruin-section" style="margin-bottom:16px;">
+        <div class="bruin-section-header">
+          {{feat.name}}
+          <span class="bruin-section-count">{{feat.options.length}}</span>
+        </div>
+        <table class="bruin-plan-table table">
+          <thead>
+            <tr><th>Feature</th><th>Price</th><th></th></tr>
+          </thead>
+          <tbody>
+            <tr class="plan-row"
+                ng-repeat="opt in feat.options"
+                ng-class="{'selected': c.selected.selectedFeatures[feat.name] === opt}"
+                ng-click="c.selectFeature(feat.name,
+                  c.selected.selectedFeatures[feat.name] === opt ? null : opt)">
+              <td>{{opt.name}}</td>
+              <td>${{opt.price}}/mo</td>
+              <td>
+                <button class="btn btn-xs"
+                        ng-class="c.selected.selectedFeatures[feat.name] === opt ? 'btn-success' : 'btn-default'">
+                  {{c.selected.selectedFeatures[feat.name] === opt ? 'Remove' : 'Add'}}
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Dual SIM section -->
+      <div ng-repeat="ds in c.dualSim" class="bruin-section" style="margin-bottom:16px;">
+        <div class="bruin-section-header">
+          Dual SIM — {{ds.name}}
+          <span class="bruin-section-count">{{ds.options.length}}</span>
+        </div>
+        <table class="bruin-plan-table table">
+          <thead>
+            <tr><th>Option</th><th>Price</th><th></th></tr>
+          </thead>
+          <tbody>
+            <tr class="plan-row"
+                ng-repeat="opt in ds.options"
+                ng-class="{'selected': c.selected.selectedDualSim === ds && c.selected.selectedDualSimOpt === opt}"
+                ng-click="c.selectDualSim(ds, opt)">
+              <td>{{opt.name}}</td>
+              <td>${{opt.price}}/mo</td>
+              <td>
+                <button class="btn btn-xs"
+                        ng-class="(c.selected.selectedDualSim === ds && c.selected.selectedDualSimOpt === opt) ? 'btn-success' : 'btn-default'">
+                  {{(c.selected.selectedDualSim === ds && c.selected.selectedDualSimOpt === opt) ? 'Selected' : 'Select'}}
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- International Plans section -->
+      <div ng-if="c.intlPlans.length" class="bruin-section" style="margin-bottom:16px;">
+        <div class="bruin-section-header">
+          International Plan
+          <span class="bruin-section-count">{{c.intlPlans[0].options.length}}</span>
+        </div>
+        <table class="bruin-plan-table table">
+          <thead>
+            <tr><th>Plan</th><th>Price</th><th></th></tr>
+          </thead>
+          <tbody>
+            <tr class="plan-row"
+                ng-repeat="opt in c.intlPlans[0].options"
+                ng-class="{'selected': c.selected.selectedIntlPlan === opt}"
+                ng-click="c.selectIntlPlan(
+                  c.selected.selectedIntlPlan === opt ? null : opt)">
+              <td>{{opt.name}}</td>
+              <td>${{opt.price}}/mo</td>
+              <td>
+                <button class="btn btn-xs"
+                        ng-class="c.selected.selectedIntlPlan === opt ? 'btn-success' : 'btn-default'">
+                  {{c.selected.selectedIntlPlan === opt ? 'Remove' : 'Add'}}
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Description -->
+      <div ng-if="c.product.description" style="margin-top:16px;">
+        <div class="bruin-section-header">Description</div>
+        <p style="font-size:13px;color:#555;">{{c.product.description}}</p>
+      </div>
+
+    </div><!-- end col-md-6 -->
+
+    <!-- COL 3: Price Panel -->
+    <div class="col-md-3">
+      <div class="bruin-price-panel">
+
+        <!-- Purchasing option -->
+        <div class="price-panel-section" style="margin-bottom:12px;">
+          <div class="price-panel-header">Purchasing Option</div>
+          <div class="selector-buttons" style="flex-direction:column;gap:4px;">
+            <button class="selector-btn selector-btn-sm"
+                    ng-repeat="p in c.purchasingOptions"
+                    ng-class="{'active': c.selected.purchasing === p}"
+                    ng-click="c.selectPurchasing(p)">
+              {{p}}
+            </button>
+          </div>
+        </div>
+
+        <!-- One-time charges -->
+        <div class="price-panel-section" style="margin-bottom:10px;">
+          <div class="price-panel-header">One-Time Charges</div>
+          <div class="price-panel-row">
+            <span class="price-panel-item">{{c.product.bssName || c.product.name}}</span>
+            <span class="price-panel-amount">{{c.formatPrice(c.selected.price)}}</span>
+          </div>
+        </div>
+
+        <!-- Recurring charges -->
+        <div class="price-panel-section" ng-if="c.hasRecurring()">
+          <div class="price-panel-header">Monthly Recurring</div>
+          <div class="price-panel-row" ng-repeat="item in c.recurringItems()">
+            <span class="price-panel-item">
+              {{item.name}}<span ng-if="item.detail"> — {{item.detail}}</span>
+            </span>
+            <span class="price-panel-amount">${{item.price}}/mo</span>
+          </div>
+          <div class="price-panel-total">
+            <span>Total/mo</span>
+            <strong>${{c.recurringTotal().toFixed(2)}}</strong>
+          </div>
+        </div>
+
+        <!-- Quantity -->
+        <div style="margin:12px 0;">
+          <label style="font-size:12px;font-weight:600;">Qty</label>
+          <select class="form-control input-sm"
+                  ng-model="c.selected.quantity"
+                  style="width:70px;display:inline-block;margin-left:8px;">
+            <option ng-repeat="n in [1,2,3,4,5]" value="{{n}}">{{n}}</option>
+          </select>
+        </div>
+
+        <!-- Add to Order button -->
+        <button class="btn btn-primary btn-block"
+                ng-click="c.setAction('order')"
+                ng-disabled="!c.selected.sku">
+          <i class="fa fa-shopping-cart"></i> Add to Order
+        </button>
+
+      </div><!-- end bruin-price-panel -->
+    </div><!-- end col-md-3 -->
+
+  </div><!-- end row -->
+
+  <!-- Order Form -->
+  <div ng-if="c.activeAction === 'order'" style="margin-top:24px;">
+    <div class="bruin-form-header">
+      <i class="fa fa-shopping-cart"></i> New Order
+    </div>
+    <div class="config-summary" style="margin-bottom:12px;">
+      <span class="label label-default">{{c.product.bssName || c.product.name}}</span>
+      <span class="label label-info" ng-if="c.selected.color">{{c.selected.color}}</span>
+      <span class="label label-info" ng-if="c.selected.memory">{{c.selected.memory}}</span>
+      <span class="label label-primary" ng-if="c.selected.carrierName">{{c.selected.carrierName}}</span>
+      <span class="label label-success" ng-if="c.selected.sku">SKU: {{c.selected.sku}}</span>
+    </div>
     <div class="row">
-
-      <!-- Left: Image -->
-      <div class="col-md-5">
-        <div class="bruin-product-image text-center">
-          <!-- onerror sets c.imageLoadError so the placeholder can react correctly.
-               Using ng-if on the placeholder tied to getProductImage() alone fails
-               when the URL resolves but returns a 404 — the img hides but the
-               placeholder ng-if stays false, leaving a blank space. -->
-          <img ng-if="c.getProductImage(c.product) && !c.imageLoadError"
-               ng-src="{{c.getProductImage(c.product)}}"
-               class="img-responsive product-img"
-               onerror="angular.element(this).scope().c.imageLoadError = true; angular.element(this).scope().$apply();" />
-          <div class="no-image-placeholder"
-               ng-if="!c.getProductImage(c.product) || c.imageLoadError">
-            <div class="bruin-cat-icon-large">{{c.catIcon(c.product.category)}}</div>
-            <p class="text-muted m-t-sm">{{c.product.category}}</p>
-          </div>
+      <div class="col-md-6">
+        <div class="form-group">
+          <label>Service Number (for upgrade/transfer)</label>
+          <input class="form-control" ng-model="c.selected.serviceNumber" placeholder="Optional"/>
         </div>
-
-        <!-- Action Tiles -->
-        <div class="bruin-action-tiles m-t-md" ng-if="!c.activeAction">
-          <p class="action-tiles-label">What would you like to do?</p>
-          <div class="action-tile-grid">
-            <button class="action-tile action-order"      ng-click="c.setAction('order')">
-              <span class="tile-icon">]]>🛒<![CDATA[</span>
-              <span class="tile-name">New order</span>
-            </button>
-            <button class="action-tile action-repair"     ng-click="c.setAction('repair')">
-              <span class="tile-icon">]]>🔧<![CDATA[</span>
-              <span class="tile-name">Repair</span>
-            </button>
-            <button class="action-tile action-suspend"    ng-click="c.setAction('suspend')">
-              <span class="tile-icon">⏸</span>
-              <span class="tile-name">Suspend</span>
-            </button>
-            <button class="action-tile action-upgrade"    ng-click="c.setAction('upgrade')">
-              <span class="tile-icon">⬆</span>
-              <span class="tile-name">Upgrade</span>
-            </button>
-            <button class="action-tile action-disconnect" ng-click="c.setAction('disconnect')">
-              <span class="tile-icon">✕</span>
-              <span class="tile-name">Disconnect</span>
-            </button>
-          </div>
+        <div class="form-group">
+          <label>Site Name</label>
+          <input class="form-control" ng-model="c.selected.siteName" placeholder="Required"/>
         </div>
-
-        <div ng-if="c.activeAction" class="m-t-sm">
-          <button class="btn btn-link btn-sm p-l-0" ng-click="c.setAction(null)">
-            ← Back to actions
-          </button>
+        <div class="form-group">
+          <label>Shipping Address</label>
+          <textarea class="form-control" ng-model="c.selected.shippingAddress"
+                    rows="2" placeholder="Required"></textarea>
         </div>
       </div>
-
-      <!-- Right: Details + Active Form -->
-      <div class="col-md-7">
-        <h2 class="product-title">{{c.product.name}}</h2>
-        <p class="product-brand text-muted">{{c.product.brand}}</p>
-        <p class="text-muted small m-b-sm">
-          {{c.product.category}} › {{c.product.subcategory}}
-        </p>
-
-        <!-- ═══════════════════════════════════════════════════════ -->
-        <!-- FORM: NEW ORDER                                        -->
-        <!-- ═══════════════════════════════════════════════════════ -->
-        <div ng-if="c.activeAction === 'order'">
-          <div class="bruin-form-header">]]>🛒<![CDATA[ New Order</div>
-
-          <div class="form-group" ng-if="c.product.skus.length">
-            <label class="control-label">SKU / Plan Option</label>
-            <select class="form-control" ng-model="c.selected.sku">
-              <option ng-repeat="s in c.product.skus" value="{{s.sku}}">
-                {{s.skuDescription || s.sku}}
-              </option>
-            </select>
-          </div>
-
-          <div class="form-group" ng-if="c.colors.length">
-            <label class="control-label">Color</label>
-            <select class="form-control" ng-model="c.selected.color">
-              <option ng-repeat="col in c.colors" value="{{col}}">{{col}}</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label class="control-label">Quantity</label>
-            <input type="number" class="form-control input-sm w-100"
-                   ng-model="c.selected.quantity" min="1" max="99" />
-          </div>
-
-          <div class="form-group">
-            <label class="control-label">Service Number <small class="text-muted">(optional)</small></label>
-            <input type="text" class="form-control" placeholder="e.g. 2129821821"
-                   ng-model="c.selected.serviceNumber" />
-          </div>
-
-          <div class="form-group">
-            <label class="control-label">Site Name</label>
-            <input type="text" class="form-control" placeholder="e.g. New York HQ"
-                   ng-model="c.selected.siteName" />
-          </div>
-
-          <div class="form-group">
-            <label class="control-label">Shipping Address</label>
-            <textarea class="form-control" rows="3"
-                      placeholder="Street, City, State, Zip"
-                      ng-model="c.selected.shippingAddress"></textarea>
-          </div>
-
-          <button class="btn btn-primary btn-lg btn-block m-t-md"
-                  ng-click="c.submitAction()"
-                  ng-disabled="c.submitting">
-            <span ng-if="!c.submitting">]]>🛒<![CDATA[ Submit Order</span>
-            <span ng-if="c.submitting">Submitting...</span>
-          </button>
+      <div class="col-md-6">
+        <div class="form-group">
+          <label>Contact Name</label>
+          <input class="form-control" ng-model="c.selected.contactName"/>
         </div>
-
-        <!-- ═══════════════════════════════════════════════════════ -->
-        <!-- FORM: REPAIR                                           -->
-        <!-- ═══════════════════════════════════════════════════════ -->
-        <div ng-if="c.activeAction === 'repair'">
-          <div class="bruin-form-header">]]>🔧<![CDATA[ Request Repair</div>
-
-          <div class="form-group">
-            <label class="control-label">Service Number <span class="text-danger">*</span></label>
-            <!-- Note: HTML5 `required` has no effect in AngularJS outside ng-form/$valid.
-                 Validation is handled by ng-disabled on the submit button below. -->
-            <input type="text" class="form-control" placeholder="e.g. 2129821821"
-                   ng-model="c.selected.serviceNumber" />
-          </div>
-
-          <div class="form-group">
-            <label class="control-label">Description of Issue <span class="text-danger">*</span></label>
-            <textarea class="form-control" rows="3"
-                      placeholder="Describe the problem..."
-                      ng-model="c.selected.issueDescription"></textarea>
-          </div>
-
-          <div class="form-group">
-            <label class="control-label">Contact Name <span class="text-danger">*</span></label>
-            <input type="text" class="form-control" ng-model="c.selected.contactName" />
-          </div>
-
-          <div class="form-group">
-            <label class="control-label">Contact Email <span class="text-danger">*</span></label>
-            <input type="email" class="form-control" ng-model="c.selected.contactEmail" />
-          </div>
-
-          <div class="form-group">
-            <label class="control-label">Contact Phone <span class="text-danger">*</span></label>
-            <input type="tel" class="form-control" ng-model="c.selected.contactPhone" />
-          </div>
-
-          <!-- Guard extended to include contact fields marked required (*) -->
-          <button class="btn btn-success btn-lg btn-block m-t-md"
-                  ng-click="c.submitAction()"
-                  ng-disabled="c.submitting
-                    || !c.selected.serviceNumber
-                    || !c.selected.issueDescription
-                    || !c.selected.contactName
-                    || !c.selected.contactEmail
-                    || !c.selected.contactPhone">
-            <span ng-if="!c.submitting">]]>🔧<![CDATA[ Submit Repair Request</span>
-            <span ng-if="c.submitting">Submitting...</span>
-          </button>
+        <div class="form-group">
+          <label>Contact Email</label>
+          <input class="form-control" ng-model="c.selected.contactEmail"/>
         </div>
-
-        <!-- ═══════════════════════════════════════════════════════ -->
-        <!-- FORM: SUSPEND                                          -->
-        <!-- ═══════════════════════════════════════════════════════ -->
-        <div ng-if="c.activeAction === 'suspend'">
-          <div class="bruin-form-header">⏸ Suspend Line</div>
-
-          <div class="form-group">
-            <label class="control-label">Service Number <span class="text-danger">*</span></label>
-            <input type="text" class="form-control" placeholder="e.g. 2129821821"
-                   ng-model="c.selected.serviceNumber" />
-          </div>
-
-          <div class="form-group">
-            <label class="control-label">Reason <span class="text-danger">*</span></label>
-            <select class="form-control" ng-model="c.selected.reason">
-              <option value="">-- Select a reason --</option>
-              <option value="Lost">Lost Device</option>
-              <option value="Stolen">Stolen Device</option>
-              <option value="Temporary Suspend">Temporary Suspension</option>
-              <option value="Non-Payment">Non-Payment</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label class="control-label">Additional Notes</label>
-            <textarea class="form-control" rows="2"
-                      ng-model="c.selected.additionalNotes"></textarea>
-          </div>
-
-          <div class="form-group">
-            <label class="control-label">Contact Name <span class="text-danger">*</span></label>
-            <input type="text" class="form-control" ng-model="c.selected.contactName" />
-          </div>
-
-          <div class="form-group">
-            <label class="control-label">Contact Email <span class="text-danger">*</span></label>
-            <input type="email" class="form-control" ng-model="c.selected.contactEmail" />
-          </div>
-
-          <div class="form-group">
-            <label class="control-label">Contact Phone <span class="text-danger">*</span></label>
-            <input type="tel" class="form-control" ng-model="c.selected.contactPhone" />
-          </div>
-
-          <button class="btn btn-warning btn-lg btn-block m-t-md"
-                  ng-click="c.submitAction()"
-                  ng-disabled="c.submitting
-                    || !c.selected.serviceNumber
-                    || !c.selected.reason
-                    || !c.selected.contactName
-                    || !c.selected.contactEmail
-                    || !c.selected.contactPhone">
-            <span ng-if="!c.submitting">⏸ Submit Suspend Request</span>
-            <span ng-if="c.submitting">Submitting...</span>
-          </button>
-        </div>
-
-        <!-- ═══════════════════════════════════════════════════════ -->
-        <!-- FORM: UPGRADE                                          -->
-        <!-- ═══════════════════════════════════════════════════════ -->
-        <div ng-if="c.activeAction === 'upgrade'">
-          <div class="bruin-form-header">⬆ Upgrade Device</div>
-
-          <div class="form-group">
-            <label class="control-label">Current Service Number <span class="text-danger">*</span></label>
-            <input type="text" class="form-control" placeholder="Line to upgrade"
-                   ng-model="c.selected.serviceNumber" />
-          </div>
-
-          <div class="form-group" ng-if="c.product.skus.length">
-            <label class="control-label">New SKU / Plan</label>
-            <select class="form-control" ng-model="c.selected.sku">
-              <option ng-repeat="s in c.product.skus" value="{{s.sku}}">
-                {{s.skuDescription || s.sku}}
-              </option>
-            </select>
-          </div>
-
-          <div class="form-group" ng-if="c.colors.length">
-            <label class="control-label">Color</label>
-            <select class="form-control" ng-model="c.selected.color">
-              <option ng-repeat="col in c.colors" value="{{col}}">{{col}}</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label class="control-label">Shipping Address</label>
-            <textarea class="form-control" rows="3"
-                      placeholder="Street, City, State, Zip"
-                      ng-model="c.selected.shippingAddress"></textarea>
-          </div>
-
-          <div class="form-group">
-            <label class="control-label">Contact Name <span class="text-danger">*</span></label>
-            <input type="text" class="form-control" ng-model="c.selected.contactName" />
-          </div>
-
-          <div class="form-group">
-            <label class="control-label">Contact Email <span class="text-danger">*</span></label>
-            <input type="email" class="form-control" ng-model="c.selected.contactEmail" />
-          </div>
-
-          <div class="form-group">
-            <!-- Contact Phone has no asterisk in upgrade — treated as optional -->
-            <label class="control-label">Contact Phone</label>
-            <input type="tel" class="form-control" ng-model="c.selected.contactPhone" />
-          </div>
-
-          <button class="btn btn-primary btn-lg btn-block m-t-md"
-                  ng-click="c.submitAction()"
-                  ng-disabled="c.submitting
-                    || !c.selected.serviceNumber
-                    || !c.selected.contactName
-                    || !c.selected.contactEmail">
-            <span ng-if="!c.submitting">⬆ Submit Upgrade Request</span>
-            <span ng-if="c.submitting">Submitting...</span>
-          </button>
-        </div>
-
-        <!-- ═══════════════════════════════════════════════════════ -->
-        <!-- FORM: DISCONNECT                                       -->
-        <!-- ═══════════════════════════════════════════════════════ -->
-        <div ng-if="c.activeAction === 'disconnect'">
-          <div class="bruin-form-header bruin-form-header-danger">✕ Disconnect Line</div>
-          <div class="alert alert-warning">
-            <strong>Warning:</strong> This will permanently disconnect this service line.
-          </div>
-
-          <div class="form-group">
-            <label class="control-label">Service Number <span class="text-danger">*</span></label>
-            <input type="text" class="form-control" placeholder="Line to disconnect"
-                   ng-model="c.selected.serviceNumber" />
-          </div>
-
-          <div class="form-group">
-            <label class="control-label">Reason <span class="text-danger">*</span></label>
-            <select class="form-control" ng-model="c.selected.reason">
-              <option value="">-- Select a reason --</option>
-              <option value="No longer needed">No longer needed</option>
-              <option value="Switching carrier">Switching carrier</option>
-              <option value="Employee departure">Employee departure</option>
-              <option value="Cost reduction">Cost reduction</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label class="control-label">Additional Notes</label>
-            <textarea class="form-control" rows="2"
-                      ng-model="c.selected.additionalNotes"></textarea>
-          </div>
-
-          <div class="form-group">
-            <label class="control-label">Contact Name <span class="text-danger">*</span></label>
-            <input type="text" class="form-control" ng-model="c.selected.contactName" />
-          </div>
-
-          <div class="form-group">
-            <label class="control-label">Contact Email <span class="text-danger">*</span></label>
-            <input type="email" class="form-control" ng-model="c.selected.contactEmail" />
-          </div>
-
-          <div class="form-group">
-            <label class="control-label">Contact Phone <span class="text-danger">*</span></label>
-            <input type="tel" class="form-control" ng-model="c.selected.contactPhone" />
-          </div>
-
-          <button class="btn btn-danger btn-lg btn-block m-t-md"
-                  ng-click="c.submitAction()"
-                  ng-disabled="c.submitting
-                    || !c.selected.serviceNumber
-                    || !c.selected.reason
-                    || !c.selected.contactName
-                    || !c.selected.contactEmail
-                    || !c.selected.contactPhone">
-            <span ng-if="!c.submitting">✕ Confirm Disconnect</span>
-            <span ng-if="c.submitting">Submitting...</span>
-          </button>
-        </div>
-
-        <!-- ═══════════════════════════════════════════════════════ -->
-        <!-- SUCCESS STATE                                          -->
-        <!-- ═══════════════════════════════════════════════════════ -->
-        <!-- c.bruinTicketId, c.ritmSysId, c.ritmNumber must be set
-             explicitly by submitAction() in the client script after
-             a successful response — if omitted, these render blank. -->
-        <div class="alert alert-success m-t-md" ng-if="c.actionSuccess">
-          <strong>✓ Request submitted!</strong><br/>
-          Bruin Ticket: <strong>{{c.bruinTicketId}}</strong><br/>
-          Request: <a ng-href="/sc_req_item.do?sys_id={{c.ritmSysId}}">{{c.ritmNumber}}</a>
-        </div>
-
-        <div class="alert alert-danger m-t-md" ng-if="c.actionError">
-          <strong>Error:</strong> {{c.actionError}}
+        <div class="form-group">
+          <label>Contact Phone</label>
+          <input class="form-control" ng-model="c.selected.contactPhone"/>
         </div>
       </div>
     </div>
-
-    <!-- Tabs -->
-    <div class="m-t-lg">
-      <ul class="nav nav-tabs" role="tablist">
-        <li role="presentation" class="active">
-          <a href="#tab-desc" data-toggle="tab">Description</a>
-        </li>
-        <li role="presentation">
-          <a href="#tab-specs" data-toggle="tab">Specifications</a>
-        </li>
-      </ul>
-      <div class="tab-content p-t-md">
-        <div class="tab-pane active" id="tab-desc">
-          <p>{{c.product.subcategory || 'No description available.'}}</p>
-        </div>
-        <div class="tab-pane" id="tab-specs">
-          <table class="table table-condensed" ng-if="c.product.skus.length">
-            <tbody>
-              <tr ng-repeat="s in c.product.skus">
-                <td class="text-muted" style="width:200px">{{s.sku}}</td>
-                <td><strong>{{s.skuDescription}}</strong></td>
-              </tr>
-              <!-- TODO: confirm attribute object shape from Bruin API.
-                   attributeTypeId is likely an internal ID, not a human-readable value.
-                   Expected pattern: attributeTypeName (label) + attributeValue or
-                   attributeTypeValue (display value). Verify before shipping. -->
-              <tr ng-repeat="attr in c.product.attributes">
-                <td class="text-muted">{{attr.attributeTypeName}}</td>
-                <td><strong>{{attr.attributeValue || attr.attributeTypeValue || attr.attributeTypeId}}</strong></td>
-              </tr>
-            </tbody>
-          </table>
-          <p ng-if="!c.product.skus.length">No specifications available.</p>
-        </div>
-      </div>
-    </div>
+    <button class="btn btn-primary" ng-click="c.submitAction()"
+            ng-disabled="c.submitting">
+      {{c.submitting ? 'Submitting...' : 'Submit Order'}}
+    </button>
+    <button class="btn btn-default" ng-click="c.setAction(null)"
+            style="margin-left:8px;">Cancel</button>
   </div>
+
+  <!-- Success banner -->
+  <div ng-if="c.actionSuccess" class="alert alert-success" style="margin-top:16px;">
+    <strong>Request submitted!</strong>
+    Bruin Ticket: <strong>{{c.bruinTicketId}}</strong>
+    <span ng-if="c.ritmNumber">
+      | RITM: <a ng-href="/sc_req_item.do?sys_id={{c.ritmSysId}}"
+                 target="_blank">{{c.ritmNumber}}</a>
+    </span>
+  </div>
+
+  <!-- Error banner -->
+  <div ng-if="c.actionError" class="alert alert-danger" style="margin-top:16px;">
+    {{c.actionError}}
+  </div>
+
+</div><!-- end ng-if product -->
+
+<!-- Loading state -->
+<div ng-if="c.loading" class="text-center" style="padding:60px 0;">
+  <i class="fa fa-spinner fa-spin fa-3x" style="color:#00857d;"></i>
+  <p style="margin-top:16px;color:#666;">Loading product details...</p>
+</div>
+
+<!-- Error state -->
+<div ng-if="!c.loading && c.error" class="alert alert-danger" style="margin-top:20px;">
+  {{c.error}}
 </div>]]></template>
     </sp_widget>
 </record_update>

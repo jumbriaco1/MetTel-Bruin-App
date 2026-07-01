@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties">
+    <sys_properties action="INSERT_OR_UPDATE">
+        <choices/>
+        <description/>
+        <ignore_cache>false</ignore_cache>
+        <is_private>false</is_private>
+        <name>widget_extract_p3</name>
+        <read_roles/>
+        <suffix/>
+        <sys_class_name>sys_properties</sys_class_name>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-05-11 01:21:07</sys_created_on>
+        <sys_id>37ff69d587bc4710abc387f40cbb35bd</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>widget_extract_p3</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_properties_37ff69d587bc4710abc387f40cbb35bd</sys_update_name>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-05-11 01:21:07</sys_updated_on>
+        <type>string</type>
+        <value>       &lt;svg class="check-icon-v2" viewBox="0 0 15 15" fill="none"&gt;&lt;circle cx="7.5" cy="7.5" r="7" stroke="#9CA3AF" stroke-width="1"/&gt;&lt;/svg&gt;&#13;
+                    &lt;div&gt;&lt;div class="check-label-v2"&gt;ServiceNow version Washington DC or later&lt;/div&gt;&lt;div class="check-sub-v2"&gt;Required for full catalog &amp;amp; eBond compatibility.&lt;/div&gt;&lt;/div&gt;&#13;
+                  &lt;/div&gt;&#13;
+                &lt;/div&gt;&#13;
+                &lt;div class="context-box-v2 bruin"&gt;&#13;
+                  &lt;div class="context-title-v2"&gt;&lt;span class="ctx-tag bruin"&gt;BRUIN&lt;/span&gt; What gets installed&lt;/div&gt;&#13;
+                  &lt;div class="context-body-v2"&gt;The scoped app x_g_mtcm_bruin_m_1 installs catalog items, business rules, scheduled jobs, UI actions, and integration tables. Nothing is modified outside the scoped app.&lt;/div&gt;&#13;
+                &lt;/div&gt;&#13;
+              &lt;/div&gt;&#13;
+&#13;
+              &lt;!-- STEP 2: SN Configuration --&gt;&#13;
+              &lt;div ng-if="c.wizStep===2"&gt;&#13;
+                &lt;div class="wiz-eyebrow-v2"&gt;Step 2 of 7&lt;/div&gt;&#13;
+                &lt;div class="wiz-title-v2"&gt;ServiceNow configuration&lt;/div&gt;&#13;
+                &lt;div class="wiz-sub-v2"&gt;Configure your ServiceNow instance settings for the integration.&lt;/div&gt;&#13;
+                &lt;div class="form-section-v2"&gt;&#13;
+                  &lt;div class="form-sec-title-v2"&gt;Instance settings &lt;span class="badge-req"&gt;Required&lt;/span&gt;&lt;/div&gt;&#13;
+                  &lt;div class="field" style="margin-bottom:13px;"&gt;&#13;
+                    &lt;label class="field-label" style="font-size:11px;font-weight:500;color:#374151;margin-bottom:4px;display:block;"&gt;ServiceNow instance URL&lt;/label&gt;&#13;
+                    &lt;input class="field-input" style="width:100%;padding:8px 11px;border:0.5px solid rgba(0,0,0,0.15);border-radius:6px;font-size:12px;color:#092340;background:#fff;outline:none;" placeholder="https://yourinstance.service-now.com" value="https://mettelcorpdev.servicenowservices.com"/&gt;&#13;
+                  &lt;/div&gt;&#13;
+                  &lt;div class="field"&gt;&#13;
+                    &lt;label class="field-label" style="font-size:11px;font-weight:500;color:#374151;margin-bottom:4px;display:block;"&gt;Instance environment&lt;/label&gt;&#13;
+                    &lt;select class="field-select" style="width:100%;padding:8px 11px;border:0.5px solid rgba(0,0,0,0.15);border-radius:6px;font-size:12px;color:#092340;background:#fff;outline:none;"&gt;&#13;
+                      &lt;option&gt;Development&lt;/option&gt;&lt;option&gt;Test&lt;/option&gt;&lt;option&gt;Production&lt;/option&gt;&#13;
+                    &lt;/select&gt;&#13;
+                  &lt;/div&gt;&#13;
+                &lt;/div&gt;&#13;
+                &lt;div class="context-box-v2 sn"&gt;&#13;
+                  &lt;div class="context-title-v2"&gt;&lt;span class="ctx-tag sn"&gt;SN&lt;/span&gt; Scoped app scope&lt;/div&gt;&#13;
+                  &lt;div class="context-body-v2"&gt;All tables, fields, and actions are created within scope x_g_mtcm_bruin_m_1. No global scope modifications are made.&lt;/div&gt;&#13;
+                &lt;/div&gt;&#13;
+              &lt;/div&gt;&#13;
+&#13;
+              &lt;!-- STEP 3: Bruin Portal Setup --&gt;&#13;
+              &lt;div ng-if="c.wizStep===3"&gt;&#13;
+                &lt;div class="wiz-eyebrow-v2"&gt;Step 3 of 7&lt;/div&gt;&#13;
+                &lt;div class="wiz-title-v2"&gt;Bruin portal setup&lt;/div&gt;&#13;
+                &lt;div class="wiz-sub-v2"&gt;Generate API credentials in Bruin BSS to allow ServiceNow to authenticate.&lt;/div&gt;&#13;
+                &lt;div class="form-section-v2"&gt;&#13;
+                  &lt;div class="form-sec-title-v2"&gt;Bruin BSS credentials &lt;span class="badge-req"&gt;Required&lt;/span&gt;&lt;/div&gt;&#13;
+                  &lt;div class="bstep"&gt;&#13;
+                    &lt;div class="bstep-num"&gt;1&lt;/div&gt;&#13;
+                    &lt;div class="bstep-text"&gt;Log in to &lt;strong&gt;portal.bruin.com&lt;/strong&gt; → Admin → API Management&lt;/div&gt;&#13;
+                  &lt;/div&gt;&#13;
+                  &lt;div class="bstep"&gt;&#13;
+                    &lt;div class="bstep-num"&gt;2&lt;/div&gt;&#13;
+                    &lt;div class="bstep-text"&gt;Create a new OAuth 2.0 client with scope: &lt;code style="font-size:10px;background:#F4F6F9;padding:1px 5px;border-radius:3px;"&gt;read write tickets inventory&lt;/code&gt;&lt;/div&gt;&#13;
+                  &lt;/div&gt;&#13;
+                  &lt;div class="bstep"&gt;&#13;
+                    &lt;div class="bstep-</value>
+        <write_roles/>
+    </sys_properties>
+    <sys_translated_text action="delete_multiple" query="documentkey=37ff69d587bc4710abc387f40cbb35bd"/>
+</record_update>

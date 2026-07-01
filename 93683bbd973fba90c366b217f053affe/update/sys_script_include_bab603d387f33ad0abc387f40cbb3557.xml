@@ -9,203 +9,493 @@
         <mobile_callable>false</mobile_callable>
         <name>BruinCatalogSync</name>
         <sandbox_callable>false</sandbox_callable>
-        <script><![CDATA[// Script Include: BruinCatalogSync
-// Scope: x_g_mtcm_bruin_m_1
-// Scheduled: Daily 2am via "Bruin Mobility — Catalog Sync" job
-
-var BruinCatalogSync = Class.create();
+        <script><![CDATA[var BruinCatalogSync = Class.create();
 BruinCatalogSync.prototype = {
-
     initialize: function() {
-        this.baseUrl  = gs.getProperty('x_g_mtcm_bruin_m_1.api_base_url',
-                                       'https://api.devbruin.com');
-        // bruin_client_id — NOT client_id. client_id returns null → ?clientId=null sent to API.
-        this.clientId = gs.getProperty('x_g_mtcm_bruin_m_1.bruin_client_id', '9994');
-        this.auth     = new x_g_mtcm_bruin_m_1.BruinAuthHelper();
-        // Token is NOT cached here — fetched per call via getValidToken().
-        // Caching at construction time causes 401s if the token expires mid-sync
-        // (catalog sync can take several minutes for 4,046 products).
+        this.clientId   = gs.getProperty('x_g_mtcm_bruin_m_1.bruin_client_id');
+        this.baseUrl    = gs.getProperty('x_g_mtcm_bruin_m_1.api_base_url', 'https://api.devbruin.com');
+        this.bss        = new x_g_mtcm_bruin_m_1.BruinBssHelper();
+        this.proxy      = new global.BruinCatalogProxy();
+        this.stats      = { synced: 0, skipped: 0, deactivated: 0, errors: 0 };
+        this.SYNC_SUBCATS = {
+            'Smart Phone':       true,
+            'Basic Phone':       true,
+            'Tablet':            true,
+            'Accessories':       true,
+            'Mobile Phone Plans':true,
+            'Data Plans':        true,
+            'Sim Cards':         true,
+            'SIM Card Kits':     true,
+            'BYOD':              true,
+            'Features':          true
+        };
     },
 
-    // ── Fetch full product catalog from Bruin ─────────────────────────────
-    // Returns array of product objects, or null on hard failure.
-    // Callers should treat null as "do not proceed" and [] as "empty but valid".
-    _getProducts: function() {
-        try {
-            var token = this.auth.getValidToken();
-            if (!token) { gs.error('BruinCatalogSync._getProducts: auth failed'); return null; }
+    sync: function() {
+        gs.info('BruinCatalogSync: starting BSS catalog sync via correct endpoint chain');
+        var token = this.bss.getValidToken();
+        if (!token) { gs.error('BruinCatalogSync: No BSS token. Aborting.'); return; }
 
+        var wirelessCatId = this._getWirelessCategoryId(token);
+        if (!wirelessCatId) { gs.error('BruinCatalogSync: Wireless category not found. Aborting.'); return; }
+        gs.info('BruinCatalogSync: Wireless categoryId=' + wirelessCatId);
+
+        var subCats = this._getCategorySubcats(token, wirelessCatId);
+        if (!subCats || !subCats.length) { gs.error('BruinCatalogSync: No subcategories found. Aborting.'); return; }
+        gs.info('BruinCatalogSync: Found ' + subCats.length + ' subcategories');
+
+        var bssConfirmedIds = [];
+
+        for (var i = 0; i < subCats.length; i++) {
+            var subCat   = subCats[i].subcategory || {};
+            var products = (subCats[i].allProducts && subCats[i].allProducts.products) || [];
+            var subName  = subCat.name || '';
+
+            if (!this.SYNC_SUBCATS[subName]) {
+                gs.info('BruinCatalogSync: Skipping subcategory: ' + subName);
+                this.stats.skipped += products.length;
+                continue;
+            }
+
+            gs.info('BruinCatalogSync: Processing subcategory: ' + subName + ' (' + products.length + ' products)');
+
+            for (var j = 0; j < products.length; j++) {
+                var prod = products[j];
+                if (!prod.bruinProductId || prod.bruinProductId === 0) { this.stats.skipped++; continue; }
+                if (prod.status && prod.status !== 'Available for Purchase') { this.stats.skipped++; continue; }
+
+                try {
+                    var productDetail = this._getProductDetail(token, prod.id);
+                    if (!productDetail) { this.stats.skipped++; continue; }
+
+                    var skus = this._extractSkus(productDetail);
+                    if (!skus.length) { this.stats.skipped++; continue; }
+
+                    this._syncSkuToBruin(token, prod, subCat, skus);
+                    this._upsertCatalogItem(token, prod, subCat, productDetail, skus);
+                    bssConfirmedIds.push(String(prod.id));
+                    this.stats.synced++;
+                } catch(e) {
+                    gs.error('BruinCatalogSync: error on product ' + prod.name + ' id=' + prod.id + ' — ' + e.message);
+                    this.stats.errors++;
+                }
+            }
+        }
+
+        this._deactivateStale(bssConfirmedIds);
+      try { new global.BruinImageStore().backfillAll(false, 0); } catch(__be){ gs.warn('BruinImageStore backfill failed: ' + __be); }
+      this._enforceVisibility();
+        gs.info('BruinCatalogSync: complete — synced=' + this.stats.synced +
+                ' skipped=' + this.stats.skipped +
+                ' deactivated=' + this.stats.deactivated +
+                ' errors=' + this.stats.errors);
+    },
+
+    _getWirelessCategoryId: function(token) {
+        try {
             var rm = new sn_ws.RESTMessageV2();
-            rm.setEndpoint(this.baseUrl + '/api/Product/catalog?clientId='
-                         + this.clientId + '&vendorName=MetTel');
+            rm.setEndpoint(this.baseUrl + '/api/bss/productCatalog/menu?clientId=' + this.clientId);
             rm.setHttpMethod('GET');
             rm.setRequestHeader('Authorization', 'Bearer ' + token);
+            rm.setHttpTimeout(30000);
             var resp = rm.execute();
-            if (resp.getStatusCode() == 200) {
-                return JSON.parse(resp.getBody()).products || [];
+            if (resp.getStatusCode() !== 200) return null;
+            var cats = JSON.parse(resp.getBody()).productCategories || [];
+            for (var i = 0; i < cats.length; i++) {
+                if (cats[i].name === 'Wireless') return cats[i].productCategoryId;
             }
-            gs.error('BruinCatalogSync._getProducts: HTTP ' + resp.getStatusCode());
-        } catch(e) {
-            gs.error('BruinCatalogSync._getProducts: ' + e.toString());
-        }
-        return null;
+            return null;
+        } catch(e) { gs.error('BruinCatalogSync._getWirelessCategoryId: ' + e.message); return null; }
     },
 
-    // ── Sync sc_category records from catalog ─────────────────────────────
-    // @param {Array} items  — pre-fetched product list from _getProducts()
-    syncCategories: function(items) {
-        if (!items) return 0;
-        var synced = 0;
-        var seen   = {};
+    _getCategorySubcats: function(token, categoryId) {
+        try {
+            var rm = new sn_ws.RESTMessageV2();
+            rm.setEndpoint(this.baseUrl + '/api/bss/productCatalog/category?clientId=' + this.clientId + '&categoryId=' + categoryId);
+            rm.setHttpMethod('GET');
+            rm.setRequestHeader('Authorization', 'Bearer ' + token);
+            rm.setHttpTimeout(30000);
+            var resp = rm.execute();
+            if (resp.getStatusCode() !== 200) return [];
+            return JSON.parse(resp.getBody()).subCategories || [];
+        } catch(e) { gs.error('BruinCatalogSync._getCategorySubcats: ' + e.message); return []; }
+    },
 
-        for (var i = 0; i < items.length; i++) {
-            var p = items[i];
-            if (p.productType === 'Template') continue;
+    _getProductDetail: function(token, productId) {
+        try {
+            var rm = new sn_ws.RESTMessageV2();
+            rm.setEndpoint(this.baseUrl + '/api/bss/productCatalog/product?clientId=' + this.clientId + '&productId=' + productId);
+            rm.setHttpMethod('GET');
+            rm.setRequestHeader('Authorization', 'Bearer ' + token);
+            rm.setHttpTimeout(30000);
+            var resp = rm.execute();
+            if (resp.getStatusCode() !== 200) return null;
+            return JSON.parse(resp.getBody());
+        } catch(e) { gs.error('BruinCatalogSync._getProductDetail: ' + e.message); return null; }
+    },
 
-            // TODO: confirm exact field names from a raw Bruin API response.
-            // These may be 'category'/'categoryId'/'subCategory' (standard spelling)
-            // or 'cartegory'/'cartegoryId'/'subCartegory' (as in the original).
-            // If the API returns standard spelling and this reads the wrong field,
-            // all category data will be silently written as empty strings every sync.
-            var catId   = p.categoryId   || p.cartegoryId   || '';
-            var catName = p.category     || p.cartegory     || '';
-            var subCat  = p.subCategory  || p.subCartegory  || '';
+    _extractSkus: function(productDetail) {
+        var skuItems = (productDetail.SKUS && productDetail.SKUS.PDPSKUs && productDetail.SKUS.PDPSKUs.Items) || [];
+        var result = [];
+        for (var i = 0; i < skuItems.length; i++) {
+            var s = skuItems[i];
+            if (!s.SKU) continue;
+            result.push({
+                sku:        s.SKU,
+                skuId:      s.Id          || 0,
+                bruinSkuId: s.SKUBruinId  || 0,
+                name:       s.Name        || '',
+                available:  s.IsAvailable !== false,
+                status:     s.Status      || ''
+            });
+        }
+        return result;
+    },
 
-            if (!catId || seen[catId]) continue;
-            seen[catId] = true;
-
-            var existing = new GlideRecord('sc_category');
-            existing.addQuery('x_g_mtcm_bruin_m_1_u_bruin_category_id', catId);
-            existing.query();
-
-            if (!existing.next()) {
-                var newCat = new GlideRecord('sc_category');
-                newCat.initialize();
-                newCat.setValue('title',                                   catName);
-                newCat.setValue('description',                             subCat);
-                newCat.setValue('x_g_mtcm_bruin_m_1_u_bruin_category_id', catId);
-                newCat.setValue('active',                                  true);
-                newCat.insert();
-                gs.info('BruinCatalogSync: Created category — ' + catName);
+    _syncSkuToBruin: function(token, prod, subCat, skus) {
+        if (!skus || !skus.length) return;
+        try {
+            var skuPayload = [];
+            for (var i = 0; i < skus.length; i++) {
+                skuPayload.push({ sku: skus[i].sku, skuID: skus[i].skuId, bruinSkuId: skus[i].bruinSkuId });
+            }
+            var payload = {
+                categoryName:           'Wireless',
+                subcategoryName:        subCat.name || '',
+                subcategoryDescription: subCat.name || '',
+                subcategoryID:          subCat.id   || 0,
+                productID:              prod.id      || 0,
+                productName:            prod.name    || '',
+                productImageURL:        prod.defaultImageURL || '',
+                productType:            'GOOD',
+                skus:                   skuPayload
+            };
+            var rm = new sn_ws.RESTMessageV2();
+            rm.setEndpoint(this.baseUrl + '/api/bss/sync/sku/bulk');
+            rm.setHttpMethod('POST');
+            rm.setRequestHeader('Authorization', 'Bearer ' + token);
+            rm.setRequestHeader('Content-Type', 'application/json');
+            rm.setRequestBody(JSON.stringify(payload));
+            rm.setHttpTimeout(30000);
+            var resp = rm.execute();
+            var status = resp.getStatusCode();
+            if (status === 200 || status === 201) {
+                gs.info('BruinCatalogSync: BSS sync OK — product=' + prod.name + ' skus=' + skuPayload.length);
             } else {
-                existing.setValue('title',       catName);
-                existing.setValue('description', subCat);
-                existing.update();
+                gs.warn('BruinCatalogSync: BSS sync HTTP ' + status + ' for product=' + prod.name + ' — ' + resp.getBody().substring(0, 200));
             }
-            synced++;
-        }
-        gs.info('BruinCatalogSync: Synced ' + synced + ' categories');
-        return synced;
+        } catch(e) { gs.warn('BruinCatalogSync._syncSkuToBruin error for ' + prod.name + ': ' + e.message); }
     },
 
-    // ── Sync sc_cat_item records from catalog ─────────────────────────────
-    // @param {Array} items  — pre-fetched product list from _getProducts()
-    syncProducts: function(items) {
-        if (!items) return 0;
-        var synced = 0;
+      _getOneTimePrice: function(token, sku) {
+    try {
+      var ptok = this._getPricingToken();
+      if (!ptok) return null;
+      var base = gs.getProperty('x_g_mtcm_bruin_m_1.pricing_base_url', 'https://apifeature22.devbruin.com');
+      var cid = gs.getProperty('x_g_mtcm_bruin_m_1.pricing_client_id', '9994');
+      var rm = new sn_ws.RESTMessageV2();
+      rm.setHttpMethod('GET');
+      rm.setEndpoint(base + '/api/Product/onetimeprice?ClientId='
+        + encodeURIComponent(cid) + '&SKU=' + encodeURIComponent(sku).replace(/%2F/g, '/'));
+      rm.setRequestHeader('Authorization', 'Bearer ' + ptok);
+      rm.setRequestHeader('Accept', 'application/json');
+      var resp = rm.execute();
+      if (resp.getStatusCode() == 200) {
+        var b = JSON.parse(resp.getBody());
+        return (b && b.price != null) ? b.price : null;
+      } else {
+        gs.warn('BruinCatalogSync PHASE2 onetimeprice HTTP ' + resp.getStatusCode() + ' sku=' + sku + ' body=' + String(resp.getBody()||'').substring(0,200));
+      }
+    } catch (e) { gs.warn('BruinCatalogSync price fetch failed for ' + sku + ': ' + e.message); }
+    return null;
+  },
 
-        for (var i = 0; i < items.length; i++) {
-            var p = items[i];
-            if (p.productType === 'Template') continue;
-            if (!p.skus || p.skus.length === 0) continue;
+  _getPricingToken: function() {
+    if (this.__pricingToken) return this.__pricingToken;
+    var manual = gs.getProperty('x_g_mtcm_bruin_m_1.pricing_bearer_token', '');
+    if (manual) { this.__pricingToken = manual; return manual; }
+    try {
+      var tokenUrl = gs.getProperty('x_g_mtcm_bruin_m_1.pricing_token_url', '');
+      var cid = gs.getProperty('x_g_mtcm_bruin_m_1.pricing_oauth_client_id', '');
+      var sec = gs.getProperty('x_g_mtcm_bruin_m_1.pricing_oauth_client_secret', '');
+      if (!tokenUrl || !cid || !sec) { gs.warn('BruinCatalogSync PHASE2 token config missing (url/client_id/secret)'); return null; }
+      var rm = new sn_ws.RESTMessageV2();
+      rm.setHttpMethod('POST');
+      rm.setEndpoint(tokenUrl);
+      rm.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+      rm.setRequestHeader('Accept', 'application/json');
+      rm.setRequestBody('grant_type=client_credentials&scope=public_api&client_id='
+        + encodeURIComponent(cid) + '&client_secret=' + encodeURIComponent(sec));
+      var resp = rm.execute();
+      if (resp.getStatusCode() == 200) {
+        var b = JSON.parse(resp.getBody());
+        this.__pricingToken = b.access_token || null;
+        if (!this.__pricingToken) gs.warn('BruinCatalogSync PHASE2 token: no access_token in response');
+        return this.__pricingToken;
+      }
+      gs.warn('BruinCatalogSync PHASE2 token HTTP ' + resp.getStatusCode() + ' body=' + String(resp.getBody()||'').substring(0,200));
+    } catch (e) { gs.warn('BruinCatalogSync PHASE2 token fetch error: ' + e.message); }
+    return null;
+  },
 
-            // Same field name uncertainty — see TODO in syncCategories
-            var catId  = p.categoryId  || p.cartegoryId  || '';
-            var catName = p.category   || p.cartegory    || '';
-            var subCat  = p.subCategory || p.subCartegory || '';
+  _getStock: function(token, skus) {
+    var map = {};
+    try {
+      var ptok = this._getPricingToken();
+      if (!ptok) return map;
+      var base = gs.getProperty('x_g_mtcm_bruin_m_1.pricing_base_url', 'https://apifeature22.devbruin.com');
+      var cid = parseInt(gs.getProperty('x_g_mtcm_bruin_m_1.pricing_client_id', '9994'), 10);
+      var rm = new sn_ws.RESTMessageV2();
+      rm.setHttpMethod('POST');
+      rm.setEndpoint(base + '/api/Product/sku/stock');
+      rm.setRequestHeader('Authorization', 'Bearer ' + ptok);
+      rm.setRequestHeader('Content-Type', 'application/json');
+      rm.setRequestHeader('Accept', 'application/json');
+      rm.setRequestBody(JSON.stringify({ clientId: cid, skus: skus }));
+      var resp = rm.execute();
+      if (resp.getStatusCode() == 200) {
+        var b = JSON.parse(resp.getBody());
+        (b.items || []).forEach(function(it) { map[it.sku] = it.inventory; });
+      } else {
+        gs.warn('BruinCatalogSync PHASE2 stock HTTP ' + resp.getStatusCode() + ' body=' + String(resp.getBody()||'').substring(0,200));
+      }
+    } catch (e) { gs.warn('BruinCatalogSync stock fetch failed: ' + e.message); }
+    return map;
+  },
 
-            var catGR = new GlideRecord('sc_category');
-            catGR.addQuery('x_g_mtcm_bruin_m_1_u_bruin_category_id', catId);
-            catGR.query();
-            var catSysId = catGR.next() ? catGR.getUniqueValue() : '';
+  _formatStockStatus: function(inv) {
+    if (!inv) return '';
+    var buckets = [inv.customer, inv.depot, inv.general];
+    var total = 0, anyIn = false;
+    for (var i = 0; i < buckets.length; i++) {
+      var bk = buckets[i];
+      if (!bk) continue;
+      if (typeof bk.availableQty === 'number') total += bk.availableQty;
+      if (bk.inStock) anyIn = true;
+    }
+    return anyIn ? ('In Stock (' + total + ')') : 'Out of Stock';
+  },
 
-            var item = new GlideRecord('sc_cat_item');
-            item.addQuery('x_g_mtcm_bruin_m_1_u_bruin_product_id', p.productId + '');
-            item.query();
-            var isNew = !item.next();
-            if (isNew) item.initialize();
+_upsertCatalogItem: function(token, prod, subCat, productDetail, skus) {
+        var productId  = String(prod.id);
+        var pd         = (productDetail.ProductDetails && productDetail.ProductDetails.Product) || {};
+        var primarySku = skus.length > 0 ? skus[0].sku : '';
+        for (var i = 0; i < skus.length; i++) {
+            if (skus[i].available) { primarySku = skus[i].sku; break; }
+        }
 
-            item.setValue('name',                                     p.productName || '');
-            item.setValue('short_description',                        catName);
-            item.setValue('description',                              subCat);
-            item.setValue('category',                                 catSysId);
-            item.setValue('x_g_mtcm_bruin_m_1_u_bruin_product_id',   p.productId + '');
-            item.setValue('x_g_mtcm_bruin_m_1_u_bruin_product_type', catName);
-            item.setValue('x_g_mtcm_bruin_m_1_u_bruin_subcategory',  subCat);
-            item.setValue('x_g_mtcm_bruin_m_1_u_bruin_brand',        p.vendorName || '');
-            item.setValue('x_g_mtcm_bruin_m_1_u_bruin_sync_enabled', true);
-            item.setValue('x_g_mtcm_bruin_m_1_u_bruin_last_synced',  new GlideDateTime());
-            item.setValue('active',                                   true);
+        var scenarioOptions = (productDetail.ProductScenarioOptions || [])
+            .filter(function(s) { return s.IsActive !== false; })
+            .map(function(s) { return { code: s.Code, label: s.DisplayName }; });
 
-            // Store SKUs as a JSON array so the product detail widget can parse them.
-            // The widget server script does: JSON.parse(catGr.getValue('u_bruin_skus'))
-            // Storing as pipe-delimited string breaks the widget's SKU dropdown.
-            var skuObjects = [];
-            var colorSet   = {};
-            for (var s = 0; s < p.skus.length; s++) {
-                var sku = p.skus[s];
-                var skuObj = {
-                    sku:            sku.sku            || '',
-                    skuDescription: sku.skuDescription || sku.sku || ''
-                };
-                // Extract color from skuAttributes if present
-                if (sku.skuAttributes) {
-                    for (var a = 0; a < sku.skuAttributes.length; a++) {
-                        var attr = sku.skuAttributes[a];
-                        if ((attr.name || '').toLowerCase() === 'color' && attr.value) {
-                            skuObj.color = attr.value;
-                            colorSet[attr.value] = true;
-                        }
-                    }
+        var carriers = (productDetail.ProductCarriers || [])
+            .filter(function(c) { return c.IsPrimaryVisible !== false; })
+            .map(function(c) { return c.Carrier; }).join(',');
+
+        // Extract product image URL — prefer default image, fall back to first available
+        var imageUrl = '';
+        var prodImages = (productDetail.ProductImage && productDetail.ProductImage.ProductImages) || [];
+        for (var im = 0; im < prodImages.length; im++) {
+            if (prodImages[im].IsDefault) { imageUrl = prodImages[im].ImageURL || ''; break; }
+        }
+        if (!imageUrl && prodImages.length) { imageUrl = prodImages[0].ImageURL || ''; }
+        // Final fallback: use the defaultImageURL from the product list response
+        if (!imageUrl && prod.defaultImageURL) { imageUrl = prod.defaultImageURL; }
+
+        // ── ENHANCED CAPTURE: per-device carriers, data plans (+tethering), image data URL ──
+        var carriersArr = (productDetail.ProductCarriers || [])
+            .filter(function(c){ return c.IsPrimaryVisible !== false; })
+            .map(function(c){ return { id: c.BSSNetworkId, name: c.Carrier, groupId: c.ItemCarrierGroupId, logoUrl: c.NetworkLogoURL }; });
+
+        var imageDataUrl = '';
+        for (var di = 0; di < prodImages.length; di++) {
+            if (prodImages[di].IsDefault) { imageDataUrl = prodImages[di].ImageDataUrl || prodImages[di].ImageData || prodImages[di].ImageBase64 || ''; break; }
+        }
+        if (!imageDataUrl && prodImages.length) { imageDataUrl = prodImages[0].ImageDataUrl || prodImages[0].ImageData || prodImages[0].ImageBase64 || ''; }
+        if (!imageDataUrl) { imageDataUrl = imageUrl; }
+
+        var plansArr = (productDetail.PlanAndFeaturesSections || []).map(function(sec){
+            var si = sec.SectionInfo || {};
+            var items = (sec.PlanAndFeatures || []).filter(function(it){ return it.IsVisible !== false; }).map(function(it){
+                var price = '', freq = '';
+                try { var ic = it.Pricing.PurchasingOptions[0].ItemCatalogs[0]; price = (ic.Price != null ? ic.Price : ic.OriginalPrice); freq = (ic.PurchasingOptionBillingFrequencyType || ic.PurchasingOptionBillingFrequencyName || '') + ''; } catch(eP){}
+                var rec = /month|recur|mrc/i.test(freq);
+                return { name: (it.ProductName || it.Name || '') + '', price: price, billingFrequency: freq, recurring: rec };
+            });
+            return { section: (si.SectionName || '') + '', isSecondary: !!si.IsSecondaryNetwork, items: items };
+        }).filter(function(s){ return s.items && s.items.length; });
+
+        var tethering = '';
+        (productDetail.ProductSpecifications || []).forEach(function(sp){
+            if (/tether/i.test(sp.SpecificationName || '')) {
+                var v = (sp.ProductSpecificationValues && sp.ProductSpecificationValues[0]) ? (sp.ProductSpecificationValues[0].Value || sp.ProductSpecificationValues[0].Name || '') : '';
+                if (v) tethering = '' + v;
+            }
+        });
+        if (!tethering) { plansArr.forEach(function(s){ s.items.forEach(function(it){ if (/tether/i.test(it.name)) tethering = it.name; }); }); }
+
+        var skusFull = (function(){
+            var items = (productDetail.SKUS && productDetail.SKUS.PDPSKUs && productDetail.SKUS.PDPSKUs.Items) || [];
+            return items.map(function(sk){
+                var sp = {};
+                (sk.ItemSpecifications || []).forEach(function(spec){
+                    var t = spec.ProductSpecificationTypeName || '';
+                    var v = spec.ProductSpecificationValue || '';
+                    var u = spec.ProductSpecificationMeasurementUnitAbbreviation || '';
+                    sp[t] = (t === 'Storage' || t === 'Memory') ? (u ? v + ' ' + u : v) : (spec.ProductSpecificationValueName || v);
+                });
+                var po = [];
+                (sk.ItemCatalogs || []).forEach(function(ic){
+                    var nm = ic.PurchasingOptionName || ic.Name || 'One Time';
+                    var bf = (ic.PurchasingOptionBillingFrequencyType || ic.PurchasingOptionBillingFrequencyName || '') + '';
+                    var rec = /month|recur|mrc/i.test(bf); if (!bf) rec = /month|monthly|recur|mrc/i.test(nm);
+                    if (/one[\s-]?time|onetime|upfront|non[\s-]?recur|equipment|purchase/i.test(nm)) rec = false;
+                    po.push({ name: nm, price: ic.Price || 0, term: ic.Term || 0, recurring: rec, suf: rec ? '/mo' : '' });
+                });
+                return { sku: sk.SKU, bruinSkuId: sk.SKUBruinId, name: sk.Name, price: (sk.DiscountedPrice || sk.OriginalPrice || 0), inStock: sk.IsAvailable !== false, specs: sp, purchasingOptions: po };
+            });
+        })();
+
+        var fields = {
+            u_bruin_visible:          this._computeVisible(prod),
+            name:                     prod.name || pd.Name || '',
+            active:                   true,
+            u_bruin_product_id:       productId,
+            u_bruin_product_type:     'Wireless',
+            u_bruin_subcategory:      subCat.name || '',
+            u_bruin_brand:            pd.Manufacturer || prod.manufacturer || '',
+            u_bruin_sku:              primarySku,
+            u_bruin_sync_enabled:     true,
+            u_bruin_skus:             JSON.stringify(skus),
+            u_bruin_bill_name:        this._extractBillName(productDetail),
+            u_bruin_bss_spec:         JSON.stringify(productDetail.ProductSpecifications || []),
+            u_bruin_colors:           this._extractColors(productDetail.SKUS && productDetail.SKUS.PDPSKUs && productDetail.SKUS.PDPSKUs.Items),
+            u_bruin_purchase_options: JSON.stringify(scenarioOptions),
+            picture:                  imageUrl,
+            // Store full imageUrl inside bss_spec JSON (no custom field needed)
+            u_bruin_bss_spec:         JSON.stringify({ imageUrl: imageUrl, imageDataUrl: ((imageDataUrl && imageDataUrl.length < 2000) ? imageDataUrl : ''), carriers: carriersArr, plans: plansArr, tethering: tethering, scenarioOptions: scenarioOptions, skus: skusFull })
+        };
+
+        if (!imageUrl) { delete fields.picture; }  // preserve existing image when Bruin returns none
+		fields.u_bruin_mettel_product_type = (function(){ var sp = (productDetail.ProductSpecifications || []).filter(function(s){ return s.SpecificationName === 'MetTel_ProductType'; })[0]; return (sp && sp.ProductSpecificationValues && sp.ProductSpecificationValues[0]) ? (sp.ProductSpecificationValues[0].Value || '') : ''; })(); // enhance: MetTel product type from spec
+		delete fields.u_bruin_sku; // DEV ONLY (temporary): keep manual Dev SKU; sync must not overwrite. Remove after Dev.
+        // Phase 2: one-time price
+        var __price = this._getOneTimePrice(token, primarySku);
+        if (__price != null) { fields.price = __price; }
+        // Phase 2: stock/availability (aggregate across customer+depot+general)
+        var __inv = this._getStock(token, [primarySku])[primarySku];
+        fields.u_bruin_stock_status = this._formatStockStatus(__inv);
+        this.proxy.upsertCatalogItem(productId, fields, { parent: 'Wireless', child: subCat.name || '' });
+    },
+
+    _extractBillName: function(productDetail) {
+        var specs = (productDetail.ProductDetails && productDetail.ProductDetails.ProductSpecifications) ||
+                    productDetail.ProductSpecifications || [];
+        for (var i = 0; i < specs.length; i++) {
+            if (specs[i].SpecificationTypeId === 170) {
+                var vals = specs[i].ProductSpecificationValues || [];
+                if (vals.length > 0) return vals[0].Value || '';
+            }
+        }
+        return '';
+    },
+
+    _extractColors: function(skuItems) {
+        if (!skuItems) return '';
+        var colors = [], seen = {};
+        for (var i = 0; i < skuItems.length; i++) {
+            var specs = skuItems[i].ItemSpecifications || [];
+            for (var j = 0; j < specs.length; j++) {
+                if (specs[j].ProductSpecificationTypeName === 'Color') {
+                    var val = specs[j].ProductSpecificationValueName || specs[j].ProductSpecificationValue || '';
+                    if (val && !seen[val]) { seen[val] = true; colors.push(val); }
                 }
-                skuObjects.push(skuObj);
             }
-            item.setValue('x_g_mtcm_bruin_m_1_u_bruin_skus',
-                          JSON.stringify(skuObjects));
-            // u_bruin_sku stores the primary/first SKU code for quick reference
-            item.setValue('x_g_mtcm_bruin_m_1_u_bruin_sku',
-                          p.skus[0].sku || '');
-            // u_bruin_colors stores pipe-delimited color list for the color dropdown
-            var colorList = Object.keys(colorSet);
-            if (colorList.length > 0) {
-                item.setValue('x_g_mtcm_bruin_m_1_u_bruin_colors',
-                              colorList.join(' | '));
-            }
-
-            if (isNew) { item.insert(); } else { item.update(); }
-            synced++;
         }
-        gs.info('BruinCatalogSync: Complete — ' + synced + ' products');
-        return synced;
+        return colors.join(',');
     },
 
-    // ── Full sync: fetch catalog once, pass to both sync methods ─────────
-    // Fetching once avoids two full API calls per scheduled run.
-    syncAll: function() {
-        gs.info('BruinCatalogSync: Starting full catalog sync');
-        var items = this._getProducts();
-        if (!items) {
-            gs.error('BruinCatalogSync: Aborting — catalog fetch failed');
-            return;
+    _deactivateStale: function(bssConfirmedIds) {
+        var gr = new GlideRecord('sc_cat_item');
+        gr.addQuery('u_bruin_sync_enabled', true);
+        gr.addQuery('active', true);
+        if (bssConfirmedIds.length > 0) {
+            gr.addQuery('u_bruin_product_id', 'NOT IN', bssConfirmedIds.join(','));
         }
-        var cats  = this.syncCategories(items);
-        var prods = this.syncProducts(items);
-        gs.info('BruinCatalogSync: Done — ' + cats + ' categories, ' + prods + ' products');
+        gr.query();
+        while (gr.next()) {
+            var pid = gr.getValue('u_bruin_product_id');
+            this.proxy.deactivateCatalogItem(pid);
+            this.stats.deactivated++;
+            gs.info('BruinCatalogSync: deactivated stale product_id=' + pid);
+        }
     },
 
-    type: 'BruinCatalogSync'
+        refreshVisibility: function() {
+        var token = this.bss.getValidToken();
+        if (!token) { gs.error('BruinCatalogSync.refreshVisibility: no token'); return { error: 'no token' }; }
+        var catId = this._getWirelessCategoryId(token);
+        if (!catId) { return { error: 'no wireless category' }; }
+        var subCats = this._getCategorySubcats(token, catId) || [];
+        var updated = 0, hidden = 0, scanned = 0;
+        for (var i = 0; i < subCats.length; i++) {
+            var subCat = subCats[i].subcategory || {};
+            var subName = subCat.name || '';
+            if (!this.SYNC_SUBCATS[subName]) continue;
+            var products = (subCats[i].allProducts && subCats[i].allProducts.products) || [];
+            for (var j = 0; j < products.length; j++) {
+                var p = products[j]; scanned++;
+                var visible = this._computeVisible(p);
+                var gr = new GlideRecord('sc_cat_item');
+                gr.addQuery('u_bruin_product_id', String(p.id));
+                gr.query();
+                while (gr.next()) { gr.setValue('u_bruin_visible', visible); gr.setWorkflow(false); gr.update(); updated++; if (!visible) hidden++; }
+            }
+        }
+        gs.info('[BruinCatalogSync] refreshVisibility updated=' + updated + ' hidden=' + hidden + ' scanned=' + scanned);
+        return { updated: updated, hidden: hidden, scanned: scanned };
+    },
+
+        _hiddenNameSet: function() {
+        if (this.__hns) return this.__hns;
+        var raw = gs.getProperty('x_g_mtcm_bruin_m_1.hidden_product_names', '') || '';
+        var set = {};
+        raw.split('|').forEach(function(n){ var k = ('' + n).toLowerCase().replace(/[^a-z0-9]/g, ''); if (k) set[k] = true; });
+        this.__hns = set; return set;
+    },
+    _computeVisible: function(prod) {
+        if (!prod) return true;
+        if (prod.isVisible === false || prod.isDenyAccess === true) return false;
+        var nm = ('' + (prod.name || '')).toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (this._hiddenNameSet()[nm]) return false;
+        return true;
+    },
+  _enforceVisibility: function() {
+    var junkRe = /ganesh|sfsync|testprod|do not modify|do ?n.?t edit|do not edit|unit test|automation|aqqle|itest|clone-|\btest\b|test[0-9]|^dp_|^acc (one|two|three)\b|ovela|^motorola v[0-9]|regression|skutesting|productwithassignments|^new-prod|^new pricing|^new override|specs[0-9]|victor|darren|accessory (amount|fixed ?rate|percentage)|ratecard|ultra mega|^apple case plus/i;
+    var gr = new GlideRecord('sc_cat_item');
+    gr.addQuery('u_bruin_bss_spec','!=','');
+    gr.query();
+    while (gr.next()) {
+      var nm = gr.getValue('name') || '';
+      var blank = !gr.getValue('picture');
+      var vr = gr.getValue('u_bruin_visible'); var vis = (vr==='1'||vr==='true');
+      if (vis && (junkRe.test(nm))) { gr.setValue('u_bruin_visible', false); gr.update(); }
+    }
+  },
+
+  type: 'BruinCatalogSync'
 };]]></script>
         <sys_class_name>sys_script_include</sys_class_name>
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-28 19:45:51</sys_created_on>
         <sys_id>bab603d387f33ad0abc387f40cbb3557</sys_id>
-        <sys_mod_count>3</sys_mod_count>
+        <sys_mod_count>35</sys_mod_count>
         <sys_name>BruinCatalogSync</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
-        <sys_policy>read</sys_policy>
+        <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sys_script_include_bab603d387f33ad0abc387f40cbb3557</sys_update_name>
-        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-03-30 16:42:17</sys_updated_on>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-24 21:17:25</sys_updated_on>
     </sys_script_include>
 </record_update>

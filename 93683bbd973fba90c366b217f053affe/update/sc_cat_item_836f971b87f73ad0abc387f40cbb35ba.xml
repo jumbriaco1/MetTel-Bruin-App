@@ -5,7 +5,8 @@
         <additional_review>false</additional_review>
         <availability>on_desktop</availability>
         <billable>false</billable>
-        <category/>
+        <category display_value="Wireless">253955b48748c714abc387f40cbb3559</category>
+        <cc_render_type/>
         <checked_out/>
         <cost>0</cost>
         <create_universal_request>false</create_universal_request>
@@ -13,7 +14,7 @@
         <delivery_plan display_value="DEFAULT">523da512c611228900811a37c97c2014</delivery_plan>
         <delivery_plan_script/>
         <delivery_time>1970-01-03 00:00:00</delivery_time>
-        <description/>
+        <description><![CDATA[Verizon ]]></description>
         <display_price_property>non_zero</display_price_property>
         <entitlement_script/>
         <flow_designer_flow/>
@@ -54,12 +55,12 @@
         <published_ref/>
         <recurring_frequency/>
         <request_method/>
-        <roles/>
-        <sc_catalogs/>
+        <roles>snc_internal</roles>
+        <sc_catalogs>4db73b77875776d0abc387f40cbb3563</sc_catalogs>
         <sc_ic_item_staging/>
         <sc_ic_version/>
         <sc_template/>
-        <short_description>Wireless</short_description>
+        <short_description>Verizon </short_description>
         <show_variable_help_on_load>false</show_variable_help_on_load>
         <start_closed>false</start_closed>
         <state/>
@@ -67,38 +68,46 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-28 21:33:00</sys_created_on>
         <sys_id>836f971b87f73ad0abc387f40cbb35ba</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>7</sys_mod_count>
         <sys_name>Apple iPad Mini (Verizon)</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_836f971b87f73ad0abc387f40cbb35ba</sys_update_name>
-        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-03-28 22:16:45</sys_updated_on>
+        <sys_updated_by>jpanakala@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-03 10:08:03</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
         <type>item</type>
+        <u_bruin_attributes>[{"attributeTypeId":13,"attributeTypeName":"IMEI"},{"attributeTypeId":15,"attributeTypeName":"ICCID"},{"attributeTypeId":19,"attributeTypeName":"Upgrade Date"},{"attributeTypeId":22,"attributeTypeName":"Network"},{"attributeTypeId":80,"attributeTypeName":"DEP Order ID"}]</u_bruin_attributes>
         <u_bruin_bill_name/>
-        <u_bruin_brand>MetTel</u_bruin_brand>
+        <u_bruin_brand/>
         <u_bruin_bss_spec/>
         <u_bruin_colors/>
         <u_bruin_mettel_product_type/>
         <u_bruin_product_id>461</u_bruin_product_id>
         <u_bruin_product_type>Wireless</u_bruin_product_type>
         <u_bruin_purchase_options/>
+        <u_bruin_sku/>
+        <u_bruin_skus>[{"skuId":1297,"sku":"MINI16GBGRAVZW","skuDescription":"Space gray, 7.9\", 16 GB","skuAttributes":[{"name":"Product Type","value":"Tablet"},{"name":"Processor","value":"Apple A5 ( Dual-Core )"},{"name":"Color","value":"Space gray"},{"name":"Dimensions (WxDxH)","value":"5.3 in x 0.3 in x 7.9 in"},{"name":"Weight","value":"11"},{"name":"Manufacturer Warranty","value":"1 year warranty"},{"name":"Display","value":"7.9\" IPS TFT - LED backlight - 1024 x 768 ( 163 ppi ) - Multi-Touch"},{"name":"Localization","value":"English / United States"},{"name":"Storage","value":"16 GB"},{"name":"Cellular Technology","value":"3G, 4G"},{"name":"Wireless Connectivity","value":"802.11a/b/g/n, Bluetooth 4.0"},{"name":"Camera","value":"5 Megapixel rear + ( 1.2Mpix front camera )"},{"name":"HD Video Recording","value":"1080p"},{"name":"Location","value":"A-GPS/GLONASS"},{"name":"Battery Run Time","value":"Up to 10 hours"},{"name":"Cellular Protocols","value":"GSM, UMTS, EDGE, CDMA 2000 1X EV-DO Rev. A, HSPA, HSPA+, LTE, DC-HSDPA, CDMA 2000 1X EV-DO Rev. B"},{"name":"Carrier","value":"Verizon"},{"name":"Device Type","value":"4G Data Only"},{"name":"Shipping Height","value":"7.9"},{"name":"Shipping Depth","value":"0.3"},{"name":"Shipping Width","value":"5.3"},{"name":"Shipping Weight","value":"0.8280"},{"name":"Bill Presentation Name","value":"Apple iPad Mini (VZ) - Gray, 16 GB"}]},{"skuId":1298,"sku":"MINI16GBWHTVZW","skuDescription":"White, 7.9\", 16 GB","skuAttributes":[{"name":"Product Type","value":"Tablet"},{"name":"Processor","value":"Apple A5 ( Dual-Core )"},{"name":"Color","value":"White"},{"name":"Dimensions (WxDxH)","value":"5.3 in x 0.3 in x 7.9 in"},{"name":"Weight","value":"10.86"},{"name":"Manufacturer Warranty","value":"1 year warranty"},{"name":"Display","value":"7.9\" IPS TFT - LED backlight - 1024 x 768 ( 163 ppi ) - Multi-Touch"},{"name":"Storage","value":"16 GB"},{"name":"Wireless Connectivity","value":"802.11a/b/g/n, Bluetooth 4.0"},{"name":"Camera","value":"5 Megapixel rear + ( 1.2Mpix front camera )"},{"name":"HD Video Recording","value":"1080p"},{"name":"Battery Run Time","value":"Up to 10 hours"},{"name":"Device Type","value":"4G Data Only"},{"name":"Shipping Height","value":"7.9"},{"name":"Shipping Depth","value":"0.3"},{"name":"Shipping Width","value":"5.3"},{"name":"Shipping Weight","value":"0.8160"},{"name":"Bill Presentation Name","value":"Apple iPad Mini (VZ) - White, 16 GB"}]},{"skuId":1299,"sku":"MINI32GBBLKVZW","skuDescription":"Black, 7.9\", 32 GB","skuAttributes":[{"name":"Product Type","value":"Tablet"},{"name":"Processor","value":"Apple A5 ( Dual-Core )"},{"name":"Color","value":"Black"},{"name":"Dimensions (WxDxH)","value":"5.3 in x 0.3 in x 7.9 in"},{"name":"Weight","value":"10.86"},{"name":"Manufacturer Warranty","value":"1 year warranty"},{"name":"Display","value":"7.9\" IPS TFT - LED backlight - 1024 x 768 ( 163 ppi ) - Multi-Touch"},{"name":"Storage","value":"32 GB"},{"name":"Wireless Connectivity","value":"802.11a/b/g/n, Bluetooth 4.0"},{"name":"Camera","value":"5 Megapixel rear + ( 1.2Mpix front camera )"},{"name":"HD Video Recording","value":"1080p"},{"name":"Battery Run Time","value":"Up to 10 hours"},{"name":"Device Type","value":"4G Data Only"},{"name":"Shipping Height","value":"7.9"},{"name":"Shipping Depth","value":"0.3"},{"name":"Shipping Width","value":"5.3"},{"name":"Shipping Weight","value":"0.8160"},{"name":"Bill Presentation Name","value":"Apple iPad Mini (VZ) - Black, 32 GB"}]},{"skuId":1300,"sku":"MINI16GBBLKVZW","skuDescription":"Black, 7.9\", 16 GB","skuAttributes":[{"name":"Product Type","value":"Tablet"},{"name":"Processor","value":"Apple A5 ( Dual-Core )"},{"name":"Color","value":"Black"},{"name":"Dimensions (WxDxH)","value":"5.3 in x 0.3 in x 7.9 in"},{"name":"Weight","value":"10.86"},{"name":"Manufacturer Warranty","value":"1 year warranty"},{"name":"Display","value":"7.9\" IPS TFT - LED backlight - 1024 x 768 ( 163 ppi ) - Multi-Touch"},{"name":"Storage","value":"16 GB"},{"name":"Wireless Connectivity","value":"802.11a/b/g/n, Bluetooth 4.0"},{"name":"Camera","value":"5 Megapixel rear + ( 1.2Mpix front camera )"},{"name":"HD Video Recording","value":"1080p"},{"name":"Battery Run Time","value":"Up to 10 hours"},{"name":"Device Type","value":"4G Data Only"},{"name":"Shipping Height","value":"7.9"},{"name":"Shipping Depth","value":"0.3"},{"name":"Shipping Width","value":"5.3"},{"name":"Shipping Weight","value":"0.8160"},{"name":"Bill Presentation Name","value":"Apple iPad Mini (VZ) - Black, 16 GB"}]},{"skuId":1301,"sku":"MINI32GBWHTVZW","skuDescription":"White, 7.9\", 32 GB","skuAttributes":[{"name":"Product Type","value":"Tablet"},{"name":"Processor","value":"Apple A5 ( Dual-Core )"},{"name":"Color","value":"White"},{"name":"Dimensions (WxDxH)","value":"5.3 in x 0.3 in x 7.9 in"},{"name":"Weight","value":"10.86"},{"name":"Manufacturer Warranty","value":"1 year warranty"},{"name":"Display","value":"7.9\" IPS TFT - LED backlight - 1024 x 768 ( 163 ppi ) - Multi-Touch"},{"name":"Storage","value":"32 GB"},{"name":"Wireless Connectivity","value":"802.11a/b/g/n, Bluetooth 4.0"},{"name":"Camera","value":"5 Megapixel rear + ( 1.2Mpix front camera )"},{"name":"HD Video Recording","value":"1080p"},{"name":"Battery Run Time","value":"Up to 10 hours"},{"name":"Device Type","value":"4G Data Only"},{"name":"Shipping Height","value":"7.9"},{"name":"Shipping Depth","value":"0.3"},{"name":"Shipping Width","value":"5.3"},{"name":"Shipping Weight","value":"0.8160"},{"name":"Bill Presentation Name","value":"Apple iPad Mini (VZ) - White, 32 GB"}]},{"skuId":1302,"sku":"MINI64GBBLKVZW","skuDescription":"Black, 7.9\", 64 GB","skuAttributes":[{"name":"Product Type","value":"Tablet"},{"name":"Processor","value":"Apple A5 ( Dual-Core )"},{"name":"Color","value":"Black"},{"name":"Dimensions (WxDxH)","value":"5.3 in x 0.3 in x 7.9 in"},{"name":"Weight","value":"10.86"},{"name":"Manufacturer Warranty","value":"1 year warranty"},{"name":"Display","value":"7.9\" IPS TFT - LED backlight - 1024 x 768 ( 163 ppi ) - Multi-Touch"},{"name":"Storage","value":"64 GB"},{"name":"Wireless Connectivity","value":"802.11a/b/g/n, Bluetooth 4.0"},{"name":"Camera","value":"5 Megapixel rear + ( 1.2Mpix front camera )"},{"name":"HD Video Recording","value":"1080p"},{"name":"Battery Run Time","value":"Up to 10 hours"},{"name":"Device Type","value":"4G Data Only"},{"name":"Shipping Height","value":"7.9"},{"name":"Shipping Depth","value":"0.3"},{"name":"Shipping Width","value":"5.3"},{"name":"Shipping Weight","value":"0.8160"},{"name":"Bill Presentation Name","value":"Apple iPad Mini (VZ) - Black, 64 GB"}]},{"skuId":1303,"sku":"MINI64GBWHTVZW","skuDescription":"White, 7.9\", 64 GB","skuAttributes":[{"name":"Product Type","value":"Tablet"},{"name":"Processor","value":"Apple A5 ( Dual-Core )"},{"name":"Color","value":"White"},{"name":"Dimensions (WxDxH)","value":"5.3 in x 0.3 in x 7.9 in"},{"name":"Weight","value":"10.86"},{"name":"Manufacturer Warranty","value":"1 year warranty"},{"name":"Display","value":"7.9\" IPS TFT - LED backlight - 1024 x 768 ( 163 ppi ) - Multi-Touch"},{"name":"Storage","value":"64 GB"},{"name":"Wireless Connectivity","value":"802.11a/b/g/n, Bluetooth 4.0"},{"name":"Camera","value":"5 Megapixel rear + ( 1.2Mpix front camera )"},{"name":"HD Video Recording","value":"1080p"},{"name":"Battery Run Time","value":"Up to 10 hours"},{"name":"Device Type","value":"4G Data Only"},{"name":"Shipping Height","value":"7.9"},{"name":"Shipping Depth","value":"0.3"},{"name":"Shipping Width","value":"5.3"},{"name":"Shipping Weight","value":"0.8160"},{"name":"Bill Presentation Name","value":"Apple iPad Mini (VZ) - White, 64 GB"}]}]</u_bruin_skus>
         <u_bruin_stock_status/>
         <u_bruin_subcategory>Tablet</u_bruin_subcategory>
-        <u_bruin_sync_enabled>true</u_bruin_sync_enabled>
+        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
+        <u_bruin_visible>true</u_bruin_visible>
         <u_u_bruin_product_id/>
         <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>2</version>
+        <version>7</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>
         <workflow/>
+        <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sku/>
+        <x_g_mtcm_bruin_m_1_u_bruin_skus/>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=836f971b87f73ad0abc387f40cbb35ba"/>
     <fx_price action="delete_multiple" query="id=836f971b87f73ad0abc387f40cbb35ba"/>

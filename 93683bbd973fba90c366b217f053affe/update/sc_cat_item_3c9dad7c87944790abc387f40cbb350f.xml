@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item">
+    <sc_cat_item action="INSERT_OR_UPDATE">
+        <access_type>restricted</access_type>
+        <active>true</active>
+        <additional_review>false</additional_review>
+        <availability>on_desktop</availability>
+        <billable>false</billable>
+        <category/>
+        <cc_render_type/>
+        <checked_out/>
+        <cost>0</cost>
+        <create_universal_request>false</create_universal_request>
+        <custom_cart/>
+        <delivery_plan display_value="DEFAULT">523da512c611228900811a37c97c2014</delivery_plan>
+        <delivery_plan_script/>
+        <delivery_time>1970-01-03 00:00:00</delivery_time>
+        <description/>
+        <display_price_property>non_zero</display_price_property>
+        <entitlement_script/>
+        <flow_designer_flow/>
+        <fulfillment_automation_level>unspecified</fulfillment_automation_level>
+        <group/>
+        <hide_sp>false</hide_sp>
+        <icon/>
+        <ignore_price>true</ignore_price>
+        <image/>
+        <location/>
+        <make_item_non_conversational>false</make_item_non_conversational>
+        <mandatory_attachment>false</mandatory_attachment>
+        <meta/>
+        <mobile_hide_price>false</mobile_hide_price>
+        <mobile_picture/>
+        <mobile_picture_type>use_desktop_picture</mobile_picture_type>
+        <model/>
+        <name>Google Pixel 8</name>
+        <no_attachment_v2>false</no_attachment_v2>
+        <no_cart>false</no_cart>
+        <no_cart_v2>false</no_cart_v2>
+        <no_delivery_time_v2>false</no_delivery_time_v2>
+        <no_order>false</no_order>
+        <no_order_now>false</no_order_now>
+        <no_proceed_checkout>false</no_proceed_checkout>
+        <no_quantity>false</no_quantity>
+        <no_quantity_v2>false</no_quantity_v2>
+        <no_save_as_draft>false</no_save_as_draft>
+        <no_search>false</no_search>
+        <no_wishlist_v2>false</no_wishlist_v2>
+        <omit_price>false</omit_price>
+        <order>0</order>
+        <ordered_item_link/>
+        <owner display_value="Olufemi Ajisebutu">b397900f87d1d610e433ec680cbb35c1</owner>
+        <picture>/sys_attachment.do?sys_id=8dccec1397d54750c366b217f053af7d</picture>
+        <preview>JavaScript: popupOpenStandard("com.glideapp.servicecatalog_cat_item_view.do?v=1&amp;sysparm_id=3c9dad7c87944790abc387f40cbb350f&amp;sysparm_preview=true", "summary");</preview>
+        <price>0</price>
+        <published_ref/>
+        <recurring_frequency/>
+        <request_method/>
+        <roles>snc_internal</roles>
+        <sc_catalogs>4db73b77875776d0abc387f40cbb3563</sc_catalogs>
+        <sc_ic_item_staging/>
+        <sc_ic_version/>
+        <sc_template/>
+        <short_description/>
+        <show_variable_help_on_load>false</show_variable_help_on_load>
+        <start_closed>false</start_closed>
+        <state/>
+        <sys_class_name>sc_cat_item</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-04-14 15:22:10</sys_created_on>
+        <sys_id>3c9dad7c87944790abc387f40cbb350f</sys_id>
+        <sys_mod_count>19</sys_mod_count>
+        <sys_name>Google Pixel 8</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sc_cat_item_3c9dad7c87944790abc387f40cbb350f</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-30 09:01:14</sys_updated_on>
+        <taxonomy_topic/>
+        <template/>
+        <template_manager_roles/>
+        <type>item</type>
+        <u_bruin_attributes/>
+        <u_bruin_bill_name/>
+        <u_bruin_brand/>
+        <u_bruin_bss_spec>{"imageUrl":"","imageDataUrl":"","carriers":[{"id":85,"name":"Verizon","groupId":25635,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/ef2c80c5-504e-43ce-929a-8f688cbfa011.png"},{"id":359,"name":"Sprint","groupId":25635,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/1bb4dc9c-19fc-472c-bc2e-31db14802bb8.png"},{"id":86,"name":"T-Mobile","groupId":25635,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/9aa16d0f-edc7-4edc-883f-c3ac7bcf8197.png"},{"id":9,"name":"AT&amp;T","groupId":25635,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/69665f13-4b9e-4843-9e14-69069cf7f9a2.png"},{"id":360,"name":"Rogers","groupId":25635,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/9e1bd954-f4f6-4e16-9949-44369ccdea39.png"}],"plans":[{"section":"Single Sel","isSecondary":false,"items":[{"name":"ATT Test Plan2501-12","price":16,"billingFrequency":"","recurring":false},{"name":"2GB Data Pooled","price":36.99,"billingFrequency":"","recurring":false},{"name":"Test Plan deny 555","price":22,"billingFrequency":"","recurring":false}]},{"section":"Second Net Test Feature","isSecondary":false,"items":[{"name":"Cloud Storage 100Gb - PON RDY","price":2.99,"billingFrequency":"","recurring":false},{"name":"Data Tethering","price":0,"billingFrequency":"","recurring":false},{"name":"Feature 12898","price":30,"billingFrequency":"","recurring":false}]}],"tethering":"Data Tethering","scenarioOptions":[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"code":"changeService","label":"Change Service"},{"code":"changeDevice","label":"Change Device"},{"code":"changeDeviceAndService","label":"Change Device &amp; Service"},{"code":"deviceMRC","label":"Device Only + MRC"}],"skus":[{"sku":"Automation_Product_SKU_3W91EQSGA","bruinSkuId":74096,"name":"Google Pixel 8 128 GB - Blue","price":929,"inStock":true,"specs":{"Color":"[FREETEXT]#00B0D1","Memory":"128 GB"},"purchasingOptions":[{"name":"One Time","price":929,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":78.68,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":42.86,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":25.81,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"Automation_Product_SKU_1DH1SYC1P","bruinSkuId":74094,"name":"Google Pixel 8 128 GB - Black","price":829,"inStock":true,"specs":{"Memory":"128 GB","Color":"Black"},"purchasingOptions":[{"name":"One Time","price":829,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":70.21,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":38.25,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":23.03,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"Automation_Product_SKU_4637XMAF6","bruinSkuId":74091,"name":"Google Pixel 8 64 GB - Silver","price":1129,"inStock":true,"specs":{"Color":"[FREETEXT]#C0C0C0","Memory":"64 GB"},"purchasingOptions":[{"name":"One Time","price":1129,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":95.61,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":52.09,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":31.36,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"Automation_Product_SKU_0RH21WXZS","bruinSkuId":74093,"name":"Google Pixel 8 64 GB - Black","price":829,"inStock":true,"specs":{"Color":"Black","Memory":"64 GB"},"purchasingOptions":[{"name":"One Time","price":829,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":70.21,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":38.25,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":23.03,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"Automation_Product_SKU_2762Z2829","bruinSkuId":74095,"name":"Google Pixel 8 64 GB - Blue","price":929,"inStock":true,"specs":{"Color":"[FREETEXT]#00B0D1","Memory":"64 GB"},"purchasingOptions":[{"name":"One Time","price":929,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":78.68,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":42.86,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":25.81,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"Automation_Product_SKU_50IB7M9VO","bruinSkuId":74092,"name":"Google Pixel 8 128 GB - Silver","price":1129,"inStock":true,"specs":{"Color":"[FREETEXT]#C0C0C0","Memory":"128 GB"},"purchasingOptions":[{"name":"One Time","price":1129,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":95.61,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":52.09,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":31.36,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]}]}</u_bruin_bss_spec>
+        <u_bruin_colors>[FREETEXT]#00B0D1,Black,[FREETEXT]#C0C0C0</u_bruin_colors>
+        <u_bruin_mettel_product_type/>
+        <u_bruin_product_id>1492</u_bruin_product_id>
+        <u_bruin_product_type>Wireless</u_bruin_product_type>
+        <u_bruin_purchase_options>[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"co</u_bruin_purchase_options>
+        <u_bruin_sku>Automation_Product_SKU_3W91EQSGA</u_bruin_sku>
+        <u_bruin_skus>[{"sku":"Automation_Product_SKU_3W91EQSGA","skuId":6281,"bruinSkuId":74096,"name":"Google Pixel 8 128 GB - Blue","available":true,"status":"A"},{"sku":"Automation_Product_SKU_1DH1SYC1P","skuId":6279,"bruinSkuId":74094,"name":"Google Pixel 8 128 GB - Black","available":true,"status":"A"},{"sku":"Automation_Product_SKU_4637XMAF6","skuId":6276,"bruinSkuId":74091,"name":"Google Pixel 8 64 GB - Silver","available":true,"status":"A"},{"sku":"Automation_Product_SKU_0RH21WXZS","skuId":6278,"bruinSkuId":74093,"name":"Google Pixel 8 64 GB - Black","available":true,"status":"A"},{"sku":"Automation_Product_SKU_2762Z2829","skuId":6280,"bruinSkuId":74095,"name":"Google Pixel 8 64 GB - Blue","available":true,"status":"A"},{"sku":"Automation_Product_SKU_50IB7M9VO","skuId":6277,"bruinSkuId":74092,"name":"Google Pixel 8 128 GB - Silver","available":true,"status":"A"}]</u_bruin_skus>
+        <u_bruin_stock_status/>
+        <u_bruin_subcategory>Smart Phone</u_bruin_subcategory>
+        <u_bruin_sync_enabled>true</u_bruin_sync_enabled>
+        <u_bruin_visible>true</u_bruin_visible>
+        <u_u_bruin_product_id/>
+        <u_u_bruin_sku/>
+        <use_sc_layout>true</use_sc_layout>
+        <vendor/>
+        <version>19</version>
+        <visible_bundle>true</visible_bundle>
+        <visible_guide>true</visible_guide>
+        <visible_standalone>true</visible_standalone>
+        <workflow/>
+        <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sku/>
+        <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+    </sc_cat_item>
+    <sys_translated_text action="delete_multiple" query="documentkey=3c9dad7c87944790abc387f40cbb350f"/>
+    <fx_price action="delete_multiple" query="id=3c9dad7c87944790abc387f40cbb350f"/>
+    <fx_price action="INSERT_OR_UPDATE">
+        <amount>0</amount>
+        <currency display_value="USD">USD</currency>
+        <field>price</field>
+        <id>3c9dad7c87944790abc387f40cbb350f</id>
+        <parent/>
+        <reference_amount>0</reference_amount>
+        <reference_currency display_value="USD">USD</reference_currency>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-04-14 15:22:10</sys_created_on>
+        <sys_id>b89dad7c87944790abc387f40cbb35fd</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-04-14 15:22:10</sys_updated_on>
+        <table>sc_cat_item</table>
+        <type>calculated</type>
+    </fx_price>
+    <sys_attachment action="INSERT_OR_UPDATE">
+        <average_image_color/>
+        <chunk_size_bytes>700000</chunk_size_bytes>
+        <compressed>true</compressed>
+        <content_type>image/png</content_type>
+        <encryption_context/>
+        <file_name>product.png</file_name>
+        <hash>a3c0324c065e6a9a8538fda9332e3706e69e6bfb5021d197fa17be7e1c5fac0d</hash>
+        <image_height>2041</image_height>
+        <image_width>960</image_width>
+        <size_bytes>14538</size_bytes>
+        <size_compressed>9165</size_compressed>
+        <state>available</state>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-10 22:06:38</sys_created_on>
+        <sys_id>8dccec1397d54750c366b217f053af7d</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-10 22:06:38</sys_updated_on>
+        <table_name>sc_cat_item</table_name>
+        <table_sys_id>3c9dad7c87944790abc387f40cbb350f</table_sys_id>
+    </sys_attachment>
+    <sys_attachment_doc action="INSERT_OR_UPDATE">
+        <data>H4sIAAAAAAAA/w==</data>
+        <length>16</length>
+        <position>0</position>
+        <sys_attachment display_value="product.png" sys_id="8dccec1397d54750c366b217f053af7d">8dccec1397d54750c366b217f053af7d</sys_attachment>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-10 22:06:38</sys_created_on>
+        <sys_id>41ccec1397d54750c366b217f053af7e</sys_id>
+    </sys_attachment_doc>
+    <sys_attachment_doc action="INSERT_OR_UPDATE">
+        <data>7Zt3VFPLu/d3CEWleSyAoqAHAZEqEZCOchARKTaQXkPoYEILBIh6lJ8gIt1AKBZQqZJICTWAlEBIKNIhgCShtwSBSLuc93f/edd675/33vPe313ru9asmc8zs/Y8e/bzzKy154WlubHgkdNHAAAQNLn5x10AABMBgI9ziPugJYZR4HFQcMOumV0DgLIE/h0XnoP6Obebd80AIFwGANB/AsCvgyb0LAAEqwDAvDMAaL0BANFAbPUdnQPA5Wpq/AewH5NAbjio8QWZmBnxzfOIgsUUaz4eggGARq/JH9fuh40sjSOxjsEuK2srtzd0L5z3BR1LNHiMfvjaiFh46Enu7/e/V08UFI/3L4f7LDywq/tR/q7C2iuuIlzeX5knFWdyRz3RbEP6NXDskM0hjEKyu8eyZLt0pzsTy8ayybeZuxvBTptGVzvZOjPdFlGwpfYS17si7lEbncuY3cL9LhNVqaw58ktApba4M/+CxUdlqruRlTvUygMqQUpSIPXV/BBdFuvJiXIUYawqdIAwObpLdUDNp36bpBg4bLl9CXmxjkvnPpO5VXvFmLFKxllzvaxOZDkQNAdnRnQuEJdwTuZdhzX1+Eb2gXacfXoOM3ZMjmh2KtMN4eGIEU1YBTOBK1Mk+7Q4BOem9j2d2mR1ORh9DJv9eUMZ4P2qOUh/h9KW56lSOw73pr3Gq3bp8Ri46BLOT5AH2SmA9aNAGmai48z2b0Cqb8cmK88eowdS8nZ1TN5kpm6cBWw3POuzlel3QBLkes7T2kEpCPCph4mSmmGog2gYKVZjrdz0ohxwZXIEpZouUAnuNZScPM5OxPquALl3QpnHOa2B4bED3bxbb1BXYSPygGdcDZu0sx34YrWbZ6uF40nxDDnpFv2z4VXQB4gJTGspCmi+6RSetJ6nETmclO1LSstPODGR0UCRfq9BjJiRQobuqp1JN8G8Pnwq50BlG77o3z7JZuLkxuco+b43Q48XVmmtSP7ix49ITq4hnfQy5n4qBl7P94DLQJPoXIvwcPx5cZyew/DDmaEqDafOHCap58QkgjVHLoXdSYYo3oO0tPQB793da5Uc5m5ZO5x3TE5gIoZVT3PVWlOomsXK+ZA+VUgfhEY7pHKp7ZuDTfJH/OdXz3Z/X6GY1YSgtVkVOytWExPaMhC8XX6E3DFg+E2/zfAvzR+KHFe9lBIHNSI/4pq575LbcppNLz8xpBqnJd/XN3JdZEaXs1YiNlk5w19caxno6gF7xV8EDL2o18k6icwvN8Lm6PswkxbeHlkl77jRvncsRoSdUgF4fMmsIl+GnHgoUwNhvK238uZGetQtJeqjfo8lclHtOYSDN4/BeTeIFAKiJF5wI8yflviAw2mXBIXSqawX3sKjYskEzEIuBDi5DjXK/hQVvx5NH7fRSALr6Ioyf/bfqEfgPkZEgDzlmuTZYerWmRwaNivihjdamBKKCEwVxkdsqLJ4cnnrbLJlCxwk69RXyKEZeygzLFhPW7+DxoBlpoFVRxeOAZ+8/tRUQ/Sm/2TAsl4j+jJ9btii9y/uYw8zGhaeLE4TIUD5PPklub2VBftTm8VSaBe2q2sMm3zwPZNNZW52Rv85jk9IVAbibTBtBTrrnAJs8kfj6+iPzH0mGQcx69i5XREAdH/qQl4p7KSGWFPae6ckJjEcl+GIKG1c6MZqmAkw4hosIacvFPX7Rzpl6sykDeGKcXom1FVEbJure+DRam+RnHYfq/ZSpeAgsILpxH0aU8Djc9j1wNdxlo7VRnyTxUw/Ieoqb1iDPUY0DfMWwsZnRgLo82V6cZ2OonXqsIFIu7sLoOxMH7gl5pQMHX0btwsSU7VjBQ5XyhZTvTikwCOrWPssw06yihT/6SgwNyCQr2xBX4Pji0gkArKKO+xGCbk0XVxpxacQrKJQREmCB5jbJqYzlqeOTn4m6LSl2fTXD49v8DoPzXb8gGvI7KrKMt6+FVp9g9IulddDwhxfn6pQA5pvhUqQW1UhCpRHyIJXatYNx2fxUJa2Oh9JGWim/KmgEOqyCuKEcDQkvmty7TnrOaB+PNIMfGi/qaPep6p2XFWOVBUepQ/cGsEuXxgfToH1PthTOyw4SwLbWHs8j2Pl4yqPDZ6cRMDvrJWxtxTOvBsK9lhZTNeFyCLwER7VnMPOQ3MUCPKSPMs9baZMJ235POdEHVLFp5O8uoYKu8hVe3EQdmttRyJlzY+yXHsGC8ZHM6FFkeLO3HNdyTZJLQQNYRh71Xx1lB2wJLRKHru/Q7CehluKGzew4e4ijHNSDujfAhASHVkENeG0mjuf8rj1X5f8SC7tLCuu+/D2/fr6BGUhzlxHnQ/qatdaGwe//Sow+ThR6aN8QzsVbkqQT5WfJ+3aOKFYfKwkK5qIvToxOjnhRFbQbRH1vYr3lDNJ04jb+cPGoBCXcYLaIIPZKmwaQIqE3o1+RCnQM1AWnbwH9+qJK9ViNd0OWIeNKMoyUsjlTlwvjy0gHJQ6k24MlmluphFUt6nszyHcYZVjjjsmSWxITaPk7GtsotOmliH6zuzejorGlTCPsMhl+fr1Ls3z+j56RFGGoJHsuHaE2npzELNFU55/6THwfohlny3fMV5j15ShoBSVufJUE0cut6PK77m+22RS48y1Ct9aKwUxh3ZMzH2CfAWJqxrSMTOpp3JiOnVJhNwXcwp7uCYbTKrkFU0uxzd2sbRtbTk+jcDAKkgbU3C4zZGPaOXWv8LA3cjOL78gH2eBsqofvI/WRgSbK2h92CvnXd7RPbcCHzqFjirqGGQnD+QIELJoY9Y7aR9k4Tet0h0Mywy7G5InFLM75NT2D+HZtFoIYtENWHe765hkZGNbj3760gLm/qAnrizfI0TJ35W7NnS5g+waN4pnPv2WhTSi0dJikIBK0k9mAaqc2RZcpLQ3P1GPTZJfEF4NRViVPTOjNCrWOocZbzMrz4bx5uY+4MyM3V84Zoo9HHXO2N0QAxWOOvQLuxPc0zP/+JT19NBmMMdNOJ0794sJ0otJp5wufZmd/TFOyS9EC/4gS2ryBUGWHafovX+a2kehSNKPbh8D8hSpHEJpRV5xZ6SR8upISjPLIFJqsqF9uEXkSnFrRHQCyYkwdQh9K58OnStWbJzus1vXFHfDWSgV+HDXWix3ff89bo58Xm0c9R2jMVNenm3C67xOkJ4ZXP9QVD/msPOj5B4CqSs1qUyfdY0bloV4czL6WB+RmB2u7nd1cN/ljozTad8TTVqUW8If1d9fp+VdBisx2S22V6W3B491ITmZtURHsIFgPvODTkabz8PeP32Vflm+IiAvVFZITPLH0sBBBq2DqzzCnTG4TF1edMbLrkdzHU/VFLxsrU6cHaq/uP8me4ALFaRn4/tQuyYtlJWdshkxyXsQatsTMa+1bR3NYWuDEHI7zlVDakWnLH0mtUXvu4va2G7ErajO0UiQ5zc1jmvnivByp65RDr5Mge8EJggmNXmcVea6MFzzvLPUMTOUsHoE/Xwxpw5xL67UZ7b927t0V7PO2DHLSG6UkbkSLu2RZhEjcSGAbh/BB8RXy+XIhXiHAJswv7LDOe1PGlfs56O5UWE97IbtEzVmYQCMrrjBD5yusNjoild89UTWw6js8EcPL/9Tvu/2YkqjrRQapu2irNheyJg6LrT6VZmG0R+XR+VaLKr3SJOFp/tWnI7X2y/qNrJtUZsrJshSRAPwlbSHwY6OQHizkzMR0ZzfViVFa4qQKI/KdTUhUkCnMuC3Po/t6d1Jjkt4rP8wiltH2kk+xHDZUTFrPytdGJoUCUJXaOkkMNMVyfols+XdbMSjNMErjUNn9+hmLSy9/Lx0YXOq01cUR+SlUiHLII2xVmQSqu5hL+MRvtGuh1kZd7G8DovSl8dVsXb6VPNmTSVoyZuC66WhOrwow1dyuDFd1dJnpfvpmk2OAI/u6xz6K9AeRU8+hrFV297sm5ubymG/o5bPbyo3C4tmrmIWdS0LK4VX3+28a7+rDX/IT42O8nH02TYEZcIfKCluqXBOaWqWUoL0T58IhOlZcYYfRhIgmbFmv0rsq9jRhF3NSWFR8X2K5xTvBze2kKhTY244wovSKWgUsGMRukyC2qSDfcKuKizOMz1uLxddDTAOj9sL1dTYvxvErXM5QTTifA8IY7P2lNrxMWv32bXxHH7ch15sDeOsJk340NO9k5vTqU69X+RCRSI/tL0l1Awd2lJDwhIZ8Z1RJ9u+ZHH6RChnm2e70yUZkrjqH2PiCMNs8tSuvcthX909+5TCOIlbtPNZC70Ovr39nDVKXFX5E2Fo9j3OUdYC/FOx0FPu9RW4Sxy1qE4mOpURdUusu2jHnIHkn+BbZz5+/oGaiYXERc16b3SK+z4Ss7TWG/iRHJ7986Ge/dpR9ZcSyqQXJ2ewd9bF+kCauJto6sUQeAi8bCZoHV+wqXWR9yl9s5QvItzBxWImAP/d4gg43LrFej7kRMOx+bHfQUphQHhlrBN7XeFrsQuQySLpWE2zBhjHhf5oRucz/U7OKKAUtuK1tX22Uei2mQdmvGHmNE/TZnT9m21vxx/zKNxs3u8qt7LurzVa3oujrVaeixEUmTwOKW5PkoFdz0v4NRDLV+LytUpnUO3Ld2O+cCHgNT2rxRGoyjrG99ZCUoH4UdTOvPw9gx+B9RMAh6k6eXmSrJkzUY5iRD3N8l7Us4iwkaO8VZAV1qK8WPezkyvGCj+ccD3CB7YHMZo4irFa5yzIrudQZpjZ6YaxClBfGeut120MYFSUN9DU3z9wTh5eliPGq6IGe3DaXgRVMl1Vi8oFcqx85frkX7prs8UrlARmtQWV9/mMnHJ433/3Ss0OvLPFkP0odGLyuI/jsJX5esVdsW6H8vHtGsgCgpBzivfMB6tTYFH/Hy/APFWT+NHOhhuNW6K8fa+uOt5Z71k7cIa9i4DO59npPKGlgCkqb5i/40P3w27yY0+C7De+OLgA4qd197exjPgEnMuHhMfUTyqDKa7JwfShLJ6tPLP46Htz/I2eLLa67qVpLX01gdmUd5rFvS3pFbrEmBPits0XQ2aUKiTEPssw6fk3iGDurU+u7PQGHtLBIyCsMwfYDwe2ylwMPorW4StR6ISRRz3UvUaXFmbOfdbTLnKcn4VYd3VFndJb6sJhl6P40L1lYtasQrjf9xSFWWUiW7WmfWz6VsPt1ZOp2aWH35Om/ewHVfU1BN7tXJttMuwz2uXZWnVlp+kC4z377/XRxTrniSova6vWu24+A6PC+EFKEcAvS41zjbkDS+8WniR+hsh+Dea2XxUIHI5AJ1RKu1guocyaeA8GnM+T/qi8UzAeBbZfNX8LBy2TTX2Nxb6nqZf44HPEecvPRaRmRKHWeEKXxSY5aqUXTOBheTM3mj0hb+MXMugzz7k66hqibvfwp7TBVpbAOnKIOPLwHVVia4PK2LuLRMtvlw+Gv8xLUyLyx9a5BNqTRH+TcBG/DoKE9gQ3tqvp16Rm1K8+KjrLpdMwhJq+FYlFDo+r/8m1QTMa5JGybns1aNrf13aWq9apjNOh++f0TbujR4bfxycUDndSBQWvFAVKbk7oERE+jteSUnZGwS8d3eAGmQNX3s5OKYn9FFIO7i1fdXo34ys5OaxWes4EJjISZdnt4mdLbZS2uNA4q1b8/XBmE/h7AUgJwkUrbYpIdv4afidzYLrp5sXlXBkunYhtgCqnVaBI2RLt2InRqxT0mVv31fK8SHy2/fDAncywrccVZ08MJB4f/ZJmlCd5Wfj9cNPdfUHRK4hRPCHLKEBQ4WDciYqnxxwfsC5rPMBOwZ4f27i0llJN+XHcfGJDkr/k/ftvxsNtBxYeTKhgqUs9hGh5C8bs1+eiLWPOZhntzzugeLarBo7d0qrZEn9widOVZIEDb8jrQF9IfTPjC3MaFbyVkYUXt/912a+m93TI2fivvjsVoJJdqELEiL/lCCbeQfuy9Mo6+7pXxJWybm+pyR/MoYP2IVRuYuXJYHpoLG0e8M1L1Djtq8ElYbfJmjno1ejIWeKlfM+2+dXvbeCmOKpElJoOEFQ5cianUmBbusnzsuY9cUdDMIjWFfI01tFuoeWhMXMzY8vizI0XpwSVo313+bHOhdegAR0vUdJ1agpzH2pL40u1/nSgfk0UmfRa1vgzDZs9zkoY7u5V1WI/xy41GHma9MXkih9S6c5ww5/L6frRwaZ2SDKP6kt99fx1k3/1j1EB2wpjvexC1oqNk8vidkHt50TxDOevXr8a3pc1Rz1WuRTMTNXUEp3B+Spcph7WLPx23Pfx20WbpU7JgMxrZh70Yk15fYqajdbsVzzC1dyfOax7jniDqPLrdpcPK0MnYxQBW7YYFNqPchWhf1HouK5x5lpXRlSZ5VLdejR3btS2xwQW4+6XBg2uxsu5qV6G4GLabj/5bRUxtgV0YZh64CGo2BcuNAA+EMAl8JcOqfylc8S/9E/wP59tHwYM0KADASDev8Qt9peOOv+lf4J/Zfbv4F+Z/RP8S7MhC+A//IL+HfzPZdoaAwfT91uL9z3hDHhW7lbs8cXkgpwP/dP0/z3Svwj7kgP8d69V52+nF2QBdMVQiqPUX68nHdrL3j/uDIhx/Z3W0H8TW5QF/hMj5mn1//NhPLpWfWAystRdvN943vN/Hf+f7/j/79nfMMX9F7N/ggPlnnfb5Qa6RfQ77h0snKWNnrHVHf2r3IKA4d9vM/hfzw5c8x9mn3+Cf2X2dzxO/deyv2Ps/99c87dif7/Y/9+Wa/6FmT7ob3d4+huxv19q+99U+p/DBguoAUeAJeHAhIkTaAdiWqLIpGLFKaAG3SWlSMz0gwDcQ4fEgALPXyneSyDHgEzQF/6HGr1ctQPqYGfR7iDq6UNfxBOBo5MVfFWD1zwB7qpdkLnVqDfwMswioRYo/dIPiE1V41zoPGGEJV7ioUFU5+lDq/cqxAGusT1A36UGdI4YzFO11WWUMOQPvAw05bew+ckc5eXacVcfgQMvPVv4kpsvEuuQ5DSwM/cCSXn06OQTxEbaw9ljo0Lo3xbLjpWKXOppq/cD1xKa7J+GESsOzGoavn2V/jVU54fW6Nfnqqf+1SbfV3YscuyrH7omrusBU7ehk/WymI/4j+CAF16m62Ujh6puo7dvCdJAzldtHswrTbqcnKSLVkgCUt+X8vKVetqWhK6VlkbymPiX7R5M1s9vSJ1YGNtVTvjeZpMNrTgHSFkGkN5XPduu8hq1FggViYyYZN4dvCYOBquo6r4pudsXcElrKqRuidwxYp14gdCjzu3MXV1PXx83krUnRKKtT2Th7dEr8vXOgJjMr1tC5yJ6+3YOVdX0lAKA4QotqbntmN+YC/eOOwSkpP8PPvRbqwoHadr+Jn0D5Hg3iPJTWv/7Li2Wm/gPnOZgGtbNcM0k/b7Q6vNeJ/qt0WPo3+jP/VZOFFTGCwdITrbF0pq+5tHriKTo1Gww8Nyc89hNHrRMem8W/7gGy8fr/C1MZzMF+/4j+ex1be6rLcLXS+V3oUpKPyVcADGt9BR/qxdKJaT5s2D7rWJTh7wGcu8YNI5LhauIpJY3I9fTctZ2FEN/xbxBJLVUyAFSxOg01OR9EjDR44Tm1w+u/tiU2l15Ur/p4Djj7qakqGvhhHk8d3Y3Ac0vub5csLpW71XDpULe/XJ9Sj0Fadaj/It/deTH0++wS6jPmaxcRX6iSoVe+v03PmaYFyuLykRpmm5tRe+DLtHhCkDALf2+2H7a6RS9+mmp/BzBVUGj9O57c1I0q9pVoNuj8FJ8dEQHFlTv36Yfrk6Ulojk3M5T3kxVbSOBcuPrHZmpR+x+fvl2econVGQyM7ZhfnbultNymb0/P1hFYDwn535G6fdTk1m8VdqVJxxaW49U/i5NMsqTDBQEzBa6nqWW+M/LQ845TExghihOu/uDJ50o87ecHvnVu2qDVcj2tmvmWWpzcnpr8bu609MEYN+6D2ReQvKruAI0t8fuGLdompZ/mYDZ64lOFsbm8NDe/Dypv8yTao4AG0Dq75eZ1jEowL5nLlDaaRGn7AVtUa7WcSovB4nJlHxCuW/MqfLlWjNmwDxhspG0YVy4fPTwgu8j4PljWVuxEyUXIWt5u4PVd9GV92tPyZkofdKJ4kVXr9MRqRZxIek1pTDZAGSYHjEU5mW4NHHDmrJpKQQ8H2ooX81+cldwsQv6lOcqJ2SNUew3BS+oYavZSaDPBzlEPUTSaHDQnkn2GR1iHg2z6s7vtOMKewISU02g59i+iXhQkYLZEdfeFrXj22pVUKr/ljo81tS2//FHgAE3+nQwozbNP1ZRDVgihcZyV32/Nluv09/UNvGmIfSyCOBXKT0DteFn6zso0fRpyNJKwcDPT7styoMu9xeg3rHAukBubP3OvWVvr8PSFkSh7n4/MAqxrMSu/AdDMfKFMXsY3tYDypV2Wtj//PpZsZk1hqTBtDMCY+0tl1dAuoqRiaMsm8oLoG6ZCdKmnX3TNENmf8Ag4SVNj+ikiAis6b8cyMKj7jwBeT41lW8Im9L06YiP5jv13V9yMpXjr91GJKkRDA7o0EnOYFr6HdaP4haw5Mry2JRFvb3HnK6ig+nGWMKP4YfAFe1fu/BftvatBUXyGs3pvI5QY/1ouHVU8RZLG35TpmKn70zqJgyry43mRZU+l1XZYJb4XoI0ty7qryJHLu/uDOfX5pO11KFWnU6LawqUnmMCBl3hiClKzrM7TTh4AGC+h5yhEkeGD13FvJYexpNthcjrp+vH6jmd5LJSwDIznmO/rzyt6HVv+VIo7qtyDDP7sexcAPdYshwSiflZ1ImNMnWkQAh6MdD8XR60rU5WQuXWUPyMAuk5HILSz5H0Tdqr0ZRPcL+FUVvCRHpzYqdZy/AlPnSUIgVmG+7JGjjvZB+Sdpzd1yhzqm8lx7/dEWlCuLz60pYyucGcscmS+kW4Kg7E1vyeIxcxuGy+Tm/Ebc7b5yQI6PVQXp1ZSW3B3Pfwuwe3FIx5mxNsuadSMxoBfHI3VGq38LYb6YWv7Jsl3YO3TB6PHyblhELNXyniK7rm2r9m1C927FzF4xsiD6F7JchtnbVDzkep9DIc3j5TWBTjO/N0YJxtmZ9m42YsdCn0R9hRWYZDuZIw2sEhoD45oH8r8KMiQTuzk7LOsndwx13W3tVYgECUFSsp5RiH6eHRPE7pYjZyQxY4YpNkwfioqL/m7SOcHv1o+SQnxyimWFtDW9i9Er6QlcVR28e20RvSd48CL7XGCRf1P3EaWy0YiTj8OmNop2jogxvvVqh4b1ZfRzHSsBUGL3baTyf8bocLJAofIc6GIPQwdj5nt2UW2IEc6T27esug3sfK9hKZo3BPQnAoMzfjOPZCBLNLkyLBSxSSoDx7qhtU8ESRoDHOyIwMlFDUWiOCO2ljOZXpZyP17y1gJmHBjOdj2aeGR7N5ifubD+szoovnHomP2trvLQawKgkftr49najebsY6bhy/TeX3qZENs4thxmsOSfAZpDFGOV6GpfhIBYu0nLmeM/b5I09D4S7+yvv1jZqCtJbtJ7VasmFWIsSLG5ZRQw9RySdtbKEVeFadarJwlF9fxzqDjstxjdTqHP/Dvml+R2EwXyoiIvI88RNeWoNpyrmRNoAi9bMHmFOX8JGFs0vGLcZE0tCOgnHavgK/d5jFqkEr41Otaoxa0Bdx9JSHTUlHP3Si0673+Vh6NgtfTHrLgR5sK15RfjJWwPNkfp+IqwzKUuo0HLWBd+JabLJi/rLP4TvtZBG6LL9PL7yAtFC6qG3aMzWN5BhwqH0YsLj20bpiJNLkFfkxRQC86CrRVUyQ29QIISJ9MhFOHLuEJPp87bsdPoXTky8Il2PS92+74b48rnkS6uEtAr0jRNETMgW/3Lq8okuQr/R4MDpQJb0JdUs9NUg3srkbVfEjT+uKvnK0WpCqOn9n3eCXtKOSWFGPqI3OM9sqxEM4dVPWTZGZ7CJfdkYl/fGl0D0Zkh27/BI+9dSlqHMzD2xa3py56h6glpGEHJaKcN8kd63f7rzC9xn0PLGkqGtEgcrSSWUgFQpjZhG+FPCwpd9AAHPMGxKSkrGRVFvdcWsEoWnV07NGv5D8TMy5fR3qkLRc5LdoToOrM/a8Z6KSjRF/9DeopWjbVFv7k7L7j6EM8kdnALEQdeZj3wKtwL0AQsl8eKcgdzoD652D0xBWZxWZA54t1WPWag0kvoIZjbyV5cgrDlCnO1tYtTmSwOhptItbsIg1crEVX5/d4AkdZzjhIwwdX0sV7Om+14aM/85N/LL6h8TnqOg1ZVa1N3UxzDz1tDnpp8394GfJCIPW0XlA4DNNp7ej2LwQESRSuXG4QNB4kySIsQ5OdcMTeWwAgbfLCiXho3eSfClzBFw/1XLJH+vEDJ4rqO5QRH7piBAB5Yr4wC3kOUudNXbUgFQEkWqbNspundfo00sOxjgiGYClWYBEAIMckIS6MDO4ZlKgsfq4qGDj4auZ5/vykM8deEVQ7rt45DmLyop/8BfWYj/RAFmNPIiyDyPgfCFOus/+pKCB+DoUKeG/1MSgbyPtHBJWvJcurvZjsOkVOPRPG8zh1kbgiq+hCAxaqKxWqwqzjvY2rjtI6WQJzYJUnnWPYPVwEy5A8FVkDrm5OJ39C3vn5zMTM+6rnDs/+RA6MDcrj9sy2mKCBkvZlB9aNFwQwrxrREvfegG03LkJUTauqHhNKyJ5870HfepvVSDh5oUzUTQqwnZ85VbRtHluvT32lGZFf4svqcC3/cNLfBvQjeviQNM83M7GVct8LA9fC4KAzJP2fZdiZ2f2S1j31T3uto4gAE+Xm5UKwjAHXf7tO452g+8yDgXCg8NZseFCYkU3Q2ViVYDU6ZqKfvnsHHYXNnNZRg+WJfy+WsaUNR+eVnXeAhrZ6vFE9zC6qRqvYDofF8Ai1MraZXCKgp3CdmJR2pAFu7EUcpd/ySteZ0sffC3teLkuZxpVT6DaRY8KdQnjouuero+raiQv2gHrPggrD6PxtheDjC5CFcli/NskvBQl3zZY1/0ZkzqOFeV1lq+zSX5gc2/i/MyMQtcCwgefU/dC9FgwoxDz+vi8w2x+EYkVlKc8ravGbxCOl0mAeVn1I973VJRQvJBf5gK6x+b6K+mmmDGycXbKHIapJgS8vxs6wMTo3GubVvvVl27BMDRTrNU9iCvkStYTpoj+Xz/134OY/AN043H83C3r6gyC7KymD6sEVak78XE4xIy63xGRuXckC5NEwqSY3BX4EjdnGqrubqj+ofBzzeOKEDdaUsvSL/8u0QUNVrRqoYOTx3UZD5SM+4F8W4+oEg/x+1tUfNDOjPq5rz7wkzXe6EdCciSL65XCwniuDis7FU9fTu2/0eYGUc+auw0ZzAR1F2RfqJszs6j4Ov3dZz+N7sfxirAe7skvr5XNoVypOQU0mwcoted83y5onDo+eWFYO4e64AcDnqdqs7LHrp6Q959QLE+YWcRmMv667PCNiVI1FjSLGo10XV+2f/3qzNJjK0CAYMrKQCFmzbWFW6BN/AhHylfGwRZuk7lLCPLUb7LU6V/bq5WB0SVGJdHnv+isdLoYZk0ITMXjsjRlJTuvR3ABfvhLMzMQpMdVVMrbyLtGMAppggFEcAPxdpnKzJWFSOhqu2Bg0kuqNqvxjDsVyL3cyX6GzelvnpMKFki2eATfa39mA1xxfkShpuOjqiKLpta/0NPpu8hImSFr4JORUwlFn/5jQ9cy/APvVRMP5tiOo1DlINCdJMtKtX/NF7PCdya7lF/r/AplATK+BzbwyoTb7Emnf2V33agxRye7XzfvEoenWV8FLC0t/Ns12D911I7pLQZGuyx/wCbi4d4hlU6gL/cW4A+USKE4VzqKnshq/WX411WxdCi2TgBdrJMiDzdRMt28uT15Vmq+j0Je09STpc/erqCCXrrawSNKuiwQfhKSn53euv0RNf8I+ehVx5RNSjNWildMTZ2xPJaoDUdEpZUk7kG1buzMOL1uZjWRqU8U2rmk3NAOCoQE+pQOVhp5MZRZ7zscXG/bplTxOYSKJVMWyaRFcseb2xaqcseXmoHmsbQiM5xSJk5dnn3fygNqxXwxxTkar7Wjb7A/3NvxIqAYAADpIKOHQe4uQVAtNzj0oABUVVTVFVXUFFUh91UgWqpXtK6oyauoaKmoxCg09v9fHfwC3L08kP9xh41HSK+DDoCJkfkfJdedn/wbTxJtA8o4AAA=</data>
+        <length>12208</length>
+        <position>1</position>
+        <sys_attachment display_value="product.png" sys_id="8dccec1397d54750c366b217f053af7d">8dccec1397d54750c366b217f053af7d</sys_attachment>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-10 22:06:38</sys_created_on>
+        <sys_id>05ccec1397d54750c366b217f053af7e</sys_id>
+    </sys_attachment_doc>
+    <sys_attachment action="INSERT_OR_UPDATE">
+        <average_image_color/>
+        <chunk_size_bytes>700000</chunk_size_bytes>
+        <compressed>true</compressed>
+        <content_type>image/svg+xml</content_type>
+        <encryption_context/>
+        <file_name>stock.svg</file_name>
+        <hash>b99d0a03a0e9bcf740993a97cf265b15b0f1d4a1e22f14165660b34259b0932d</hash>
+        <image_height/>
+        <image_width/>
+        <size_bytes>498</size_bytes>
+        <size_compressed>308</size_compressed>
+        <state>available</state>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-10 20:38:49</sys_created_on>
+        <sys_id>b2a818db97914750c366b217f053af0d</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-06-10 20:38:51</sys_updated_on>
+        <table_name>sc_cat_item</table_name>
+        <table_sys_id>3c9dad7c87944790abc387f40cbb350f</table_sys_id>
+    </sys_attachment>
+    <sys_attachment_doc action="INSERT_OR_UPDATE">
+        <data>H4sIAAAAAAAA/w==</data>
+        <length>16</length>
+        <position>0</position>
+        <sys_attachment display_value="stock.svg" sys_id="b2a818db97914750c366b217f053af0d">b2a818db97914750c366b217f053af0d</sys_attachment>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-10 20:38:49</sys_created_on>
+        <sys_id>76a818db97914750c366b217f053af0d</sys_id>
+    </sys_attachment_doc>
+    <sys_attachment_doc action="INSERT_OR_UPDATE">
+        <data>hZHRasMgFIZfRdjFuWmaxCZtNmKghZZdDvYEYmwjM1rUNemefp5gu8sJgv58fueorb9dyDxq4xkMIVzf8nyapvW0WVt3yWlRFHkkgNyUnA52ZlCQglTFMqFrnRSBTKoPAwNMyCDVZQhpc1ZaM3g5Hk/lqYI84VFS1g2QO4MmQul0U/0dLjF3yFVPyWkZQHxw9kvG4HW/rw/lI8iSZotltDKSzGUS3XGB7cyUAaWY0JT8K3sEaBT8ysDZb9NjDaGc0JKI2CVFlYjXoRX2zWD37Dp5Ix/kvFx9gSO7qfGBrAnZmY9Kx2TvFNerd6lvMijBV54bn3np1DmBXv1ILPK0bw+7XVMDQXfGjRhsLD6qvtcSus+Ru0A+BmtkmyPRtfiV3S+2rskc8gEAAA==</data>
+        <length>400</length>
+        <position>1</position>
+        <sys_attachment display_value="stock.svg" sys_id="b2a818db97914750c366b217f053af0d">b2a818db97914750c366b217f053af0d</sys_attachment>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-10 20:38:49</sys_created_on>
+        <sys_id>3aa818db97914750c366b217f053af0d</sys_id>
+    </sys_attachment_doc>
+</record_update>

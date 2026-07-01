@@ -5,7 +5,8 @@
         <additional_review>false</additional_review>
         <availability>on_desktop</availability>
         <billable>false</billable>
-        <category/>
+        <category display_value="Wireless">253955b48748c714abc387f40cbb3559</category>
+        <cc_render_type/>
         <checked_out/>
         <cost>0</cost>
         <create_universal_request>false</create_universal_request>
@@ -13,7 +14,7 @@
         <delivery_plan display_value="DEFAULT">523da512c611228900811a37c97c2014</delivery_plan>
         <delivery_plan_script/>
         <delivery_time>1970-01-03 00:00:00</delivery_time>
-        <description/>
+        <description><![CDATA[Verizon]]></description>
         <display_price_property>non_zero</display_price_property>
         <entitlement_script/>
         <flow_designer_flow/>
@@ -54,12 +55,12 @@
         <published_ref/>
         <recurring_frequency/>
         <request_method/>
-        <roles/>
-        <sc_catalogs/>
+        <roles>snc_internal</roles>
+        <sc_catalogs>4db73b77875776d0abc387f40cbb3563</sc_catalogs>
         <sc_ic_item_staging/>
         <sc_ic_version/>
         <sc_template/>
-        <short_description>Wireless</short_description>
+        <short_description>Verizon</short_description>
         <show_variable_help_on_load>false</show_variable_help_on_load>
         <start_closed>false</start_closed>
         <state/>
@@ -67,38 +68,46 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-28 21:33:04</sys_created_on>
         <sys_id>4c7f9b1b87f73ad0abc387f40cbb3566</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>7</sys_mod_count>
         <sys_name>Trimble Yuma 2 (Verizon)</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_4c7f9b1b87f73ad0abc387f40cbb3566</sys_update_name>
-        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-03-28 22:16:48</sys_updated_on>
+        <sys_updated_by>jpanakala@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-03 10:06:16</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
         <type>item</type>
+        <u_bruin_attributes>[{"attributeTypeId":13,"attributeTypeName":"IMEI"},{"attributeTypeId":15,"attributeTypeName":"ICCID"},{"attributeTypeId":18,"attributeTypeName":"ESN"},{"attributeTypeId":19,"attributeTypeName":"Upgrade Date"},{"attributeTypeId":22,"attributeTypeName":"Network"}]</u_bruin_attributes>
         <u_bruin_bill_name/>
-        <u_bruin_brand>MetTel</u_bruin_brand>
+        <u_bruin_brand/>
         <u_bruin_bss_spec/>
         <u_bruin_colors/>
         <u_bruin_mettel_product_type/>
         <u_bruin_product_id>925</u_bruin_product_id>
         <u_bruin_product_type>Wireless</u_bruin_product_type>
         <u_bruin_purchase_options/>
+        <u_bruin_sku/>
+        <u_bruin_skus>[{"skuId":1386,"sku":"T7146L-GBS-00","skuDescription":"T7146L-GBS-00","skuAttributes":[{"name":"Product Type","value":"Tablet"},{"name":"Processor","value":"Intel Atom N2600 ( Dual-Core ) - 64-bit"},{"name":"Operating System","value":"Microsoft Windows 7 Professional"},{"name":"Color","value":"Gray, light gray"},{"name":"Dimensions (WxDxH)","value":"5.1 in x 1.6 in x 9.7 in"},{"name":"Weight","value":"2.6 lbs"},{"name":"Manufacturer Warranty","value":"1 year warranty"},{"name":"Display","value":"7\" - 1024 x 600 - Multi-Touch"},{"name":"Storage","value":"64 GB integrated"},{"name":"Wireless Connectivity","value":"802.11b/g/n, Bluetooth 4.0"},{"name":"Camera","value":"5 Megapixel rear"},{"name":"Location","value":"GPS"},{"name":"Battery Run Time","value":"Up to 8 hours"},{"name":"Processor Clock Speed","value":"1.6 GHz"},{"name":"RAM","value":"4 GB"},{"name":"Device Type","value":"4G Data Only"},{"name":"Features","value":"USB host , HDMI Port"},{"name":"Shipping Height","value":"9.7"},{"name":"Shipping Depth","value":"1.6"},{"name":"Shipping Width","value":"5.1"},{"name":"Shipping Weight","value":"0"},{"name":"Bill Presentation Name","value":"Trimble Yuma 2 (VZ)"}]}]</u_bruin_skus>
         <u_bruin_stock_status/>
         <u_bruin_subcategory>Tablet</u_bruin_subcategory>
-        <u_bruin_sync_enabled>true</u_bruin_sync_enabled>
+        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
+        <u_bruin_visible>true</u_bruin_visible>
         <u_u_bruin_product_id/>
         <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>2</version>
+        <version>7</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>
         <workflow/>
+        <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sku/>
+        <x_g_mtcm_bruin_m_1_u_bruin_skus/>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=4c7f9b1b87f73ad0abc387f40cbb3566"/>
     <fx_price action="delete_multiple" query="id=4c7f9b1b87f73ad0abc387f40cbb3566"/>

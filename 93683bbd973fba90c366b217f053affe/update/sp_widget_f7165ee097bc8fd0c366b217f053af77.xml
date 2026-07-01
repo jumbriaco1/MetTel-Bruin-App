@@ -1,0 +1,1032 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($rootScope) {
+  var c = this;
+
+  // ── State ─────────────────────────────────────────────────
+  c.obVisible   = false;
+  c.obDismissed = false;
+  c.obCompleted = false;
+  c.obRole      = '';
+  c.obLoading   = false;
+  c.obStep      = 0;
+
+  // ── Form fields ───────────────────────────────────────────
+  c.ob = {
+    clientId:    '',
+    apiUrl:      'https://api.bruin.com',
+    orgName:     '',
+    authId:      '',
+    authSecret:  '',
+    authLoading: false,
+    authSuccess: false,
+    authError:   '',
+    cmdbLoading: false,
+    cmdbSuccess: false,
+    cmdbError:   '',
+    cmdbCount:   0,
+    catLoading:  false,
+    catSuccess:  false,
+    catError:    '',
+    catCount:    0,
+    reason:      ''  // why wizard was triggered
+  };
+
+  // ── Check and auto-show ───────────────────────────────────
+  c.obCheckAndShow = function() {
+    c.obLoading = true;
+    c.server.get({ action: 'getOnboardingStatus' }).then(function(r) {
+      c.obLoading = false;
+      c.obRole    = r.data.role || 'user';
+      c.ob.reason = r.data.reason || '';
+
+      // Pre-fill from existing sys_properties
+      if (r.data.existingClientId) c.ob.clientId = r.data.existingClientId;
+      if (r.data.existingApiUrl)   c.ob.apiUrl   = r.data.existingApiUrl;
+      if (r.data.existingOrgName)  c.ob.orgName  = r.data.existingOrgName;
+
+      if (!r.data.onboardingComplete) {
+        c.obStep    = 0;
+        c.obVisible = true;
+        // Block all main widget navigation
+        $rootScope.$broadcast('bruin:onboardingRequired', { required: true });
+      } else {
+        // Release navigation
+        $rootScope.$broadcast('bruin:onboardingRequired', { required: false });
+      }
+    }, function() {
+      c.obLoading = false;
+    });
+  };
+
+  // ── Auth validation ───────────────────────────────────────
+  c.obCanProceedAuth = function() {
+    return c.ob.clientId && c.ob.apiUrl &&
+           c.ob.authId   && c.ob.authSecret;
+  };
+
+  c.obValidateAuth = function() {
+    c.ob.authLoading = true;
+    c.ob.authError   = '';
+    c.ob.authSuccess = false;
+    c.server.get({
+      action:     'validateAuth',
+      clientId:   c.ob.clientId,
+      apiUrl:     c.ob.apiUrl,
+      orgName:    c.ob.orgName,
+      authId:     c.ob.authId,
+      authSecret: c.ob.authSecret
+    }).then(function(r) {
+      c.ob.authLoading = false;
+      if (r.data.success) {
+        c.ob.authSuccess = true;
+        c.ob.authError   = '';
+      } else {
+        c.ob.authError   = r.data.error || 'Validation failed.';
+        c.ob.authSuccess = false;
+      }
+    }, function() {
+      c.ob.authLoading = false;
+      c.ob.authError   = 'Server error — please try again.';
+    });
+  };
+
+  // ── CMDB sync ─────────────────────────────────────────────
+  c.obRunCmdbSync = function() {
+    c.ob.cmdbLoading = true;
+    c.ob.cmdbError   = '';
+    c.ob.cmdbSuccess = false;
+    c.server.get({ action: 'runCmdbSync' }).then(function(r) {
+      c.ob.cmdbLoading = false;
+      if (r.data.success) {
+        c.ob.cmdbSuccess = true;
+        c.ob.cmdbCount   = r.data.count || 0;
+      } else {
+        c.ob.cmdbError = r.data.error || 'Sync failed.';
+      }
+    }, function() {
+      c.ob.cmdbLoading = false;
+      c.ob.cmdbError   = 'Server error — please try again.';
+    });
+  };
+
+  // ── Catalog sync ──────────────────────────────────────────
+  c.obRunCatalogSync = function() {
+    c.ob.catLoading = true;
+    c.ob.catError   = '';
+    c.ob.catSuccess = false;
+    c.server.get({ action: 'runCatalogSync' }).then(function(r) {
+      c.ob.catLoading = false;
+      if (r.data.success) {
+        c.ob.catSuccess = true;
+        c.ob.catCount   = r.data.count || 0;
+      } else {
+        c.ob.catError = r.data.error || 'Catalog sync failed.';
+      }
+    }, function() {
+      c.ob.catLoading = false;
+      c.ob.catError   = 'Server error — please try again.';
+    });
+  };
+
+  // ── Navigation ────────────────────────────────────────────
+  c.obNext = function() {
+    if (c.obStep < 4) c.obStep++;
+    if (c.obStep === 4) c.obFinish();
+  };
+
+  c.obPrev = function() {
+    if (c.obStep > 0) c.obStep--;
+  };
+
+  c.obCanNext = function() {
+    if (c.obStep === 0) return true;
+    if (c.obStep === 1) return c.ob.authSuccess;
+    if (c.obStep === 2) return c.ob.cmdbSuccess;
+    if (c.obStep === 3) return c.ob.catSuccess;
+    return true;
+  };
+
+  // ── Finish — saves timestamp for 24hr check ───────────────
+  c.obFinish = function() {
+    c.obCompleted = true;
+    c.obVisible   = false;
+    // Release navigation gate
+    $rootScope.$broadcast('bruin:onboardingRequired', { required: false });
+    c.server.get({ action: 'setOnboardingComplete' })
+      .then(function() {}, function() {});
+    $rootScope.$broadcast('bruin:navigate', { page: 'home' });
+  };
+
+  // Dismiss — still saves complete so it doesn't re-show
+  // immediately, but 24hr timer still applies
+  c.obDismiss = function() {
+    c.obVisible   = false;
+    c.obDismissed = true;
+    $rootScope.$broadcast('bruin:onboardingRequired', { required: false });
+    c.server.get({ action: 'setOnboardingComplete' })
+      .then(function() {}, function() {});
+  };
+
+  c.obReopen = function() {
+    c.obStep         = 0;
+    c.obCompleted    = false;
+    c.obDismissed    = false;
+    c.ob.authSuccess = false;
+    c.ob.cmdbSuccess = false;
+    c.ob.catSuccess  = false;
+    c.obVisible      = true;
+    $rootScope.$broadcast('bruin:onboardingRequired', { required: true });
+  };
+
+  // ── Wizard reason label ───────────────────────────────────
+  c.obReasonLabel = function() {
+    var map = {
+      'never_completed':         'Complete setup to access the portal.',
+      'expired_24hr':            'Your session credentials need to be revalidated.',
+      'auth_failed':             'Your Bruin credentials have expired. Please re-authenticate.',
+      'missing_properties':      'System properties are missing. Please reconfigure.',
+    };
+    return map[c.ob.reason] || 'Please complete the setup wizard to continue.';
+  };
+
+  // ── $rootScope listeners ──────────────────────────────────
+  $rootScope.$on('bruin:checkOnboarding', function() {
+    c.obCheckAndShow();
+  });
+
+  $rootScope.$on('bruin:openOnboarding', function(evt, opts) {
+    c.obStep         = (opts && opts.step >= 0) ? opts.step : 0;
+    c.obCompleted    = false;
+    c.obDismissed    = false;
+    c.ob.authSuccess = false;
+    c.ob.cmdbSuccess = false;
+    c.ob.catSuccess  = false;
+    if (opts && opts.role) c.obRole = opts.role;
+    c.obVisible = true;
+    $rootScope.$broadcast('bruin:onboardingRequired', { required: true });
+  });
+
+  $rootScope.$on('bruin:resetOnboarding', function() {
+    c.server.get({ action: 'resetOnboarding' }).then(function(r) {
+      if (r.data.reset) {
+        c.obCompleted = false;
+        c.obDismissed = false;
+        c.obVisible   = true;
+        c.obStep      = 0;
+        $rootScope.$broadcast('bruin:onboardingRequired', { required: true });
+      }
+    }, function() {});
+  });
+
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* Bruin guide: square primary CTA */
+.ob-btn-primary { border-radius: 3px !important; }
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>bruin_portal_onboarding</id>
+        <internal>false</internal>
+        <link/>
+        <name>Bruin Portal Onboarding</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  var inp = input || {};
+
+  // ── getOnboardingStatus ──────────────────────────────────
+  if (inp.action === 'getOnboardingStatus') {
+    try {
+      var pref = gs.getUser().getPreference(
+                   'x_g_mtcm_bruin_m_1.onboarding_complete');
+      data.onboardingComplete = (pref === 'true');
+      var isAdmin   = gs.hasRole('x_g_mtcm_bruin_m_1.admin');
+      var isManager = gs.hasRole('x_g_mtcm_bruin_m_1.manager');
+      data.role      = isAdmin ? 'admin' : (isManager ? 'manager' : 'user');
+      data.isAdmin   = isAdmin;
+      data.isManager = isManager;
+      data.firstName = gs.getUser().getFirstName() || 'there';
+      // Load existing sys_properties for pre-fill
+      data.existingClientId  = gs.getProperty('x_g_mtcm_bruin_m_1.bruin_client_id', '');
+      data.existingApiUrl    = gs.getProperty('x_g_mtcm_bruin_m_1.api_base_url', '');
+      data.existingOrgName   = gs.getProperty('x_g_mtcm_bruin_m_1.org_name', '');
+    } catch(e) {
+      gs.error('bruin_portal_onboarding getOnboardingStatus: ' + e.message);
+      data.onboardingComplete = false;
+      data.role = 'user';
+    }
+    return;
+  }
+
+  // ── validateAuth ─────────────────────────────────────────
+  // Saves credentials to sys_properties and tests Bruin connection
+  if (inp.action === 'validateAuth') {
+    try {
+      var clientId   = inp.clientId   || '';
+      var apiUrl     = inp.apiUrl     || '';
+      var orgName    = inp.orgName    || '';
+      var authId     = inp.authId     || '';
+      var authSecret = inp.authSecret || '';
+
+      if (!clientId || !apiUrl || !authId || !authSecret) {
+        data.success = false;
+        data.error   = 'All fields are required.';
+        return;
+      }
+
+      // Save sys_properties
+      gs.setProperty('x_g_mtcm_bruin_m_1.bruin_client_id', clientId);
+      gs.setProperty('x_g_mtcm_bruin_m_1.api_base_url',    apiUrl);
+      gs.setProperty('x_g_mtcm_bruin_m_1.org_name',        orgName || 'MetTel');
+
+      // Test connection via BruinApiHelper
+      try {
+        var helper = new x_g_mtcm_bruin_m_1.BruinApiHelper();
+        var testResp = helper.makeRequest('GET', '/api/Inventory', {
+          clientId: clientId,
+          perPage:  '1',
+          pageNumber: '1'
+        });
+        if (testResp !== null) {
+          data.success = true;
+          data.message = 'Connection verified. Credentials saved.';
+        } else {
+          data.success = false;
+          data.error   = 'Connection failed. Check your Client ID and API URL.';
+        }
+      } catch(apiErr) {
+        data.success = false;
+        data.error   = 'API error: ' + apiErr.message;
+      }
+    } catch(e) {
+      gs.error('bruin_portal_onboarding validateAuth: ' + e.message);
+      data.success = false;
+      data.error   = 'Server error: ' + e.message;
+    }
+    return;
+  }
+
+  // ── runCmdbSync ──────────────────────────────────────────
+  // Triggers BruinInventorySync and returns result
+  if (inp.action === 'runCmdbSync') {
+    try {
+      var syncHelper = new x_g_mtcm_bruin_m_1.BruinInventorySync();
+      syncHelper.syncAll();
+      // Count synced CIs
+      var ciCount = new GlideAggregate('cmdb_ci_hardware');
+      ciCount.addQuery('x_g_mtcm_bruin_m_1_u_bruin_inventory_id', '!=', '');
+      ciCount.addAggregate('COUNT');
+      ciCount.query();
+      var count = 0;
+      if (ciCount.next()) count = parseInt(ciCount.getAggregate('COUNT')) || 0;
+      data.success  = true;
+      data.count    = count;
+      data.message  = count + ' devices synced to CMDB successfully.';
+    } catch(e) {
+      gs.error('bruin_portal_onboarding runCmdbSync: ' + e.message);
+      data.success = false;
+      data.error   = 'Sync failed: ' + e.message;
+    }
+    return;
+  }
+
+  // ── runCatalogSync ───────────────────────────────────────
+  // Triggers BSS catalog sync and returns product count
+  if (inp.action === 'runCatalogSync') {
+    try {
+      var catHelper = new x_g_mtcm_bruin_m_1.BruinBssHelper();
+      catHelper.syncCatalog();
+      // Count synced products
+      var prodCount = new GlideAggregate('sc_cat_item');
+      prodCount.addQuery('category.title', 'Bruin Mobility');
+      prodCount.addAggregate('COUNT');
+      prodCount.query();
+      var pCount = 0;
+      if (prodCount.next()) pCount = parseInt(prodCount.getAggregate('COUNT')) || 0;
+      data.success = true;
+      data.count   = pCount;
+      data.message = pCount + ' products synced to catalog.';
+    } catch(e) {
+      gs.error('bruin_portal_onboarding runCatalogSync: ' + e.message);
+      data.success = false;
+      data.error   = 'Catalog sync failed: ' + e.message;
+    }
+    return;
+  }
+
+  // ── setOnboardingComplete ────────────────────────────────
+  if (inp.action === 'setOnboardingComplete') {
+    try {
+      gs.getUser().savePreference(
+        'x_g_mtcm_bruin_m_1.onboarding_complete', 'true');
+      data.saved = true;
+    } catch(e) {
+      data.saved = false;
+    }
+    return;
+  }
+
+  // ── resetOnboarding ──────────────────────────────────────
+  if (inp.action === 'resetOnboarding') {
+    try {
+      gs.getUser().savePreference(
+        'x_g_mtcm_bruin_m_1.onboarding_complete', 'false');
+      data.reset = true;
+    } catch(e) {
+      data.reset = false;
+    }
+    return;
+  }
+
+})();
+
+if(input&&input.action==="getFavorites"){var _fgr=new GlideRecord("x_g_mtcm_bruin_m_1_user_favorites");_fgr.addQuery("u_user",gs.getUser().getID());_fgr.query();if(_fgr.next()){try{data.favorites=JSON.parse(_fgr.getValue("u_favorites_json")||"[]");}catch(e){data.favorites=[];}}else{data.favorites=[];}}
+if(input&&input.action==="toggleFavorite"&&input.itemId){var _tgr=new GlideRecord("x_g_mtcm_bruin_m_1_user_favorites");_tgr.addQuery("u_user",gs.getUser().getID());_tgr.query();var _tf=[];var _tid=null;if(_tgr.next()){try{_tf=JSON.parse(_tgr.getValue("u_favorites_json")||"[]");}catch(e){_tf=[];}_tid=_tgr.getUniqueValue();}var _tex=false;var _tkt=[];for(var _ti=0;_ti<_tf.length;_ti++){if(_tf[_ti].itemId===input.itemId){_tex=true;}else{_tkt.push(_tf[_ti]);}}if(!_tex){_tkt.push({itemId:input.itemId,name:input.itemName||"",shortDesc:input.itemDesc||"",price:input.itemPrice||"",addedAt:new GlideDateTime().getDisplayValue()});}var _tv=JSON.stringify(_tkt);if(_tid){var _tu=new GlideRecord("x_g_mtcm_bruin_m_1_user_favorites");_tu.get(_tid);_tu.setValue("u_favorites_json",_tv);_tu.update();}else{var _ti2=new GlideRecord("x_g_mtcm_bruin_m_1_user_favorites");_ti2.setValue("u_user",gs.getUser().getID());_ti2.setValue("u_favorites_json",_tv);_ti2.insert();}data.favorites=_tkt;data.added=!_tex;}]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-05-08 20:16:05</sys_created_on>
+        <sys_id>f7165ee097bc8fd0c366b217f053af77</sys_id>
+        <sys_mod_count>11</sys_mod_count>
+        <sys_name>Bruin Portal Onboarding</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sp_widget_f7165ee097bc8fd0c366b217f053af77</sys_update_name>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-10 15:33:05</sys_updated_on>
+        <template><![CDATA[<style>
+/* ── Reset & base ── */
+#bp-ob * { box-sizing: border-box; }
+
+/* ── Overlay ── */
+.ob-overlay {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(8, 15, 35, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  animation: ob-fade-in 0.3s ease;
+}
+
+/* ── Card ── */
+.ob-card {
+  width: 580px; max-width: 96vw;
+  background: #032630;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.6),
+              0 0 0 1px rgba(15,118,110,0.2);
+  overflow: hidden;
+  animation: ob-slide-up 0.35s cubic-bezier(0.16,1,0.3,1);
+  position: relative;
+}
+
+/* ── Top accent bar ── */
+.ob-accent {
+  height: 3px;
+  background: linear-gradient(90deg, #0A7787, #009AB2, #009AB2);
+}
+
+/* ── Header ── */
+.ob-header {
+  padding: 24px 28px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ob-brand {
+  display: flex; align-items: center; gap: 10px;
+}
+.ob-brand-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #009894;
+  box-shadow: 0 0 8px #009894;
+  animation: ob-pulse-dot 2s infinite;
+}
+.ob-brand-text {
+  font-size: 11px; font-weight: 700;
+  color: #009894; letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+.ob-close {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  color: #627A84; font-size: 14px;
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.2s;
+}
+.ob-close:hover { background: rgba(255,255,255,0.1); color: #899FA8; }
+
+/* ── Steps indicator ── */
+.ob-steps {
+  display: flex; align-items: center;
+  padding: 20px 28px 0; gap: 0;
+}
+.ob-step-item {
+  display: flex; align-items: center; flex: 1;
+}
+.ob-step-circle {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700;
+  font-family: 'SF Mono', monospace;
+  transition: all 0.3s; flex-shrink: 0;
+  border: 2px solid;
+}
+.ob-step-circle.done {
+  background: #0A7787; border-color: #0A7787; color: #fff;
+}
+.ob-step-circle.active {
+  background: rgba(15,118,110,0.15);
+  border-color: #0A7787; color: #009894;
+  box-shadow: 0 0 12px rgba(15,118,110,0.3);
+}
+.ob-step-circle.pending {
+  background: transparent;
+  border-color: rgba(255,255,255,0.12); color: #3F565F;
+}
+.ob-step-line {
+  flex: 1; height: 2px; margin: 0 6px;
+  background: rgba(255,255,255,0.08);
+  position: relative; overflow: hidden;
+}
+.ob-step-line.done::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: #0A7787;
+}
+.ob-step-label {
+  font-size: 9px; letter-spacing: 1px;
+  text-transform: uppercase; margin-top: 4px;
+  font-family: 'SF Mono', monospace;
+}
+
+/* ── Body ── */
+.ob-body {
+  padding: 28px 28px 8px;
+  min-height: 280px;
+}
+.ob-step-title {
+  font-size: 22px; font-weight: 700;
+  color: #EAEFF1; margin-bottom: 6px;
+  font-family: 'Lato', 'Segoe UI', sans-serif;
+  line-height: 1.3;
+}
+.ob-step-sub {
+  font-size: 13px; color: #627A84;
+  line-height: 1.6; margin-bottom: 22px;
+}
+
+/* ── Form fields ── */
+.ob-field { margin-bottom: 14px; }
+.ob-label {
+  display: block; font-size: 11px; font-weight: 600;
+  color: #899FA8; letter-spacing: 1px;
+  text-transform: uppercase; margin-bottom: 6px;
+  font-family: 'SF Mono', monospace;
+}
+.ob-input {
+  width: 100%; padding: 10px 14px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px; color: #EAEFF1;
+  font-size: 14px; font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+.ob-input:focus {
+  border-color: #0A7787;
+  box-shadow: 0 0 0 3px rgba(15,118,110,0.15);
+}
+.ob-input::placeholder { color: #0A2E37; }
+.ob-row { display: flex; gap: 12px; }
+.ob-row .ob-field { flex: 1; }
+
+/* ── Status boxes ── */
+.ob-status {
+  border-radius: 10px; padding: 12px 16px;
+  display: flex; align-items: flex-start; gap: 10px;
+  margin-top: 12px; font-size: 13px;
+}
+.ob-status.success {
+  background: rgba(16,185,129,0.08);
+  border: 1px solid rgba(16,185,129,0.2);
+  color: #009894;
+}
+.ob-status.error {
+  background: rgba(239,68,68,0.08);
+  border: 1px solid rgba(239,68,68,0.2);
+  color: #DC3535;
+}
+.ob-status.loading {
+  background: rgba(59,130,246,0.08);
+  border: 1px solid rgba(59,130,246,0.2);
+  color: #0A7787;
+}
+.ob-status-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+/* ── Sync card ── */
+.ob-sync-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px; padding: 20px;
+  margin-bottom: 16px;
+}
+.ob-sync-icon { font-size: 36px; margin-bottom: 12px; line-height: 1; }
+.ob-sync-title {
+  font-size: 16px; font-weight: 600; color: #EAEFF1;
+  margin-bottom: 6px;
+}
+.ob-sync-desc { font-size: 13px; color: #627A84; line-height: 1.5; }
+.ob-count-badge {
+  display: inline-block;
+  background: rgba(15,118,110,0.15);
+  border: 1px solid rgba(15,118,110,0.3);
+  color: #009894; border-radius: 20px;
+  padding: 3px 12px; font-size: 12px;
+  font-weight: 700; margin-top: 10px;
+  font-family: 'SF Mono', monospace;
+}
+
+/* ── Welcome step ── */
+.ob-welcome-icon {
+  font-size: 56px; margin-bottom: 16px;
+  line-height: 1; display: block;
+}
+.ob-feature-list {
+  display: flex; flex-direction: column; gap: 10px;
+  margin-top: 16px;
+}
+.ob-feature-item {
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 10px; padding: 12px 14px;
+}
+.ob-feature-icon { font-size: 20px; flex-shrink: 0; }
+.ob-feature-text { font-size: 13px; color: #899FA8; line-height: 1.4; }
+.ob-feature-text strong { color: #D1D7DA; display: block; font-size: 13px; }
+
+/* ── Done step ── */
+.ob-done-icon {
+  font-size: 64px; text-align: center;
+  display: block; margin-bottom: 16px;
+  animation: ob-bounce 0.6s ease;
+}
+.ob-done-stats {
+  display: flex; gap: 12px; margin-top: 20px;
+}
+.ob-done-stat {
+  flex: 1; background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px; padding: 14px;
+  text-align: center;
+}
+.ob-done-num {
+  font-size: 24px; font-weight: 700; color: #009894;
+  font-family: 'SF Mono', monospace;
+}
+.ob-done-lbl { font-size: 11px; color: #627A84; margin-top: 2px; }
+
+/* ── Footer ── */
+.ob-footer {
+  padding: 16px 28px 24px;
+  display: flex; align-items: center; gap: 10px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  margin-top: 8px;
+}
+.ob-btn-primary {
+  padding: 11px 24px; border: none; border-radius: 10px;
+  background: linear-gradient(135deg, #0A7787, #009894);
+  color: #fff; font-size: 14px; font-weight: 700;
+  cursor: pointer; transition: opacity 0.2s;
+  font-family: inherit;
+  box-shadow: 0 4px 16px rgba(15,118,110,0.4);
+}
+.ob-btn-primary:hover { opacity: 0.9; }
+.ob-btn-primary:disabled {
+  opacity: 0.35; cursor: not-allowed;
+  box-shadow: none;
+}
+.ob-btn-secondary {
+  padding: 11px 18px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px; background: transparent;
+  color: #627A84; font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; font-family: inherit;
+}
+.ob-btn-secondary:hover {
+  border-color: rgba(255,255,255,0.2); color: #899FA8;
+}
+.ob-btn-skip {
+  background: none; border: none;
+  font-size: 13px; color: #0A2E37;
+  cursor: pointer; padding: 11px 6px;
+  font-family: inherit; transition: color 0.2s;
+}
+.ob-btn-skip:hover { color: #627A84; }
+.ob-spinner {
+  display: inline-block; width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,0.2);
+  border-top-color: #fff; border-radius: 50%;
+  animation: ob-spin 0.7s linear infinite;
+  margin-right: 6px; vertical-align: middle;
+}
+
+/* ── Reopen button ── */
+.ob-reopen-btn {
+  position: fixed; bottom: 80px; right: 20px; z-index: 999;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: linear-gradient(135deg, #0A7787, #009894);
+  border: none; cursor: pointer; color: #fff;
+  font-size: 20px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(15,118,110,0.5);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.ob-reopen-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 24px rgba(15,118,110,0.6);
+}
+
+/* ── Animations ── */
+@keyframes ob-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes ob-slide-up {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes ob-pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(0.85); }
+}
+@keyframes ob-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes ob-bounce {
+  0%   { transform: scale(0.5); opacity: 0; }
+  70%  { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+</style>
+
+<div id="bp-ob">
+
+  <!-- ══ OVERLAY ══════════════════════════════════════════ -->
+  <div ng-if="c.obVisible" class="ob-overlay">
+    <div class="ob-card">
+
+      <!-- Accent bar -->
+      <div class="ob-accent"></div>
+
+      <!-- Header -->
+      <div class="ob-header">
+        <div class="ob-brand">
+          <div class="ob-brand-dot"></div>
+          <span class="ob-brand-text">Bruin Mobility Setup</span>
+        </div>
+        <button class="ob-close" ng-click="c.obDismiss()" title="Skip setup">&#x2715;</button>
+      </div>
+
+      <!-- Step indicators (shown steps 1-3) -->
+      <div ng-if="c.obStep > 0 && c.obStep < 4" class="ob-steps">
+
+        <!-- Auth -->
+        <div class="ob-step-item" style="flex-direction:column;align-items:center;flex:0 0 auto">
+          <div class="ob-step-circle"
+            ng-class="c.obStep > 1 ? 'done' : (c.obStep===1 ? 'active' : 'pending')">
+            <span ng-if="c.obStep > 1">&#10003;</span>
+            <span ng-if="c.obStep <= 1">1</span>
+          </div>
+          <div class="ob-step-label" ng-style="{color: c.obStep===1 ? '#009894' : '#0A2E37'}">Auth</div>
+        </div>
+
+        <div class="ob-step-line" ng-class="c.obStep > 1 ? 'done' : ''"></div>
+
+        <!-- CMDB -->
+        <div class="ob-step-item" style="flex-direction:column;align-items:center;flex:0 0 auto">
+          <div class="ob-step-circle"
+            ng-class="c.obStep > 2 ? 'done' : (c.obStep===2 ? 'active' : 'pending')">
+            <span ng-if="c.obStep > 2">&#10003;</span>
+            <span ng-if="c.obStep <= 2">2</span>
+          </div>
+          <div class="ob-step-label" ng-style="{color: c.obStep===2 ? '#009894' : '#0A2E37'}">CMDB</div>
+        </div>
+
+        <div class="ob-step-line" ng-class="c.obStep > 2 ? 'done' : ''"></div>
+
+        <!-- Catalog -->
+        <div class="ob-step-item" style="flex-direction:column;align-items:center;flex:0 0 auto">
+          <div class="ob-step-circle"
+            ng-class="c.obStep > 3 ? 'done' : (c.obStep===3 ? 'active' : 'pending')">
+            <span ng-if="c.obStep > 3">&#10003;</span>
+            <span ng-if="c.obStep <= 3">3</span>
+          </div>
+          <div class="ob-step-label" ng-style="{color: c.obStep===3 ? '#009894' : '#0A2E37'}">Catalog</div>
+        </div>
+
+      </div>
+
+      <!-- ══ STEP 0: WELCOME ═══════════════════════════════ -->
+      <div ng-if="c.obStep === 0" class="ob-body">
+        <span class="ob-welcome-icon">&#x1F680;</span>
+        <div class="ob-step-title">Welcome to Bruin Mobility</div>
+        <div class="ob-step-sub">
+          Let's get your portal configured in 3 steps. This takes about 2 minutes.
+        </div>
+        <div class="ob-feature-list">
+          <div class="ob-feature-item">
+            <span class="ob-feature-icon">&#x1F511;</span>
+            <div class="ob-feature-text">
+              <strong>Step 1 — Authentication</strong>
+              Enter your Bruin Client ID and OAuth credentials to connect.
+            </div>
+          </div>
+          <div class="ob-feature-item">
+            <span class="ob-feature-icon">&#x1F4F1;</span>
+            <div class="ob-feature-text">
+              <strong>Step 2 — CMDB Sync</strong>
+              Pull all your wireless devices into ServiceNow CMDB.
+            </div>
+          </div>
+          <div class="ob-feature-item">
+            <span class="ob-feature-icon">&#x1F6CD;&#xFE0F;</span>
+            <div class="ob-feature-text">
+              <strong>Step 3 — Catalog Sync</strong>
+              Load your product catalog so users can place new orders.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ STEP 1: AUTH ══════════════════════════════════ -->
+      <div ng-if="c.obStep === 1" class="ob-body">
+        <div class="ob-step-title">&#x1F511; Connect to Bruin</div>
+        <div class="ob-step-sub">
+          Enter your organisation's Bruin credentials. These are saved as
+          system properties in your ServiceNow instance.
+        </div>
+
+        <div class="ob-row">
+          <div class="ob-field">
+            <label class="ob-label">Bruin Client ID</label>
+            <input class="ob-input" type="text" ng-model="c.ob.clientId"
+              placeholder="e.g. 9994" />
+          </div>
+          <div class="ob-field">
+            <label class="ob-label">Organisation Name</label>
+            <input class="ob-input" type="text" ng-model="c.ob.orgName"
+              placeholder="e.g. MetTel" />
+          </div>
+        </div>
+
+        <div class="ob-field">
+          <label class="ob-label">Bruin API URL</label>
+          <input class="ob-input" type="text" ng-model="c.ob.apiUrl"
+            placeholder="https://api.bruin.com" />
+        </div>
+
+        <div class="ob-row">
+          <div class="ob-field">
+            <label class="ob-label">OAuth Client ID</label>
+            <input class="ob-input" type="text" ng-model="c.ob.authId"
+              placeholder="OAuth client ID" />
+          </div>
+          <div class="ob-field">
+            <label class="ob-label">OAuth Client Secret</label>
+            <input class="ob-input" type="password" ng-model="c.ob.authSecret"
+              placeholder="&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;" />
+          </div>
+        </div>
+
+        <!-- Validate button -->
+        <button class="ob-btn-primary"
+          ng-click="c.obValidateAuth()"
+          ng-disabled="!c.obCanProceedAuth() || c.ob.authLoading"
+          style="width:100%;margin-top:4px">
+          <span ng-if="c.ob.authLoading"><span class="ob-spinner"></span>Validating...</span>
+          <span ng-if="!c.ob.authLoading && !c.ob.authSuccess">&#x26A1; Test Connection</span>
+          <span ng-if="!c.ob.authLoading && c.ob.authSuccess">&#x2713; Connected — Continue</span>
+        </button>
+
+        <!-- Status -->
+        <div ng-if="c.ob.authSuccess" class="ob-status success">
+          <span class="ob-status-icon">&#x2705;</span>
+          <span>Connected to Bruin successfully. Credentials saved to sys_properties.</span>
+        </div>
+        <div ng-if="c.ob.authError" class="ob-status error">
+          <span class="ob-status-icon">&#x26A0;</span>
+          <span>{{c.ob.authError}}</span>
+        </div>
+      </div>
+
+      <!-- ══ STEP 2: CMDB SYNC ═════════════════════════════ -->
+      <div ng-if="c.obStep === 2" class="ob-body">
+        <div class="ob-step-title">&#x1F4F1; Sync Device Inventory</div>
+        <div class="ob-step-sub">
+          This pulls all wireless devices from Bruin into the
+          ServiceNow CMDB. Users won't be able to submit device
+          requests until this sync completes.
+        </div>
+
+        <div class="ob-sync-card">
+          <div class="ob-sync-icon">&#x1F5C4;&#xFE0F;</div>
+          <div class="ob-sync-title">CMDB Device Sync</div>
+          <div class="ob-sync-desc">
+            Pulls inventory from <strong style="color:#D1D7DA">GET /api/Inventory</strong>
+            and writes each device to <strong style="color:#D1D7DA">cmdb_ci_hardware</strong>
+            with 18 custom Bruin fields. Deduplication by Inventory ID.
+          </div>
+          <div ng-if="c.ob.cmdbSuccess" class="ob-count-badge">
+            &#x2713; {{c.ob.cmdbCount}} devices synced
+          </div>
+        </div>
+
+        <button class="ob-btn-primary"
+          ng-click="c.obRunCmdbSync()"
+          ng-disabled="c.ob.cmdbLoading || c.ob.cmdbSuccess"
+          style="width:100%">
+          <span ng-if="c.ob.cmdbLoading"><span class="ob-spinner"></span>Syncing devices...</span>
+          <span ng-if="!c.ob.cmdbLoading && !c.ob.cmdbSuccess">&#x1F504; Run CMDB Sync</span>
+          <span ng-if="!c.ob.cmdbLoading && c.ob.cmdbSuccess">&#x2713; Sync Complete</span>
+        </button>
+
+        <div ng-if="c.ob.cmdbSuccess" class="ob-status success">
+          <span class="ob-status-icon">&#x2705;</span>
+          <span>{{c.ob.cmdbCount}} devices synced successfully to ServiceNow CMDB.</span>
+        </div>
+        <div ng-if="c.ob.cmdbError" class="ob-status error">
+          <span class="ob-status-icon">&#x26A0;</span>
+          <span>{{c.ob.cmdbError}}</span>
+        </div>
+      </div>
+
+      <!-- ══ STEP 3: CATALOG SYNC ══════════════════════════ -->
+      <div ng-if="c.obStep === 3" class="ob-body">
+        <div class="ob-step-title">&#x1F6CD;&#xFE0F; Sync Product Catalog</div>
+        <div class="ob-step-sub">
+          Loads the Bruin BSS product catalog into ServiceNow so
+          users can browse and order devices.
+        </div>
+
+        <div class="ob-sync-card">
+          <div class="ob-sync-icon">&#x1F4E6;</div>
+          <div class="ob-sync-title">BSS Catalog Sync</div>
+          <div class="ob-sync-desc">
+            Pulls categories and products from
+            <strong style="color:#D1D7DA">GET /api/bss/productCatalog</strong>
+            and creates ServiceNow catalog items. Required before
+            users can place new device orders.
+          </div>
+          <div ng-if="c.ob.catSuccess" class="ob-count-badge">
+            &#x2713; {{c.ob.catCount}} products synced
+          </div>
+        </div>
+
+        <button class="ob-btn-primary"
+          ng-click="c.obRunCatalogSync()"
+          ng-disabled="c.ob.catLoading || c.ob.catSuccess"
+          style="width:100%">
+          <span ng-if="c.ob.catLoading"><span class="ob-spinner"></span>Syncing catalog...</span>
+          <span ng-if="!c.ob.catLoading && !c.ob.catSuccess">&#x1F504; Run Catalog Sync</span>
+          <span ng-if="!c.ob.catLoading && c.ob.catSuccess">&#x2713; Catalog Ready</span>
+        </button>
+
+        <div ng-if="c.ob.catSuccess" class="ob-status success">
+          <span class="ob-status-icon">&#x2705;</span>
+          <span>{{c.ob.catCount}} products loaded into the ServiceNow catalog.</span>
+        </div>
+        <div ng-if="c.ob.catError" class="ob-status error">
+          <span class="ob-status-icon">&#x26A0;</span>
+          <span>{{c.ob.catError}}</span>
+        </div>
+      </div>
+
+      <!-- ══ STEP 4: DONE ══════════════════════════════════ -->
+      <div ng-if="c.obStep === 4" class="ob-body" style="text-align:center;padding-top:32px">
+        <span class="ob-done-icon">&#x1F389;</span>
+        <div class="ob-step-title" style="text-align:center">Portal is Ready!</div>
+        <div class="ob-step-sub" style="text-align:center">
+          Your Bruin Mobility portal is fully configured.
+          Users can now submit requests, manage devices, and track tickets.
+        </div>
+        <div class="ob-done-stats">
+          <div class="ob-done-stat">
+            <div class="ob-done-num">{{c.ob.cmdbCount}}</div>
+            <div class="ob-done-lbl">Devices in CMDB</div>
+          </div>
+          <div class="ob-done-stat">
+            <div class="ob-done-num">{{c.ob.catCount}}</div>
+            <div class="ob-done-lbl">Catalog Products</div>
+          </div>
+          <div class="ob-done-stat">
+            <div class="ob-done-num">&#x2713;</div>
+            <div class="ob-done-lbl">Auth Active</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ FOOTER ════════════════════════════════════════ -->
+      <div class="ob-footer">
+
+        <!-- Back -->
+        <button ng-if="c.obStep > 0 && c.obStep < 4"
+          ng-click="c.obPrev()" class="ob-btn-secondary">
+          &#x2190; Back
+        </button>
+
+        <span style="flex:1"></span>
+
+        <!-- Skip (welcome only) -->
+        <button ng-if="c.obStep === 0"
+          ng-click="c.obDismiss()" class="ob-btn-skip">
+          Skip for now
+        </button>
+
+        <!-- Next / Get Started / Go to Dashboard -->
+        <button ng-if="c.obStep < 4"
+          ng-click="c.obNext()"
+          ng-disabled="!c.obCanNext()"
+          class="ob-btn-primary">
+          <span ng-if="c.obStep === 0">Get Started &#x2192;</span>
+          <span ng-if="c.obStep === 1 && c.ob.authSuccess">Next: Sync Devices &#x2192;</span>
+          <span ng-if="c.obStep === 1 && !c.ob.authSuccess">Validate First</span>
+          <span ng-if="c.obStep === 2 && c.ob.cmdbSuccess">Next: Sync Catalog &#x2192;</span>
+          <span ng-if="c.obStep === 2 && !c.ob.cmdbSuccess">Run Sync First</span>
+          <span ng-if="c.obStep === 3 && c.ob.catSuccess">Finish &#x2713;</span>
+          <span ng-if="c.obStep === 3 && !c.ob.catSuccess">Run Sync First</span>
+        </button>
+
+        <button ng-if="c.obStep === 4"
+          ng-click="c.obFinish()" class="ob-btn-primary">
+          &#x1F680; Go to Dashboard
+        </button>
+
+      </div>
+
+    </div><!-- /.ob-card -->
+  </div><!-- /.ob-overlay -->
+
+  <!-- Reopen button -->
+  <div ng-if="c.obDismissed || c.obCompleted">
+    <button class="ob-reopen-btn" ng-click="c.obReopen()" title="Reopen setup wizard">
+      &#x2699;
+    </button>
+  </div>
+
+</div><!-- /#bp-ob -->]]></template>
+    </sp_widget>
+</record_update>

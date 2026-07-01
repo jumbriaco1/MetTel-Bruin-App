@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_embedded_help_role">
+    <sys_embedded_help_role action="INSERT_OR_UPDATE">
+        <order>100</order>
+        <role display_value="x_g_mtcm_bruin_m_1.manager" name="x_g_mtcm_bruin_m_1.manager">96fe244d87048b14abc387f40cbb35e5</role>
+        <sys_class_name>sys_embedded_help_role</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-04-02 19:11:27</sys_created_on>
+        <sys_id>5afea88d87048b14abc387f40cbb35e3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>96fe244d87048b14abc387f40cbb35e5</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_embedded_help_role_5afea88d87048b14abc387f40cbb35e3</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-04-02 19:11:27</sys_updated_on>
+    </sys_embedded_help_role>
+</record_update>

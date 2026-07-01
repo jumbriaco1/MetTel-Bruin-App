@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_g_mtcm_bruin_m_1.BruinFavoritesHelper</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>BruinFavoritesHelper</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var BruinFavoritesHelper = Class.create();
+BruinFavoritesHelper.prototype = {
+    initialize: function() {},
+
+    getFavorites: function(userId) {
+        var pref = new GlideRecord("sys_user_preference");
+        pref.addQuery("user", userId);
+        pref.addQuery("name", "bruin_favorites");
+        pref.query();
+        if (pref.next()) {
+            try { return JSON.parse(pref.getValue("value") || "[]"); } catch(e) { return []; }
+        }
+        return [];
+    },
+
+    toggleFavorite: function(userId, itemId, itemName, itemDesc, itemPrice) {
+        var pref = new GlideRecord("sys_user_preference");
+        pref.addQuery("user", userId);
+        pref.addQuery("name", "bruin_favorites");
+        pref.query();
+        var favs = [];
+        var existingId = null;
+        if (pref.next()) {
+            try { favs = JSON.parse(pref.getValue("value") || "[]"); } catch(e) { favs = []; }
+            existingId = pref.getUniqueValue();
+        }
+        var found = false;
+        var kept = [];
+        for (var i = 0; i < favs.length; i++) {
+            if (favs[i].itemId === itemId) { found = true; }
+            else { kept.push(favs[i]); }
+        }
+        if (!found) {
+            kept.push({
+                itemId: itemId,
+                name: itemName || "",
+                shortDesc: itemDesc || "",
+                price: itemPrice || "",
+                addedAt: new GlideDateTime().getDisplayValue()
+            });
+        }
+        var newVal = JSON.stringify(kept);
+        if (existingId) {
+            var upd = new GlideRecord("sys_user_preference");
+            upd.get(existingId);
+            upd.setValue("value", newVal);
+            upd.update();
+        } else {
+            var ins = new GlideRecord("sys_user_preference");
+            ins.setValue("user", userId);
+            ins.setValue("name", "bruin_favorites");
+            ins.setValue("value", newVal);
+            ins.insert();
+        }
+        return { favorites: kept, added: !found };
+    },
+
+    type: "BruinFavoritesHelper"
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-05-27 21:42:25</sys_created_on>
+        <sys_id>0af0a87e978d0750c366b217f053af77</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>BruinFavoritesHelper</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_script_include_0af0a87e978d0750c366b217f053af77</sys_update_name>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-05-27 21:42:25</sys_updated_on>
+    </sys_script_include>
+</record_update>

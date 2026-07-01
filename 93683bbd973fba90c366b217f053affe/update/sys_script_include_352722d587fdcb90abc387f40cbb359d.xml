@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_g_mtcm_bruin_m_1.BruinUserSync</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Bi-directional reconciliation between Bruin inventory device assignees (CMDB) and the ServiceNow sys_user directory. Creates missing SN users, enriches blank names, links cmdb_ci.assigned_to to the canonical SN user. Run by 'Bruin Mobility - User Directory Sync' every 2 hours.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>BruinUserSync</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var BruinUserSync = Class.create();
+BruinUserSync.prototype = {
+    initialize: function() {
+        this.SCOPE         = 'x_g_mtcm_bruin_m_1_u_bruin_';
+        this.clientId      = gs.getProperty('x_g_mtcm_bruin_m_1.bruin_client_id', '9994');
+        this.enabled       = gs.getProperty('x_g_mtcm_bruin_m_1.user_sync_enabled', 'true') === 'true';
+        this.createMissing = gs.getProperty('x_g_mtcm_bruin_m_1.user_sync_create_missing', 'true') === 'true';
+        this.scanned   = 0;   // distinct assignees processed
+        this.created   = 0;   // Bruin -> SN: new sys_user created
+        this.enriched  = 0;   // Bruin -> SN: blank name filled on existing sys_user
+        this.linked    = 0;   // SN -> app: cmdb_ci.assigned_to set to canonical sys_user
+        this.skipped   = 0;   // no SN match and creation disabled
+        this.errorCount = 0;
+    },
+
+    // Entry point — called by the "Bruin Mobility — User Directory Sync" scheduled job.
+    syncAll: function() {
+        if (!this.enabled) { gs.info('BruinUserSync: disabled via x_g_mtcm_bruin_m_1.user_sync_enabled.'); return; }
+        var assignees = this._collectAssignees();
+        for (var key in assignees) {
+            if (!assignees.hasOwnProperty(key)) continue;
+            this.scanned++;
+            try { this._reconcile(assignees[key]); }
+            catch (e) { this.errorCount++; gs.error('BruinUserSync reconcile error for ' + key + ': ' + e.message); }
+        }
+        gs.info('BruinUserSync complete. scanned=' + this.scanned + ' created=' + this.created +
+                ' enriched=' + this.enriched + ' linked=' + this.linked +
+                ' skipped=' + this.skipped + ' errors=' + this.errorCount);
+    },
+
+    // Gather distinct device assignees (email -> {email,name,cis[]}) from the CMDB
+    // records the inventory sync already populates. This is the Bruin-inventory source.
+    _collectAssignees: function() {
+        var map = {};
+        var gr = new GlideRecord('cmdb_ci');
+        gr.addNotNullQuery(this.SCOPE + 'assignee_email');
+        gr.addQuery(this.SCOPE + 'assignee_email', '!=', '');
+        gr.query();
+        while (gr.next()) {
+            var email = ('' + gr.getValue(this.SCOPE + 'assignee_email')).trim().toLowerCase();
+            if (!this._validEmail(email)) continue;
+            var name = ('' + gr.getValue(this.SCOPE + 'assignee_name')).trim();
+            if (!map[email]) map[email] = { email: email, name: name, cis: [] };
+            if (!map[email].name && name) map[email].name = name;
+            map[email].cis.push(gr.getUniqueValue());
+        }
+        return map;
+    },
+
+    _reconcile: function(a) {
+        var user = this._findUserByEmail(a.email);   // SN directory is canonical when present
+        if (user) {
+            this._enrichUser(user, a);                // Bruin -> SN (fill blanks only)
+        } else if (this.createMissing) {
+            user = this._createUser(a);               // Bruin -> SN (create)
+        } else {
+            this.skipped++;
+            return;
+        }
+        if (!user) return;
+        this._linkCis(a.cis, user.getUniqueValue());  // SN -> app (link devices to canonical user)
+    },
+
+    _findUserByEmail: function(email) {
+        var gr = new GlideRecord('sys_user');
+        gr.addQuery('email', email); // string equality is case-insensitive
+        gr.setLimit(1);
+        gr.query();
+        return gr.next() ? gr : null;
+    },
+
+    // Only fill name fields when BOTH are blank — never overwrite existing SN directory data.
+    _enrichUser: function(user, a) {
+        try {
+            var fn = ('' + user.getValue('first_name')).trim();
+            var ln = ('' + user.getValue('last_name')).trim();
+            if (!fn && !ln && a.name) {
+                var p = this._splitName(a.name);
+                user.setValue('first_name', p.first);
+                user.setValue('last_name',  p.last);
+                user.update();
+                this.enriched++;
+            }
+        } catch (e) { this.errorCount++; gs.warn('BruinUserSync enrich failed for ' + a.email + ': ' + e.message); }
+    },
+
+    _createUser: function(a) {
+        try {
+            var p = this._splitName(a.name);
+            var gr = new GlideRecord('sys_user');
+            gr.initialize();
+            gr.setValue('user_name',  a.email);
+            gr.setValue('email',      a.email);
+            gr.setValue('first_name', p.first);
+            gr.setValue('last_name',  p.last || (p.first ? '' : a.email));
+            gr.setValue('active',     true);
+            var id = gr.insert();
+            if (!id) { this.errorCount++; gs.warn('BruinUserSync: insert returned no sys_id for ' + a.email + ' (scope/ACL?).'); return null; }
+            this.created++;
+            var ng = new GlideRecord('sys_user');
+            return ng.get(id) ? ng : null;
+        } catch (e) { this.errorCount++; gs.error('BruinUserSync create failed for ' + a.email + ': ' + e.message); return null; }
+    },
+
+    _linkCis: function(ciIds, userId) {
+        for (var i = 0; i < ciIds.length; i++) {
+            try {
+                var ci = new GlideRecord('cmdb_ci');
+                if (!ci.get(ciIds[i])) continue;
+                if (('' + ci.getValue('assigned_to')) !== ('' + userId)) {
+                    ci.setValue('assigned_to', userId);
+                    ci.update();
+                    this.linked++;
+                }
+            } catch (e) { this.errorCount++; gs.warn('BruinUserSync link CI failed: ' + e.message); }
+        }
+    },
+
+    _validEmail: function(e) { e = '' + (e || ''); return e.indexOf('@') > 0 && e.indexOf('.') > e.indexOf('@'); },
+
+    _splitName: function(name) {
+        name = ('' + (name || '')).trim();
+        if (!name) return { first: '', last: '' };
+        var p = name.split(/\s+/);
+        if (p.length === 1) return { first: p[0], last: '' };
+        return { first: p[0], last: p.slice(1).join(' ') };
+    },
+
+    type: 'BruinUserSync'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-29 22:24:52</sys_created_on>
+        <sys_id>352722d587fdcb90abc387f40cbb359d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>BruinUserSync</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_script_include_352722d587fdcb90abc387f40cbb359d</sys_update_name>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-29 22:24:52</sys_updated_on>
+    </sys_script_include>
+</record_update>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties">
+    <sys_properties action="INSERT_OR_UPDATE">
+        <choices/>
+        <description/>
+        <ignore_cache>false</ignore_cache>
+        <is_private>false</is_private>
+        <name>widget_extract_p4</name>
+        <read_roles/>
+        <suffix/>
+        <sys_class_name>sys_properties</sys_class_name>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-05-11 01:21:08</sys_created_on>
+        <sys_id>4000b9d587bc4710abc387f40cbb3514</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>widget_extract_p4</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_properties_4000b9d587bc4710abc387f40cbb3514</sys_update_name>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-05-11 01:21:08</sys_updated_on>
+        <type>string</type>
+        <value>num"&gt;3&lt;/div&gt;&#13;
+                    &lt;div class="bstep-text"&gt;Copy the &lt;strong&gt;Client ID&lt;/strong&gt; and &lt;strong&gt;Client Secret&lt;/strong&gt; — you'll need them in step 4.&lt;/div&gt;&#13;
+                  &lt;/div&gt;&#13;
+                &lt;/div&gt;&#13;
+                &lt;div class="form-section-v2"&gt;&#13;
+                  &lt;div class="form-sec-title-v2"&gt;Enter Bruin account details &lt;span class="badge-req"&gt;Required&lt;/span&gt;&lt;/div&gt;&#13;
+                  &lt;div class="field" style="margin-bottom:13px;"&gt;&#13;
+                    &lt;label class="field-label" style="font-size:11px;font-weight:500;color:#374151;margin-bottom:4px;display:block;"&gt;Bruin Client ID (account)&lt;/label&gt;&#13;
+                    &lt;input class="field-input" style="width:100%;padding:8px 11px;border:0.5px solid rgba(0,0,0,0.15);border-radius:6px;font-size:12px;color:#092340;background:#fff;outline:none;" placeholder="e.g. 9994" value="9994"/&gt;&#13;
+                  &lt;/div&gt;&#13;
+                &lt;/div&gt;&#13;
+              &lt;/div&gt;&#13;
+&#13;
+              &lt;!-- STEP 4: OAuth Connection --&gt;&#13;
+              &lt;div ng-if="c.wizStep===4"&gt;&#13;
+                &lt;div class="wiz-eyebrow-v2"&gt;Step 4 of 7&lt;/div&gt;&#13;
+                &lt;div class="wiz-title-v2"&gt;OAuth connection&lt;/div&gt;&#13;
+                &lt;div class="wiz-sub-v2"&gt;Link ServiceNow to Bruin BSS using OAuth 2.0 client credentials.&lt;/div&gt;&#13;
+                &lt;div class="form-section-v2"&gt;&#13;
+                  &lt;div class="form-sec-title-v2"&gt;Bruin API credentials &lt;span class="badge-req"&gt;Required&lt;/span&gt;&lt;/div&gt;&#13;
+                  &lt;div class="field" style="margin-bottom:13px;"&gt;&#13;
+                    &lt;label class="field-label" style="font-size:11px;font-weight:500;color:#374151;margin-bottom:4px;display:block;"&gt;BSS Client ID&lt;/label&gt;&#13;
+                    &lt;input class="field-input" style="width:100%;padding:8px 11px;border:0.5px solid rgba(0,0,0,0.15);border-radius:6px;font-size:12px;color:#092340;background:#fff;outline:none;" placeholder="OcWMQ7Ej…"/&gt;&#13;
+                  &lt;/div&gt;&#13;
+                  &lt;div class="field" style="margin-bottom:13px;"&gt;&#13;
+                    &lt;label class="field-label" style="font-size:11px;font-weight:500;color:#374151;margin-bottom:4px;display:block;"&gt;BSS Client Secret&lt;/label&gt;&#13;
+                    &lt;input class="field-input" type="password" style="width:100%;padding:8px 11px;border:0.5px solid rgba(0,0,0,0.15);border-radius:6px;font-size:12px;color:#092340;background:#fff;outline:none;" placeholder="••••••••••••"/&gt;&#13;
+                  &lt;/div&gt;&#13;
+                  &lt;button class="btn-primary" style="font-size:12px;padding:8px 18px;"&gt;Test connection&lt;/button&gt;&#13;
+                  &lt;div class="test-result test-ok" style="margin-top:10px;"&gt;&lt;div class="test-dot"&gt;&lt;/div&gt;Connection successful — api.devbruin.com → 200 OK · 142ms&lt;/div&gt;&#13;
+                &lt;/div&gt;&#13;
+              &lt;/div&gt;&#13;
+&#13;
+              &lt;!-- STEP 5: CMDB Sync --&gt;&#13;
+              &lt;div ng-if="c.wizStep===5"&gt;&#13;
+                &lt;div class="wiz-eyebrow-v2"&gt;Step 5 of 7&lt;/div&gt;&#13;
+                &lt;div class="wiz-title-v2"&gt;CMDB sync configuration&lt;/div&gt;&#13;
+                &lt;div class="wiz-sub-v2"&gt;Configure how Bruin inventory syncs into your ServiceNow CMDB.&lt;/div&gt;&#13;
+                &lt;div class="form-section-v2"&gt;&#13;
+                  &lt;div class="form-sec-title-v2"&gt;Sync settings &lt;span class="badge-opt"&gt;Optional&lt;/span&gt;&lt;/div&gt;&#13;
+                  &lt;div class="toggle-item-v2"&gt;&#13;
+                    &lt;div&gt;&lt;div class="toggle-label-v2"&gt;Enable inventory sync&lt;/div&gt;&lt;div class="toggle-sub-v2"&gt;Sync Bruin devices to cmdb_ci_hardware every 4 hours&lt;/div&gt;&lt;/div&gt;&#13;
+                    &lt;div style="width:32px;height:18px;border-radius:9px;background:var(--teal,#00B2AC);position:relative;cursor:pointer;"&gt;&lt;div style="position:absolute;top:2px;left:16px;width:14px;height:14px;border-radius:50%;background:#fff;"&gt;&lt;/div&gt;&lt;/div&gt;&#13;
+                  &lt;/div&gt;&#13;
+                  &lt;div class="toggle-item-v2"&gt;&#13;
+                    &lt;div&gt;&lt;div class="toggle-label-v2"&gt;Sync BSS-only records&lt;/div&gt;&lt;div class="toggle-sub-v2"&gt;Only sync Bruin-managed devices, not all CMDB records&lt;/div&gt;&lt;/div&gt;&#13;
+                    &lt;div style="width:32px;height:18px</value>
+        <write_roles/>
+    </sys_properties>
+    <sys_translated_text action="delete_multiple" query="documentkey=4000b9d587bc4710abc387f40cbb3514"/>
+</record_update>

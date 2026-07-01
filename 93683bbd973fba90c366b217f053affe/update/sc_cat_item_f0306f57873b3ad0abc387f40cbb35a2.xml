@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item">
     <sc_cat_item action="INSERT_OR_UPDATE">
         <access_type>restricted</access_type>
-        <active>true</active>
+        <active>false</active>
         <additional_review>false</additional_review>
         <availability>on_desktop</availability>
         <billable>false</billable>
-        <category/>
+        <category display_value="Cigniti_Test">6d3955b48748c714abc387f40cbb35b2</category>
+        <cc_render_type/>
         <checked_out/>
         <cost>0</cost>
         <create_universal_request>false</create_universal_request>
@@ -13,7 +14,7 @@
         <delivery_plan display_value="DEFAULT">523da512c611228900811a37c97c2014</delivery_plan>
         <delivery_plan_script/>
         <delivery_time>1970-01-03 00:00:00</delivery_time>
-        <description/>
+        <description><![CDATA[C_Test1]]></description>
         <display_price_property>non_zero</display_price_property>
         <entitlement_script/>
         <flow_designer_flow/>
@@ -54,8 +55,8 @@
         <published_ref/>
         <recurring_frequency/>
         <request_method/>
-        <roles/>
-        <sc_catalogs/>
+        <roles>snc_internal</roles>
+        <sc_catalogs>4db73b77875776d0abc387f40cbb3563</sc_catalogs>
         <sc_ic_item_staging/>
         <sc_ic_version/>
         <sc_template/>
@@ -67,18 +68,19 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-28 21:36:24</sys_created_on>
         <sys_id>f0306f57873b3ad0abc387f40cbb35a2</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>6</sys_mod_count>
         <sys_name>Apple IPhone 6 Plus</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_f0306f57873b3ad0abc387f40cbb35a2</sys_update_name>
-        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-03-28 22:19:40</sys_updated_on>
+        <sys_updated_by>jpanakala@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-03 10:11:51</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
         <type>item</type>
+        <u_bruin_attributes>[]</u_bruin_attributes>
         <u_bruin_bill_name/>
         <u_bruin_brand>MetTel</u_bruin_brand>
         <u_bruin_bss_spec/>
@@ -87,18 +89,25 @@
         <u_bruin_product_id>9475</u_bruin_product_id>
         <u_bruin_product_type>Cigniti_Test</u_bruin_product_type>
         <u_bruin_purchase_options/>
+        <u_bruin_sku>RS_1239_IPHONE 6+ 128GB SILVER</u_bruin_sku>
+        <u_bruin_skus>[{"skuId":14091,"sku":"RS_1239_IPHONE 6+ 128GB SILVER","skuDescription":"WCDMA (UMTS) / GSM 850/900/1800/1900 / CDMA2000 1X 2100/1900/800 / TD-SCDMA / AWS 1700/2100, Silver, 3.1 in x 0.3 in x 6.2 in, Color - 5.5\" - 401 ppi - Retina HD display, Touch, 1.2 Megapixel, Touch sensitive screen (multi-touch), Yes, Digital camera, 2nd camera, digital player, GPS receiver, Wi-Fi hotspot, GLONASS receiver, voice recorder, 4, 17, 1, 3, 5, 13, 25, 7, 20, 2, 8, 19, 18, 26, 38, 39, 40, 41, 29, 28, 1 year warranty, 4G, Video Call, App Store, iTunes Store, iTunes Radio, Apple Pay, iOS 8, WAV, AAC, AIFF, PCM, Audible, MP3, Apple Lossless, AAC-LC, HE-AAC, Audible AAX, Audible AAX+, protected AAC , AVI, MOV, M-JPEG, MPEG-4, H.264, M4V, Smartphone, Fingerprint-resistant oleophobic coating, 8 Megapixel, Fingerprint reader, Defense Mobile, 128 GB, Up to 384 hours, Twitter, Facebook, Up to 1440 minutes, CDMA2000 1X / GSM / WCDMA (UMTS) / TD-SCDMA, 6.1 oz, NFC, Bluetooth, Wi-Fi","skuAttributes":[{"name":"Product Type","value":"Smartphone"},{"name":"Integrated Components","value":"Digital camera, 2nd camera, digital player, GPS receiver, Wi-Fi hotspot, GLONASS receiver, voice recorder"},{"name":"Operating System","value":"iOS 8"},{"name":"Rear-facing Camera Resolution","value":"8 Megapixel"},{"name":"Front-facing Camera Resolution","value":"1.2 Megapixel"},{"name":"Service Provider","value":"Defense Mobile"},{"name":"Wireless Interface","value":"NFC, Bluetooth, Wi-Fi"},{"name":"Security Devices","value":"Fingerprint reader"},{"name":"Talk Time","value":"Up to 1440 minutes"},{"name":"Standby Time","value":"Up to 384 hours"},{"name":"Color","value":"Silver"},{"name":"Dimensions (WxDxH)","value":"3.1 in x 0.3 in x 6.2 in"},{"name":"Weight","value":"6.1"},{"name":"Manufacturer Warranty","value":"1 year warranty"},{"name":"Display","value":"Color - 5.5\" - 401 ppi - Retina HD display"},{"name":"Mobile Broadband Generation","value":"4G"},{"name":"Form Factor","value":"Touch"},{"name":"Technology","value":"CDMA2000 1X / GSM / WCDMA (UMTS) / TD-SCDMA"},{"name":"Band","value":"WCDMA (UMTS) / GSM 850/900/1800/1900 / CDMA2000 1X 2100/1900/800 / TD-SCDMA / AWS 1700/2100"},{"name":"Protection","value":"Fingerprint-resistant oleophobic coating"},{"name":"Playback Digital Standards","value":"WAV, AAC, AIFF, PCM, Audible, MP3, Apple Lossless, AAC-LC, HE-AAC, Audible AAX, Audible AAX+, protected AAC , AVI, MOV, M-JPEG, MPEG-4, H.264, M4V"},{"name":"Supported Social Networks and Blogs","value":"Twitter, Facebook"},{"name":"LTE Band","value":"4, 17, 1, 3, 5, 13, 25, 7, 20, 2, 8, 19, 18, 26, 38, 39, 40, 41, 29, 28"},{"name":"Input Device(s)","value":"Touch sensitive screen (multi-touch)"},{"name":"Mobile Services","value":"Video Call, App Store, iTunes Store, iTunes Radio, Apple Pay"},{"name":"Instant Messaging Services","value":"Yes"},{"name":"Smartphone Memory","value":"128 GB"}]}]</u_bruin_skus>
         <u_bruin_stock_status/>
         <u_bruin_subcategory>C_Test1</u_bruin_subcategory>
-        <u_bruin_sync_enabled>true</u_bruin_sync_enabled>
+        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
+        <u_bruin_visible>true</u_bruin_visible>
         <u_u_bruin_product_id/>
         <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>2</version>
+        <version>6</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>
         <workflow/>
+        <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sku/>
+        <x_g_mtcm_bruin_m_1_u_bruin_skus/>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=f0306f57873b3ad0abc387f40cbb35a2"/>
     <fx_price action="delete_multiple" query="id=f0306f57873b3ad0abc387f40cbb35a2"/>

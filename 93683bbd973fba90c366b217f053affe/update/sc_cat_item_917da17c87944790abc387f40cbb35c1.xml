@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item">
+    <sc_cat_item action="INSERT_OR_UPDATE">
+        <access_type>restricted</access_type>
+        <active>true</active>
+        <additional_review>false</additional_review>
+        <availability>on_desktop</availability>
+        <billable>false</billable>
+        <category/>
+        <cc_render_type/>
+        <checked_out/>
+        <cost>0</cost>
+        <create_universal_request>false</create_universal_request>
+        <custom_cart/>
+        <delivery_plan display_value="DEFAULT">523da512c611228900811a37c97c2014</delivery_plan>
+        <delivery_plan_script/>
+        <delivery_time>1970-01-03 00:00:00</delivery_time>
+        <description/>
+        <display_price_property>non_zero</display_price_property>
+        <entitlement_script/>
+        <flow_designer_flow/>
+        <fulfillment_automation_level>unspecified</fulfillment_automation_level>
+        <group/>
+        <hide_sp>false</hide_sp>
+        <icon/>
+        <ignore_price>true</ignore_price>
+        <image/>
+        <location/>
+        <make_item_non_conversational>false</make_item_non_conversational>
+        <mandatory_attachment>false</mandatory_attachment>
+        <meta/>
+        <mobile_hide_price>false</mobile_hide_price>
+        <mobile_picture/>
+        <mobile_picture_type>use_desktop_picture</mobile_picture_type>
+        <model/>
+        <name>MB2-16094</name>
+        <no_attachment_v2>false</no_attachment_v2>
+        <no_cart>false</no_cart>
+        <no_cart_v2>false</no_cart_v2>
+        <no_delivery_time_v2>false</no_delivery_time_v2>
+        <no_order>false</no_order>
+        <no_order_now>false</no_order_now>
+        <no_proceed_checkout>false</no_proceed_checkout>
+        <no_quantity>false</no_quantity>
+        <no_quantity_v2>false</no_quantity_v2>
+        <no_save_as_draft>false</no_save_as_draft>
+        <no_search>false</no_search>
+        <no_wishlist_v2>false</no_wishlist_v2>
+        <omit_price>false</omit_price>
+        <order>0</order>
+        <ordered_item_link/>
+        <owner display_value="Olufemi Ajisebutu">b397900f87d1d610e433ec680cbb35c1</owner>
+        <picture>/sys_attachment.do?sys_id=0ba818db97914750c366b217f053afcd</picture>
+        <preview>JavaScript: popupOpenStandard("com.glideapp.servicecatalog_cat_item_view.do?v=1&amp;sysparm_id=917da17c87944790abc387f40cbb35c1&amp;sysparm_preview=true", "summary");</preview>
+        <price>0</price>
+        <published_ref/>
+        <recurring_frequency/>
+        <request_method/>
+        <roles>snc_internal</roles>
+        <sc_catalogs>4db73b77875776d0abc387f40cbb3563</sc_catalogs>
+        <sc_ic_item_staging/>
+        <sc_ic_version/>
+        <sc_template/>
+        <short_description/>
+        <show_variable_help_on_load>false</show_variable_help_on_load>
+        <start_closed>false</start_closed>
+        <state/>
+        <sys_class_name>sc_cat_item</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-04-14 15:21:40</sys_created_on>
+        <sys_id>917da17c87944790abc387f40cbb35c1</sys_id>
+        <sys_mod_count>18</sys_mod_count>
+        <sys_name>MB2-16094</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sc_cat_item_917da17c87944790abc387f40cbb35c1</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-30 09:00:50</sys_updated_on>
+        <taxonomy_topic/>
+        <template/>
+        <template_manager_roles/>
+        <type>item</type>
+        <u_bruin_attributes/>
+        <u_bruin_bill_name/>
+        <u_bruin_brand>Apple</u_bruin_brand>
+        <u_bruin_bss_spec>{"imageUrl":"","imageDataUrl":"","carriers":[{"id":9033,"name":" SingleSIM 5G","groupId":34065,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/e1aa0082-8e88-4b0c-b197-55f1ce799e18.png"},{"id":9,"name":"AT&amp;T","groupId":34065,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/69665f13-4b9e-4843-9e14-69069cf7f9a2.png"}],"plans":[{"section":"Plan 1 Group 1","isSecondary":false,"items":[{"name":"ATT Test Plan2501-12","price":16,"billingFrequency":"","recurring":false}]},{"section":"test feat 13914","isSecondary":false,"items":[{"name":"ZXCVB-AutomationFeature-1","price":11,"billingFrequency":"","recurring":false},{"name":"ZXCVB-AutomationFeature-2","price":16,"billingFrequency":"","recurring":false},{"name":"ZXCVB-AutomationFeature-3","price":15,"billingFrequency":"","recurring":false}]},{"section":"Single Sel","isSecondary":false,"items":[{"name":"ATT Test Plan2501-12","price":16,"billingFrequency":"","recurring":false},{"name":"2GB Data Pooled","price":36.99,"billingFrequency":"","recurring":false}]}],"tethering":"","scenarioOptions":[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"code":"changeService","label":"Change Service"},{"code":"changeDevice","label":"Change Device"},{"code":"changeDeviceAndService","label":"Change Device &amp; Service"},{"code":"deviceMRC","label":"Device Only + MRC"}],"skus":[{"sku":"12wq","bruinSkuId":89318,"name":"MB2-16094","price":599,"inStock":true,"specs":{},"purchasingOptions":[{"name":"One Time","price":599,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]}]}</u_bruin_bss_spec>
+        <u_bruin_colors/>
+        <u_bruin_mettel_product_type/>
+        <u_bruin_product_id>1953</u_bruin_product_id>
+        <u_bruin_product_type>Wireless</u_bruin_product_type>
+        <u_bruin_purchase_options>[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"co</u_bruin_purchase_options>
+        <u_bruin_sku>12wq</u_bruin_sku>
+        <u_bruin_skus>[{"sku":"12wq","skuId":7751,"bruinSkuId":89318,"name":"MB2-16094","available":true,"status":"A"}]</u_bruin_skus>
+        <u_bruin_stock_status/>
+        <u_bruin_subcategory>Smart Phone</u_bruin_subcategory>
+        <u_bruin_sync_enabled>true</u_bruin_sync_enabled>
+        <u_bruin_visible>true</u_bruin_visible>
+        <u_u_bruin_product_id/>
+        <u_u_bruin_sku/>
+        <use_sc_layout>true</use_sc_layout>
+        <vendor/>
+        <version>18</version>
+        <visible_bundle>true</visible_bundle>
+        <visible_guide>true</visible_guide>
+        <visible_standalone>true</visible_standalone>
+        <workflow/>
+        <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sku/>
+        <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+    </sc_cat_item>
+    <sys_translated_text action="delete_multiple" query="documentkey=917da17c87944790abc387f40cbb35c1"/>
+    <fx_price action="delete_multiple" query="id=917da17c87944790abc387f40cbb35c1"/>
+    <fx_price action="INSERT_OR_UPDATE">
+        <amount>0</amount>
+        <currency display_value="USD">USD</currency>
+        <field>price</field>
+        <id>917da17c87944790abc387f40cbb35c1</id>
+        <parent/>
+        <reference_amount>0</reference_amount>
+        <reference_currency display_value="USD">USD</reference_currency>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-04-14 15:21:40</sys_created_on>
+        <sys_id>e97da17c87944790abc387f40cbb35c2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-04-14 15:21:40</sys_updated_on>
+        <table>sc_cat_item</table>
+        <type>calculated</type>
+    </fx_price>
+    <sys_attachment action="INSERT_OR_UPDATE">
+        <average_image_color/>
+        <chunk_size_bytes>700000</chunk_size_bytes>
+        <compressed>true</compressed>
+        <content_type>image/svg+xml</content_type>
+        <encryption_context/>
+        <file_name>stock.svg</file_name>
+        <hash>b99d0a03a0e9bcf740993a97cf265b15b0f1d4a1e22f14165660b34259b0932d</hash>
+        <image_height/>
+        <image_width/>
+        <size_bytes>498</size_bytes>
+        <size_compressed>308</size_compressed>
+        <state>available</state>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-10 20:38:49</sys_created_on>
+        <sys_id>0ba818db97914750c366b217f053afcd</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-06-10 20:38:52</sys_updated_on>
+        <table_name>sc_cat_item</table_name>
+        <table_sys_id>917da17c87944790abc387f40cbb35c1</table_sys_id>
+    </sys_attachment>
+    <sys_attachment_doc action="INSERT_OR_UPDATE">
+        <data>H4sIAAAAAAAA/w==</data>
+        <length>16</length>
+        <position>0</position>
+        <sys_attachment display_value="stock.svg" sys_id="0ba818db97914750c366b217f053afcd">0ba818db97914750c366b217f053afcd</sys_attachment>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-10 20:38:49</sys_created_on>
+        <sys_id>cba818db97914750c366b217f053afcd</sys_id>
+    </sys_attachment_doc>
+    <sys_attachment_doc action="INSERT_OR_UPDATE">
+        <data>hZHRasMgFIZfRdjFuWmaxCZtNmKghZZdDvYEYmwjM1rUNemefp5gu8sJgv58fueorb9dyDxq4xkMIVzf8nyapvW0WVt3yWlRFHkkgNyUnA52ZlCQglTFMqFrnRSBTKoPAwNMyCDVZQhpc1ZaM3g5Hk/lqYI84VFS1g2QO4MmQul0U/0dLjF3yFVPyWkZQHxw9kvG4HW/rw/lI8iSZotltDKSzGUS3XGB7cyUAaWY0JT8K3sEaBT8ysDZb9NjDaGc0JKI2CVFlYjXoRX2zWD37Dp5Ix/kvFx9gSO7qfGBrAnZmY9Kx2TvFNerd6lvMijBV54bn3np1DmBXv1ILPK0bw+7XVMDQXfGjRhsLD6qvtcSus+Ru0A+BmtkmyPRtfiV3S+2rskc8gEAAA==</data>
+        <length>400</length>
+        <position>1</position>
+        <sys_attachment display_value="stock.svg" sys_id="0ba818db97914750c366b217f053afcd">0ba818db97914750c366b217f053afcd</sys_attachment>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-10 20:38:49</sys_created_on>
+        <sys_id>8fa818db97914750c366b217f053afcd</sys_id>
+    </sys_attachment_doc>
+</record_update>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties">
+    <sys_properties action="INSERT_OR_UPDATE">
+        <choices/>
+        <description/>
+        <ignore_cache>false</ignore_cache>
+        <is_private>false</is_private>
+        <name>widget_extract_p1</name>
+        <read_roles/>
+        <suffix/>
+        <sys_class_name>sys_properties</sys_class_name>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-05-11 01:21:05</sys_created_on>
+        <sys_id>5bff29d587bc4710abc387f40cbb358b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>widget_extract_p1</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_properties_5bff29d587bc4710abc387f40cbb358b</sys_update_name>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-05-11 01:21:05</sys_updated_on>
+        <type>string</type>
+        <value>            &lt;div class="wf-item"&gt;&lt;div class="wf-dot"&gt;&lt;/div&gt;&lt;div class="wf-label"&gt;SIM swap&lt;/div&gt;&lt;/div&gt;&#13;
+              &lt;div class="wf-item"&gt;&lt;div class="wf-dot"&gt;&lt;/div&gt;&lt;div class="wf-label"&gt;Change / transfer&lt;/div&gt;&lt;/div&gt;&#13;
+              &lt;div class="wf-item"&gt;&lt;div class="wf-dot"&gt;&lt;/div&gt;&lt;div class="wf-label"&gt;Report outage&lt;/div&gt;&lt;/div&gt;&#13;
+              &lt;div class="wf-item"&gt;&lt;div class="wf-dot"&gt;&lt;/div&gt;&lt;div class="wf-label"&gt;Reactivate suspended line&lt;/div&gt;&lt;/div&gt;&#13;
+              &lt;div class="wf-item"&gt;&lt;div class="wf-dot"&gt;&lt;/div&gt;&lt;div class="wf-label"&gt;Change carrier&lt;/div&gt;&lt;/div&gt;&#13;
+              &lt;div class="wf-item"&gt;&lt;div class="wf-dot"&gt;&lt;/div&gt;&lt;div class="wf-label"&gt;International plan&lt;/div&gt;&lt;/div&gt;&#13;
+              &lt;div class="wf-item"&gt;&lt;div class="wf-dot"&gt;&lt;/div&gt;&lt;div class="wf-label"&gt;Print return label&lt;/div&gt;&lt;/div&gt;&#13;
+              &lt;div class="wf-item"&gt;&lt;div class="wf-dot"&gt;&lt;/div&gt;&lt;div class="wf-label"&gt;Reset voicemail PIN&lt;/div&gt;&lt;/div&gt;&#13;
+              &lt;div class="wf-item"&gt;&lt;div class="wf-dot"&gt;&lt;/div&gt;&lt;div class="wf-label"&gt;New / change number&lt;/div&gt;&lt;/div&gt;&#13;
+            &lt;/div&gt;&#13;
+          &lt;/div&gt;&#13;
+          &lt;div class="install-callout"&gt;&#13;
+            &lt;h3&gt;Ready to get started?&lt;/h3&gt;&#13;
+            &lt;p&gt;No development work required. Set up in under 30 minutes with our guided wizard.&lt;/p&gt;&#13;
+            &lt;div class="install-callout-btns"&gt;&lt;button class="btn-primary" ng-click="c.nav('setup')"&gt;Install now&lt;/button&gt;&lt;button class="btn-default" style="background:transparent;color:#8BDDD6;border:0.5px solid rgba(139,221,214,0.3);" ng-click="c.nav('help')"&gt;View documentation&lt;/button&gt;&lt;/div&gt;&#13;
+          &lt;/div&gt;&#13;
+        &lt;/div&gt;&#13;
+      &lt;/div&gt;&#13;
+      &#13;
+&lt;!-- SETUP WIZARD PAGE --&gt;&#13;
+      &lt;div ng-if="c.page==='setup'" ng-init="c.wizStep=c.wizStep||1"&gt;&#13;
+        &lt;div style="background:var(--navy,#092340);border-bottom:1px solid rgba(255,255,255,0.08);padding:9px 22px;display:flex;align-items:center;gap:14px;"&gt;&#13;
+          &lt;div style="display:flex;align-items:center;justify-content:center;width:22px;height:22px;background:var(--teal,#00B2AC);border-radius:50%;font-size:11px;font-weight:700;color:#092340;flex-shrink:0;"&gt;3&lt;/div&gt;&#13;
+          &lt;span style="font-size:12px;font-weight:600;color:#fff;"&gt;Setup wizard — step-by-step guided configuration&lt;/span&gt;&#13;
+          &lt;span style="font-size:12px;color:rgba(255,255,255,0.38);margin-left:auto;"&gt;No development work required. ~30 min setup&lt;/span&gt;&#13;
+        &lt;/div&gt;&#13;
+        &lt;div class="wizard-shell-v2"&gt;&#13;
+          &lt;div class="wizard-sidebar-v2"&gt;&#13;
+            &lt;div class="ws-header-v2"&gt;&#13;
+              &lt;div class="ws-title-v2"&gt;Setup wizard&lt;/div&gt;&#13;
+              &lt;div class="ws-sub-v2"&gt;Estimated time: ~30 min&lt;/div&gt;&#13;
+            &lt;/div&gt;&#13;
+            &lt;div class="ws-steps-list-v2"&gt;&#13;
+              &lt;div class="ws-step-item-v2" ng-class="{'wiz-active': c.wizStep===1}" ng-click="c.wizStep=1"&gt;&#13;
+                &lt;div class="step-num-v2" ng-class="c.wizStep &gt; 1 ? 'sn-done-v2' : c.wizStep===1 ? 'sn-active-v2' : 'sn-idle-v2'"&gt;1&lt;/div&gt;&#13;
+                &lt;div&gt;&lt;div class="step-name-v2"&gt;Welcome&lt;/div&gt;&lt;div class="step-desc-v2"&gt;Prerequisites &amp;amp; overview&lt;/div&gt;&lt;/div&gt;&#13;
+              &lt;/div&gt;&#13;
+              &lt;div class="step-connector-v2"&gt;&lt;/div&gt;&#13;
+              &lt;div class="ws-step-item-v2" ng-class="{'wiz-active': c.wizStep===2}" ng-click="c.wizStep=2"&gt;&#13;
+                &lt;div class="step-num-v2" ng-class="c.wizStep &gt; 2 ? 'sn-done-v2' : c.wizStep===2 ? 'sn-active-v2' : 'sn-idle-v2'"&gt;2&lt;/div&gt;&#13;
+                &lt;div&gt;&lt;div class="step-name-v2"&gt;SN configuration&lt;/div&gt;&lt;div class="step-desc-v2"&gt;Instance &amp;amp; table setup&lt;/div&gt;&lt;/div&gt;&#13;
+              &lt;/div&gt;&#13;
+              &lt;div class="step-connector-v2"&gt;&lt;/div&gt;&#13;
+              &lt;div class="ws-step-item-v2" ng-class="{'wiz-active': c.wizStep===3}" ng-click="c.wizStep=3"&gt;&#13;
+                &lt;div class="step-num-v2" ng-class="c.wizStep &gt; 3 ? 'sn-done-v2' : c.wizStep===3 ? 'sn-active-v2' : 'sn-idle-v2'"&gt;3&lt;/div&gt;&#13;
+                &lt;div&gt;&lt;div class="step-name-v2"&gt;Bruin portal setup&lt;/div&gt;&lt;div class="step-desc-v2"&gt;Generate API credentials&lt;/div&gt;&lt;/div&gt;&#13;
+              &lt;/div&gt;&#13;
+              &lt;div clas</value>
+        <write_roles/>
+    </sys_properties>
+    <sys_translated_text action="delete_multiple" query="documentkey=5bff29d587bc4710abc387f40cbb358b"/>
+</record_update>

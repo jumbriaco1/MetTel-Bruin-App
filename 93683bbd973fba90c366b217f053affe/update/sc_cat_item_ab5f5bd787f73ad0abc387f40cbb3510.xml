@@ -5,7 +5,8 @@
         <additional_review>false</additional_review>
         <availability>on_desktop</availability>
         <billable>false</billable>
-        <category/>
+        <category display_value="Wireless">253955b48748c714abc387f40cbb3559</category>
+        <cc_render_type/>
         <checked_out/>
         <cost>0</cost>
         <create_universal_request>false</create_universal_request>
@@ -13,7 +14,7 @@
         <delivery_plan display_value="DEFAULT">523da512c611228900811a37c97c2014</delivery_plan>
         <delivery_plan_script/>
         <delivery_time>1970-01-03 00:00:00</delivery_time>
-        <description/>
+        <description><![CDATA[AT&amp;T]]></description>
         <display_price_property>non_zero</display_price_property>
         <entitlement_script/>
         <flow_designer_flow/>
@@ -54,12 +55,12 @@
         <published_ref/>
         <recurring_frequency/>
         <request_method/>
-        <roles/>
-        <sc_catalogs/>
+        <roles>snc_internal</roles>
+        <sc_catalogs>4db73b77875776d0abc387f40cbb3563</sc_catalogs>
         <sc_ic_item_staging/>
         <sc_ic_version/>
         <sc_template/>
-        <short_description>Wireless</short_description>
+        <short_description>AT&amp;T</short_description>
         <show_variable_help_on_load>false</show_variable_help_on_load>
         <start_closed>false</start_closed>
         <state/>
@@ -67,38 +68,46 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-28 21:32:46</sys_created_on>
         <sys_id>ab5f5bd787f73ad0abc387f40cbb3510</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>7</sys_mod_count>
         <sys_name>Apple iPhone 4 (AT&amp;T)</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_ab5f5bd787f73ad0abc387f40cbb3510</sys_update_name>
-        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-03-28 22:16:34</sys_updated_on>
+        <sys_updated_by>jpanakala@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-03 10:09:25</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
         <type>item</type>
+        <u_bruin_attributes>[{"attributeTypeId":13,"attributeTypeName":"IMEI"},{"attributeTypeId":15,"attributeTypeName":"ICCID"},{"attributeTypeId":18,"attributeTypeName":"ESN"},{"attributeTypeId":19,"attributeTypeName":"Upgrade Date"},{"attributeTypeId":22,"attributeTypeName":"Network"},{"attributeTypeId":80,"attributeTypeName":"DEP Order ID"}]</u_bruin_attributes>
         <u_bruin_bill_name/>
-        <u_bruin_brand>MetTel</u_bruin_brand>
+        <u_bruin_brand/>
         <u_bruin_bss_spec/>
         <u_bruin_colors/>
         <u_bruin_mettel_product_type/>
         <u_bruin_product_id>755</u_bruin_product_id>
         <u_bruin_product_type>Wireless</u_bruin_product_type>
         <u_bruin_purchase_options/>
+        <u_bruin_sku/>
+        <u_bruin_skus>[{"skuId":1076,"sku":"MC536LL/A","skuDescription":"White, 16 GB","skuAttributes":[{"name":"Product Type","value":"Smartphone 3G"},{"name":"Integrated Components","value":"Rear-facing camera, front-facing camera, voice recorder, navigation"},{"name":"Processor","value":"Apple A4"},{"name":"Memory","value":"ROM 16 GB"},{"name":"Operating System","value":"iOS 4"},{"name":"Rear-facing Camera Resolution","value":"5 Megapixel"},{"name":"Service Provider","value":"AT&amp;T"},{"name":"Wireless Interface","value":"Bluetooth, Wi-Fi"},{"name":"Messaging Services","value":"Skype, SMS, MMS"},{"name":"Talk Time","value":"Up to 840 minutes"},{"name":"Standby Time","value":"Up to 300 hours"},{"name":"Color","value":"White"},{"name":"Dimensions (WxDxH)","value":"2.3 in x 0.4 in x 4.5 in"},{"name":"Weight","value":"4.83"},{"name":"Display","value":"LCD display - 960 x 640 pixels - color - 3.5\" - 326 ppi - fingerprint-resistant oleophobic coating, scratch resistant glass"},{"name":"Localization","value":"United States"},{"name":"Device Type","value":"3G iPhone"},{"name":"Shipping Height","value":"4.5"},{"name":"Shipping Depth","value":"0.4"},{"name":"Shipping Width","value":"2.3"},{"name":"Shipping Weight","value":"0.3600"},{"name":"Bill Presentation Name","value":"Apple iPhone 4 (AT&amp;T) - White, 16 GB"}]},{"skuId":1077,"sku":"MC537LL/A","skuDescription":"White, 32 GB","skuAttributes":[{"name":"Product Type","value":"Smartphone 3G"},{"name":"Integrated Components","value":"Rear-facing camera, front-facing camera, voice recorder, navigation"},{"name":"Processor","value":"Apple A4"},{"name":"Memory","value":"ROM 32 GB"},{"name":"Operating System","value":"iOS 4"},{"name":"Rear-facing Camera Resolution","value":"5 Megapixel"},{"name":"Service Provider","value":"AT&amp;T"},{"name":"Wireless Interface","value":"Bluetooth, Wi-Fi"},{"name":"Messaging Services","value":"Skype, SMS, MMS"},{"name":"Talk Time","value":"Up to 840 minutes"},{"name":"Standby Time","value":"Up to 300 hours"},{"name":"Color","value":"White"},{"name":"Dimensions (WxDxH)","value":"2.3 in x 0.4 in x 4.5 in"},{"name":"Weight","value":"4.83"},{"name":"Display","value":"LCD display - 960 x 640 pixels - color - 3.5\" - 326 ppi - fingerprint-resistant oleophobic coating, scratch resistant glass"},{"name":"Localization","value":"United States"},{"name":"Device Type","value":"3G iPhone"},{"name":"Shipping Height","value":"4.5"},{"name":"Shipping Depth","value":"0.4"},{"name":"Shipping Width","value":"2.3"},{"name":"Shipping Weight","value":"0.3600"},{"name":"Bill Presentation Name","value":"Apple iPhone 4 (AT&amp;T) - White, 32 GB"}]},{"skuId":1078,"sku":"5370395","skuDescription":"Black, 8 GB","skuAttributes":[{"name":"Product Type","value":"Smartphone 3G"},{"name":"Integrated Components","value":"Rear-facing camera, front-facing camera, voice recorder, navigation"},{"name":"Processor","value":"Apple A4"},{"name":"Memory","value":"ROM 8 GB"},{"name":"Operating System","value":"iOS 4"},{"name":"Rear-facing Camera Resolution","value":"5 Megapixel"},{"name":"Service Provider","value":"AT&amp;T"},{"name":"Wireless Interface","value":"Bluetooth, Wi-Fi"},{"name":"Messaging Services","value":"SMS, MMS"},{"name":"Talk Time","value":"Up to 840 minutes"},{"name":"Standby Time","value":"Up to 300 hours"},{"name":"Color","value":"Black"},{"name":"Dimensions (WxDxH)","value":"2.3 in x 0.4 in x 4.5 in"},{"name":"Weight","value":"4.8"},{"name":"Display","value":"LCD display - 960 x 640 pixels - color - 3.5\" - 326 ppi - fingerprint-resistant oleophobic coating, scratch resistant glass"},{"name":"Device Type","value":"3G iPhone"},{"name":"Shipping Height","value":"4.5"},{"name":"Shipping Depth","value":"0.4"},{"name":"Shipping Width","value":"2.3"},{"name":"Shipping Weight","value":"0.3600"},{"name":"Bill Presentation Name","value":"Apple iPhone 4 (AT&amp;T) - Black, 8 GB"}]},{"skuId":1079,"sku":"5370396","skuDescription":"White, 8 GB","skuAttributes":[{"name":"Product Type","value":"Smartphone 3G"},{"name":"Integrated Components","value":"Rear-facing camera, front-facing camera, voice recorder, navigation"},{"name":"Processor","value":"Apple A4"},{"name":"Memory","value":"ROM 8 GB"},{"name":"Operating System","value":"iOS 4"},{"name":"Rear-facing Camera Resolution","value":"5 Megapixel"},{"name":"Service Provider","value":"AT&amp;T"},{"name":"Wireless Interface","value":"Bluetooth, Wi-Fi"},{"name":"Messaging Services","value":"SMS, MMS"},{"name":"Talk Time","value":"Up to 840 minutes"},{"name":"Standby Time","value":"Up to 300 hours"},{"name":"Color","value":"White"},{"name":"Dimensions (WxDxH)","value":"2.3 in x 0.4 in x 4.5 in"},{"name":"Weight","value":"4.8"},{"name":"Display","value":"LCD display - 960 x 640 pixels - color - 3.5\" - 326 ppi - fingerprint-resistant oleophobic coating, scratch resistant glass"},{"name":"Device Type","value":"3G iPhone"},{"name":"Shipping Height","value":"4.5"},{"name":"Shipping Depth","value":"0.4"},{"name":"Shipping Width","value":"2.3"},{"name":"Shipping Weight","value":"0.3600"},{"name":"Bill Presentation Name","value":"Apple iPhone 4 (AT&amp;T) - White, 8 GB"}]},{"skuId":1080,"sku":"MC603LL/A","skuDescription":"Black, 16 GB","skuAttributes":[{"name":"Product Type","value":"Smartphone"},{"name":"Integrated Components","value":"Rear-facing camera, front-facing camera, voice recorder, navigation"},{"name":"Processor","value":"Apple A4"},{"name":"Memory","value":"16 GB"},{"name":"Operating System","value":"iOS 4"},{"name":"Rear-facing Camera Resolution","value":"5 Megapixel"},{"name":"Service Provider","value":"Not specified"},{"name":"Wireless Interface","value":"Bluetooth, Wi-Fi"},{"name":"Messaging Services","value":"Skype, SMS, MMS"},{"name":"Talk Time","value":"Up to 840 minutes"},{"name":"Standby Time","value":"Up to 300 hours"},{"name":"Color","value":"Black"},{"name":"Dimensions (WxDxH)","value":"2.3 in x 0.4 in x 4.5 in"},{"name":"Weight","value":"4.83"},{"name":"Display","value":"LCD display - 960 x 640 pixels - color - 3.5\" - fingerprint-resistant oleophobic coating, scratch resistant glass"},{"name":"Mobile Broadband Generation","value":"3G"},{"name":"Form Factor","value":"Touch"},{"name":"Technology","value":"WCDMA (UMTS) / GSM"},{"name":"Band","value":"WCDMA (UMTS) / GSM 850/900/1800/1900"},{"name":"Device Type","value":"3G iPhone"},{"name":"Shipping Height","value":"4.5"},{"name":"Shipping Depth","value":"0.4"},{"name":"Shipping Width","value":"2.3"},{"name":"Shipping Weight","value":"0.3600"},{"name":"Bill Presentation Name","value":"Apple iPhone 4 (AT&amp;T) - Black, 16 GB"}]},{"skuId":1081,"sku":"MC605LL/A","skuDescription":"Black, 32 GB","skuAttributes":[{"name":"Product Type","value":"Smartphone"},{"name":"Integrated Components","value":"Rear-facing camera, front-facing camera, voice recorder, navigation"},{"name":"Processor","value":"Apple A4"},{"name":"Memory","value":"32 GB"},{"name":"Operating System","value":"iOS 4"},{"name":"Rear-facing Camera Resolution","value":"5 Megapixel"},{"name":"Service Provider","value":"Not specified"},{"name":"Wireless Interface","value":"Bluetooth, Wi-Fi"},{"name":"Messaging Services","value":"Skype, SMS, MMS"},{"name":"Talk Time","value":"Up to 840 minutes"},{"name":"Standby Time","value":"Up to 300 hours"},{"name":"Color","value":"Black"},{"name":"Dimensions (WxDxH)","value":"2.3 in x 0.4 in x 4.5 in"},{"name":"Weight","value":"4.83"},{"name":"Display","value":"LCD display - 960 x 640 pixels - color - 3.5\" - fingerprint-resistant oleophobic coating, scratch resistant glass"},{"name":"Mobile Broadband Generation","value":"3G"},{"name":"Form Factor","value":"Touch"},{"name":"Technology","value":"WCDMA (UMTS) / GSM"},{"name":"Band","value":"WCDMA (UMTS) / GSM 850/900/1800/1900"},{"name":"Device Type","value":"3G iPhone"},{"name":"Shipping Height","value":"4.5"},{"name":"Shipping Depth","value":"0.4"},{"name":"Shipping Width","value":"2.3"},{"name":"Shipping Weight","value":"0.3600"},{"name":"Bill Presentation Name","value":"Apple iPhone 4 (AT&amp;T) - Black, 32 GB"}]},{"skuId":14276,"sku":"TEST_SEMIR","skuDescription":"test","skuAttributes":[{"name":"Color","value":"test"}]},{"skuId":14277,"sku":"SEMIR_2","skuDescription":"SEMIR_2","skuAttributes":[]},{"skuId":14278,"sku":"SEMIR_TEST11","skuDescription":"SEMIR_TEST11","skuAttributes":[]}]</u_bruin_skus>
         <u_bruin_stock_status/>
         <u_bruin_subcategory>Smart Phone</u_bruin_subcategory>
-        <u_bruin_sync_enabled>true</u_bruin_sync_enabled>
+        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
+        <u_bruin_visible>true</u_bruin_visible>
         <u_u_bruin_product_id/>
         <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>2</version>
+        <version>7</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>
         <workflow/>
+        <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sku/>
+        <x_g_mtcm_bruin_m_1_u_bruin_skus/>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=ab5f5bd787f73ad0abc387f40cbb3510"/>
     <fx_price action="delete_multiple" query="id=ab5f5bd787f73ad0abc387f40cbb3510"/>

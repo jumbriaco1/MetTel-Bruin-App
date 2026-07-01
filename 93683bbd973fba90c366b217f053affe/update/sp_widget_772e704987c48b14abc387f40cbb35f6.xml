@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope, $location) {
+  var c = this;
+
+  c.statusClass = function(s) {
+    return { A:"status-active", D:"status-disconnected", S:"status-suspended",
+             P:"status-pending", T:"status-terminated" }[s] || "status-unknown";
+  };
+  c.statusLabel = function(s) {
+    return { A:"Active", D:"Disconnected", S:"Suspended",
+             P:"Pending", T:"Terminated" }[s] || (s || "Unknown");
+  };
+
+  c.categories = function() {
+    var order = ["Wireless","Smartphones","Broadband","Tablets","Devices","Other"];
+    var keys  = Object.keys(c.data.grouped || {});
+    keys.sort(function(a, b) {
+      var ai = order.indexOf(a), bi = order.indexOf(b);
+      return (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi);
+    });
+    return keys;
+  };
+
+  c.openDevice = function(sysId) {
+    window.location.href = "?id=bruin_device&sys_id=" + sysId;
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.bruin-devices-page { padding:24px; }
+.org-header { display:flex; justify-content:space-between; align-items:center;
+  background:linear-gradient(135deg,#1a1a2e,#0f3460); color:#fff;
+  border-radius:10px; padding:24px 28px; margin-bottom:28px; }
+.org-name { font-size:22px; font-weight:700; margin-bottom:4px; }
+.org-meta { font-size:13px; opacity:.8; }
+.stat-pill { background:rgba(255,255,255,.15); border-radius:20px; padding:6px 16px; font-size:13px; }
+.category-section { margin-bottom:32px; }
+.category-header { display:flex; align-items:center; gap:10px; font-size:17px; font-weight:600;
+  color:#1a1a2e; border-bottom:2px solid #e0e0e0; padding-bottom:10px; margin-bottom:16px; }
+.category-header i { color:#0f3460; width:18px; text-align:center; }
+.cat-count { margin-left:auto; background:#e8f4fd; color:#1a6fa8;
+  border-radius:12px; padding:1px 10px; font-size:12px; font-weight:600; }
+.page-header { display:flex; align-items:center; gap:12px; margin-bottom:24px; }
+.page-header h2 { margin:0; font-size:22px; font-weight:600; }
+.device-count-pill { background:#e8f4fd; color:#1a6fa8; padding:2px 10px; border-radius:12px; font-size:13px; }
+.device-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px; }
+.device-card { background:#fff; border:1px solid #e0e0e0; border-radius:8px;
+  cursor:pointer; transition:box-shadow .18s,transform .18s; }
+.device-card:hover { box-shadow:0 4px 18px rgba(0,0,0,.11); transform:translateY(-2px); }
+.device-card-header { padding:12px 14px 0; display:flex; gap:8px; align-items:center; }
+.device-card-body { padding:10px 14px; }
+.device-card-footer { padding:8px 14px 10px; border-top:1px solid #f0f0f0;
+  text-align:right; font-size:12px; color:#1a6fa8; }
+.device-name { font-size:14px; font-weight:600; margin-bottom:7px; color:#1a1a2e; }
+.device-meta { font-size:12px; color:#555; margin-bottom:3px; }
+.device-meta .lbl { font-weight:600; color:#333; margin-right:4px; }
+.status-badge { padding:2px 8px; border-radius:10px; font-size:11px;
+  font-weight:700; text-transform:uppercase; }
+.status-active       { background:#d4edda; color:#155724; }
+.status-disconnected { background:#f8d7da; color:#721c24; }
+.status-suspended    { background:#fff3cd; color:#856404; }
+.status-pending      { background:#d1ecf1; color:#0c5460; }
+.status-terminated   { background:#e2e3e5; color:#383d41; }
+.status-unknown      { background:#f0f0f0; color:#666; }
+.frozen-badge { font-size:12px; color:#856404; }
+.empty-state { text-align:center; padding:60px 20px; color:#bbb; }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>bruin_devices</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>My Bruin Devices</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  var isManager = gs.hasRole("x_g_mtcm_bruin_m_1.manager") || gs.hasRole("x_g_mtcm_bruin_m_1.admin");
+  data.isManager = isManager;
+  data.devices   = [];
+  data.grouped   = {};
+  data.orgName   = "";
+  data.clientId  = "";
+
+  var gr = new GlideRecord("cmdb_ci_hardware");
+  gr.addNotNullQuery("x_g_mtcm_bruin_m_1_u_bruin_inventory_id");
+  if (!isManager) {
+    gr.addQuery("x_g_mtcm_bruin_m_1_u_bruin_assignee_email", gs.getUser().getEmail());
+  }
+  gr.orderBy("name");
+  gr.setLimit(500);
+  gr.query();
+
+  while (gr.next()) {
+    var type = (gr.getValue("x_g_mtcm_bruin_m_1_u_bruin_product_type") || "").trim().toLowerCase();
+    var cat = "Other";
+    if (type.indexOf("wireless") > -1 || type.indexOf("cellular") > -1) cat = "Wireless";
+    else if (type.indexOf("broadband") > -1 || type.indexOf("internet") > -1) cat = "Broadband";
+    else if (type.indexOf("smartphone") > -1 || type.indexOf("phone") > -1 || type.indexOf("mobile") > -1) cat = "Smartphones";
+    else if (type.indexOf("tablet") > -1 || type.indexOf("ipad") > -1) cat = "Tablets";
+    else if (type.indexOf("device") > -1 || type.indexOf("hardware") > -1) cat = "Devices";
+
+    var dev = {
+      sys_id:         gr.getUniqueValue(),
+      name:           gr.getDisplayValue(),
+      service_number: gr.getValue("x_g_mtcm_bruin_m_1_u_bruin_service_number"),
+      line_status:    gr.getValue("x_g_mtcm_bruin_m_1_u_bruin_line_status"),
+      network:        gr.getValue("x_g_mtcm_bruin_m_1_u_bruin_network"),
+      site_label:     gr.getValue("x_g_mtcm_bruin_m_1_u_bruin_site_label"),
+      assignee_name:  gr.getValue("x_g_mtcm_bruin_m_1_u_bruin_assignee_name"),
+      is_frozen:      gr.getValue("x_g_mtcm_bruin_m_1_u_bruin_is_frozen") == "1",
+      category:       cat
+    };
+    data.devices.push(dev);
+    if (isManager) {
+      if (!data.grouped[cat]) data.grouped[cat] = [];
+      data.grouped[cat].push(dev);
+    }
+  }
+
+  if (isManager) {
+    data.clientId = gs.getProperty("x_g_mtcm_bruin_m_1.bruin_client_id", "9994");
+    data.orgName  = "MetTel / New York";
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-04-02 20:17:54</sys_created_on>
+        <sys_id>772e704987c48b14abc387f40cbb35f6</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>My Bruin Devices</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sp_widget_772e704987c48b14abc387f40cbb35f6</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-04-05 19:20:03</sys_updated_on>
+        <template><![CDATA[<div class="bruin-devices-page">
+
+  <!-- MANAGER VIEW -->
+  <div ng-if="c.data.isManager">
+    <div class="org-header">
+      <div class="org-info">
+        <div class="org-name">{{c.data.orgName}}</div>
+        <div class="org-meta">Client ID: <strong>{{c.data.clientId}}</strong></div>
+      </div>
+      <div class="stat-pill"><i class="fa fa-mobile"></i> {{c.data.devices.length}} Total Devices</div>
+    </div>
+
+    <div ng-if="c.data.devices.length === 0" class="empty-state">
+      <i class="fa fa-mobile fa-3x"></i><p>No devices found.</p>
+    </div>
+
+    <div ng-repeat="cat in c.categories()" class="category-section">
+      <div class="category-header">
+        <i class="fa" ng-class="{
+          'Wireless':    'fa-wifi',
+          'Smartphones': 'fa-mobile',
+          'Broadband':   'fa-globe',
+          'Tablets':     'fa-tablet',
+          'Devices':     'fa-microchip',
+          'Other':       'fa-th'
+        }[cat]"></i>
+        {{cat}}
+        <span class="cat-count">{{c.data.grouped[cat].length}}</span>
+      </div>
+      <div class="device-grid">
+        <div class="device-card" ng-repeat="d in c.data.grouped[cat]" ng-click="c.openDevice(d.sys_id)">
+          <div class="device-card-header">
+            <span class="status-badge" ng-class="c.statusClass(d.line_status)">{{c.statusLabel(d.line_status)}}</span>
+            <span class="frozen-badge" ng-if="d.is_frozen"><i class="fa fa-lock"></i></span>
+          </div>
+          <div class="device-card-body">
+            <div class="device-name">{{d.name}}</div>
+            <div class="device-meta"><span class="lbl">Service #</span> {{d.service_number || "—"}}</div>
+            <div class="device-meta"><span class="lbl">Network</span> {{d.network || "—"}}</div>
+            <div class="device-meta"><span class="lbl">Site</span> {{d.site_label || "—"}}</div>
+            <div class="device-meta"><span class="lbl">Assignee</span> {{d.assignee_name || "—"}}</div>
+          </div>
+          <div class="device-card-footer">View Details <i class="fa fa-chevron-right"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMPLOYEE VIEW -->
+  <div ng-if="!c.data.isManager">
+    <div class="page-header">
+      <h2>My Devices</h2>
+      <span class="device-count-pill" ng-if="c.data.devices.length">{{c.data.devices.length}} device(s)</span>
+    </div>
+    <div ng-if="c.data.devices.length === 0" class="empty-state">
+      <i class="fa fa-mobile fa-3x"></i><p>No devices assigned to you.</p>
+    </div>
+    <div class="device-grid">
+      <div class="device-card" ng-repeat="d in c.data.devices" ng-click="c.openDevice(d.sys_id)">
+        <div class="device-card-header">
+          <span class="status-badge" ng-class="c.statusClass(d.line_status)">{{c.statusLabel(d.line_status)}}</span>
+          <span class="frozen-badge" ng-if="d.is_frozen"><i class="fa fa-lock"></i></span>
+        </div>
+        <div class="device-card-body">
+          <div class="device-name">{{d.name}}</div>
+          <div class="device-meta"><span class="lbl">Service #</span> {{d.service_number || "—"}}</div>
+          <div class="device-meta"><span class="lbl">Network</span> {{d.network || "—"}}</div>
+          <div class="device-meta"><span class="lbl">Site</span> {{d.site_label || "—"}}</div>
+        </div>
+        <div class="device-card-footer">View Details <i class="fa fa-chevron-right"></i></div>
+      </div>
+    </div>
+  </div>
+
+</div>]]></template>
+    </sp_widget>
+</record_update>

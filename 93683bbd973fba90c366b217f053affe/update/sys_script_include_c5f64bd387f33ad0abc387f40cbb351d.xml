@@ -12,65 +12,255 @@
         <script><![CDATA[var BruinInventorySync = Class.create();
 BruinInventorySync.prototype = {
     initialize: function() {
-        this.baseUrl  = gs.getProperty('x_g_mtcm_bruin_m_1.api_base_url');
-        this.clientId = gs.getProperty('x_g_mtcm_bruin_m_1.client_id');
-        var auth      = new x_g_mtcm_bruin_m_1.BruinAuthHelper();
-        this.token    = auth.getValidToken();
+        this.SCOPE      = 'x_g_mtcm_bruin_m_1_u_bruin_';
+        this.clientId   = gs.getProperty('x_g_mtcm_bruin_m_1.bruin_client_id', '9994');
+        this.baseUrl    = gs.getProperty('x_g_mtcm_bruin_m_1.api_base_url', 'https://api.devbruin.com');
+        this.auth       = new x_g_mtcm_bruin_m_1.BruinAuthHelper();
+        this.syncCount  = 0;
+        this.errorCount = 0;
+        this.attrCount  = 0;
     },
 
-    syncInventory: function() {
+    syncAll: function() {
         try {
+            var token = this.auth.getValidToken();
+            if (!token) {
+                gs.error('BruinInventorySync: No auth token. Aborting.');
+                return;
+            }
+            gs.info('BruinInventorySync: Token obtained. Fetching inventory...');
+            var inventoryItems = this._fetchInventory(token);
+            if (!inventoryItems) {
+                gs.error('BruinInventorySync: _fetchInventory returned null. Check logs.');
+                return;
+            }
+            gs.info('BruinInventorySync: Fetched ' + inventoryItems.length + ' items from Bruin.');
+            for (var i = 0; i < inventoryItems.length; i++) {
+                try {
+                    this._upsertItem(inventoryItems[i], token);
+                } catch(itemErr) {
+                    this.errorCount++;
+                    gs.error('BruinInventorySync item error at index ' + i + ': ' + itemErr.message);
+                }
+            }
+            gs.info('BruinInventorySync complete. synced=' + this.syncCount +
+                    ' attrEnriched=' + this.attrCount +
+                    ' errors=' + this.errorCount);
+        } catch(e) {
+            gs.error('BruinInventorySync.syncAll failed: ' + e.message);
+        }
+    },
+
+    _fetchInventory: function(token) {
+        try {
+            var url = this.baseUrl + '/api/Inventory?clientId=' + this.clientId;
+            gs.info('BruinInventorySync: GET ' + url);
             var rm = new sn_ws.RESTMessageV2();
-            rm.setEndpoint(this.baseUrl + '/api/Inventory?clientId=' + this.clientId);
+            rm.setEndpoint(url);
             rm.setHttpMethod('GET');
-            rm.setRequestHeader('Authorization', 'Bearer ' + this.token);
-            var resp = rm.execute();
-            if (resp.getStatusCode() != 200) {
-                gs.error('BruinInventorySync: GetInventory failed — HTTP ' +
-                         resp.getStatusCode() + ' ' + resp.getBody());
-                return 0;
+            rm.setRequestHeader('Authorization', 'Bearer ' + token);
+            rm.setRequestHeader('Content-Type', 'application/json');
+            rm.setHttpTimeout(120000);
+            var resp   = rm.execute();
+            var status = resp.getStatusCode();
+            var body   = resp.getBody();
+            gs.info('BruinInventorySync: status=' + status + ' bodyLen=' + (body ? body.length : 0));
+            if (status !== 200) {
+                gs.error('BruinInventorySync: Non-200 status ' + status);
+                return null;
             }
-            var body   = JSON.parse(resp.getBody());
-            var items  = body.documents || [];
-            var synced = 0;
-            for (var i = 0; i < items.length; i++) {
-                this.upsertCMDBItem(items[i]);
-                synced++;
+            if (!body || body.trim() === '') {
+                gs.error('BruinInventorySync: Empty response body.');
+                return null;
             }
-            gs.setProperty('x_g_mtcm_bruin_m_1.last_inventory_sync',
-                           new GlideDateTime().toString());
-            gs.info('BruinInventorySync: Synced ' + synced + ' items to CMDB');
-            return synced;
+            var parsed = JSON.parse(body);
+            if (parsed.documents && Array.isArray(parsed.documents)) {
+                gs.info('BruinInventorySync: parsed.documents length=' + parsed.documents.length);
+                return parsed.documents;
+            }
+            if (Array.isArray(parsed)) return parsed;
+            if (parsed.items     && Array.isArray(parsed.items))     return parsed.items;
+            if (parsed.inventory && Array.isArray(parsed.inventory)) return parsed.inventory;
+            if (parsed.data      && Array.isArray(parsed.data))      return parsed.data;
+            gs.warn('BruinInventorySync: Unknown response shape. Keys: ' + Object.keys(parsed).join(', '));
+            return [];
         } catch(e) {
-            gs.error('BruinInventorySync: syncInventory — ' + e.toString());
-            return 0;
+            gs.error('BruinInventorySync._fetchInventory error: ' + e.message);
+            return null;
         }
     },
 
-    upsertCMDBItem: function(inv) {
+    // ── Attribute enrichment ───────────────────────────────────────────────
+    // Endpoint: GET /api/Inventory/Attribute?ClientId=9994&Status=A&ServiceNumber=XXXX
+    // Uses main BruinAuthHelper token (NOT BSS token)
+    // Response: { inventoryId, serviceNumber, attributes: [ { key, value } ] }
+    // Known attribute keys include: IMEI, ICCID, BTN, PIC, LPIC
+    // Returns 400 if no attributes exist for that service number — skip silently
+    _fetchAttributes: function(serviceNumber, token) {
+        if (!serviceNumber) return {};
         try {
-            var ci = new GlideRecord('cmdb_ci_hardware');
-            ci.addQuery('x_g_mtcm_bruin_m_1_u_bruin_inventory_id', inv.inventoryID + '');
-            ci.query();
-            var isNew = !ci.next();
-            if (isNew) ci.initialize();
-
-            ci.setValue('name',                                       inv.serviceNumber || inv.inventoryID + '');
-            ci.setValue('serial_number',                              inv.imei          || '');
-            ci.setValue('model_number',                               inv.deviceModel   || '');
-            ci.setValue('x_g_mtcm_bruin_m_1_u_bruin_inventory_id',   inv.inventoryID   + '');
-            ci.setValue('x_g_mtcm_bruin_m_1_u_bruin_service_number', inv.serviceNumber || '');
-            ci.setValue('x_g_mtcm_bruin_m_1_u_bruin_imei',           inv.imei          || '');
-            ci.setValue('x_g_mtcm_bruin_m_1_u_bruin_iccid',          inv.iccid         || '');
-            ci.setValue('x_g_mtcm_bruin_m_1_u_bruin_network',        inv.network       || '');
-            ci.setValue('x_g_mtcm_bruin_m_1_u_bruin_line_status',    inv.status        || '');
-            ci.setValue('x_g_mtcm_bruin_m_1_u_bruin_last_synced',    new GlideDateTime().toString());
-            ci.setValue('operational_status',                         inv.status == 'Active' ? '1' : '2');
-
-            if (isNew) { ci.insert(); } else { ci.update(); }
+            // URL-encode service number — spaces and special chars break the URI
+            var encodedSN = encodeURIComponent(serviceNumber);
+            // Attribute source host is configurable: set property x_g_mtcm_bruin_m_1.attribute_base_url
+            // to https://apifeature22.devbruin.com (once the instance can reach it) for full IMEI/ICCID coverage.
+            // Defaults to the main API base (api.devbruin.com) — current behavior.
+            var attrBase = gs.getProperty('x_g_mtcm_bruin_m_1.attribute_base_url', '') || this.baseUrl;
+            var url = attrBase + '/api/Inventory/Attribute' +
+                      '?ClientId=' + this.clientId +
+                      '&Status=A' +
+                      '&ServiceNumber=' + encodedSN;
+            var rm = new sn_ws.RESTMessageV2();
+            rm.setEndpoint(url);
+            rm.setHttpMethod('GET');
+            rm.setRequestHeader('Authorization', 'Bearer ' + token);
+            rm.setRequestHeader('accept', 'application/json');
+            rm.setHttpTimeout(30000);
+            var resp   = rm.execute();
+            var status = resp.getStatusCode();
+            if (status !== 200) {
+                // 400 = no attributes for this record — expected, not an error
+                return {};
+            }
+            var body = JSON.parse(resp.getBody());
+            var attrs = body.attributes || [];
+            var result = {};
+            for (var i = 0; i < attrs.length; i++) {
+                var key = (attrs[i].key || '').toUpperCase();
+                result[key] = attrs[i].value || '';
+            }
+            return result;
         } catch(e) {
-            gs.error('BruinInventorySync: upsertCMDBItem — ' + e.toString());
+            gs.warn('BruinInventorySync._fetchAttributes error for ' + serviceNumber + ': ' + e.message);
+            return {};
         }
+    },
+
+    _upsertItem: function(item, token) {
+        // ── Map top-level inventory fields ─────────────────────────────────
+        var inventoryId   = (item.inventoryID   || item.InventoryID   || item.inventoryId   || '') + '';
+        var serviceNumber = (item.serviceNumber  || item.ServiceNumber || '') + '';
+        var deviceName    = (item.productName    || item.ProductName   || item.name          ||
+                             item.Name           ||
+                             (serviceNumber ? 'Device ' + serviceNumber : 'Unknown Device')) + '';
+        // API confirmed: status field is 'status' (A/S/D)
+        var lineStatus    = (item.status         || item.Status        || item.lineStatus    || '') + '';
+        // API confirmed: vendor field is carrier/network name
+        var network       = (item.network        || item.Network       || item.vendor        ||
+                             item.Vendor         || '') + '';
+        var siteLabel     = (item.siteLabel      || item.SiteLabel     || '') + '';
+        var costCenter    = (item.costCenter     || item.CostCenter    || '') + '';
+        var hierarchy     = (item.hierarchy      || item.Hierarchy     || '') + '';
+        var assigneeName  = (item.assignee       || item.assigneeName  || item.AssigneeName  || '') + '';
+        var assigneeEmail = (item.assigneeEmail  || item.AssigneeEmail || '') + '';
+        var productType   = (item.productType    || item.ProductType   || item.productCategory || '') + ''; var __pt=(''+productType).trim().toLowerCase(); var __allow={'smart phone':1,'smart phones':1,'tablet':1,'tablets':1,'laptop':1,'laptops':1,'basic phone':1,'mobile broadband':1,'sim cards':1,'sim card':1,'sim card kits':1,'secondary sim card':1,'wireless router':1,'accessories':1,'mettel accessories':1,'router accessories':1,'machine to machine':1,'iot':1,'bring your own device':1,'byod':1}; if(!__allow[__pt]){ this.scopeSkipped=(this.scopeSkipped||0)+1; return; }
+        var disconnectDate= (item.disconnectDate || item.DisconnectDate|| '') + '';
+
+        // Build address string from nested address object
+        var address = '';
+        if (item.address && typeof item.address === 'object') {
+            var addrParts = [];
+            if (item.address.address) addrParts.push(item.address.address);
+            if (item.address.city)    addrParts.push(item.address.city);
+            if (item.address.state)   addrParts.push(item.address.state);
+            if (item.address.zip)     addrParts.push(item.address.zip);
+            address = addrParts.join(', ');
+        } else {
+            address = (item.address || '') + '';
+        }
+
+        if (!inventoryId && !serviceNumber) {
+            gs.warn('BruinInventorySync: Skipping item with no inventoryId or serviceNumber.');
+            return;
+        }
+
+        // ── Attribute enrichment — IMEI, ICCID, BTN, PIC ──────────────────
+        // Uses /api/Inventory/Attribute with main auth token (NOT BSS)
+        // Silently skips if 400 (no attributes) or any error
+        var imei  = '';
+        var iccid = '';
+        var btn   = '';
+        var pic   = '';
+        var attrNetwork = '';
+        if (serviceNumber) {
+            var attrs = this._fetchAttributes(serviceNumber, token);
+            imei  = attrs['IMEI']  || attrs['Imei']  || '';
+            iccid = attrs['ICCID'] || attrs['Iccid'] || '';
+            btn   = attrs['BTN']   || attrs['Btn']   || '';
+            pic   = attrs['PIC']   || attrs['Pic']   || '';
+            attrNetwork = attrs['NETWORK'] || attrs['Network'] || '';
+            if (imei || iccid) this.attrCount++;
+        }
+
+        // ── Upsert to cmdb_ci (NOT cmdb_ci_hardware — confirmed since v19) ─
+        var ci = new GlideRecord('cmdb_ci');
+        ci.addQuery(this.SCOPE + 'inventory_id', inventoryId);
+        ci.setLimit(1);
+        ci.query();
+        var isNew = !ci.next(); var __prevAssignee = isNew ? '' : (ci.getValue(this.SCOPE + 'assignee_email') || '');
+        if (isNew) { ci.initialize(); }
+
+        ci.setValue('name', deviceName);
+        this._sf(ci, 'inventory_id',   inventoryId);
+        this._sf(ci, 'service_number', serviceNumber);
+        this._sf(ci, 'line_status',    lineStatus);
+        var carrier = this.resolveCarrier(iccid, attrNetwork, (item.network||item.Network||''), (item.vendor||item.Vendor||''));
+        this._sf(ci, 'network',        carrier);
+        this._sf(ci, 'site_label',     siteLabel);
+        this._sf(ci, 'address',        address);
+        this._sf(ci, 'cost_center',    costCenter);
+        this._sf(ci, 'hierarchy',      hierarchy);
+        this._sf(ci, 'assignee_name',  assigneeName);
+        this._sf(ci, 'assignee_email', assigneeEmail);
+        this._sf(ci, 'product_type',   productType);
+        this._sf(ci, 'imei',           imei);
+        this._sf(ci, 'iccid',          iccid);
+        this._sf(ci, 'btn',            btn);
+        this._sf(ci, 'pic',            pic);
+        this._sf(ci, 'is_frozen',      '0');
+        this._sf(ci, 'last_synced',    new GlideDateTime());
+        this._sf(ci, 'sync_enabled',   'true');
+        if (disconnectDate) this._sf(ci, 'disconnect_date', disconnectDate);
+
+        if (isNew) ci.insert(); else ci.update(); if (assigneeEmail && assigneeEmail !== __prevAssignee) { try{ new global.BruinNotify().inventoryAssigned({ to: assigneeEmail, name: assigneeName, device: deviceName, number: serviceNumber, carrier: network, status: lineStatus }); }catch(__bie){ gs.warn('BruinNotify assigned: '+__bie); } }
+        this.syncCount++;
+    },
+
+    _sf: function(gr, shortName, value) {
+        try {
+            gr.setValue(this.SCOPE + shortName, value);
+        } catch(e) {
+            gs.warn('BruinInventorySync._sf failed: ' + this.SCOPE + shortName + ' -- ' + e.message);
+        }
+    },
+
+    // ── Carrier resolution ─────────────────────────────────────────────────
+    // The Bruin 'vendor' field is the biller (often MetTel), NOT the wireless
+    // carrier. Derive the real carrier from the SIM ICCID (IIN prefix), then
+    // fall back to the Attribute 'Network' value, then a normalized vendor.
+    carrierFromIccid: function(iccid) {
+        var s = ('' + (iccid || '')).replace(/\D/g, '');
+        if (s.length < 7) return '';
+        var map = [
+            ['Verizon',  ['891480','89014800','891488']],
+            ['AT&T',     ['8901410','89011703','8901170','890170']],
+            ['T-Mobile', ['8901260','890126','8901200','8901240']]
+        ];
+        for (var i = 0; i < map.length; i++) { var pres = map[i][1];
+            for (var j = 0; j < pres.length; j++) { if (s.indexOf(pres[j]) === 0) return map[i][0]; } }
+        return '';
+    },
+
+    normalizeCarrier: function(str) {
+        var t = ('' + (str || '')).toLowerCase();
+        if (!t) return '';
+        if (t.indexOf('verizon') >= 0 || t.indexOf('vzw') >= 0) return 'Verizon';
+        if (t.indexOf('at&t') >= 0 || t.indexOf('at t') >= 0 || t.indexOf('cingular') >= 0 || t.indexOf('apex') >= 0) return 'AT&T';
+        if (t.indexOf('t-mobile') >= 0 || t.indexOf('tmobile') >= 0 || t.indexOf('t mobile') >= 0 || t.indexOf('sprint') >= 0 || t.indexOf('metropcs') >= 0) return 'T-Mobile';
+        return '';
+    },
+
+    resolveCarrier: function(iccid, attrNetwork, rawNetwork, vendor) {
+        return this.carrierFromIccid(iccid) || this.normalizeCarrier(attrNetwork) || this.normalizeCarrier(rawNetwork) || this.normalizeCarrier(vendor) || '';
     },
 
     type: 'BruinInventorySync'
@@ -79,13 +269,13 @@ BruinInventorySync.prototype = {
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-28 19:46:23</sys_created_on>
         <sys_id>c5f64bd387f33ad0abc387f40cbb351d</sys_id>
-        <sys_mod_count>5</sys_mod_count>
+        <sys_mod_count>26</sys_mod_count>
         <sys_name>BruinInventorySync</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy>read</sys_policy>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sys_script_include_c5f64bd387f33ad0abc387f40cbb351d</sys_update_name>
-        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-03-29 21:28:51</sys_updated_on>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-24 15:01:49</sys_updated_on>
     </sys_script_include>
 </record_update>

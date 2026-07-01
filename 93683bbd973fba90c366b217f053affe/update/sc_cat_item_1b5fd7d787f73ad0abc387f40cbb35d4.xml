@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item">
     <sc_cat_item action="INSERT_OR_UPDATE">
         <access_type>restricted</access_type>
-        <active>true</active>
+        <active>false</active>
         <additional_review>false</additional_review>
         <availability>on_desktop</availability>
         <billable>false</billable>
-        <category/>
+        <category display_value="Wireless">253955b48748c714abc387f40cbb3559</category>
+        <cc_render_type/>
         <checked_out/>
         <cost>0</cost>
         <create_universal_request>false</create_universal_request>
@@ -13,7 +14,7 @@
         <delivery_plan display_value="DEFAULT">523da512c611228900811a37c97c2014</delivery_plan>
         <delivery_plan_script/>
         <delivery_time>1970-01-03 00:00:00</delivery_time>
-        <description/>
+        <description><![CDATA[Mobile Broadband]]></description>
         <display_price_property>non_zero</display_price_property>
         <entitlement_script/>
         <flow_designer_flow/>
@@ -31,7 +32,7 @@
         <mobile_picture/>
         <mobile_picture_type>use_desktop_picture</mobile_picture_type>
         <model/>
-        <name>Novatel V620 PC Card (Verizon)</name>
+        <name>Motorola V8029-11</name>
         <no_attachment_v2>false</no_attachment_v2>
         <no_cart>false</no_cart>
         <no_cart_v2>false</no_cart_v2>
@@ -54,8 +55,8 @@
         <published_ref/>
         <recurring_frequency/>
         <request_method/>
-        <roles/>
-        <sc_catalogs/>
+        <roles>snc_internal</roles>
+        <sc_catalogs>4db73b77875776d0abc387f40cbb3563</sc_catalogs>
         <sc_ic_item_staging/>
         <sc_ic_version/>
         <sc_template/>
@@ -67,38 +68,46 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-28 21:32:44</sys_created_on>
         <sys_id>1b5fd7d787f73ad0abc387f40cbb35d4</sys_id>
-        <sys_mod_count>2</sys_mod_count>
-        <sys_name>Novatel V620 PC Card (Verizon)</sys_name>
+        <sys_mod_count>9</sys_mod_count>
+        <sys_name>Motorola V8029-11</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_1b5fd7d787f73ad0abc387f40cbb35d4</sys_update_name>
-        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-03-28 22:16:33</sys_updated_on>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-08 16:55:12</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
         <type>item</type>
+        <u_bruin_attributes>[{"attributeTypeId":13,"attributeTypeName":"IMEI"},{"attributeTypeId":15,"attributeTypeName":"ICCID"},{"attributeTypeId":19,"attributeTypeName":"Upgrade Date"},{"attributeTypeId":22,"attributeTypeName":"Network"}]</u_bruin_attributes>
         <u_bruin_bill_name/>
         <u_bruin_brand>MetTel</u_bruin_brand>
-        <u_bruin_bss_spec/>
-        <u_bruin_colors/>
+        <u_bruin_bss_spec>[{"Id":1515,"SpecificationTypeId":1,"ProductId":739,"MeasurementUnitId":0,"MeasurementName":null,"Me</u_bruin_bss_spec>
+        <u_bruin_colors>Black,PersianGreen,Cerulean</u_bruin_colors>
         <u_bruin_mettel_product_type/>
         <u_bruin_product_id>739</u_bruin_product_id>
         <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options/>
+        <u_bruin_purchase_options>[{"ProductId":739,"IsDraft":false,"ScenarioOptionId":1,"DisplayName":"Device &amp; Service","Code":"devi</u_bruin_purchase_options>
+        <u_bruin_sku>4462002</u_bruin_sku>
+        <u_bruin_skus>[{"Id":3977,"SKU":"qevqeg23g","Name":"Motorola V8029-11 128 GB - Black","Description":null,"IsAvailable":true,"Status":"A","ProductId":739,"SalesforceProductId":"01tEk000005ooefIAA","CarrierGroupId":14803,"SKUBruinId":71818,"BruinProductId":69857,"OriginalPrice":18.75,"DiscountedPrice":18.75,"ApplyOneTimeRateCard":false,"ItemCatalogs":[],"ItemSpecifications":[{"ProductSpecificationId":1516,"ProductSpecificationTypeId":22,"ProductSpecificationTypeName":"Memory","ProductSpecificationDataTypeId":2,"ProductSpecificationDataTypeName":"Capacity","ProductSpecificationMeasurementUnitId":6,"ProductSpecificationMeasurementUnitValue":"Gigabytes","ProductSpecificationMeasurementUnitAbbreviation":"GB","ProductSpecificationValueId":2479,"ProductSpecificationValue":"128","ProductSpecificationValueName":null,"IsActive":true,"ItemSpecificationsAssignments":[]},{"ProductSpecificationId":1515,"ProductSpecificationTypeId":1,"ProductSpecificationTypeName":"Color","ProductSpecificationDataTypeId":3,"ProductSpecificationDataTypeName":"Color","ProductSpecificationMeasurementUnitId":0,"ProductSpecificationMeasurementUnitValue":null,"ProductSpecificationMeasurementUnitAbbreviation":null,"ProductSpecificationValueId":2475,"ProductSpecificationValue":"Black","ProductSpecificationValueName":"Black","IsActive":true,"ItemSpecificationsAssignments":[]}]},{"Id":3979,"SKU":"jyfuejde5n","Name":"Motorola V8029-11 64 GB - Green","Description":null,"IsAvailable":true,"Status":"A","ProductId":739,"SalesforceProductId":"01tEk000005oo5CIAQ","CarrierGroupId":14803,"SKUBruinId":71820,"BruinProductId":69857,"OriginalPrice":18.75,"DiscountedPrice":18.75,"ApplyOneTimeRateCard":false,"ItemCatalogs":[],"ItemSpecifications":[{"ProductSpecificationId":1516,"ProductSpecificationTypeId":22,"ProductSpecificationTypeName":"Memory","ProductSpecificationDataTypeId":2,"ProductSpecificationDataTypeName":"Capacity","ProductSpecificationMeasurementUnitId":6,"ProductSpecificationMeasurementUnitValue":"Gigabytes","ProductSpecificationMeasurementUnitAbbreviation":"GB","ProductSpecificationValueId":2478,"ProductSpecificationValue":"64","ProductSpecificationValueName":null,"IsActive":true,"ItemSpecificationsAssignments":[]},{"ProductSpecificationId":1515,"ProductSpecificationTypeId":1,"ProductSpecificationTypeName":"Color","ProductSpecificationDataTypeId":3,"ProductSpecificationDataTypeName":"Color","ProductSpecificationMeasurementUnitId":0,"ProductSpecificationMeasurementUnitValue":null,"ProductSpecificationMeasurementUnitAbbreviation":null,"ProductSpecificationValueId":2476,"ProductSpecificationValue":"Green","ProductSpecificationValueName":"PersianGreen","IsActive":true,"ItemSpecificationsAssignments":[]}]},{"Id":3975,"SKU":"fwgwrgwrwrh434","Name":"Motorola V8029-11 64 GB - Black","Description":null,"IsAvailable":true,"Status":"A","ProductId":739,"SalesforceProductId":"01tEk000005ooZpIAI","CarrierGroupId":14803,"SKUBruinId":71816,"BruinProductId":69857,"OriginalPrice":18.75,"DiscountedPrice":18.75,"ApplyOneTimeRateCard":false,"ItemCatalogs":[],"ItemSpecifications":[{"ProductSpecificationId":1516,"ProductSpecificationTypeId":22,"ProductSpecificationTypeName":"Memory","ProductSpecificationDataTypeId":2,"ProductSpecificationDataTypeName":"Capacity","ProductSpecificationMeasurementUnitId":6,"ProductSpecificationMeasurementUnitValue":"Gigabytes","ProductSpecificationMeasurementUnitAbbreviation":"GB","ProductSpecificationValueId":2478,"ProductSpecificationValue":"64","ProductSpecificationValueName":null,"IsActive":true,"ItemSpecificationsAssignments":[]},{"ProductSpecificationId":1515,"ProductSpecificationTypeId":1,"ProductSpecificationTypeName":"Color","ProductSpecificationDataTypeId":3,"ProductSpecificationDataTypeName":"Color","ProductSpecificationMeasurementUnitId":0,"ProductSpecificationMeasurementUnitValue":null,"ProductSpecificationMeasurementUnitAbbreviation":null,"ProductSpecificationValueId":2475,"ProductSpecificationValue":"Black","ProductSpecificationValueName":"Black","IsActive":true,"ItemSpecificationsAssignments":[]}]},{"Id":3978,"SKU":"gqeg32g","Name":"Motorola V8029-11 128 GB - Blue","Description":null,"IsAvailable":true,"Status":"A","ProductId":739,"SalesforceProductId":"01tEk000005oogHIAQ","CarrierGroupId":14803,"SKUBruinId":71819,"BruinProductId":69857,"OriginalPrice":18.75,"DiscountedPrice":18.75,"ApplyOneTimeRateCard":false,"ItemCatalogs":[],"ItemSpecifications":[{"ProductSpecificationId":1515,"ProductSpecificationTypeId":1,"ProductSpecificationTypeName":"Color","ProductSpecificationDataTypeId":3,"ProductSpecificationDataTypeName":"Color","ProductSpecificationMeasurementUnitId":0,"ProductSpecificationMeasurementUnitValue":null,"ProductSpecificationMeasurementUnitAbbreviation":null,"ProductSpecificationValueId":2477,"ProductSpecificationValue":"Blue","ProductSpecificationValueName":"Cerulean","IsActive":true,"ItemSpecificationsAssignments":[]},{"ProductSpecificationId":1516,"ProductSpecificationTypeId":22,"ProductSpecificationTypeName":"Memory","ProductSpecificationDataTypeId":2,"ProductSpecificationDataTypeName":"Capacity","ProductSpecificationMeasurementUnitId":6,"ProductSpecificationMeasurementUnitValue":"Gigabytes","ProductSpecificationMeasurementUnitAbbreviation":"GB","ProductSpecificationValueId":2479,"ProductSpecificationValue":"128","ProductSpecificationValueName":null,"IsActive":true,"ItemSpecificationsAssignments":[]}]},{"Id":3980,"SKU":"enyene5by","Name":"Motorola V8029-11 128 GB - Green","Description":null,"IsAvailable":true,"Status":"A","ProductId":739,"SalesforceProductId":"01tEk000005oobRIAQ","CarrierGroupId":14803,"SKUBruinId":71821,"BruinProductId":69857,"OriginalPrice":18.75,"DiscountedPrice":18.75,"ApplyOneTimeRateCard":false,"ItemCatalogs":[],"ItemSpecifications":[{"ProductSpecificationId":1516,"ProductSpecificationTypeId":22,"ProductSpecificationTypeName":"Memory","ProductSpecificationDataTypeId":2,"ProductSpecificationDataTypeName":"Capacity","ProductSpecificationMeasurementUnitId":6,"ProductSpecificationMeasurementUnitValue":"Gigabytes","ProductSpecificationMeasurementUnitAbbreviation":"GB","ProductSpecificationValueId":2479,"ProductSpecificationValue":"128","ProductSpecificationValueName":null,"IsActive":true,"ItemSpecificationsAssignments":[]},{"ProductSpecificationId":1515,"ProductSpecificationTypeId":1,"ProductSpecificationTypeName":"Color","ProductSpecificationDataTypeId":3,"ProductSpecificationDataTypeName":"Color","ProductSpecificationMeasurementUnitId":0,"ProductSpecificationMeasurementUnitValue":null,"ProductSpecificationMeasurementUnitAbbreviation":null,"ProductSpecificationValueId":2476,"ProductSpecificationValue":"Green","ProductSpecificationValueName":"PersianGreen","IsActive":true,"ItemSpecificationsAssignments":[]}]},{"Id":3976,"SKU":"qegqv34","Name":"Motorola V8029-11 64 GB - Blue","Description":null,"IsAvailable":true,"Status":"A","ProductId":739,"SalesforceProductId":"01tEk000005ood3IAA","CarrierGroupId":14803,"SKUBruinId":71817,"BruinProductId":69857,"OriginalPrice":18.75,"DiscountedPrice":18.75,"ApplyOneTimeRateCard":false,"ItemCatalogs":[],"ItemSpecifications":[{"ProductSpecificationId":1515,"ProductSpecificationTypeId":1,"ProductSpecificationTypeName":"Color","ProductSpecificationDataTypeId":3,"ProductSpecificationDataTypeName":"Color","ProductSpecificationMeasurementUnitId":0,"ProductSpecificationMeasurementUnitValue":null,"ProductSpecificationMeasurementUnitAbbreviation":null,"ProductSpecificationValueId":2477,"ProductSpecificationValue":"Blue","ProductSpecificationValueName":"Cerulean","IsActive":true,"ItemSpecificationsAssignments":[]},{"ProductSpecificationId":1516,"ProductSpecificationTypeId":22,"ProductSpecificationTypeName":"Memory","ProductSpecificationDataTypeId":2,"ProductSpecificationDataTypeName":"Capacity","ProductSpecificationMeasurementUnitId":6,"ProductSpecificationMeasurementUnitValue":"Gigabytes","ProductSpecificationMeasurementUnitAbbreviation":"GB","ProductSpecificationValueId":2478,"ProductSpecificationValue":"64","ProductSpecificationValueName":null,"IsActive":true,"ItemSpecificationsAssignments":[]}]}]</u_bruin_skus>
         <u_bruin_stock_status/>
         <u_bruin_subcategory>Mobile Broadband</u_bruin_subcategory>
-        <u_bruin_sync_enabled>true</u_bruin_sync_enabled>
+        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
+        <u_bruin_visible>false</u_bruin_visible>
         <u_u_bruin_product_id/>
         <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>2</version>
+        <version>9</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>
         <workflow/>
+        <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sku/>
+        <x_g_mtcm_bruin_m_1_u_bruin_skus/>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=1b5fd7d787f73ad0abc387f40cbb35d4"/>
     <fx_price action="delete_multiple" query="id=1b5fd7d787f73ad0abc387f40cbb35d4"/>

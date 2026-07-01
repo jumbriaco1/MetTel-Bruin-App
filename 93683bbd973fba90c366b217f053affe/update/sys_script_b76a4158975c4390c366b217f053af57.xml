@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>false</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>sc_req_item</collection>
+        <condition>current.work_notes.changes() &amp;&amp; current.x_g_mtcm_bruin_m_1_bruin_ticket_id != ''</condition>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Bruin Mobility — Push Work Notes to Brui</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[// Business Rule: Bruin Mobility — Push Work Notes to Bruin
+// Table:     sc_req_item
+// When:      after update
+// Async:     true (required — outbound HTTP not allowed in sync BR)
+// Condition: current.x_g_mtcm_bruin_m_1_bruin_ticket_id != ''
+// Scope:     x_g_mtcm_bruin_m_1
+//
+// Handles TWO directions:
+// 1. Work note added → push to Bruin as ADN note
+// 2. RITM closed/resolved → push closing note to Bruin
+// Loop prevention: outbound notes prefixed [ServiceNow] are skipped by inbound sync job.
+
+(function executeRule(current, previous) {
+
+    // Guard: skip if sync job is writing (prevents loop)
+    if (gs.getProperty('x_g_mtcm_bruin_m_1.sync_in_progress') === 'true') return;
+
+    var bruinTicketId = current.getValue('x_g_mtcm_bruin_m_1_bruin_ticket_id');
+    if (!bruinTicketId || bruinTicketId === 'Pending') return;
+
+    var api   = new x_g_mtcm_bruin_m_1.BruinApiHelper();
+    var token = new x_g_mtcm_bruin_m_1.BruinAuthHelper().getValidToken();
+    if (!token) {
+        gs.error('BruinWorkNotesSync: No auth token for ticket ' + bruinTicketId);
+        return;
+    }
+
+    // ── Direction 1: Work note added ──────────────────────────────────────
+    if (current.work_notes.changes()) {
+        var noteText = current.work_notes.getJournalEntry(1);
+        if (noteText && noteText.trim() !== '') {
+            // Skip notes already prefixed [ServiceNow] or [Bruin — avoid loops
+            if (noteText.indexOf('[ServiceNow]') !== 0 && noteText.indexOf('[Bruin |') !== 0) {
+                try {
+                    var result = api.makeRequest('POST',
+                        '/api/Ticket/' + bruinTicketId + '/notes',
+                        { noteType: 'ADN', note: '[ServiceNow] ' + noteText }
+                    );
+                    if (result) {
+                        gs.info('BruinWorkNotesSync: Note pushed to Bruin ticket ' + bruinTicketId +
+                                ' | RITM: ' + current.getValue('number'));
+                    } else {
+                        gs.error('BruinWorkNotesSync: Failed to push note to Bruin ticket ' + bruinTicketId);
+                    }
+                } catch(e) {
+                    gs.error('BruinWorkNotesSync note error: ' + e.message);
+                }
+            }
+        }
+    }
+
+    // ── Direction 2: RITM closed → push closing note to Bruin ────────────
+    // Fires when RITM state changes to Closed Complete (4) or Resolved (6) or Cancelled (7)
+    var CLOSED_STATES = { '4': 'Closed Complete', '6': 'Resolved', '7': 'Cancelled' };
+    var newState = current.getValue('state');
+    var oldState = previous ? previous.getValue('state') : null;
+
+    if (newState !== oldState && CLOSED_STATES[newState]) {
+        // Guard: skip if Bruin already closed (prevents loop when Bruin→SNOW closes it)
+        var bruinStatus = current.getValue('x_g_mtcm_bruin_m_1_bruin_line_status') || '';
+        var bruinClosed = (bruinStatus === 'Closed' || bruinStatus === 'Resolved' ||
+                           bruinStatus === 'Cancelled' || bruinStatus === 'Complete');
+        if (bruinClosed) {
+            gs.info('BruinWorkNotesSync: Skipping closure push — Bruin already closed ticket ' + bruinTicketId);
+            return;
+        }
+
+        try {
+            var closeMsg = '[ServiceNow] RITM ' + current.getValue('number') +
+                           ' ' + CLOSED_STATES[newState] + ' by ' +
+                           gs.getUser().getFullName() + '. Closing Bruin ticket.';
+
+            var closeResult = api.makeRequest('POST',
+                '/api/Ticket/' + bruinTicketId + '/notes',
+                { noteType: 'ADN', note: closeMsg }
+            );
+
+            if (closeResult) {
+                gs.info('BruinWorkNotesSync: Closure note pushed to Bruin ticket ' + bruinTicketId +
+                        ' | RITM: ' + current.getValue('number') +
+                        ' | State: ' + CLOSED_STATES[newState]);
+            } else {
+                gs.error('BruinWorkNotesSync: Failed to push closure note to Bruin ticket ' + bruinTicketId);
+            }
+        } catch(e) {
+            gs.error('BruinWorkNotesSync closure error: ' + e.message);
+        }
+    }
+
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-04-12 23:34:00</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>b76a4158975c4390c366b217f053af57</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Bruin Mobility — Push Work Notes to Brui</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_script_b76a4158975c4390c366b217f053af57</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-04-17 09:54:53</sys_updated_on>
+        <template/>
+        <when>async_always</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=b76a4158975c4390c366b217f053af57"/>
+</record_update>

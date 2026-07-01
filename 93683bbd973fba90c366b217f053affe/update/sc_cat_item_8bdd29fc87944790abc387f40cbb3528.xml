@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item">
+    <sc_cat_item action="INSERT_OR_UPDATE">
+        <access_type>restricted</access_type>
+        <active>true</active>
+        <additional_review>false</additional_review>
+        <availability>on_desktop</availability>
+        <billable>false</billable>
+        <category/>
+        <cc_render_type/>
+        <checked_out/>
+        <cost>0</cost>
+        <create_universal_request>false</create_universal_request>
+        <custom_cart/>
+        <delivery_plan display_value="DEFAULT">523da512c611228900811a37c97c2014</delivery_plan>
+        <delivery_plan_script/>
+        <delivery_time>1970-01-03 00:00:00</delivery_time>
+        <description/>
+        <display_price_property>non_zero</display_price_property>
+        <entitlement_script/>
+        <flow_designer_flow/>
+        <fulfillment_automation_level>unspecified</fulfillment_automation_level>
+        <group/>
+        <hide_sp>false</hide_sp>
+        <icon/>
+        <ignore_price>true</ignore_price>
+        <image/>
+        <location/>
+        <make_item_non_conversational>false</make_item_non_conversational>
+        <mandatory_attachment>false</mandatory_attachment>
+        <meta/>
+        <mobile_hide_price>false</mobile_hide_price>
+        <mobile_picture/>
+        <mobile_picture_type>use_desktop_picture</mobile_picture_type>
+        <model/>
+        <name>(DONT EDIT) Aqqle iTest - Primary Network</name>
+        <no_attachment_v2>false</no_attachment_v2>
+        <no_cart>false</no_cart>
+        <no_cart_v2>false</no_cart_v2>
+        <no_delivery_time_v2>false</no_delivery_time_v2>
+        <no_order>false</no_order>
+        <no_order_now>false</no_order_now>
+        <no_proceed_checkout>false</no_proceed_checkout>
+        <no_quantity>false</no_quantity>
+        <no_quantity_v2>false</no_quantity_v2>
+        <no_save_as_draft>false</no_save_as_draft>
+        <no_search>false</no_search>
+        <no_wishlist_v2>false</no_wishlist_v2>
+        <omit_price>false</omit_price>
+        <order>0</order>
+        <ordered_item_link/>
+        <owner display_value="Olufemi Ajisebutu">b397900f87d1d610e433ec680cbb35c1</owner>
+        <picture>/sys_attachment.do?sys_id=c115d5a297198b10c366b217f053af46</picture>
+        <preview>JavaScript: popupOpenStandard("com.glideapp.servicecatalog_cat_item_view.do?v=1&amp;sysparm_id=8bdd29fc87944790abc387f40cbb3528&amp;sysparm_preview=true", "summary");</preview>
+        <price>0</price>
+        <published_ref/>
+        <recurring_frequency/>
+        <request_method/>
+        <roles>snc_internal</roles>
+        <sc_catalogs>4db73b77875776d0abc387f40cbb3563</sc_catalogs>
+        <sc_ic_item_staging/>
+        <sc_ic_version/>
+        <sc_template/>
+        <short_description/>
+        <show_variable_help_on_load>false</show_variable_help_on_load>
+        <start_closed>false</start_closed>
+        <state/>
+        <sys_class_name>sc_cat_item</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-04-14 15:23:24</sys_created_on>
+        <sys_id>8bdd29fc87944790abc387f40cbb3528</sys_id>
+        <sys_mod_count>71</sys_mod_count>
+        <sys_name>(DONT EDIT) Aqqle iTest - Primary Network</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sc_cat_item_8bdd29fc87944790abc387f40cbb3528</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-07-01 09:02:58</sys_updated_on>
+        <taxonomy_topic/>
+        <template/>
+        <template_manager_roles/>
+        <type>item</type>
+        <u_bruin_attributes/>
+        <u_bruin_bill_name/>
+        <u_bruin_brand/>
+        <u_bruin_bss_spec>{"imageUrl":"https://d3qikp41v4aj3j.cloudfront.net/019e5729-1395-4818-b4b6-675cf4bf0abc.jpg","imageDataUrl":"https://d3qikp41v4aj3j.cloudfront.net/019e5729-1395-4818-b4b6-675cf4bf0abc.jpg","carriers":[{"id":359,"name":"Sprint","groupId":23920,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/1bb4dc9c-19fc-472c-bc2e-31db14802bb8.png"},{"id":361,"name":"Single SIM 1.0","groupId":23920,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/67f347e3-0c16-4a80-84ce-1f459cccb9b5.png"},{"id":86,"name":"T-Mobile","groupId":23920,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/9aa16d0f-edc7-4edc-883f-c3ac7bcf8197.png"},{"id":85,"name":"Verizon","groupId":23920,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/ef2c80c5-504e-43ce-929a-8f688cbfa011.png"}],"plans":[{"section":"Carrier specific = NO","isSecondary":false,"items":[{"name":"2GB Data Pooled","price":36.99,"billingFrequency":"","recurring":false}]},{"section":"Features","isSecondary":false,"items":[{"name":"ZXCVB-AutomationFeature-1","price":11,"billingFrequency":"","recurring":false},{"name":"ZXCVB-AutomationFeature-2","price":16,"billingFrequency":"","recurring":false},{"name":"ZXCVB-AutomationFeature-3","price":15,"billingFrequency":"","recurring":false},{"name":"FeatureReg0723","price":18.75,"billingFrequency":"","recurring":false}]},{"section":"Carrier specific = Verizon only","isSecondary":false,"items":[{"name":"Verizon-1","price":13,"billingFrequency":"","recurring":false},{"name":"Verizon-2","price":13,"billingFrequency":"","recurring":false}]},{"section":"Carrier specific = Mixed","isSecondary":false,"items":[{"name":"AutomationPlan-2","price":12,"billingFrequency":"","recurring":false},{"name":"AutomationPlan-3","price":12,"billingFrequency":"","recurring":false}]},{"section":"showownplans=true","isSecondary":false,"items":[{"name":"SingleSim-1","price":13,"billingFrequency":"","recurring":false},{"name":"SingleSim-2","price":13,"billingFrequency":"","recurring":false}]},{"section":"showownplans=true + non carrier specific","isSecondary":false,"items":[{"name":"RateCard Plan 1","price":34.99,"billingFrequency":"","recurring":false},{"name":"SingleSim-3","price":12,"billingFrequency":"","recurring":false}]},{"section":"showownplans=true + carrier specific","isSecondary":false,"items":[{"name":"SingleSim-4","price":12,"billingFrequency":"","recurring":false},{"name":"Verizon-3","price":13,"billingFrequency":"","recurring":false}]},{"section":"showownplans=true + carrier specific + non carrier specific","isSecondary":false,"items":[{"name":"AutomationPlan-4","price":12,"billingFrequency":"","recurring":false},{"name":"SingleSim-5","price":12,"billingFrequency":"","recurring":false}]},{"section":"Secondary Networks Non Specific","isSecondary":true,"items":[{"name":"AutomationPlan-5","price":14,"billingFrequency":"","recurring":false},{"name":"AutomationPlan-6","price":14,"billingFrequency":"","recurring":false},{"name":"Verizon-4","price":13,"billingFrequency":"","recurring":false},{"name":"Verizon-5","price":13,"billingFrequency":"","recurring":false}]}],"tethering":"","scenarioOptions":[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"code":"changeService","label":"Change Service"},{"code":"changeDevice","label":"Change Device"},{"code":"changeDeviceAndService","label":"Change Device &amp; Service"},{"code":"deviceMRC","label":"Device Only + MRC"}],"skus":[{"sku":"AqqleiTest-2","bruinSkuId":73829,"name":"(DONT EDIT) Aqqle iTest - Primary Network 64 GB - Blue","price":1111,"inStock":true,"specs":{"Memory":"64 GB","Color":"Cerulean"},"purchasingOptions":[{"name":"One Time","price":1111,"term":0,"recurring":false,"suf":""},{"name":"24 Months MDaaS","price":5,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":5,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"AqqleiTest-3","bruinSkuId":73830,"name":"(DONT EDIT) Aqqle iTest - Primary Network 128 GB - Black","price":1111,"inStock":true,"specs":{"Memory":"128 GB","Color":"Black"},"purchasingOptions":[{"name":"One Time","price":1111,"term":0,"recurring":false,"suf":""},{"name":"24 Months MDaaS","price":5,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":5,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"AqqleiTest-5","bruinSkuId":73832,"name":"(DONT EDIT) Aqqle iTest - Primary Network 256 GB - Black","price":1111,"inStock":true,"specs":{"Memory":"256 GB","Color":"Black"},"purchasingOptions":[{"name":"One Time","price":1111,"term":0,"recurring":false,"suf":""},{"name":"24 Months MDaaS","price":5,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":5,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"AqqleiTest-6","bruinSkuId":73833,"name":"(DONT EDIT) Aqqle iTest - Primary Network 256 GB - Blue","price":1111,"inStock":true,"specs":{"Memory":"256 GB","Color":"Cerulean"},"purchasingOptions":[{"name":"One Time","price":1111,"term":0,"recurring":false,"suf":""},{"name":"24 Months MDaaS","price":5,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":5,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"AqqleiTest-1","bruinSkuId":73828,"name":"(DONT EDIT) Aqqle iTest - Primary Network 64 GB - Black","price":1111,"inStock":true,"specs":{"Memory":"64 GB","Color":"Black"},"purchasingOptions":[{"name":"One Time","price":1111,"term":0,"recurring":false,"suf":""},{"name":"24 Months MDaaS","price":5,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":5,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"AqqleiTest-4","bruinSkuId":73831,"name":"(DONT EDIT) Aqqle iTest - Primary Network 128 GB - Blue","price":1111,"inStock":true,"specs":{"Memory":"128 GB","Color":"Cerulean"},"purchasingOptions":[{"name":"One Time","price":1111,"term":0,"recurring":false,"suf":""},{"name":"24 Months MDaaS","price":5,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":5,"term":0,"recurring":true,"suf":"/mo"}]}]}</u_bruin_bss_spec>
+        <u_bruin_colors>Cerulean,Black</u_bruin_colors>
+        <u_bruin_mettel_product_type/>
+        <u_bruin_product_id>1394</u_bruin_product_id>
+        <u_bruin_product_type>Wireless</u_bruin_product_type>
+        <u_bruin_purchase_options>[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"co</u_bruin_purchase_options>
+        <u_bruin_sku>AqqleiTest-2</u_bruin_sku>
+        <u_bruin_skus>[{"sku":"AqqleiTest-2","skuId":6026,"bruinSkuId":73829,"name":"(DONT EDIT) Aqqle iTest - Primary Network 64 GB - Blue","available":true,"status":"A"},{"sku":"AqqleiTest-3","skuId":6027,"bruinSkuId":73830,"name":"(DONT EDIT) Aqqle iTest - Primary Network 128 GB - Black","available":true,"status":"A"},{"sku":"AqqleiTest-5","skuId":6029,"bruinSkuId":73832,"name":"(DONT EDIT) Aqqle iTest - Primary Network 256 GB - Black","available":true,"status":"A"},{"sku":"AqqleiTest-6","skuId":6030,"bruinSkuId":73833,"name":"(DONT EDIT) Aqqle iTest - Primary Network 256 GB - Blue","available":true,"status":"A"},{"sku":"AqqleiTest-1","skuId":6025,"bruinSkuId":73828,"name":"(DONT EDIT) Aqqle iTest - Primary Network 64 GB - Black","available":true,"status":"A"},{"sku":"AqqleiTest-4","skuId":6028,"bruinSkuId":73831,"name":"(DONT EDIT) Aqqle iTest - Primary Network 128 GB - Blue","available":true,"status":"A"}]</u_bruin_skus>
+        <u_bruin_stock_status/>
+        <u_bruin_subcategory>Tablet</u_bruin_subcategory>
+        <u_bruin_sync_enabled>true</u_bruin_sync_enabled>
+        <u_bruin_visible>false</u_bruin_visible>
+        <u_u_bruin_product_id/>
+        <u_u_bruin_sku/>
+        <use_sc_layout>true</use_sc_layout>
+        <vendor/>
+        <version>71</version>
+        <visible_bundle>true</visible_bundle>
+        <visible_guide>true</visible_guide>
+        <visible_standalone>true</visible_standalone>
+        <workflow/>
+        <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sku/>
+        <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+    </sc_cat_item>
+    <sys_translated_text action="delete_multiple" query="documentkey=8bdd29fc87944790abc387f40cbb3528"/>
+    <fx_price action="delete_multiple" query="id=8bdd29fc87944790abc387f40cbb3528"/>
+    <fx_price action="INSERT_OR_UPDATE">
+        <amount>0</amount>
+        <currency display_value="USD">USD</currency>
+        <field>price</field>
+        <id>8bdd29fc87944790abc387f40cbb3528</id>
+        <parent/>
+        <reference_amount>0</reference_amount>
+        <reference_currency display_value="USD">USD</reference_currency>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-04-14 15:23:24</sys_created_on>
+        <sys_id>c3dd29fc87944790abc387f40cbb352a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-04-14 15:23:24</sys_updated_on>
+        <table>sc_cat_item</table>
+        <type>calculated</type>
+    </fx_price>
+    <sys_attachment action="INSERT_OR_UPDATE">
+        <average_image_color/>
+        <chunk_size_bytes>700000</chunk_size_bytes>
+        <compressed>true</compressed>
+        <content_type>image/jpeg</content_type>
+        <encryption_context/>
+        <file_name>bruin_1394.jpg</file_name>
+        <hash>f1e7aeff3a89ec413a8289112229f17f1661630a5b17187afd2ffc98c3963711</hash>
+        <image_height>225</image_height>
+        <image_width>225</image_width>
+        <size_bytes>4152</size_bytes>
+        <size_compressed>3954</size_compressed>
+        <state>available</state>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-08 17:07:18</sys_created_on>
+        <sys_id>c115d5a297198b10c366b217f053af46</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-08 17:07:18</sys_updated_on>
+        <table_name>sc_cat_item</table_name>
+        <table_sys_id>8bdd29fc87944790abc387f40cbb3528</table_sys_id>
+    </sys_attachment>
+    <sys_attachment_doc action="INSERT_OR_UPDATE">
+        <data>H4sIAAAAAAAA/w==</data>
+        <length>16</length>
+        <position>0</position>
+        <sys_attachment display_value="bruin_1394.jpg" sys_id="c115d5a297198b10c366b217f053af46">c115d5a297198b10c366b217f053af46</sys_attachment>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-08 17:07:18</sys_created_on>
+        <sys_id>8515d5a297198b10c366b217f053af46</sys_id>
+    </sys_attachment_doc>
+    <sys_attachment_doc action="INSERT_OR_UPDATE">
+        <data>lVcHUFNbtw4gIKhUUUSBKxBqEqQG8RJUBE0wgSQIFySgVAkdgRApsdNFeg1ISSCEIl2kqUgLTYogxSBNpKPS64v3/u+Nd+bNvHnrzJyz1/72OWvtb531nTkHnw6+AAQQBnADABsbAMDGOgAHI4DHAB4ubgEhISEBAX5+EREBgRMC/KwR6yQgICJy4oSI4EkR0TPyf4iKAcVFRKRUzgIVlCAQyElJNS01EFQeDFFi4+Xl5TvGJyYgcBoMFAeqgpWUwGCwMlgDDPl1/eWAWQ5YGcqaVPqFsFYosTDo3whU+eANQPAwYBwwzsEmBWAXZOMQZDt4DzjzK0XOX6n+j3Gzcxzi5Dr8C4ULANjZ2NkPcfMe4ebg/BtlY+cQPHSWk1tIRfUS2vNudAmXsJT6ba8HMZmlJ6Vl1C5jsCaPe1aO69l6x74df5j1TuSKTW8f61FirBgcbP8KxIrDxsnFwkCCbAB2VqBDh7g4/oP9CnNWSOWQ6qUHwlLSaM7jtz3f9qhhVg6GAUc5WKsFOQQBuoC0i4D/29g6CITP3t6B2q7Y5XjnzneRUHAS5fT5/tixstMFCa5toDK8VnGhuNSI5zIPUX4TFt72AMp+ZBPTa20VvJq9FfUEDFz7RkLoJgm/+KP4ic4/TrLRu8ro7VVdimQHz6hAEX/NItQUoZ53meiK8IrUVv+S6gTO9a8ttk9fkrurjfs4u7aTJrlmdgBQZUzUVYcQ4B4Cn60Wy+f2BoRJw3KJcoCiRIKYz1TerQwdM5J3xnTpfKDqs63e24eOhA3sx+eex6ZLHvFbLieXwYsgBvLzJES7/PhKVZnvMMHXrLTdb7fSei1uG1znpMPRbX1s22BMJfjHhYZW+njjtcDh4IIDgFRDsHup8qVH3XQrrQNAjTFpnhQNnOur6d4ma+b3RCqWDONVYuMUL4MVENBOcwbUfCUhIC2lg/Bg5P7h+79xeTgc5z4tqgs8XzFLXJc65+XP3Hj/KvG4WVlabMXQpCgqLDDH0bwNS5enM86hYAajNmMmOXsANEhfC4mlKSi0e0X4FgaZ+SxUf+8C1yUryIz6Zi0VvcqQVo+jEJupZ9sdoJhPD2noP9cxSEpqWd2AUfJpcbZQJCPDv62JgXVb9+z0t+pO7CXoaT+V8BHPPDFs5jthhbUOp67HODWjUxqEkXCcGvGFdyFeKIP4MJZ2LFm2zPwzHCZ7x/uZ4t2CGdjxfDng66556Yceb9ER8sYRNxKJUfNledQsSO9WvvhRhOy9TwHPa3roTW8aMzG9ll+7RYSRVnio6xBE857WjM90rJxw1dmC65x0A2egRptPAn5+j7So/heiCAKG+g13R0kXLw2gKsTu5qKyh9JMmZ1ZI2680B/VRdlhYTEReC3kZdc8ZFMesuVx7GQFw3O45MLawpD/bs+dtd5IsP7lgko/tYprxNIuZnB5Hdep8t4j+Ai5FhSKvzPdmZY7L5YNwXszb1uh5IJ7bfsJfMETF/7Qs2vL2xfhf+97sT2jtVALcBT1e72kxH39moWzMpxOweuVV35UZNycl/n831MLlQvxIxXPRc/19I+kxk2PK+lrvF0t3I8pkD2FfdZhSf48LVt5cwruqTz43KzZQC3CJq7PLC1rah3D7H3mRDS/Fz/Nt5kNPLE4ruHTlsJM6TgawRdHPlaX1LTRulBHSXNZopx83ykLqSHjqt3jr4xdiFEtMQKPfq1r4JUI8DcW3lNOyfzwnqpvso8P1hMKlSiSlFFmhb3UMulZRSuPswgvN4kfJNsWNutyjkR/GseXXe8Ws2/nVV8FgkQQNQFiJeHPnDUpGhou9Y+fOYrzjCt2PR3Fv32XluKJJ18zyeUtWbHydDIKWu3KFX5MN+PBXfYoxWOo67HDW6/anR0dNyKBFYR0VIvSZxhfndiSaEo0Wf8wDXGOznkHsia66T3ur+j8Dk4tWPqpYO7WswO+ZdWviBmrQL7a+rAyWAnrs3S4M5yq8ceWTHFnQAd+dd1ePhCutV1YvGCorFGwc4I8cFxYNvuVia7gELuYLO6qR16QdCkXiGki/doDIBrzu0DpaX8jgV4U7eLMPT3yBRcU5RlL655llTsa5FB+nNCWg7i5/SXc9xoG1Src/xqjNicdMT98f0CPXxsVOMf3/Saa1lowse6WQmDtdWC1o/M4hdcLe7cOmWpgfVml3nei7sdXSF/zx8h1W40AZkdMtdNgOukk6CfxhUJT3egB4NObbeOf2cMR+RWUdfdCUWhsmmrpSOSeHfeL2d2PfE+B1aV5umGsQpVhrtLC24+pSCqdFpaO7I3TlNmnE6yjP058dfJEXqAW1VJfFY2nyrh5995oMX0m4Z2HeTxjgUhBxNIwWV4ok8XVWHSAWcXPq3LU8jrLKy/yLwuY2My+i9dCCD6ZmgY6aS6XMzf6fVIIkmbsL9fOVdijCkany+Ps71iMwXU2rvKDRuJS3ZAM5PfKpSEjfepYdrWPsEDx0bIGtFW89WnoWqXjvIFq0AAW/tWyt1YeZoFet9L9DmnH3d7Y/xD62f6x4XCyq+Exh32v0vbYN60hof5Yvt5Ge1JEUZ3mU8fkVMYUAfWGQ+zW71rnjvNeDG9E7SpqVsl25B4Aql5GKrrbxRcxotZr1b3K7+C8mBjyXr/BXWK9x0kFF0vKS9CAA3dfcIZEv8OAg9B4Y3cUnt2/ocn4m43Nx2TfnEJUsJ4wLqTgXlLAy8G/tm5HRuQ7C3nFhI3J2dTecC7ta1I8nj9B2Xk1nEJCFJSGaV6ZE2kijlbzLX4Poyoah6/c0UdHAQe8At2Yjy4GstjAELxc2+o1f7psGoguu9GvF2GVnTTi5XahErS2A0BrGZf9gDFZaxHe1Of+7bMWY8h9zGcRVOsuEpPr5DxR7WXov9/OMNxOeNr/ciehY54x8gNxihQjSbuwZGroNTbrHhmzT8nXaj/m7Kj9nTCF5w5N2LO8apcl/AKQ+eE3mg6pFLVqRDQahpmAqicVxphXHKGpQHG/zWb+rIxa/Vjiy3+oAZv+hxHtY8LZmTdu0ExNn8gzRyrJqXNwfzStse9xvv6fRf3Z6V8LFkf6D7VF0PDe90RTQA7yjL4kclKP9ZvQjsEmXHoz7+7zIWuQ6izTC21euZAY94HgmdOfewYI9bs91qzx2oeJWSP4pOoAcxrsssszWgbDTczEtf4km316JpxBrkp1qXLZ+oHXvr0qCbGEg6a7skrdGVsn5xlQgdaaR43VbUpDmrGxXaPtkUkVios3Q8HtO/Vm02ovK3C50ITO8y4jwBN96CrqtUH9U7Wu9Rbv7/3cIyk54ww+XknSUOGaflolgvgR0H4rhCcRc0ZRMmThwYyRXawH4HdNBgRrzEyKwsKCvot0fm0zskpXefQtd1nQhHkLgmli3OSAGkwo0PtoSgamhInXE0EGFjSrxICYFdcxmy8DbrOURFigy9t8m6vB/DDYD/aLS40nyxTR+4eQdvhGfqSNJ++SlbKed35DwdYf1fciE31F02AS3vn9FRZFj/0HJDc89oEoKzcmhPtUBD2Ephh/JheaOhVB1P0eVj2PBelLnUShUvap0FOYCvgNuhLDbTkU2HT8VcwUWB9a07sB7NqMirJ39zeaa9qEJQeZzYC7sgPavU3hpAyljoiZkIV2WvJo0Ub/q/MNBQOGybDB/ptGpJsBLluHrX/af+pS8kL+aMPdq3m95FXi3LXgKZ78PFsOnkdfbDPYAtqndk432DV7T56hXKhH4OcHfNctaxSjHBarFKaKV21b3FCo0nd67zu1JyPnpPf3sTOGJXSRtznVcwhMIKL903Wx2LzRb9aO+5PyzSo3M99HC2LemSRypY1tW+DsGmkFoNmuh2mW7jv6sc4xZ56cv1cv6Xp1IQIPVAcchf9enbNkf79/Xl0sMYZat2vL3WPElEpeZvNKaOqOfICnq9g2BmdIEk9pXP/LY3ymhXnR+/U7GtIs1++84bqfR84k57dn7gOWLXJmggp2zJv9UnG3MiAMxj5uxrCAJJq7W8tnIV9fWy2l/z5mzy7gcL2G1bf8uva4TN9EJXCO/bhTVQ1LpAPCZw3p5VUnlh19BD8nP3yzMWvtLf0ll5EoV7GNCubJntV7xBlklqqyUhIhlVUlY5c/UxbO6dTRAiv9WTpdN/OsM1Immjm3t+srNpqUzrBzKJEJpism0oO/vl/Hqu0D93nW/1QPvPISAHOd/dfeAwP+aduQLHdV08G+LYO/nXT3c6we3vFK4Hz9VF3LY1Z6WVoqM4rvjPa1nVa+R3/Rp9UPAIkP2kfnfML20UZbfmcyqWUixYfzqzHyEP0zS3OvPWtKKt4o+QUhk4i19bFckTCI5fRUlFxON0YniieKClUs7RYHdW0H3jiqoVqhRsJC9VRMZBZNdCMa96VLk48rxFDzMppvHwAEh643bUbs8aybP31d2ScA2Bp4+bsQKRV3i75dxW5EC7d9RWzvfY+Q1McyryDlko7EVQYq3EIbtwTzicsETlnn/ZXbGAyXJLJ9mD/drHAAUOaI1ybb+jXpTn/x6gE9MEFHI/4Myp8mxchT+KA1w2NSqtKMbVYTaG66XCAzNMmQRgghNaCA7lJWLqxzrfyqAP2mnYKIgX5SohQCEocmXkvQ0Gn8O3fhKwk+v4ZypVzW4q7jGXZ0HMIeICH0r++MkTWTJQF4/9ZQSm2Cz349+iHpHW1ZSiZh5STsXMAtrOpHrU2Pn5PD4R3oKFbX6+Qday5JZCisCp5neFS69zB2Q+Y07g+SqBtj/EeANeR6vRTLYpJj9OkAmESRZXIvhbF3JFR6PlrvuY7oR1tjerJpMgacNXUV0/rkU6KNRagvOygh0cZQO2N8/BfF7HIPQHjSjPxdG8nS5KvhGRRIh6wx25TW7wo2vkYZtVyNFMNkyhtUSiDfmrhezgG65uHciLLpCymMDePpQIvZkJqg5rEEtYhE89mX3EkwPu+W0dz5syueVNi0rrlEBoBI+jJ5PZARVMpvOmy7hF1FyeUBJBxaNtiozgzV9BPooafNizkDO/bdH20ltIt6l2Erg9HNZjqXjyglrEVeqc5j3V9muBe8Y3dD3GSWVGKV1lA9+4UwabeTEpx8grba8qmlMMhx7CFZZf3c/AFAjnp/cwi2VNtRYU6FNUsWwzEfg5J3RIPq5ChvNrdgk53WXBbOBOLTgADDwpgg2k5I0y0Tui3FqF5DHpPL47rxCtnUhXEG55Zw2nvHEb4uSrNrtvl7qroABP7Xn87/l0keDP0XPfOi+DgQAAA=</data>
+        <length>5260</length>
+        <position>1</position>
+        <sys_attachment display_value="bruin_1394.jpg" sys_id="c115d5a297198b10c366b217f053af46">c115d5a297198b10c366b217f053af46</sys_attachment>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-08 17:07:18</sys_created_on>
+        <sys_id>4915d5a297198b10c366b217f053af46</sys_id>
+    </sys_attachment_doc>
+</record_update>

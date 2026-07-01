@@ -5,7 +5,8 @@
         <additional_review>false</additional_review>
         <availability>on_desktop</availability>
         <billable>false</billable>
-        <category/>
+        <category display_value="Wireless">253955b48748c714abc387f40cbb3559</category>
+        <cc_render_type/>
         <checked_out/>
         <cost>0</cost>
         <create_universal_request>false</create_universal_request>
@@ -13,7 +14,7 @@
         <delivery_plan display_value="DEFAULT">523da512c611228900811a37c97c2014</delivery_plan>
         <delivery_plan_script/>
         <delivery_time>1970-01-03 00:00:00</delivery_time>
-        <description/>
+        <description><![CDATA[Verizon ]]></description>
         <display_price_property>non_zero</display_price_property>
         <entitlement_script/>
         <flow_designer_flow/>
@@ -54,12 +55,12 @@
         <published_ref/>
         <recurring_frequency/>
         <request_method/>
-        <roles/>
-        <sc_catalogs/>
+        <roles>snc_internal</roles>
+        <sc_catalogs>4db73b77875776d0abc387f40cbb3563</sc_catalogs>
         <sc_ic_item_staging/>
         <sc_ic_version/>
         <sc_template/>
-        <short_description>Wireless</short_description>
+        <short_description>Verizon </short_description>
         <show_variable_help_on_load>false</show_variable_help_on_load>
         <start_closed>false</start_closed>
         <state/>
@@ -67,38 +68,46 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-28 21:32:04</sys_created_on>
         <sys_id>2d3f1f1787f73ad0abc387f40cbb350f</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>7</sys_mod_count>
         <sys_name>Apple iPhone 4S (Verizon)</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_2d3f1f1787f73ad0abc387f40cbb350f</sys_update_name>
-        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-03-28 22:16:00</sys_updated_on>
+        <sys_updated_by>jpanakala@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-03 10:04:50</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
         <type>item</type>
+        <u_bruin_attributes>[{"attributeTypeId":13,"attributeTypeName":"IMEI"},{"attributeTypeId":15,"attributeTypeName":"ICCID"},{"attributeTypeId":19,"attributeTypeName":"Upgrade Date"},{"attributeTypeId":22,"attributeTypeName":"Network"},{"attributeTypeId":80,"attributeTypeName":"DEP Order ID"}]</u_bruin_attributes>
         <u_bruin_bill_name/>
-        <u_bruin_brand>MetTel</u_bruin_brand>
+        <u_bruin_brand/>
         <u_bruin_bss_spec/>
         <u_bruin_colors/>
         <u_bruin_mettel_product_type/>
         <u_bruin_product_id>151</u_bruin_product_id>
         <u_bruin_product_type>Wireless</u_bruin_product_type>
         <u_bruin_purchase_options/>
+        <u_bruin_sku/>
+        <u_bruin_skus>[{"skuId":548,"sku":"MD276LL/A","skuDescription":"Black, 16 GB","skuAttributes":[{"name":"Product Type","value":"Smartphone 3G"},{"name":"Integrated Components","value":"Rear-facing camera, front-facing camera, voice recorder, navigation"},{"name":"Processor","value":"Apple A5"},{"name":"Memory","value":"16 GB"},{"name":"Operating System","value":"iOS 5"},{"name":"Rear-facing Camera Resolution","value":"8 Megapixel"},{"name":"Service Provider","value":"Verizon Wireless"},{"name":"Wireless Interface","value":"Wi-Fi, Bluetooth"},{"name":"Messaging Services","value":"SMS, MMS"},{"name":"Talk Time","value":"Up to 840 minutes"},{"name":"Standby Time","value":"Up to 200 hours"},{"name":"Color","value":"Black"},{"name":"Dimensions (WxDxH)","value":"2.3 in x 0.4 in x 4.5 in"},{"name":"Weight","value":"4.94"},{"name":"Display","value":"LCD display - 960 x 640 pixels - color - 3.5\" - 326 ppi - fingerprint-resistant oleophobic coating, scratch resistant glass"},{"name":"Device Type","value":"3G iPhone"},{"name":"Shipping Height","value":"4.5"},{"name":"Shipping Depth","value":"0.4"},{"name":"Shipping Width","value":"2.3"},{"name":"Shipping Weight","value":"0.3720"},{"name":"Bill Presentation Name","value":"Apple iPhone 4s (VZ) - Black, 16 GB"}]},{"skuId":549,"sku":"MD278LL/A","skuDescription":"Black, 32 GB","skuAttributes":[{"name":"Product Type","value":"Smartphone 3G"},{"name":"Integrated Components","value":"Rear-facing camera, front-facing camera, voice recorder, navigation"},{"name":"Processor","value":"Apple A5"},{"name":"Memory","value":"32 GB"},{"name":"Operating System","value":"iOS 5"},{"name":"Rear-facing Camera Resolution","value":"8 Megapixel"},{"name":"Service Provider","value":"Verizon Wireless"},{"name":"Wireless Interface","value":"Wi-Fi, Bluetooth"},{"name":"Messaging Services","value":"SMS, MMS"},{"name":"Talk Time","value":"Up to 840 minutes"},{"name":"Standby Time","value":"Up to 200 hours"},{"name":"Color","value":"Black"},{"name":"Dimensions (WxDxH)","value":"2.3 in x 0.4 in x 4.5 in"},{"name":"Weight","value":"4.94"},{"name":"Display","value":"LCD display - 960 x 640 pixels - color - 3.5\" - 326 ppi - fingerprint-resistant oleophobic coating, scratch resistant glass"},{"name":"Device Type","value":"3G iPhone"},{"name":"Shipping Height","value":"4.5"},{"name":"Shipping Depth","value":"0.4"},{"name":"Shipping Width","value":"2.3"},{"name":"Shipping Weight","value":"0.3720"},{"name":"Bill Presentation Name","value":"Apple iPhone 4s (VZ) - Black, 32 GB"}]},{"skuId":550,"sku":"MD280LL/A","skuDescription":"Black, 64 GB","skuAttributes":[{"name":"Product Type","value":"Smartphone 3G"},{"name":"Integrated Components","value":"Rear-facing camera, front-facing camera, voice recorder, navigation"},{"name":"Processor","value":"Apple A5"},{"name":"Memory","value":"64 GB"},{"name":"Operating System","value":"iOS 5"},{"name":"Rear-facing Camera Resolution","value":"8 Megapixel"},{"name":"Service Provider","value":"Verizon Wireless"},{"name":"Wireless Interface","value":"Wi-Fi, Bluetooth"},{"name":"Messaging Services","value":"SMS, MMS"},{"name":"Talk Time","value":"Up to 840 minutes"},{"name":"Standby Time","value":"Up to 200 hours"},{"name":"Color","value":"Black"},{"name":"Dimensions (WxDxH)","value":"2.3 in x 0.4 in x 4.5 in"},{"name":"Weight","value":"4.94"},{"name":"Display","value":"LCD display - 960 x 640 pixels - color - 3.5\" - 326 ppi - fingerprint-resistant oleophobic coating, scratch resistant glass"},{"name":"Device Type","value":"3G iPhone"},{"name":"Shipping Height","value":"4.5"},{"name":"Shipping Depth","value":"0.4"},{"name":"Shipping Width","value":"2.3"},{"name":"Shipping Weight","value":"0.3720"},{"name":"Bill Presentation Name","value":"Apple iPhone 4s (VZ) - Black, 64 GB"}]},{"skuId":551,"sku":"MD277LL/A","skuDescription":"White, 16 GB","skuAttributes":[{"name":"Product Type","value":"Smartphone 3G"},{"name":"Integrated Components","value":"Rear-facing camera, front-facing camera, voice recorder, navigation"},{"name":"Processor","value":"Apple A5"},{"name":"Memory","value":"16 GB"},{"name":"Operating System","value":"iOS 5"},{"name":"Rear-facing Camera Resolution","value":"8 Megapixel"},{"name":"Service Provider","value":"Verizon Wireless"},{"name":"Wireless Interface","value":"Wi-Fi, Bluetooth"},{"name":"Messaging Services","value":"SMS, MMS"},{"name":"Talk Time","value":"Up to 840 minutes"},{"name":"Standby Time","value":"Up to 200 hours"},{"name":"Color","value":"White"},{"name":"Dimensions (WxDxH)","value":"2.3 in x 0.4 in x 4.5 in"},{"name":"Weight","value":"4.94"},{"name":"Display","value":"LCD display - 960 x 640 pixels - color - 3.5\" - 326 ppi - fingerprint-resistant oleophobic coating, scratch resistant glass"},{"name":"Device Type","value":"3G iPhone"},{"name":"Shipping Height","value":"4.5"},{"name":"Shipping Depth","value":"0.4"},{"name":"Shipping Width","value":"2.3"},{"name":"Shipping Weight","value":"0.3720"},{"name":"Bill Presentation Name","value":"Apple iPhone 4s (VZ) - White, 16 GB"}]},{"skuId":552,"sku":"MD279LL/A","skuDescription":"White, 32 GB","skuAttributes":[{"name":"Product Type","value":"Smartphone 3G"},{"name":"Integrated Components","value":"Rear-facing camera, front-facing camera, voice recorder, navigation"},{"name":"Processor","value":"Apple A5"},{"name":"Memory","value":"32 GB"},{"name":"Operating System","value":"iOS 5"},{"name":"Rear-facing Camera Resolution","value":"8 Megapixel"},{"name":"Service Provider","value":"Verizon Wireless"},{"name":"Wireless Interface","value":"Wi-Fi, Bluetooth"},{"name":"Messaging Services","value":"SMS, MMS"},{"name":"Talk Time","value":"Up to 840 minutes"},{"name":"Standby Time","value":"Up to 200 hours"},{"name":"Color","value":"White"},{"name":"Dimensions (WxDxH)","value":"2.3 in x 0.4 in x 4.5 in"},{"name":"Weight","value":"4.94"},{"name":"Display","value":"LCD display - 960 x 640 pixels - color - 3.5\" - 326 ppi - fingerprint-resistant oleophobic coating, scratch resistant glass"},{"name":"Device Type","value":"3G iPhone"},{"name":"Shipping Height","value":"4.5"},{"name":"Shipping Depth","value":"0.4"},{"name":"Shipping Width","value":"2.3"},{"name":"Shipping Weight","value":"0.3720"},{"name":"Bill Presentation Name","value":"Apple iPhone 4s (VZ) - White, 32 GB"}]},{"skuId":553,"sku":"MD281LL/A","skuDescription":"White, 64 GB","skuAttributes":[{"name":"Product Type","value":"Smartphone 3G"},{"name":"Integrated Components","value":"Rear-facing camera, front-facing camera, voice recorder, navigation"},{"name":"Processor","value":"Apple A5"},{"name":"Memory","value":"64 GB"},{"name":"Operating System","value":"iOS 5"},{"name":"Rear-facing Camera Resolution","value":"8 Megapixel"},{"name":"Service Provider","value":"Verizon Wireless"},{"name":"Wireless Interface","value":"Wi-Fi, Bluetooth"},{"name":"Messaging Services","value":"SMS, MMS"},{"name":"Talk Time","value":"Up to 840 minutes"},{"name":"Standby Time","value":"Up to 200 hours"},{"name":"Color","value":"White"},{"name":"Dimensions (WxDxH)","value":"2.3 in x 0.4 in x 4.5 in"},{"name":"Weight","value":"4.94"},{"name":"Display","value":"LCD display - 960 x 640 pixels - color - 3.5\" - 326 ppi - fingerprint-resistant oleophobic coating, scratch resistant glass"},{"name":"Device Type","value":"3G iPhone"},{"name":"Shipping Height","value":"4.5"},{"name":"Shipping Depth","value":"0.4"},{"name":"Shipping Width","value":"2.3"},{"name":"Shipping Weight","value":"0.3720"},{"name":"Bill Presentation Name","value":"Apple iPhone 4s (VZ) - White, 64 GB"}]},{"skuId":878,"sku":"ME259LL/A","skuDescription":"Black, 8 GB","skuAttributes":[{"name":"Product Type","value":"Smartphone 3G"},{"name":"Integrated Components","value":"Rear-facing camera, front-facing camera, voice recorder, navigation"},{"name":"Processor","value":"Apple A5 ( dual-core )"},{"name":"Memory","value":"8 GB"},{"name":"Operating System","value":"iOS 7"},{"name":"Rear-facing Camera Resolution","value":"8 Megapixel"},{"name":"Service Provider","value":"Verizon Wireless"},{"name":"Wireless Interface","value":"Wi-Fi, Bluetooth"},{"name":"Messaging Services","value":"SMS, MMS"},{"name":"Talk Time","value":"Up to 840 minutes"},{"name":"Standby Time","value":"Up to 200 hours"},{"name":"Color","value":"Black"},{"name":"Dimensions (WxDxH)","value":"2.3 in x 0.4 in x 4.5 in"},{"name":"Weight","value":"4.94"},{"name":"SAR Value","value":"1.15 W/kg (body) / 1.18 W/kg (head)"},{"name":"Display","value":"LCD display - 960 x 640 pixels - color - 3.5\" - 326 ppi - fingerprint-resistant oleophobic coating, scratch resistant glass"},{"name":"Storage","value":"128GB"},{"name":"Device Type","value":"3G iPhone"},{"name":"Shipping Height","value":"4.5"},{"name":"Shipping Depth","value":"0.4"},{"name":"Shipping Width","value":"2.3"},{"name":"Shipping Weight","value":"0.3720"},{"name":"Bill Presentation Name","value":"Apple iPhone 4s (VZ) - Black, 8 GB"}]},{"skuId":879,"sku":"MF264E/A","skuDescription":"White, 8 GB","skuAttributes":[{"name":"Product Type","value":"Smartphone 3G"},{"name":"Integrated Components","value":"Rear-facing camera, front-facing camera, voice recorder, navigation"},{"name":"Processor","value":"Apple A5"},{"name":"Memory","value":"8 GB"},{"name":"Operating System","value":"iOS 8"},{"name":"Rear-facing Camera Resolution","value":"8 Megapixel"},{"name":"Service Provider","value":"Not specified"},{"name":"Wireless Interface","value":"Wi-Fi, Bluetooth"},{"name":"Messaging Services","value":"SMS, MMS"},{"name":"Talk Time","value":"Up to 480 minutes"},{"name":"Standby Time","value":"Up to 200 hours"},{"name":"Color","value":"White"},{"name":"Dimensions (WxDxH)","value":"2.3 in x 0.4 in x 4.5 in"},{"name":"Weight","value":"4.94"},{"name":"SAR Value","value":"1.19 W/kg (body) / 1.18 W/kg (head)"},{"name":"Manufacturer Warranty","value":"1 year warranty"},{"name":"Display","value":"LCD display - 960 x 640 pixels - color - 3.5\" - 326 ppi - fingerprint-resistant oleophobic coating"},{"name":"Device Type","value":"3G iPhone"},{"name":"Shipping Height","value":"4.5"},{"name":"Shipping Depth","value":"0.4"},{"name":"Shipping Width","value":"2.3"},{"name":"Shipping Weight","value":"0.3720"},{"name":"Bill Presentation Name","value":"Apple iPhone 4s (VZ) - White, 8 GB"}]}]</u_bruin_skus>
         <u_bruin_stock_status/>
         <u_bruin_subcategory>Smart Phone</u_bruin_subcategory>
-        <u_bruin_sync_enabled>true</u_bruin_sync_enabled>
+        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
+        <u_bruin_visible>true</u_bruin_visible>
         <u_u_bruin_product_id/>
         <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>2</version>
+        <version>7</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>
         <workflow/>
+        <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sku/>
+        <x_g_mtcm_bruin_m_1_u_bruin_skus/>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=2d3f1f1787f73ad0abc387f40cbb350f"/>
     <fx_price action="delete_multiple" query="id=2d3f1f1787f73ad0abc387f40cbb350f"/>

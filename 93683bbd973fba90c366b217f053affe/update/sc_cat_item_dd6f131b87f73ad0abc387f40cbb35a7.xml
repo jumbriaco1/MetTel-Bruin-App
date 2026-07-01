@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item">
     <sc_cat_item action="INSERT_OR_UPDATE">
         <access_type>restricted</access_type>
-        <active>true</active>
+        <active>false</active>
         <additional_review>false</additional_review>
         <availability>on_desktop</availability>
         <billable>false</billable>
-        <category/>
+        <category display_value="Wireless">253955b48748c714abc387f40cbb3559</category>
+        <cc_render_type/>
         <checked_out/>
         <cost>0</cost>
         <create_universal_request>false</create_universal_request>
@@ -13,7 +14,7 @@
         <delivery_plan display_value="DEFAULT">523da512c611228900811a37c97c2014</delivery_plan>
         <delivery_plan_script/>
         <delivery_time>1970-01-03 00:00:00</delivery_time>
-        <description/>
+        <description><![CDATA[Basic Phone]]></description>
         <display_price_property>non_zero</display_price_property>
         <entitlement_script/>
         <flow_designer_flow/>
@@ -31,7 +32,7 @@
         <mobile_picture/>
         <mobile_picture_type>use_desktop_picture</mobile_picture_type>
         <model/>
-        <name>Samsung SCH-U410 (Verizon)</name>
+        <name>ProductAssignmentTest726</name>
         <no_attachment_v2>false</no_attachment_v2>
         <no_cart>false</no_cart>
         <no_cart_v2>false</no_cart_v2>
@@ -54,8 +55,8 @@
         <published_ref/>
         <recurring_frequency/>
         <request_method/>
-        <roles/>
-        <sc_catalogs/>
+        <roles>snc_internal</roles>
+        <sc_catalogs>4db73b77875776d0abc387f40cbb3563</sc_catalogs>
         <sc_ic_item_staging/>
         <sc_ic_version/>
         <sc_template/>
@@ -67,38 +68,46 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-28 21:32:53</sys_created_on>
         <sys_id>dd6f131b87f73ad0abc387f40cbb35a7</sys_id>
-        <sys_mod_count>2</sys_mod_count>
-        <sys_name>Samsung SCH-U410 (Verizon)</sys_name>
+        <sys_mod_count>9</sys_mod_count>
+        <sys_name>ProductAssignmentTest726</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_dd6f131b87f73ad0abc387f40cbb35a7</sys_update_name>
-        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-03-28 22:16:40</sys_updated_on>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-08 16:57:38</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
         <type>item</type>
+        <u_bruin_attributes>[{"attributeTypeId":18,"attributeTypeName":"ESN"},{"attributeTypeId":19,"attributeTypeName":"Upgrade Date"},{"attributeTypeId":22,"attributeTypeName":"Network"}]</u_bruin_attributes>
         <u_bruin_bill_name/>
         <u_bruin_brand>MetTel</u_bruin_brand>
-        <u_bruin_bss_spec/>
-        <u_bruin_colors/>
+        <u_bruin_bss_spec>[{"Id":1682,"SpecificationTypeId":1,"ProductId":817,"MeasurementUnitId":0,"MeasurementName":null,"Me</u_bruin_bss_spec>
+        <u_bruin_colors>BlueChill,Black,PersianGreen</u_bruin_colors>
         <u_bruin_mettel_product_type/>
         <u_bruin_product_id>817</u_bruin_product_id>
         <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options/>
+        <u_bruin_purchase_options>[{"ProductId":817,"IsDraft":false,"ScenarioOptionId":1,"DisplayName":"Device &amp; Service","Code":"devi</u_bruin_purchase_options>
+        <u_bruin_sku>SCHU410SLVVZW</u_bruin_sku>
+        <u_bruin_skus>[{"Id":4291,"SKU":"ASSNTESTJU2903","Name":"ProductAssignmentTest726 100 B - Blue","Description":null,"IsAvailable":true,"Status":"X","ProductId":817,"SalesforceProductId":"01tEk000006IW7dIAG","CarrierGroupId":16161,"SKUBruinId":72126,"BruinProductId":69920,"OriginalPrice":888.88,"DiscountedPrice":888.88,"ApplyOneTimeRateCard":false,"ItemCatalogs":[{"Id":5873,"Price":888.88,"DownPaymentAmount":0,"OfferLevelId":2,"OfferLevelName":"Default","OfferLevelDescription":"Default Pricing Option Available for all users","OfferLevelIsActive":true,"PurchasingOptionId":5,"PurchasingOptionName":"One Time","PurchasingOptionTerm":0,"PurchasingOptionInterestRate":0,"PurchasingOptionIsActive":true,"PurchasingOptionBillingFrequencyName":"Non Recurring Charge","PurchasingOptionBillingFrequencyCode":"Purchase","PurchasingOptionBillingFrequencyType":"Non-recurring","PurchasingOptionBillingFrequencyIsActive":true,"PricingType":"Manual","OwnershipTypeId":0,"OwnershipTypeName":null,"TermOptionId":0,"TermOptionName":null,"BundleWithService":false,"RateCards":[]}],"ItemSpecifications":[{"ProductSpecificationId":1682,"ProductSpecificationTypeId":1,"ProductSpecificationTypeName":"Color","ProductSpecificationDataTypeId":3,"ProductSpecificationDataTypeName":"Color","ProductSpecificationMeasurementUnitId":0,"ProductSpecificationMeasurementUnitValue":null,"ProductSpecificationMeasurementUnitAbbreviation":null,"ProductSpecificationValueId":2797,"ProductSpecificationValue":"Blue","ProductSpecificationValueName":"BlueChill","IsActive":true,"ItemSpecificationsAssignments":[]},{"ProductSpecificationId":1685,"ProductSpecificationTypeId":10,"ProductSpecificationTypeName":"RAM Size","ProductSpecificationDataTypeId":2,"ProductSpecificationDataTypeName":"Capacity","ProductSpecificationMeasurementUnitId":3,"ProductSpecificationMeasurementUnitValue":"Bytes","ProductSpecificationMeasurementUnitAbbreviation":"B","ProductSpecificationValueId":2801,"ProductSpecificationValue":"100","ProductSpecificationValueName":null,"IsActive":true,"ItemSpecificationsAssignments":[]}]},{"Id":4292,"SKU":"ASSNTESTJU2904","Name":"ProductAssignmentTest726 200 B - Blue","Description":null,"IsAvailable":true,"Status":"X","ProductId":817,"SalesforceProductId":"01tEk000006IW9FIAW","CarrierGroupId":16161,"SKUBruinId":72125,"BruinProductId":69920,"OriginalPrice":888.88,"DiscountedPrice":888.88,"ApplyOneTimeRateCard":false,"ItemCatalogs":[{"Id":5875,"Price":888.88,"DownPaymentAmount":0,"OfferLevelId":2,"OfferLevelName":"Default","OfferLevelDescription":"Default Pricing Option Available for all users","OfferLevelIsActive":true,"PurchasingOptionId":5,"PurchasingOptionName":"One Time","PurchasingOptionTerm":0,"PurchasingOptionInterestRate":0,"PurchasingOptionIsActive":true,"PurchasingOptionBillingFrequencyName":"Non Recurring Charge","PurchasingOptionBillingFrequencyCode":"Purchase","PurchasingOptionBillingFrequencyType":"Non-recurring","PurchasingOptionBillingFrequencyIsActive":true,"PricingType":"Manual","OwnershipTypeId":0,"OwnershipTypeName":null,"TermOptionId":0,"TermOptionName":null,"BundleWithService":false,"RateCards":[]}],"ItemSpecifications":[{"ProductSpecificationId":1685,"ProductSpecificationTypeId":10,"ProductSpecificationTypeName":"RAM Size","ProductSpecificationDataTypeId":2,"ProductSpecificationDataTypeName":"Capacity","ProductSpecificationMeasurementUnitId":3,"ProductSpecificationMeasurementUnitValue":"Bytes","ProductSpecificationMeasurementUnitAbbreviation":"B","ProductSpecificationValueId":2800,"ProductSpecificationValue":"200","ProductSpecificationValueName":null,"IsActive":true,"ItemSpecificationsAssignments":[]},{"ProductSpecificationId":1682,"ProductSpecificationTypeId":1,"ProductSpecificationTypeName":"Color","ProductSpecificationDataTypeId":3,"ProductSpecificationDataTypeName":"Color","ProductSpecificationMeasurementUnitId":0,"ProductSpecificationMeasurementUnitValue":null,"ProductSpecificationMeasurementUnitAbbreviation":null,"ProductSpecificationValueId":2797,"ProductSpecificationValue":"Blue","ProductSpecificationValueName":"BlueChill","IsActive":true,"ItemSpecificationsAssignments":[]}]},{"Id":4293,"SKU":"ASSNTESTJU2901","Name":"ProductAssignmentTest726 100 B - Black","Description":null,"IsAvailable":true,"Status":"X","ProductId":817,"SalesforceProductId":"01tEk000006IWArIAO","CarrierGroupId":16161,"SKUBruinId":72127,"BruinProductId":69920,"OriginalPrice":888.88,"DiscountedPrice":888.88,"ApplyOneTimeRateCard":false,"ItemCatalogs":[{"Id":5877,"Price":888.88,"DownPaymentAmount":0,"OfferLevelId":2,"OfferLevelName":"Default","OfferLevelDescription":"Default Pricing Option Available for all users","OfferLevelIsActive":true,"PurchasingOptionId":5,"PurchasingOptionName":"One Time","PurchasingOptionTerm":0,"PurchasingOptionInterestRate":0,"PurchasingOptionIsActive":true,"PurchasingOptionBillingFrequencyName":"Non Recurring Charge","PurchasingOptionBillingFrequencyCode":"Purchase","PurchasingOptionBillingFrequencyType":"Non-recurring","PurchasingOptionBillingFrequencyIsActive":true,"PricingType":"Manual","OwnershipTypeId":0,"OwnershipTypeName":null,"TermOptionId":0,"TermOptionName":null,"BundleWithService":false,"RateCards":[]}],"ItemSpecifications":[{"ProductSpecificationId":1682,"ProductSpecificationTypeId":1,"ProductSpecificationTypeName":"Color","ProductSpecificationDataTypeId":3,"ProductSpecificationDataTypeName":"Color","ProductSpecificationMeasurementUnitId":0,"ProductSpecificationMeasurementUnitValue":null,"ProductSpecificationMeasurementUnitAbbreviation":null,"ProductSpecificationValueId":2795,"ProductSpecificationValue":"Black","ProductSpecificationValueName":"Black","IsActive":true,"ItemSpecificationsAssignments":[]},{"ProductSpecificationId":1685,"ProductSpecificationTypeId":10,"ProductSpecificationTypeName":"RAM Size","ProductSpecificationDataTypeId":2,"ProductSpecificationDataTypeName":"Capacity","ProductSpecificationMeasurementUnitId":3,"ProductSpecificationMeasurementUnitValue":"Bytes","ProductSpecificationMeasurementUnitAbbreviation":"B","ProductSpecificationValueId":2801,"ProductSpecificationValue":"100","ProductSpecificationValueName":null,"IsActive":true,"ItemSpecificationsAssignments":[]}]},{"Id":4294,"SKU":"ASSNTESTJU2902","Name":"ProductAssignmentTest726 200 B - Black","Description":null,"IsAvailable":true,"Status":"X","ProductId":817,"SalesforceProductId":"01tEk000006IRSwIAO","CarrierGroupId":16161,"SKUBruinId":72130,"BruinProductId":69920,"OriginalPrice":888.88,"DiscountedPrice":888.88,"ApplyOneTimeRateCard":false,"ItemCatalogs":[{"Id":5879,"Price":888.88,"DownPaymentAmount":0,"OfferLevelId":2,"OfferLevelName":"Default","OfferLevelDescription":"Default Pricing Option Available for all users","OfferLevelIsActive":true,"PurchasingOptionId":5,"PurchasingOptionName":"One Time","PurchasingOptionTerm":0,"PurchasingOptionInterestRate":0,"PurchasingOptionIsActive":true,"PurchasingOptionBillingFrequencyName":"Non Recurring Charge","PurchasingOptionBillingFrequencyCode":"Purchase","PurchasingOptionBillingFrequencyType":"Non-recurring","PurchasingOptionBillingFrequencyIsActive":true,"PricingType":"Manual","OwnershipTypeId":0,"OwnershipTypeName":null,"TermOptionId":0,"TermOptionName":null,"BundleWithService":false,"RateCards":[]}],"ItemSpecifications":[{"ProductSpecificationId":1685,"ProductSpecificationTypeId":10,"ProductSpecificationTypeName":"RAM Size","ProductSpecificationDataTypeId":2,"ProductSpecificationDataTypeName":"Capacity","ProductSpecificationMeasurementUnitId":3,"ProductSpecificationMeasurementUnitValue":"Bytes","ProductSpecificationMeasurementUnitAbbreviation":"B","ProductSpecificationValueId":2800,"ProductSpecificationValue":"200","ProductSpecificationValueName":null,"IsActive":true,"ItemSpecificationsAssignments":[]},{"ProductSpecificationId":1682,"ProductSpecificationTypeId":1,"ProductSpecificationTypeName":"Color","ProductSpecificationDataTypeId":3,"ProductSpecificationDataTypeName":"Color","ProductSpecificationMeasurementUnitId":0,"ProductSpecificationMeasurementUnitValue":null,"ProductSpecificationMeasurementUnitAbbreviation":null,"ProductSpecificationValueId":2795,"ProductSpecificationValue":"Black","ProductSpecificationValueName":"Black","IsActive":true,"ItemSpecificationsAssignments":[]}]},{"Id":4295,"SKU":"ASSNTESTJU2905","Name":"ProductAssignmentTest726 100 B - Green","Description":null,"IsAvailable":true,"Status":"X","ProductId":817,"SalesforceProductId":"01tEk000006IbaLIAS","CarrierGroupId":16161,"SKUBruinId":72128,"BruinProductId":69920,"OriginalPrice":888.88,"DiscountedPrice":888.88,"ApplyOneTimeRateCard":false,"ItemCatalogs":[{"Id":5881,"Price":888.88,"DownPaymentAmount":0,"OfferLevelId":2,"OfferLevelName":"Default","OfferLevelDescription":"Default Pricing Option Available for all users","OfferLevelIsActive":true,"PurchasingOptionId":5,"PurchasingOptionName":"One Time","PurchasingOptionTerm":0,"PurchasingOptionInterestRate":0,"PurchasingOptionIsActive":true,"PurchasingOptionBillingFrequencyName":"Non Recurring Charge","PurchasingOptionBillingFrequencyCode":"Purchase","PurchasingOptionBillingFrequencyType":"Non-recurring","PurchasingOptionBillingFrequencyIsActive":true,"PricingType":"Manual","OwnershipTypeId":0,"OwnershipTypeName":null,"TermOptionId":0,"TermOptionName":null,"BundleWithService":false,"RateCards":[]}],"ItemSpecifications":[{"ProductSpecificationId":1682,"ProductSpecificationTypeId":1,"ProductSpecificationTypeName":"Color","ProductSpecificationDataTypeId":3,"ProductSpecificationDataTypeName":"Color","ProductSpecificationMeasurementUnitId":0,"ProductSpecificationMeasurementUnitValue":null,"ProductSpecificationMeasurementUnitAbbreviation":null,"ProductSpecificationValueId":2796,"ProductSpecificationValue":"Green","ProductSpecificationValueName":"PersianGreen","IsActive":true,"ItemSpecificationsAssignments":[]},{"ProductSpecificationId":1685,"ProductSpecificationTypeId":10,"ProductSpecificationTypeName":"RAM Size","ProductSpecificationDataTypeId":2,"ProductSpecificationDataTypeName":"Capacity","ProductSpecificationMeasurementUnitId":3,"ProductSpecificationMeasurementUnitValue":"Bytes","ProductSpecificationMeasurementUnitAbbreviation":"B","ProductSpecificationValueId":2801,"ProductSpecificationValue":"100","ProductSpecificationValueName":null,"IsActive":true,"ItemSpecificationsAssignments":[]}]},{"Id":4296,"SKU":"ASSNTESTJU2906","Name":"ProductAssignmentTest726 200 B - Green","Description":null,"IsAvailable":true,"Status":"X","ProductId":817,"SalesforceProductId":"01tEk000006IbbxIAC","CarrierGroupId":16161,"SKUBruinId":72129,"BruinProductId":69920,"OriginalPrice":888.88,"DiscountedPrice":888.88,"ApplyOneTimeRateCard":false,"ItemCatalogs":[{"Id":5883,"Price":888.88,"DownPaymentAmount":0,"OfferLevelId":2,"OfferLevelName":"Default","OfferLevelDescription":"Default Pricing Option Available for all users","OfferLevelIsActive":true,"PurchasingOptionId":5,"PurchasingOptionName":"One Time","PurchasingOptionTerm":0,"PurchasingOptionInterestRate":0,"PurchasingOptionIsActive":true,"PurchasingOptionBillingFrequencyName":"Non Recurring Charge","PurchasingOptionBillingFrequencyCode":"Purchase","PurchasingOptionBillingFrequencyType":"Non-recurring","PurchasingOptionBillingFrequencyIsActive":true,"PricingType":"Manual","OwnershipTypeId":0,"OwnershipTypeName":null,"TermOptionId":0,"TermOptionName":null,"BundleWithService":false,"RateCards":[]}],"ItemSpecifications":[{"ProductSpecificationId":1682,"ProductSpecificationTypeId":1,"ProductSpecificationTypeName":"Color","ProductSpecificationDataTypeId":3,"ProductSpecificationDataTypeName":"Color","ProductSpecificationMeasurementUnitId":0,"ProductSpecificationMeasurementUnitValue":null,"ProductSpecificationMeasurementUnitAbbreviation":null,"ProductSpecificationValueId":2796,"ProductSpecificationValue":"Green","ProductSpecificationValueName":"PersianGreen","IsActive":true,"ItemSpecificationsAssignments":[]},{"ProductSpecificationId":1685,"ProductSpecificationTypeId":10,"ProductSpecificationTypeName":"RAM Size","ProductSpecificationDataTypeId":2,"ProductSpecificationDataTypeName":"Capacity","ProductSpecificationMeasurementUnitId":3,"ProductSpecificationMeasurementUnitValue":"Bytes","ProductSpecificationMeasurementUnitAbbreviation":"B","ProductSpecificationValueId":2800,"ProductSpecificationValue":"200","ProductSpecificationValueName":null,"IsActive":true,"ItemSpecificationsAssignments":[]}]}]</u_bruin_skus>
         <u_bruin_stock_status/>
         <u_bruin_subcategory>Basic Phone</u_bruin_subcategory>
-        <u_bruin_sync_enabled>true</u_bruin_sync_enabled>
+        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
+        <u_bruin_visible>false</u_bruin_visible>
         <u_u_bruin_product_id/>
         <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>2</version>
+        <version>9</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>
         <workflow/>
+        <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sku/>
+        <x_g_mtcm_bruin_m_1_u_bruin_skus/>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=dd6f131b87f73ad0abc387f40cbb35a7"/>
     <fx_price action="delete_multiple" query="id=dd6f131b87f73ad0abc387f40cbb35a7"/>

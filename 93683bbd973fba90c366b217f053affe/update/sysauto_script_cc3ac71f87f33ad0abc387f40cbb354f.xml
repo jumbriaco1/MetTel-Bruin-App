@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysauto_script">
+    <sysauto_script action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <advanced>false</advanced>
+        <business_calendar/>
+        <condition/>
+        <conditional>false</conditional>
+        <entered_run_end/>
+        <entered_run_start/>
+        <entered_time>1970-01-01 00:00:00</entered_time>
+        <max_drift/>
+        <name>Bruin Mobility — Ticket Status &amp; Notes Sync</name>
+        <offset/>
+        <offset_type>0</offset_type>
+        <repeat_every/>
+        <run_as display_value="Olufemi Ajisebutu">b397900f87d1d610e433ec680cbb35c1</run_as>
+        <run_as_tz/>
+        <run_dayofmonth>1</run_dayofmonth>
+        <run_dayofweek>1</run_dayofweek>
+        <run_daysofweek/>
+        <run_end/>
+        <run_month/>
+        <run_period>1970-01-01 00:05:00</run_period>
+        <run_start>2026-03-28 20:00:14</run_start>
+        <run_time>1970-01-01 08:00:00</run_time>
+        <run_type>periodically</run_type>
+        <run_weekinmonth/>
+        <script><![CDATA[var __bjlT0 = new GlideDateTime().getNumericValue();
+var __bjlLog = new x_g_mtcm_bruin_m_1.BruinJobLog();
+try {
+// Scheduled Job: Bruin Mobility — Ticket Status and Notes Sync
+// Schedule:  Every 5 minutes
+// Scope:     x_g_mtcm_bruin_m_1
+//
+// Bidirectional sync:
+// 1. Bruin → SNOW: Pull latest status + notes from Bruin for each open RITM
+//    - If Bruin status = Closed or Resolved → close RITM (Closed Complete)
+// 2. SNOW → Bruin: Handled by Business Rule (async) on work_notes change
+
+(function() {
+
+    var TERMINAL_BRUIN_STATUSES = {
+        'Closed':    true,
+        'Resolved':  true,
+        'Cancelled': true,
+        'Complete':  true
+    };
+
+    gs.setProperty('x_g_mtcm_bruin_m_1.sync_in_progress', 'true');
+
+    try {
+        var api = new x_g_mtcm_bruin_m_1.BruinApiHelper();
+
+        // Find all open Bruin-linked RITMs
+        var gr = new GlideRecord('sc_req_item');
+        gr.addQuery('x_g_mtcm_bruin_m_1_bruin_ticket_id', 'ISNOTEMPTY', '');
+        gr.addQuery('x_g_mtcm_bruin_m_1_bruin_ticket_id', '!=', 'Pending');
+        gr.addQuery('state', 'NOT IN', '4,6,7,8'); // exclude already closed/resolved/cancelled/closed skipped
+        gr.setLimit(100);
+        gr.query();
+
+        var synced = 0, closed = 0, errors = 0;
+
+        while (gr.next()) {
+            var bruinTicketId = gr.getValue('x_g_mtcm_bruin_m_1_bruin_ticket_id');
+            var ritmSysId     = gr.getUniqueValue();
+            var ritmNumber    = gr.getValue('number');
+
+            try {
+                // ── Step 1: Get Bruin ticket status ──────────────────────
+                var ticketData = api.makeRequest('GET', '/api/Ticket/' + bruinTicketId, null);
+                if (!ticketData) {
+                    gs.warn('BruinTicketSync: No data for Bruin ticket ' + bruinTicketId);
+                    errors++;
+                    continue;
+                }
+
+                var bruinStatus = ticketData.ticketStatus || ticketData.status || '';
+
+                // Update RITM with latest Bruin status
+                var ritmUpd = new GlideRecord('sc_req_item');
+                if (!ritmUpd.get(ritmSysId)) { errors++; continue; }
+
+                var prevBruinStatus = ritmUpd.getValue('x_g_mtcm_bruin_m_1_bruin_line_status');
+                ritmUpd.setValue('x_g_mtcm_bruin_m_1_bruin_line_status', bruinStatus);
+
+                // ── Step 2: Bruin terminal status → close RITM ───────────
+                if (TERMINAL_BRUIN_STATUSES[bruinStatus] && bruinStatus !== prevBruinStatus) {
+                    ritmUpd.setValue('state', '4'); // Closed Complete
+                    ritmUpd.work_notes = '[ServiceNow] Bruin ticket ' + bruinTicketId +
+                                         ' status changed to ' + bruinStatus +
+                                         '. RITM automatically closed.';
+                    gs.info('BruinTicketSync: Closing RITM ' + ritmNumber +
+                            ' — Bruin ticket ' + bruinTicketId + ' is ' + bruinStatus);
+                    closed++;
+                }
+
+                ritmUpd.update();
+
+                // ── Step 3: Sync Bruin notes → RITM work notes ───────────
+                var notesData = api.makeRequest('GET',
+                    '/api/Ticket/' + bruinTicketId + '/notes', null);
+
+                if (notesData && notesData.ticketNotes) {
+                    var notes = notesData.ticketNotes;
+                    var syncedNoteIds = _getSyncedNoteIds(ritmSysId);
+
+                    for (var i = notes.length - 1; i >= 0; i--) {
+                        var n        = notes[i];
+                        var noteId   = String(n.noteID);
+                        var noteVal  = n.noteValue || n.note || '';
+
+                        // Skip already synced, skip [ServiceNow] originated notes
+                        if (syncedNoteIds[noteId]) continue;
+                        if (noteVal.indexOf('[ServiceNow]') === 0) continue;
+                        if (!noteVal.trim()) continue;
+
+                        var noteRitm = new GlideRecord('sc_req_item');
+                        if (!noteRitm.get(ritmSysId)) continue;
+
+                        var enteredBy   = n.enteredBy   || '';
+                        var enteredDate = n.enteredDate  ? n.enteredDate.substring(0, 10) : '';
+                        noteRitm.work_notes = '[Bruin | ' + enteredBy + ' | ' + enteredDate + '] ' + noteVal;
+                        noteRitm.update();
+
+                        syncedNoteIds[noteId] = true;
+                    }
+
+                    _saveSyncedNoteIds(ritmSysId, syncedNoteIds);
+                }
+
+                synced++;
+
+            } catch(e) {
+                gs.error('BruinTicketSync: Error syncing RITM ' + ritmNumber +
+                         ' ticket ' + bruinTicketId + ' — ' + e.message);
+                errors++;
+            }
+        }
+
+        gs.info('BruinTicketSync: complete — synced=' + synced +
+                ' closed=' + closed + ' errors=' + errors);
+
+    } finally {
+        gs.setProperty('x_g_mtcm_bruin_m_1.sync_in_progress', 'false');
+    }
+
+    // ── Helpers ───────────────────────────────────────────────────────────
+    function _getSyncedNoteIds(ritmSysId) {
+        var gr = new GlideRecord('sc_req_item');
+        if (!gr.get(ritmSysId)) return {};
+        var raw = gr.getValue('x_g_mtcm_bruin_m_1_bruin_synced_note_ids') || '{}';
+        try { return JSON.parse(raw); } catch(e) { return {}; }
+    }
+
+    function _saveSyncedNoteIds(ritmSysId, ids) {
+        var gr = new GlideRecord('sc_req_item');
+        if (!gr.get(ritmSysId)) return;
+        var str = JSON.stringify(ids);
+        if (str.length > 20000) {
+            // Prune oldest 50% of entries if over limit
+            var keys = Object.keys(ids);
+            var pruned = {};
+            for (var k = Math.floor(keys.length / 2); k < keys.length; k++) {
+                pruned[keys[k]] = true;
+            }
+            str = JSON.stringify(pruned);
+        }
+        gr.setValue('x_g_mtcm_bruin_m_1_bruin_synced_note_ids', str);
+        gr.update();
+    }
+
+})();
+__bjlLog.record('ticket', {status:'success', durationMs:(new GlideDateTime().getNumericValue()-__bjlT0), count:null, errors:null});
+} catch(__bjlErr) {
+__bjlLog.record('ticket', {status:'error', durationMs:(new GlideDateTime().getNumericValue()-__bjlT0), error:''+__bjlErr});
+throw __bjlErr;
+}]]></script>
+        <sys_class_name>sysauto_script</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-03-28 20:01:08</sys_created_on>
+        <sys_id>cc3ac71f87f33ad0abc387f40cbb354f</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_name>Bruin Mobility — Ticket Status &amp; Notes Sync</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sysauto_script_cc3ac71f87f33ad0abc387f40cbb354f</sys_update_name>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-05 17:16:57</sys_updated_on>
+        <time_zone/>
+        <upgrade_safe>false</upgrade_safe>
+    </sysauto_script>
+</record_update>

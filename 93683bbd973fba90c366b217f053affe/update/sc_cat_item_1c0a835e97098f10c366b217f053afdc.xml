@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item">
+    <sc_cat_item action="INSERT_OR_UPDATE">
+        <access_type>restricted</access_type>
+        <active>true</active>
+        <additional_review>false</additional_review>
+        <availability>on_desktop</availability>
+        <billable>false</billable>
+        <category display_value="Wireless">253955b48748c714abc387f40cbb3559</category>
+        <cc_render_type/>
+        <checked_out/>
+        <cost>0</cost>
+        <create_universal_request>false</create_universal_request>
+        <custom_cart/>
+        <delivery_plan display_value="DEFAULT">523da512c611228900811a37c97c2014</delivery_plan>
+        <delivery_plan_script/>
+        <delivery_time>1970-01-03 00:00:00</delivery_time>
+        <description><![CDATA[Verizon]]></description>
+        <display_price_property>non_zero</display_price_property>
+        <entitlement_script/>
+        <flow_designer_flow/>
+        <fulfillment_automation_level>unspecified</fulfillment_automation_level>
+        <group/>
+        <hide_sp>false</hide_sp>
+        <icon/>
+        <ignore_price>true</ignore_price>
+        <image/>
+        <location/>
+        <make_item_non_conversational>false</make_item_non_conversational>
+        <mandatory_attachment>false</mandatory_attachment>
+        <meta/>
+        <mobile_hide_price>false</mobile_hide_price>
+        <mobile_picture/>
+        <mobile_picture_type>use_desktop_picture</mobile_picture_type>
+        <model/>
+        <name>Lenovo Tab M001</name>
+        <no_attachment_v2>false</no_attachment_v2>
+        <no_cart>false</no_cart>
+        <no_cart_v2>false</no_cart_v2>
+        <no_delivery_time_v2>false</no_delivery_time_v2>
+        <no_order>false</no_order>
+        <no_order_now>false</no_order_now>
+        <no_proceed_checkout>false</no_proceed_checkout>
+        <no_quantity>false</no_quantity>
+        <no_quantity_v2>false</no_quantity_v2>
+        <no_save_as_draft>false</no_save_as_draft>
+        <no_search>false</no_search>
+        <no_wishlist_v2>false</no_wishlist_v2>
+        <omit_price>false</omit_price>
+        <order>0</order>
+        <ordered_item_link/>
+        <owner display_value="Joel Umbriaco">06978d4597a04750c366b217f053af0a</owner>
+        <picture>/sys_attachment.do?sys_id=b90591a297198b10c366b217f053af1b</picture>
+        <preview>JavaScript: popupOpenStandard("com.glideapp.servicecatalog_cat_item_view.do?v=1&amp;sysparm_id=1c0a835e97098f10c366b217f053afdc&amp;sysparm_preview=true", "summary");</preview>
+        <price>0</price>
+        <published_ref/>
+        <recurring_frequency/>
+        <request_method/>
+        <roles>snc_internal</roles>
+        <sc_catalogs>4db73b77875776d0abc387f40cbb3563</sc_catalogs>
+        <sc_ic_item_staging/>
+        <sc_ic_version/>
+        <sc_template/>
+        <short_description>Verizon</short_description>
+        <show_variable_help_on_load>false</show_variable_help_on_load>
+        <start_closed>false</start_closed>
+        <state/>
+        <sys_class_name>sc_cat_item</sys_class_name>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-05-26 20:43:59</sys_created_on>
+        <sys_id>1c0a835e97098f10c366b217f053afdc</sys_id>
+        <sys_mod_count>11</sys_mod_count>
+        <sys_name>Lenovo Tab M001</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sc_cat_item_1c0a835e97098f10c366b217f053afdc</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-30 09:01:27</sys_updated_on>
+        <taxonomy_topic/>
+        <template/>
+        <template_manager_roles/>
+        <type>item</type>
+        <u_bruin_attributes/>
+        <u_bruin_bill_name/>
+        <u_bruin_brand>Lenovo</u_bruin_brand>
+        <u_bruin_bss_spec>{"imageUrl":"https://d3qikp41v4aj3j.cloudfront.net/1e373b8c-d18e-47be-a382-93220a3b2c9e.jpg","imageDataUrl":"https://d3qikp41v4aj3j.cloudfront.net/1e373b8c-d18e-47be-a382-93220a3b2c9e.jpg","carriers":[],"plans":[{"section":"Control feature","isSecondary":false,"items":[{"name":"Cloud Storage 100Gb - PON RDY","price":2.99,"billingFrequency":"","recurring":false}]}],"tethering":"","scenarioOptions":[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"code":"changeService","label":"Change Service"},{"code":"changeDevice","label":"Change Device"},{"code":"changeDeviceAndService","label":"Change Device &amp; Service"},{"code":"deviceMRC","label":"Device Only + MRC"}],"skus":[{"sku":"tripti6","bruinSkuId":73961,"name":"Lenovo Tab M001 256 GB - 7 in","price":1,"inStock":true,"specs":{"Memory":"256 GB","Screen Size":"7"},"purchasingOptions":[{"name":"One Time","price":1,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"LenTabM001-16","bruinSkuId":71726,"name":"Lenovo Tab M001 256 GB - 7 in","price":111,"inStock":true,"specs":{},"purchasingOptions":[{"name":"One Time","price":111,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":1,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"LenTabM001-14","bruinSkuId":71724,"name":"Lenovo Tab M001 256 GB - 6 in","price":111,"inStock":true,"specs":{},"purchasingOptions":[{"name":"One Time","price":111,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":1,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"LenTabM001-4","bruinSkuId":71715,"name":"Lenovo Tab M001 128 GB - 6 in","price":111,"inStock":true,"specs":{},"purchasingOptions":[{"name":"One Time","price":111,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":1,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"LenTabM001-9","bruinSkuId":71720,"name":"Lenovo Tab M001 128 GB - 7 in","price":111,"inStock":true,"specs":{},"purchasingOptions":[{"name":"One Time","price":111,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":1,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"LenTabM001-13","bruinSkuId":71723,"name":"Lenovo Tab M001 256 GB - 6 in","price":111,"inStock":true,"specs":{},"purchasingOptions":[{"name":"One Time","price":111,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":1,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"LenTabM001-3","bruinSkuId":71714,"name":"Lenovo Tab M001 128 GB - 5 in","price":111,"inStock":true,"specs":{},"purchasingOptions":[{"name":"One Time","price":111,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":1,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"LenTabM001-12","bruinSkuId":71729,"name":"Lenovo Tab M001 256 GB - 5 in","price":111,"inStock":true,"specs":{},"purchasingOptions":[{"name":"One Time","price":111,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":1,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"LenTabM001-6","bruinSkuId":71717,"name":"Lenovo Tab M001 128 GB - 6 in","price":111,"inStock":true,"specs":{},"purchasingOptions":[{"name":"One Time","price":111,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":1,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"LenTabM001-2","bruinSkuId":71713,"name":"Lenovo Tab M001 128 GB - 5 in","price":111,"inStock":true,"specs":{},"purchasingOptions":[{"name":"One Time","price":111,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":1,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"LenTabM001-10","bruinSkuId":71721,"name":"Lenovo Tab M001 256 GB - 5 in","price":111,"inStock":true,"specs":{},"purchasingOptions":[{"name":"One Time","price":111,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":1,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"LenTabM001-11","bruinSkuId":71722,"name":"Lenovo Tab M001 256 GB - 5 in","price":111,"inStock":true,"specs":{},"purchasingOptions":[{"name":"One Time","price":111,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":1,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"LenTabM001-18","bruinSkuId":71728,"name":"Lenovo Tab M001 256 GB - 7 in","price":111,"inStock":true,"specs":{},"purchasingOptions":[{"name":"One Time","price":111,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":1,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"LenTabM001-15","bruinSkuId":71725,"name":"Lenovo Tab M001 256 GB - 6 in","price":111,"inStock":true,"specs":{},"purchasingOptions":[{"name":"One Time","price":111,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":1,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"tripti5","bruinSkuId":73962,"name":"Lenovo Tab M001 256 GB - 6 in","price":1,"inStock":false,"specs":{"Memory":"256 GB","Screen Size":"6"},"purchasingOptions":[{"name":"One Time","price":1,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"LenTabM001-5","bruinSkuId":71716,"name":"Lenovo Tab M001 128 GB - 6 in","price":111,"inStock":true,"specs":{},"purchasingOptions":[{"name":"One Time","price":111,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":1,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"LenTabM001-17","bruinSkuId":71727,"name":"Lenovo Tab M001 256 GB - 7 in","price":111,"inStock":true,"specs":{},"purchasingOptions":[{"name":"One Time","price":111,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":1,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"LenTabM001-7","bruinSkuId":71718,"name":"Lenovo Tab M001 128 GB - 7 in","price":111,"inStock":true,"specs":{},"purchasingOptions":[{"name":"One Time","price":111,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":1,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"LenTabM001-8","bruinSkuId":71719,"name":"Lenovo Tab M001 128 GB - 7 in","price":111,"inStock":true,"specs":{},"purchasingOptions":[{"name":"One Time","price":111,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":1,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"LenTabM001-1","bruinSkuId":71712,"name":"Lenovo Tab M001 128 GB - 5 in","price":111,"inStock":true,"specs":{},"purchasingOptions":[{"name":"One Time","price":111,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":1,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"tripti1","bruinSkuId":73963,"name":"Lenovo Tab M001 128 GB - 5 in","price":1,"inStock":false,"specs":{"Memory":"128 GB","Screen Size":"5"},"purchasingOptions":[{"name":"One Time","price":1,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"tripti3","bruinSkuId":73958,"name":"Lenovo Tab M001 128 GB - 7 in","price":1,"inStock":false,"specs":{"Memory":"128 GB","Screen Size":"7"},"purchasingOptions":[{"name":"One Time","price":1,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"tripti4","bruinSkuId":73960,"name":"Lenovo Tab M001 256 GB - 5 in","price":1,"inStock":false,"specs":{"Memory":"256 GB","Screen Size":"5"},"purchasingOptions":[{"name":"One Time","price":1,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"tripti2","bruinSkuId":73959,"name":"Lenovo Tab M001 128 GB - 6 in","price":1,"inStock":false,"specs":{"Memory":"128 GB","Screen Size":"6"},"purchasingOptions":[{"name":"One Time","price":1,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]}]}</u_bruin_bss_spec>
+        <u_bruin_colors/>
+        <u_bruin_mettel_product_type/>
+        <u_bruin_product_id>709</u_bruin_product_id>
+        <u_bruin_product_type>Wireless</u_bruin_product_type>
+        <u_bruin_purchase_options>[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"co</u_bruin_purchase_options>
+        <u_bruin_sku>LenTabM001-16</u_bruin_sku>
+        <u_bruin_skus>[{"sku":"tripti6","skuId":6151,"bruinSkuId":73961,"name":"Lenovo Tab M001 256 GB - 7 in","available":true,"status":"A"},{"sku":"LenTabM001-16","skuId":3891,"bruinSkuId":71726,"name":"Lenovo Tab M001 256 GB - 7 in","available":true,"status":"X"},{"sku":"LenTabM001-14","skuId":3889,"bruinSkuId":71724,"name":"Lenovo Tab M001 256 GB - 6 in","available":true,"status":"X"},{"sku":"LenTabM001-4","skuId":3879,"bruinSkuId":71715,"name":"Lenovo Tab M001 128 GB - 6 in","available":true,"status":"X"},{"sku":"LenTabM001-9","skuId":3884,"bruinSkuId":71720,"name":"Lenovo Tab M001 128 GB - 7 in","available":true,"status":"X"},{"sku":"LenTabM001-13","skuId":3888,"bruinSkuId":71723,"name":"Lenovo Tab M001 256 GB - 6 in","available":true,"status":"X"},{"sku":"LenTabM001-3","skuId":3878,"bruinSkuId":71714,"name":"Lenovo Tab M001 128 GB - 5 in","available":true,"status":"X"},{"sku":"LenTabM001-12","skuId":3887,"bruinSkuId":71729,"name":"Lenovo Tab M001 256 GB - 5 in","available":true,"status":"X"},{"sku":"LenTabM001-6","skuId":3881,"bruinSkuId":71717,"name":"Lenovo Tab M001 128 GB - 6 in","available":true,"status":"X"},{"sku":"LenTabM001-2","skuId":3877,"bruinSkuId":71713,"name":"Lenovo Tab M001 128 GB - 5 in","available":true,"status":"X"},{"sku":"LenTabM001-10","skuId":3885,"bruinSkuId":71721,"name":"Lenovo Tab M001 256 GB - 5 in","available":true,"status":"X"},{"sku":"LenTabM001-11","skuId":3886,"bruinSkuId":71722,"name":"Lenovo Tab M001 256 GB - 5 in","available":true,"status":"X"},{"sku":"LenTabM001-18","skuId":3893,"bruinSkuId":71728,"name":"Lenovo Tab M001 256 GB - 7 in","available":true,"status":"X"},{"sku":"LenTabM001-15","skuId":3890,"bruinSkuId":71725,"name":"Lenovo Tab M001 256 GB - 6 in","available":true,"status":"X"},{"sku":"tripti5","skuId":6152,"bruinSkuId":73962,"name":"Lenovo Tab M001 256 GB - 6 in","available":false,"status":"A"},{"sku":"LenTabM001-5","skuId":3880,"bruinSkuId":71716,"name":"Lenovo Tab M001 128 GB - 6 in","available":true,"status":"X"},{"sku":"LenTabM001-17","skuId":3892,"bruinSkuId":71727,"name":"Lenovo Tab M001 256 GB - 7 in","available":true,"status":"X"},{"sku":"LenTabM001-7","skuId":3882,"bruinSkuId":71718,"name":"Lenovo Tab M001 128 GB - 7 in","available":true,"status":"X"},{"sku":"LenTabM001-8","skuId":3883,"bruinSkuId":71719,"name":"Lenovo Tab M001 128 GB - 7 in","available":true,"status":"X"},{"sku":"LenTabM001-1","skuId":3876,"bruinSkuId":71712,"name":"Lenovo Tab M001 128 GB - 5 in","available":true,"status":"X"},{"sku":"tripti1","skuId":6147,"bruinSkuId":73963,"name":"Lenovo Tab M001 128 GB - 5 in","available":false,"status":"A"},{"sku":"tripti3","skuId":6148,"bruinSkuId":73958,"name":"Lenovo Tab M001 128 GB - 7 in","available":false,"status":"A"},{"sku":"tripti4","skuId":6150,"bruinSkuId":73960,"name":"Lenovo Tab M001 256 GB - 5 in","available":false,"status":"A"},{"sku":"tripti2","skuId":6149,"bruinSkuId":73959,"name":"Lenovo Tab M001 128 GB - 6 in","available":false,"status":"A"}]</u_bruin_skus>
+        <u_bruin_stock_status/>
+        <u_bruin_subcategory>Smart Phone</u_bruin_subcategory>
+        <u_bruin_sync_enabled>true</u_bruin_sync_enabled>
+        <u_bruin_visible>true</u_bruin_visible>
+        <u_u_bruin_product_id/>
+        <u_u_bruin_sku/>
+        <use_sc_layout>true</use_sc_layout>
+        <vendor/>
+        <version>11</version>
+        <visible_bundle>true</visible_bundle>
+        <visible_guide>true</visible_guide>
+        <visible_standalone>true</visible_standalone>
+        <workflow/>
+        <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sku/>
+        <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+    </sc_cat_item>
+    <sys_translated_text action="delete_multiple" query="documentkey=1c0a835e97098f10c366b217f053afdc"/>
+    <fx_price action="delete_multiple" query="id=1c0a835e97098f10c366b217f053afdc"/>
+    <fx_price action="INSERT_OR_UPDATE">
+        <amount>0</amount>
+        <currency display_value="USD">USD</currency>
+        <field>price</field>
+        <id>1c0a835e97098f10c366b217f053afdc</id>
+        <parent/>
+        <reference_amount>0</reference_amount>
+        <reference_currency display_value="USD">USD</reference_currency>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-05-26 20:43:59</sys_created_on>
+        <sys_id>9c0a835e97098f10c366b217f053afde</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-05-26 20:43:59</sys_updated_on>
+        <table>sc_cat_item</table>
+        <type>calculated</type>
+    </fx_price>
+    <sys_attachment action="INSERT_OR_UPDATE">
+        <average_image_color/>
+        <chunk_size_bytes>700000</chunk_size_bytes>
+        <compressed>true</compressed>
+        <content_type>image/jpeg</content_type>
+        <encryption_context/>
+        <file_name>bruin_709.jpg</file_name>
+        <hash>e690c861299c588548bda421164aa7590cc7032a2ad433830056415d00c58edd</hash>
+        <image_height>225</image_height>
+        <image_width>225</image_width>
+        <size_bytes>5206</size_bytes>
+        <size_compressed>4970</size_compressed>
+        <state>available</state>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-08 17:07:05</sys_created_on>
+        <sys_id>b90591a297198b10c366b217f053af1b</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-08 17:07:05</sys_updated_on>
+        <table_name>sc_cat_item</table_name>
+        <table_sys_id>1c0a835e97098f10c366b217f053afdc</table_sys_id>
+    </sys_attachment>
+    <sys_attachment_doc action="INSERT_OR_UPDATE">
+        <data>H4sIAAAAAAAA/w==</data>
+        <length>16</length>
+        <position>0</position>
+        <sys_attachment display_value="bruin_709.jpg" sys_id="b90591a297198b10c366b217f053af1b">b90591a297198b10c366b217f053af1b</sys_attachment>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-08 17:07:05</sys_created_on>
+        <sys_id>7d0591a297198b10c366b217f053af1b</sys_id>
+    </sys_attachment_doc>
+    <sys_attachment_doc action="INSERT_OR_UPDATE">
+        <data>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</data>
+        <length>6616</length>
+        <position>1</position>
+        <sys_attachment display_value="bruin_709.jpg" sys_id="b90591a297198b10c366b217f053af1b">b90591a297198b10c366b217f053af1b</sys_attachment>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-08 17:07:05</sys_created_on>
+        <sys_id>310591a297198b10c366b217f053af1c</sys_id>
+    </sys_attachment_doc>
+</record_update>

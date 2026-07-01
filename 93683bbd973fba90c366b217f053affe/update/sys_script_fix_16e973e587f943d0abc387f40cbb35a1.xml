@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_fix">
+    <sys_script_fix action="INSERT_OR_UPDATE">
+        <before>false</before>
+        <description>Idempotent seed of the Bruin Mobility Portal knowledge base + articles + user-criteria link + help_kb_sys_id. Run once on a fresh instance (e.g. test) after installing the app.</description>
+        <name>Bruin — Seed Help KB</name>
+        <record_for_rollback>true</record_for_rollback>
+        <script><![CDATA[// Bruin — Seed Help KB (idempotent). Run once on a fresh instance after the app is installed.
+// Recreates the 'Bruin Mobility Portal' knowledge base + articles, links the scoped
+// 'Bruin Portal - All Users' user criteria, and sets help_kb_sys_id. Safe to re-run.
+(function(){
+  var BASE_TITLE = 'Bruin Mobility Portal';
+  var baseId;
+  var b = new GlideRecord('kb_knowledge_base');
+  b.addQuery('title', BASE_TITLE); b.setLimit(1); b.query();
+  if (b.next()) { baseId = b.getUniqueValue(); gs.info('Bruin KB: base already exists ' + baseId); }
+  else {
+    var nb = new GlideRecord('kb_knowledge_base'); nb.initialize();
+    nb.setValue('title', BASE_TITLE); nb.setValue('active', true);
+    try { nb.setValue('owner', gs.getUserID()); } catch(e){}
+    baseId = nb.insert(); gs.info('Bruin KB: created base ' + baseId);
+  }
+  // Link scoped user criteria 'Bruin Portal - All Users' as can-read (best effort)
+  try {
+    var uc = new GlideRecord('user_criteria'); uc.addQuery('name', 'Bruin Portal - All Users'); uc.setLimit(1); uc.query();
+    if (uc.next()) {
+      var lk = new GlideRecord('kb_uc_can_read_mtom');
+      lk.addQuery('kb_knowledge_base', baseId); lk.addQuery('user_criteria', uc.getUniqueValue()); lk.query();
+      if (!lk.hasNext()) { var nl = new GlideRecord('kb_uc_can_read_mtom'); nl.initialize(); nl.setValue('kb_knowledge_base', baseId); nl.setValue('user_criteria', uc.getUniqueValue()); nl.insert(); gs.info('Bruin KB: linked user criteria'); }
+    } else { gs.warn('Bruin KB: user criteria "Bruin Portal - All Users" not found (ships with app scope).'); }
+  } catch(e) { gs.warn('Bruin KB user-criteria link failed: ' + e); }
+  // Seed articles (idempotent by short_description within the base)
+  var ARTS = [{"n": "KB0010119", "sd": "Getting started with the Bruin Portal", "text": "<p>Welcome to the My Bruin Portal. Use the dashboard to view devices and tickets, the catalog to order equipment, and Submit a Request for changes. Run the Setup Wizard first to connect ServiceNow to your Bruin portal.</p>"}, {"n": "KB0010121", "sd": "Understanding CMDB inventory sync", "text": "<p>A nightly job pulls your device inventory from Bruin into the ServiceNow CMDB \u2014 including IMEI, ICCID, carrier, and assignment. The Devices and Assigned Inventory views reflect the most recent sync.</p>"}, {"n": "KB0010120", "sd": "How to submit a request", "text": "<p>Open Submit a Request, choose the request type (new line, upgrade, repair, disconnect, or MDM), select the user and device, then submit. The request creates a ServiceNow RITM and an eBonded Bruin ticket that stays in sync.</p>"}];
+  for (var i = 0; i < ARTS.length; i++) {
+    var a = ARTS[i];
+    var ex = new GlideRecord('kb_knowledge'); ex.addQuery('kb_knowledge_base', baseId); ex.addQuery('short_description', a.sd); ex.setLimit(1); ex.query();
+    if (ex.next()) { gs.info('Bruin KB: article exists "' + a.sd + '"'); continue; }
+    var k = new GlideRecord('kb_knowledge'); k.initialize();
+    k.setValue('kb_knowledge_base', baseId);
+    k.setValue('short_description', a.sd);
+    k.setValue('text', a.text);
+    k.setValue('article_type', 'text');
+    try { k.setValue('valid_to', '2099-12-31'); } catch(e){}
+    k.setValue('workflow_state', 'published');
+    var kid = k.insert(); gs.info('Bruin KB: created article "' + a.sd + '" ' + kid);
+  }
+  gs.setProperty('x_g_mtcm_bruin_m_1.help_kb_sys_id', baseId);
+  gs.info('Bruin KB: help_kb_sys_id set to ' + baseId + ' — done.');
+})();
+]]></script>
+        <sys_class_name>sys_script_fix</sys_class_name>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-30 23:04:56</sys_created_on>
+        <sys_id>16e973e587f943d0abc387f40cbb35a1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Bruin — Seed Help KB</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_script_fix_16e973e587f943d0abc387f40cbb35a1</sys_update_name>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-30 23:04:56</sys_updated_on>
+        <unloadable>false</unloadable>
+    </sys_script_fix>
+</record_update>

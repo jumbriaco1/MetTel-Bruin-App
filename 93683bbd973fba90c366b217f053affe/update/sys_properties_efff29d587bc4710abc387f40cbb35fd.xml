@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties">
+    <sys_properties action="INSERT_OR_UPDATE">
+        <choices/>
+        <description/>
+        <ignore_cache>false</ignore_cache>
+        <is_private>false</is_private>
+        <name>widget_extract_p2</name>
+        <read_roles/>
+        <suffix/>
+        <sys_class_name>sys_properties</sys_class_name>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-05-11 01:21:06</sys_created_on>
+        <sys_id>efff29d587bc4710abc387f40cbb35fd</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>widget_extract_p2</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_properties_efff29d587bc4710abc387f40cbb35fd</sys_update_name>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-05-11 01:21:06</sys_updated_on>
+        <type>string</type>
+        <value>s="step-connector-v2"&gt;&lt;/div&gt;&#13;
+              &lt;div class="ws-step-item-v2" ng-class="{'wiz-active': c.wizStep===4}" ng-click="c.wizStep=4"&gt;&#13;
+                &lt;div class="step-num-v2" ng-class="c.wizStep &gt; 4 ? 'sn-done-v2' : c.wizStep===4 ? 'sn-active-v2' : 'sn-idle-v2'"&gt;4&lt;/div&gt;&#13;
+                &lt;div&gt;&lt;div class="step-name-v2"&gt;OAuth connection&lt;/div&gt;&lt;div class="step-desc-v2"&gt;Link SN ↔ Bruin&lt;/div&gt;&lt;/div&gt;&#13;
+              &lt;/div&gt;&#13;
+              &lt;div class="step-connector-v2"&gt;&lt;/div&gt;&#13;
+              &lt;div class="ws-step-item-v2" ng-class="{'wiz-active': c.wizStep===5}" ng-click="c.wizStep=5"&gt;&#13;
+                &lt;div class="step-num-v2" ng-class="c.wizStep &gt; 5 ? 'sn-done-v2' : c.wizStep===5 ? 'sn-active-v2' : 'sn-idle-v2'"&gt;5&lt;/div&gt;&#13;
+                &lt;div&gt;&lt;div class="step-name-v2"&gt;CMDB sync&lt;/div&gt;&lt;div class="step-desc-v2"&gt;Inventory schedule &amp;amp; scope&lt;/div&gt;&lt;/div&gt;&#13;
+              &lt;/div&gt;&#13;
+              &lt;div class="step-connector-v2"&gt;&lt;/div&gt;&#13;
+              &lt;div class="ws-step-item-v2" ng-class="{'wiz-active': c.wizStep===6}" ng-click="c.wizStep=6"&gt;&#13;
+                &lt;div class="step-num-v2" ng-class="c.wizStep &gt; 6 ? 'sn-done-v2' : c.wizStep===6 ? 'sn-active-v2' : 'sn-idle-v2'"&gt;6&lt;/div&gt;&#13;
+                &lt;div&gt;&lt;div class="step-name-v2"&gt;Roles &amp;amp; workflows&lt;/div&gt;&lt;div class="step-desc-v2"&gt;Access &amp;amp; request types&lt;/div&gt;&lt;/div&gt;&#13;
+              &lt;/div&gt;&#13;
+              &lt;div class="step-connector-v2"&gt;&lt;/div&gt;&#13;
+              &lt;div class="ws-step-item-v2" ng-class="{'wiz-active': c.wizStep===7}" ng-click="c.wizStep=7"&gt;&#13;
+                &lt;div class="step-num-v2" ng-class="c.wizStep===7 ? 'sn-active-v2' : 'sn-idle-v2'"&gt;7&lt;/div&gt;&#13;
+                &lt;div&gt;&lt;div class="step-name-v2"&gt;Health check&lt;/div&gt;&lt;div class="step-desc-v2"&gt;Verify &amp;amp; go live&lt;/div&gt;&lt;/div&gt;&#13;
+              &lt;/div&gt;&#13;
+            &lt;/div&gt;&#13;
+            &lt;div class="ws-footer-v2"&gt;&#13;
+              &lt;div class="ws-footer-text-v2"&gt;Need help? &lt;span class="ws-footer-link-v2" ng-click="c.nav('help')"&gt;View docs&lt;/span&gt; or &lt;span class="ws-footer-link-v2"&gt;contact MetTel&lt;/span&gt;.&lt;/div&gt;&#13;
+            &lt;/div&gt;&#13;
+          &lt;/div&gt;&#13;
+          &lt;div class="wizard-main-v2" style="display:flex;flex-direction:column;min-height:calc(100vh - 136px);padding:0;"&gt;&#13;
+            &lt;div style="flex:1;padding:28px 32px;overflow-y:auto;"&gt;&#13;
+&#13;
+              &lt;!-- STEP 1: Welcome --&gt;&#13;
+              &lt;div ng-if="c.wizStep===1"&gt;&#13;
+                &lt;div class="wiz-eyebrow-v2"&gt;Step 1 of 7&lt;/div&gt;&#13;
+                &lt;div class="wiz-title-v2"&gt;Welcome to the setup wizard&lt;/div&gt;&#13;
+                &lt;div class="wiz-sub-v2"&gt;This guided wizard configures the Bruin Mobility &amp;amp; Wireless integration for your ServiceNow instance. No development work required — estimated setup time is approximately 30 minutes.&lt;/div&gt;&#13;
+                &lt;div class="form-section-v2"&gt;&#13;
+                  &lt;div class="form-sec-title-v2"&gt;Before you begin &lt;span class="badge-req"&gt;Required&lt;/span&gt;&lt;/div&gt;&#13;
+                  &lt;div class="check-item-v2"&gt;&#13;
+                    &lt;svg class="check-icon-v2" viewBox="0 0 15 15" fill="none"&gt;&lt;circle cx="7.5" cy="7.5" r="7" stroke="#0F6E56" stroke-width="1"/&gt;&lt;path d="M4.5 7.5l2 2 4-4" stroke="#0F6E56" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/&gt;&lt;/svg&gt;&#13;
+                    &lt;div&gt;&lt;div class="check-label-v2"&gt;Admin role on ServiceNow instance&lt;/div&gt;&lt;div class="check-sub-v2"&gt;You must have the admin role in your SN instance to install scoped apps.&lt;/div&gt;&lt;/div&gt;&#13;
+                  &lt;/div&gt;&#13;
+                  &lt;div class="check-item-v2"&gt;&#13;
+                    &lt;svg class="check-icon-v2" viewBox="0 0 15 15" fill="none"&gt;&lt;circle cx="7.5" cy="7.5" r="7" stroke="#0F6E56" stroke-width="1"/&gt;&lt;path d="M4.5 7.5l2 2 4-4" stroke="#0F6E56" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/&gt;&lt;/svg&gt;&#13;
+                    &lt;div&gt;&lt;div class="check-label-v2"&gt;Bruin BSS account with API access&lt;/div&gt;&lt;div class="check-sub-v2"&gt;Contact MetTel to provision API credentials if you don't have them.&lt;/div&gt;&lt;/div&gt;&#13;
+                  &lt;/div&gt;&#13;
+                  &lt;div class="check-item-v2"&gt;&#13;
+             </value>
+        <write_roles/>
+    </sys_properties>
+    <sys_translated_text action="delete_multiple" query="documentkey=efff29d587bc4710abc387f40cbb35fd"/>
+</record_update>

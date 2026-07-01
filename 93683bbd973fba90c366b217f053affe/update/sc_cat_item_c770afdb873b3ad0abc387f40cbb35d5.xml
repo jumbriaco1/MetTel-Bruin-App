@@ -5,7 +5,8 @@
         <additional_review>false</additional_review>
         <availability>on_desktop</availability>
         <billable>false</billable>
-        <category/>
+        <category display_value="Wireless">253955b48748c714abc387f40cbb3559</category>
+        <cc_render_type/>
         <checked_out/>
         <cost>0</cost>
         <create_universal_request>false</create_universal_request>
@@ -13,7 +14,7 @@
         <delivery_plan display_value="DEFAULT">523da512c611228900811a37c97c2014</delivery_plan>
         <delivery_plan_script/>
         <delivery_time>1970-01-03 00:00:00</delivery_time>
-        <description/>
+        <description><![CDATA[Samsung]]></description>
         <display_price_property>non_zero</display_price_property>
         <entitlement_script/>
         <flow_designer_flow/>
@@ -54,12 +55,12 @@
         <published_ref/>
         <recurring_frequency/>
         <request_method/>
-        <roles/>
-        <sc_catalogs/>
+        <roles>snc_internal</roles>
+        <sc_catalogs>4db73b77875776d0abc387f40cbb3563</sc_catalogs>
         <sc_ic_item_staging/>
         <sc_ic_version/>
         <sc_template/>
-        <short_description>EIS</short_description>
+        <short_description>Samsung</short_description>
         <show_variable_help_on_load>false</show_variable_help_on_load>
         <start_closed>false</start_closed>
         <state/>
@@ -67,38 +68,46 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-28 21:37:39</sys_created_on>
         <sys_id>c770afdb873b3ad0abc387f40cbb35d5</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>7</sys_mod_count>
         <sys_name>Galaxy S6 Edge+ - (1)</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_c770afdb873b3ad0abc387f40cbb35d5</sys_update_name>
-        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-03-28 22:20:48</sys_updated_on>
+        <sys_updated_by>jpanakala@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-03 10:10:29</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
         <type>item</type>
+        <u_bruin_attributes>[]</u_bruin_attributes>
         <u_bruin_bill_name/>
-        <u_bruin_brand>MetTel</u_bruin_brand>
+        <u_bruin_brand/>
         <u_bruin_bss_spec/>
         <u_bruin_colors/>
         <u_bruin_mettel_product_type/>
         <u_bruin_product_id>10700</u_bruin_product_id>
         <u_bruin_product_type>EIS</u_bruin_product_type>
         <u_bruin_purchase_options/>
+        <u_bruin_sku/>
+        <u_bruin_skus>[{"skuId":15057,"sku":"EIS-SRE-00000321","skuDescription":"Verizon Network; Android 5.0.2 Lollipop, Quad-Core 1.5 and 2.1 GHz Processor, 3 GB RAM, 32 GB ROM, Battery: 20 hours talk time, 5.1inÂ&#157; Super AMOLED Plus Display, Cameras: 16 MP rear &amp; 5 MP front, Compatible with Enhanced Push-to-Talk","skuAttributes":[{"name":"Size","value":"2"},{"name":"Shipping Height","value":"0"},{"name":"Shipping Depth","value":"0"},{"name":"Shipping Width","value":"0"},{"name":"Shipping Weight","value":"0"},{"name":"Notes","value":"MWS-2: MWS-4: MWS-6Verizon Network"},{"name":"Device Class ID","value":"6000"},{"name":"GSA_CLIN_MRC","value":"EQ90001"},{"name":"GSA_CLIN_NRC","value":"EQ90001"},{"name":"Model No.","value":"Galaxy S6 Edge+ - (1)"},{"name":"Part No.","value":"1710314"},{"name":"Rated For Eff","value":"False"}]}]</u_bruin_skus>
         <u_bruin_stock_status/>
         <u_bruin_subcategory>SRE</u_bruin_subcategory>
-        <u_bruin_sync_enabled>true</u_bruin_sync_enabled>
+        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
+        <u_bruin_visible>true</u_bruin_visible>
         <u_u_bruin_product_id/>
         <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>2</version>
+        <version>7</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>
         <workflow/>
+        <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sku/>
+        <x_g_mtcm_bruin_m_1_u_bruin_skus/>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=c770afdb873b3ad0abc387f40cbb35d5"/>
     <fx_price action="delete_multiple" query="id=c770afdb873b3ad0abc387f40cbb35d5"/>

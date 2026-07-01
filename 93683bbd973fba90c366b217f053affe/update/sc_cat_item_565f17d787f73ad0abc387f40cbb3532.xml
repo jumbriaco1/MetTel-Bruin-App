@@ -5,7 +5,8 @@
         <additional_review>false</additional_review>
         <availability>on_desktop</availability>
         <billable>false</billable>
-        <category/>
+        <category display_value="Wireless">253955b48748c714abc387f40cbb3559</category>
+        <cc_render_type/>
         <checked_out/>
         <cost>0</cost>
         <create_universal_request>false</create_universal_request>
@@ -13,7 +14,7 @@
         <delivery_plan display_value="DEFAULT">523da512c611228900811a37c97c2014</delivery_plan>
         <delivery_plan_script/>
         <delivery_time>1970-01-03 00:00:00</delivery_time>
-        <description/>
+        <description><![CDATA[Smart Phone]]></description>
         <display_price_property>non_zero</display_price_property>
         <entitlement_script/>
         <flow_designer_flow/>
@@ -31,7 +32,7 @@
         <mobile_picture/>
         <mobile_picture_type>use_desktop_picture</mobile_picture_type>
         <model/>
-        <name>BlackBerry Tour 9630 (Verizon)</name>
+        <name>Lenovo Tab M001</name>
         <no_attachment_v2>false</no_attachment_v2>
         <no_cart>false</no_cart>
         <no_cart_v2>false</no_cart_v2>
@@ -48,14 +49,14 @@
         <order>0</order>
         <ordered_item_link/>
         <owner display_value="Olufemi Ajisebutu">b397900f87d1d610e433ec680cbb35c1</owner>
-        <picture/>
+        <picture>https://d3qikp41v4aj3j.cloudfront.net/1e</picture>
         <preview>JavaScript: popupOpenStandard("com.glideapp.servicecatalog_cat_item_view.do?v=1&amp;sysparm_id=565f17d787f73ad0abc387f40cbb3532&amp;sysparm_preview=true", "summary");</preview>
         <price>0</price>
         <published_ref/>
         <recurring_frequency/>
         <request_method/>
-        <roles/>
-        <sc_catalogs/>
+        <roles>snc_internal</roles>
+        <sc_catalogs>4db73b77875776d0abc387f40cbb3563</sc_catalogs>
         <sc_ic_item_staging/>
         <sc_ic_version/>
         <sc_template/>
@@ -67,38 +68,46 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-28 21:32:41</sys_created_on>
         <sys_id>565f17d787f73ad0abc387f40cbb3532</sys_id>
-        <sys_mod_count>2</sys_mod_count>
-        <sys_name>BlackBerry Tour 9630 (Verizon)</sys_name>
+        <sys_mod_count>12</sys_mod_count>
+        <sys_name>Lenovo Tab M001</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_565f17d787f73ad0abc387f40cbb3532</sys_update_name>
-        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-03-28 22:16:31</sys_updated_on>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-08 17:09:17</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
         <type>item</type>
+        <u_bruin_attributes>[{"attributeTypeId":13,"attributeTypeName":"IMEI"},{"attributeTypeId":15,"attributeTypeName":"ICCID"},{"attributeTypeId":18,"attributeTypeName":"ESN"},{"attributeTypeId":19,"attributeTypeName":"Upgrade Date"},{"attributeTypeId":22,"attributeTypeName":"Network"}]</u_bruin_attributes>
         <u_bruin_bill_name/>
-        <u_bruin_brand>MetTel</u_bruin_brand>
-        <u_bruin_bss_spec/>
+        <u_bruin_brand>Lenovo</u_bruin_brand>
+        <u_bruin_bss_spec>{"imageUrl":"https://d3qikp41v4aj3j.cloudfront.net/1e373b8c-d18e-47be-a382-93220a3b2c9e.jpg"}</u_bruin_bss_spec>
         <u_bruin_colors/>
         <u_bruin_mettel_product_type/>
         <u_bruin_product_id>709</u_bruin_product_id>
         <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options/>
+        <u_bruin_purchase_options>[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"co</u_bruin_purchase_options>
+        <u_bruin_sku>LenTabM001-1</u_bruin_sku>
+        <u_bruin_skus>[{"sku":"tripti3","skuId":6148,"bruinSkuId":73958,"name":"Lenovo Tab M001 128 GB - 7 in","available":false,"status":"A"},{"sku":"LenTabM001-1","skuId":3876,"bruinSkuId":71712,"name":"Lenovo Tab M001 128 GB - 5 in","available":true,"status":"X"},{"sku":"LenTabM001-3","skuId":3878,"bruinSkuId":71714,"name":"Lenovo Tab M001 128 GB - 5 in","available":true,"status":"X"},{"sku":"LenTabM001-4","skuId":3879,"bruinSkuId":71715,"name":"Lenovo Tab M001 128 GB - 6 in","available":true,"status":"X"},{"sku":"LenTabM001-5","skuId":3880,"bruinSkuId":71716,"name":"Lenovo Tab M001 128 GB - 6 in","available":true,"status":"X"},{"sku":"LenTabM001-6","skuId":3881,"bruinSkuId":71717,"name":"Lenovo Tab M001 128 GB - 6 in","available":true,"status":"X"},{"sku":"LenTabM001-7","skuId":3882,"bruinSkuId":71718,"name":"Lenovo Tab M001 128 GB - 7 in","available":true,"status":"X"},{"sku":"LenTabM001-8","skuId":3883,"bruinSkuId":71719,"name":"Lenovo Tab M001 128 GB - 7 in","available":true,"status":"X"},{"sku":"LenTabM001-9","skuId":3884,"bruinSkuId":71720,"name":"Lenovo Tab M001 128 GB - 7 in","available":true,"status":"X"},{"sku":"LenTabM001-10","skuId":3885,"bruinSkuId":71721,"name":"Lenovo Tab M001 256 GB - 5 in","available":true,"status":"X"},{"sku":"LenTabM001-11","skuId":3886,"bruinSkuId":71722,"name":"Lenovo Tab M001 256 GB - 5 in","available":true,"status":"X"},{"sku":"LenTabM001-12","skuId":3887,"bruinSkuId":71729,"name":"Lenovo Tab M001 256 GB - 5 in","available":true,"status":"X"},{"sku":"LenTabM001-2","skuId":3877,"bruinSkuId":71713,"name":"Lenovo Tab M001 128 GB - 5 in","available":true,"status":"X"},{"sku":"LenTabM001-17","skuId":3892,"bruinSkuId":71727,"name":"Lenovo Tab M001 256 GB - 7 in","available":true,"status":"X"},{"sku":"tripti4","skuId":6150,"bruinSkuId":73960,"name":"Lenovo Tab M001 256 GB - 5 in","available":false,"status":"A"},{"sku":"LenTabM001-13","skuId":3888,"bruinSkuId":71723,"name":"Lenovo Tab M001 256 GB - 6 in","available":true,"status":"X"},{"sku":"LenTabM001-14","skuId":3889,"bruinSkuId":71724,"name":"Lenovo Tab M001 256 GB - 6 in","available":true,"status":"X"},{"sku":"LenTabM001-15","skuId":3890,"bruinSkuId":71725,"name":"Lenovo Tab M001 256 GB - 6 in","available":true,"status":"X"},{"sku":"LenTabM001-16","skuId":3891,"bruinSkuId":71726,"name":"Lenovo Tab M001 256 GB - 7 in","available":true,"status":"X"},{"sku":"LenTabM001-18","skuId":3893,"bruinSkuId":71728,"name":"Lenovo Tab M001 256 GB - 7 in","available":true,"status":"X"},{"sku":"tripti1","skuId":6147,"bruinSkuId":73963,"name":"Lenovo Tab M001 128 GB - 5 in","available":false,"status":"A"},{"sku":"tripti2","skuId":6149,"bruinSkuId":73959,"name":"Lenovo Tab M001 128 GB - 6 in","available":false,"status":"A"},{"sku":"tripti6","skuId":6151,"bruinSkuId":73961,"name":"Lenovo Tab M001 256 GB - 7 in","available":true,"status":"A"},{"sku":"tripti5","skuId":6152,"bruinSkuId":73962,"name":"Lenovo Tab M001 256 GB - 6 in","available":false,"status":"A"}]</u_bruin_skus>
         <u_bruin_stock_status/>
         <u_bruin_subcategory>Smart Phone</u_bruin_subcategory>
         <u_bruin_sync_enabled>true</u_bruin_sync_enabled>
+        <u_bruin_visible>false</u_bruin_visible>
         <u_u_bruin_product_id/>
         <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>2</version>
+        <version>12</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>
         <workflow/>
+        <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sku/>
+        <x_g_mtcm_bruin_m_1_u_bruin_skus/>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=565f17d787f73ad0abc387f40cbb3532"/>
     <fx_price action="delete_multiple" query="id=565f17d787f73ad0abc387f40cbb3532"/>

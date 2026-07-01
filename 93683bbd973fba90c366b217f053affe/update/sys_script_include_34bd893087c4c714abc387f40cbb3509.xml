@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_g_mtcm_bruin_m_1.BruinBssHelper</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>BruinBssHelper</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[// Script Include: BruinBssHelper
+// Scope: x_g_mtcm_bruin_m_1
+// Handles BSS OAuth token management and all BSS API calls.
+// Uses separate credentials from BruinAuthHelper (main API).
+// BSS token URL: https://id.devbruin.com/identity/connect/token (same endpoint, different credentials)
+
+var BruinBssHelper = Class.create();
+BruinBssHelper.prototype = {
+
+    initialize: function() {
+        this.baseUrl  = gs.getProperty('x_g_mtcm_bruin_m_1.api_base_url',
+                                        'https://api.devbruin.com');
+        this.clientId = gs.getProperty('x_g_mtcm_bruin_m_1.bruin_client_id') ||
+                        gs.getProperty('x_g_mtcm_bruin_m_1.client_id', '9994');
+        this.authUrl  = gs.getProperty('x_g_mtcm_bruin_m_1.auth_url',
+                                        'https://id.devbruin.com/identity/connect/token');
+        this.bssClientId     = gs.getProperty('x_g_mtcm_bruin_m_1.bss_client_id');
+        this.bssClientSecret = gs.getProperty('x_g_mtcm_bruin_m_1.bss_client_secret');
+    },
+
+    // ── BSS Token Management ──────────────────────────────────────────────
+    // BSS uses same token endpoint as main API but different client credentials.
+    // Token is NOT cached — BSS calls are infrequent enough that caching
+    // adds complexity without meaningful benefit. Revisit if rate limits hit.
+    getValidToken: function() {
+        if (!this.bssClientId || !this.bssClientSecret) {
+            gs.error('BruinBssHelper.getValidToken: bss_client_id or bss_client_secret not set');
+            return null;
+        }
+        try {
+            var rm = new sn_ws.RESTMessageV2('Bruin Mobility API', 'GetBSSToken');
+            rm.setStringParameter('base_url', this.authUrl);
+            rm.setRequestBody(
+                'grant_type=client_credentials'
+                + '&client_id='     + this.bssClientId
+                + '&client_secret=' + this.bssClientSecret
+                + '&scope=public_api'
+            );
+            rm.setHttpTimeout(30000);
+            var resp = rm.execute();
+            if (resp.getStatusCode() == 200) {
+                var body = JSON.parse(resp.getBody());
+                gs.info('BruinBssHelper: Token retrieved successfully');
+                return body.access_token || null;
+            }
+            gs.error('BruinBssHelper.getValidToken: HTTP ' + resp.getStatusCode()
+                   + ' — ' + resp.getBody().substring(0, 200));
+        } catch(e) {
+            gs.error('BruinBssHelper.getValidToken: ' + e.toString());
+        }
+        return null;
+    },
+
+    // ── Internal GET helper ───────────────────────────────────────────────
+    _get: function(methodName, params) {
+        var token = this.getValidToken();
+        if (!token) return null;
+        try {
+            var rm = new sn_ws.RESTMessageV2('Bruin Mobility API', methodName);
+            rm.setStringParameter('base_url',  this.baseUrl);
+            rm.setStringParameter('client_id', this.clientId);
+            // Set any additional params passed in
+            if (params) {
+                for (var key in params) {
+                    rm.setStringParameter(key, params[key]);
+                }
+            }
+            rm.setRequestHeader('Authorization', 'Bearer ' + token);
+            rm.setHttpTimeout(30000);
+            var resp = rm.execute();
+            if (resp.getStatusCode() == 200) {
+                return JSON.parse(resp.getBody());
+            }
+            gs.error('BruinBssHelper._get [' + methodName + ']: HTTP '
+                   + resp.getStatusCode() + ' — ' + resp.getBody().substring(0, 200));
+        } catch(e) {
+            gs.error('BruinBssHelper._get [' + methodName + ']: ' + e.toString());
+        }
+        return null;
+    },
+
+    // ── Internal POST helper ──────────────────────────────────────────────
+    _post: function(methodName, payload) {
+        var token = this.getValidToken();
+        if (!token) return null;
+        try {
+            var rm = new sn_ws.RESTMessageV2('Bruin Mobility API', methodName);
+            rm.setStringParameter('base_url',  this.baseUrl);
+            rm.setStringParameter('client_id', this.clientId);
+            rm.setRequestHeader('Authorization', 'Bearer ' + token);
+            rm.setRequestHeader('Content-Type', 'application/json');
+            rm.setRequestBody(JSON.stringify(payload));
+            rm.setHttpTimeout(30000);
+            var resp = rm.execute();
+            if (resp.getStatusCode() == 200) {
+                return JSON.parse(resp.getBody());
+            }
+            gs.error('BruinBssHelper._post [' + methodName + ']: HTTP '
+                   + resp.getStatusCode() + ' — ' + resp.getBody().substring(0, 200));
+        } catch(e) {
+            gs.error('BruinBssHelper._post [' + methodName + ']: ' + e.toString());
+        }
+        return null;
+    },
+
+    // ── Public API methods ────────────────────────────────────────────────
+
+    // GET /api/bss/productCatalog/product?productId=&clientId=
+    // Returns full product detail: image, color/storage selectors, network,
+    // scenario, pricing, plans, features, description, specifications.
+    getProduct: function(productId) {
+        return this._get('GetBssProduct', { product_id: productId + '' });
+    },
+
+    // GET /api/bss/productCatalog/category?categoryId=&clientId=
+    getCategory: function(categoryId) {
+        return this._get('GetBssCategory', { category_id: categoryId + '' });
+    },
+
+    // GET /api/bss/productCatalog/subcategory?subcategoryId=&clientId=
+    getSubcategory: function(subcategoryId) {
+        return this._get('GetBssSubcategory', { subcategory_id: subcategoryId + '' });
+    },
+
+    // GET /api/bss/productCatalog/menu?clientId=&isPromoted=false
+    getMenu: function() {
+        return this._get('GetBssMenu', {});
+    },
+
+    // POST /api/bss/sync/sku — single SKU graph sync
+    // Required: categoryName, subcategoryName, subcategoryDescription,
+    //           subcategoryID, productID, productName, sku, skuID, productType
+    // Optional: productImageURL
+    syncSku: function(payload) {
+        return this._post('SyncBssSku', payload);
+    },
+
+    // POST /api/bss/sync/sku/bulk — multiple SKUs same product
+    // Required: same as syncSku but skus[] array instead of single sku
+    // Each sku: { sku, skuID, bruinSkuId }
+    syncSkuBulk: function(payload) {
+        return this._post('SyncBssSkuBulk', payload);
+    },
+
+    // POST /api/bss/rateCards/sync — sync Salesforce rate cards to BSS
+    // Required: clientId, opportunityId, quoteId, startsAt, expiresAt, items[]
+    // Returns: { ContractId, ContractDocId }
+    syncRateCards: function(payload) {
+        payload.clientId = parseInt(this.clientId);
+        return this._post('SyncBssRateCards', payload);
+    },
+
+    // POST /api/bss/rateCards/deactivate — deactivate Salesforce rate cards
+    // Required: clientId, opportunityId, quoteId, startsAt, expiresAt, items[]
+    // Returns: { success: true }
+    deactivateRateCards: function(payload) {
+        payload.clientId = parseInt(this.clientId);
+        return this._post('DeactivateBssRateCards', payload);
+    },
+
+    type: 'BruinBssHelper'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-04-02 02:47:44</sys_created_on>
+        <sys_id>34bd893087c4c714abc387f40cbb3509</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>BruinBssHelper</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_script_include_34bd893087c4c714abc387f40cbb3509</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-04-02 02:47:44</sys_updated_on>
+    </sys_script_include>
+</record_update>

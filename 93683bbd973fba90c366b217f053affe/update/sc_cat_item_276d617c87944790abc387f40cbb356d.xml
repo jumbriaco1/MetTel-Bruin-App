@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item">
+    <sc_cat_item action="INSERT_OR_UPDATE">
+        <access_type>restricted</access_type>
+        <active>false</active>
+        <additional_review>false</additional_review>
+        <availability>on_desktop</availability>
+        <billable>false</billable>
+        <category/>
+        <cc_render_type/>
+        <checked_out/>
+        <cost>0</cost>
+        <create_universal_request>false</create_universal_request>
+        <custom_cart/>
+        <delivery_plan display_value="DEFAULT">523da512c611228900811a37c97c2014</delivery_plan>
+        <delivery_plan_script/>
+        <delivery_time>1970-01-03 00:00:00</delivery_time>
+        <description/>
+        <display_price_property>non_zero</display_price_property>
+        <entitlement_script/>
+        <flow_designer_flow/>
+        <fulfillment_automation_level>unspecified</fulfillment_automation_level>
+        <group/>
+        <hide_sp>false</hide_sp>
+        <icon/>
+        <ignore_price>true</ignore_price>
+        <image/>
+        <location/>
+        <make_item_non_conversational>false</make_item_non_conversational>
+        <mandatory_attachment>false</mandatory_attachment>
+        <meta/>
+        <mobile_hide_price>false</mobile_hide_price>
+        <mobile_picture/>
+        <mobile_picture_type>use_desktop_picture</mobile_picture_type>
+        <model/>
+        <name>Apple iPhone 16 Pro Max</name>
+        <no_attachment_v2>false</no_attachment_v2>
+        <no_cart>false</no_cart>
+        <no_cart_v2>false</no_cart_v2>
+        <no_delivery_time_v2>false</no_delivery_time_v2>
+        <no_order>false</no_order>
+        <no_order_now>false</no_order_now>
+        <no_proceed_checkout>false</no_proceed_checkout>
+        <no_quantity>false</no_quantity>
+        <no_quantity_v2>false</no_quantity_v2>
+        <no_save_as_draft>false</no_save_as_draft>
+        <no_search>false</no_search>
+        <no_wishlist_v2>false</no_wishlist_v2>
+        <omit_price>false</omit_price>
+        <order>0</order>
+        <ordered_item_link/>
+        <owner display_value="Olufemi Ajisebutu">b397900f87d1d610e433ec680cbb35c1</owner>
+        <picture>/sys_attachment.do?sys_id=db0c6cdf97954750c366b217f053af36</picture>
+        <preview>JavaScript: popupOpenStandard("com.glideapp.servicecatalog_cat_item_view.do?v=1&amp;sysparm_id=276d617c87944790abc387f40cbb356d&amp;sysparm_preview=true", "summary");</preview>
+        <price>0</price>
+        <published_ref/>
+        <recurring_frequency/>
+        <request_method/>
+        <roles>snc_internal</roles>
+        <sc_catalogs>4db73b77875776d0abc387f40cbb3563</sc_catalogs>
+        <sc_ic_item_staging/>
+        <sc_ic_version/>
+        <sc_template/>
+        <short_description/>
+        <show_variable_help_on_load>false</show_variable_help_on_load>
+        <start_closed>false</start_closed>
+        <state/>
+        <sys_class_name>sc_cat_item</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-04-14 15:21:32</sys_created_on>
+        <sys_id>276d617c87944790abc387f40cbb356d</sys_id>
+        <sys_mod_count>17</sys_mod_count>
+        <sys_name>Apple iPhone 16 Pro Max</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sc_cat_item_276d617c87944790abc387f40cbb356d</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-16 09:02:33</sys_updated_on>
+        <taxonomy_topic/>
+        <template/>
+        <template_manager_roles/>
+        <type>item</type>
+        <u_bruin_attributes/>
+        <u_bruin_bill_name>Apple iPhone 16 Pro Max</u_bruin_bill_name>
+        <u_bruin_brand>Apple</u_bruin_brand>
+        <u_bruin_bss_spec>{"specs":[{"Id":4137,"SpecificationTypeId":170,"ProductId":2031,"MeasurementUnitId":0,"MeasurementName":null,"MeasurementAbbreviation":null,"IsActive":true,"SetBySKU":false,"SpecificationName":"Bill Presentation Name","DataTypeId":5,"DataTypeName":"Free text","Measurement":null,"CreatedAt":null,"CreatedBy":null,"ModifiedAt":null,"ModifiedBy":null,"IsVisible":true,"ProductSpecificationValues":[{"Id":6911,"ProductSpecificationId":4137,"Name":null,"Value":"Apple iPhone 16 Pro Max","IsActive":true,"CreatedAt":null,"CreatedBy":null,"ProductSpecificationAssignments":[]}]},{"Id":4136,"SpecificationTypeId":1,"ProductId":2031,"MeasurementUnitId":0,"MeasurementName":null,"MeasurementAbbreviation":null,"IsActive":true,"SetBySKU":true,"SpecificationName":"Color","DataTypeId":3,"DataTypeName":"Color","Measurement":null,"CreatedAt":null,"CreatedBy":null,"ModifiedAt":null,"ModifiedBy":null,"IsVisible":true,"ProductSpecificationValues":[{"Id":6910,"ProductSpecificationId":4136,"Name":"Black","Value":"Black","IsActive":true,"CreatedAt":null,"CreatedBy":null,"ProductSpecificationAssignments":[]}]},{"Id":4138,"SpecificationTypeId":183,"ProductId":2031,"MeasurementUnitId":0,"MeasurementName":null,"MeasurementAbbreviation":null,"IsActive":true,"SetBySKU":false,"SpecificationName":"MetTel_ProductType","DataTypeId":5,"DataTypeName":"Free text","Measurement":null,"CreatedAt":null,"CreatedBy":null,"ModifiedAt":null,"ModifiedBy":null,"IsVisible":true,"ProductSpecificationValues":[{"Id":6912,"ProductSpecificationId":4138,"Name":null,"Value":"EM","IsActive":true,"CreatedAt":null,"CreatedBy":null,"ProductSpecificationAssignments":[]}]},{"Id":4135,"SpecificationTypeId":158,"ProductId":2031,"MeasurementUnitId":6,"MeasurementName":"Gigabytes","MeasurementAbbreviation":"GB","IsActive":true,"SetBySKU":true,"SpecificationName":"Storage","DataTypeId":2,"DataTypeName":"Capacity","Measurement":"Gigabytes","CreatedAt":null,"CreatedBy":null,"ModifiedAt":null,"ModifiedBy":null,"IsVisible":true,"ProductSpecificationValues":[{"Id":6908,"ProductSpecificationId":4135,"Name":null,"Value":"256","IsActive":true,"CreatedAt":null,"CreatedBy":null,"ProductSpecificationAssignments":[]},{"Id":6909,"ProductSpecificationId":4135,"Name":null,"Value":"512","IsActive":true,"CreatedAt":null,"CreatedBy":null,"ProductSpecificationAssignments":[]}]}],"imageUrl":""}</u_bruin_bss_spec>
+        <u_bruin_colors>Black</u_bruin_colors>
+        <u_bruin_mettel_product_type/>
+        <u_bruin_product_id>2031</u_bruin_product_id>
+        <u_bruin_product_type>Wireless</u_bruin_product_type>
+        <u_bruin_purchase_options>[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"co</u_bruin_purchase_options>
+        <u_bruin_sku>MYW33LL/A</u_bruin_sku>
+        <u_bruin_skus>[{"sku":"MYW33LL/A","skuId":8015,"bruinSkuId":89577,"name":"Apple iPhone 16 Pro Max 256 GB - Black","available":true,"status":"A"},{"sku":"MYW73LL/A","skuId":8016,"bruinSkuId":89625,"name":"Apple iPhone 16 Pro Max 512 GB - Black","available":true,"status":"A"}]</u_bruin_skus>
+        <u_bruin_stock_status/>
+        <u_bruin_subcategory>Smart Phone</u_bruin_subcategory>
+        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
+        <u_bruin_visible>true</u_bruin_visible>
+        <u_u_bruin_product_id/>
+        <u_u_bruin_sku/>
+        <use_sc_layout>true</use_sc_layout>
+        <vendor/>
+        <version>17</version>
+        <visible_bundle>true</visible_bundle>
+        <visible_guide>true</visible_guide>
+        <visible_standalone>true</visible_standalone>
+        <workflow/>
+        <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sku/>
+        <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+    </sc_cat_item>
+    <sys_translated_text action="delete_multiple" query="documentkey=276d617c87944790abc387f40cbb356d"/>
+    <fx_price action="delete_multiple" query="id=276d617c87944790abc387f40cbb356d"/>
+    <fx_price action="INSERT_OR_UPDATE">
+        <amount>0</amount>
+        <currency display_value="USD">USD</currency>
+        <field>price</field>
+        <id>276d617c87944790abc387f40cbb356d</id>
+        <parent/>
+        <reference_amount>0</reference_amount>
+        <reference_currency display_value="USD">USD</reference_currency>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-04-14 15:21:32</sys_created_on>
+        <sys_id>6f6d617c87944790abc387f40cbb356e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-04-14 15:21:32</sys_updated_on>
+        <table>sc_cat_item</table>
+        <type>calculated</type>
+    </fx_price>
+    <sys_attachment action="INSERT_OR_UPDATE">
+        <average_image_color/>
+        <chunk_size_bytes>700000</chunk_size_bytes>
+        <compressed>true</compressed>
+        <content_type>image/svg+xml</content_type>
+        <encryption_context/>
+        <file_name>product.svg</file_name>
+        <hash>8702b894f5fc32c4b3bda06d3252b7881189965b1ecb928dddb1775ad5e04bf1</hash>
+        <image_height/>
+        <image_width/>
+        <size_bytes>46975</size_bytes>
+        <size_compressed>6230</size_compressed>
+        <state>available</state>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-10 22:03:30</sys_created_on>
+        <sys_id>db0c6cdf97954750c366b217f053af36</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-06-10 22:03:31</sys_updated_on>
+        <table_name>sc_cat_item</table_name>
+        <table_sys_id>276d617c87944790abc387f40cbb356d</table_sys_id>
+    </sys_attachment>
+    <sys_attachment_doc action="INSERT_OR_UPDATE">
+        <data>H4sIAAAAAAAA/w==</data>
+        <length>16</length>
+        <position>0</position>
+        <sys_attachment display_value="product.svg" sys_id="db0c6cdf97954750c366b217f053af36">db0c6cdf97954750c366b217f053af36</sys_attachment>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-10 22:03:30</sys_created_on>
+        <sys_id>9f0c6cdf97954750c366b217f053af36</sys_id>
+    </sys_attachment_doc>
+    <sys_attachment_doc action="INSERT_OR_UPDATE">
+        <data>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</data>
+        <length>8296</length>
+        <position>1</position>
+        <sys_attachment display_value="product.svg" sys_id="db0c6cdf97954750c366b217f053af36">db0c6cdf97954750c366b217f053af36</sys_attachment>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-10 22:03:30</sys_created_on>
+        <sys_id>530c6cdf97954750c366b217f053af37</sys_id>
+    </sys_attachment_doc>
+    <sys_attachment action="INSERT_OR_UPDATE">
+        <average_image_color/>
+        <chunk_size_bytes>700000</chunk_size_bytes>
+        <compressed>true</compressed>
+        <content_type>image/svg+xml</content_type>
+        <encryption_context/>
+        <file_name>stock.svg</file_name>
+        <hash>b99d0a03a0e9bcf740993a97cf265b15b0f1d4a1e22f14165660b34259b0932d</hash>
+        <image_height/>
+        <image_width/>
+        <size_bytes>498</size_bytes>
+        <size_compressed>308</size_compressed>
+        <state>available</state>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-10 20:38:48</sys_created_on>
+        <sys_id>2ea8d4db97914750c366b217f053af92</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-06-10 20:38:54</sys_updated_on>
+        <table_name>sc_cat_item</table_name>
+        <table_sys_id>276d617c87944790abc387f40cbb356d</table_sys_id>
+    </sys_attachment>
+    <sys_attachment_doc action="INSERT_OR_UPDATE">
+        <data>H4sIAAAAAAAA/w==</data>
+        <length>16</length>
+        <position>0</position>
+        <sys_attachment display_value="stock.svg" sys_id="2ea8d4db97914750c366b217f053af92">2ea8d4db97914750c366b217f053af92</sys_attachment>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-10 20:38:48</sys_created_on>
+        <sys_id>eea8d4db97914750c366b217f053af92</sys_id>
+    </sys_attachment_doc>
+    <sys_attachment_doc action="INSERT_OR_UPDATE">
+        <data>hZHRasMgFIZfRdjFuWmaxCZtNmKghZZdDvYEYmwjM1rUNemefp5gu8sJgv58fueorb9dyDxq4xkMIVzf8nyapvW0WVt3yWlRFHkkgNyUnA52ZlCQglTFMqFrnRSBTKoPAwNMyCDVZQhpc1ZaM3g5Hk/lqYI84VFS1g2QO4MmQul0U/0dLjF3yFVPyWkZQHxw9kvG4HW/rw/lI8iSZotltDKSzGUS3XGB7cyUAaWY0JT8K3sEaBT8ysDZb9NjDaGc0JKI2CVFlYjXoRX2zWD37Dp5Ix/kvFx9gSO7qfGBrAnZmY9Kx2TvFNerd6lvMijBV54bn3np1DmBXv1ILPK0bw+7XVMDQXfGjRhsLD6qvtcSus+Ru0A+BmtkmyPRtfiV3S+2rskc8gEAAA==</data>
+        <length>400</length>
+        <position>1</position>
+        <sys_attachment display_value="stock.svg" sys_id="2ea8d4db97914750c366b217f053af92">2ea8d4db97914750c366b217f053af92</sys_attachment>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-10 20:38:48</sys_created_on>
+        <sys_id>a2a8d4db97914750c366b217f053af93</sys_id>
+    </sys_attachment_doc>
+</record_update>

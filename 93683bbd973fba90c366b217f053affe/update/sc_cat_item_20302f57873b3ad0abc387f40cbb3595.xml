@@ -5,7 +5,8 @@
         <additional_review>false</additional_review>
         <availability>on_desktop</availability>
         <billable>false</billable>
-        <category/>
+        <category display_value="Wireless">253955b48748c714abc387f40cbb3559</category>
+        <cc_render_type/>
         <checked_out/>
         <cost>0</cost>
         <create_universal_request>false</create_universal_request>
@@ -13,7 +14,7 @@
         <delivery_plan display_value="DEFAULT">523da512c611228900811a37c97c2014</delivery_plan>
         <delivery_plan_script/>
         <delivery_time>1970-01-03 00:00:00</delivery_time>
-        <description/>
+        <description><![CDATA[test]]></description>
         <display_price_property>non_zero</display_price_property>
         <entitlement_script/>
         <flow_designer_flow/>
@@ -54,12 +55,12 @@
         <published_ref/>
         <recurring_frequency/>
         <request_method/>
-        <roles/>
-        <sc_catalogs/>
+        <roles>snc_internal</roles>
+        <sc_catalogs>4db73b77875776d0abc387f40cbb3563</sc_catalogs>
         <sc_ic_item_staging/>
         <sc_ic_version/>
         <sc_template/>
-        <short_description>DEV TEST</short_description>
+        <short_description>test</short_description>
         <show_variable_help_on_load>false</show_variable_help_on_load>
         <start_closed>false</start_closed>
         <state/>
@@ -67,38 +68,46 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-28 21:36:23</sys_created_on>
         <sys_id>20302f57873b3ad0abc387f40cbb3595</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>14</sys_mod_count>
         <sys_name>test lumia</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_20302f57873b3ad0abc387f40cbb3595</sys_update_name>
-        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-03-28 22:19:39</sys_updated_on>
+        <sys_updated_by>jpanakala@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-03 10:04:25</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
         <type>item</type>
+        <u_bruin_attributes>[{"attributeTypeId":13,"attributeTypeName":"IMEI"},{"attributeTypeId":24,"attributeTypeName":"Suspension Date"}]</u_bruin_attributes>
         <u_bruin_bill_name/>
-        <u_bruin_brand>MetTel</u_bruin_brand>
+        <u_bruin_brand/>
         <u_bruin_bss_spec/>
         <u_bruin_colors/>
         <u_bruin_mettel_product_type/>
         <u_bruin_product_id>9445</u_bruin_product_id>
         <u_bruin_product_type>DEV TEST</u_bruin_product_type>
         <u_bruin_purchase_options/>
+        <u_bruin_sku/>
+        <u_bruin_skus>[{"skuId":14060,"sku":"LUMIA 920 WHITE testJoe","skuDescription":"White","skuAttributes":[{"name":"Product Type","value":"Windows Phone"},{"name":"Integrated Components","value":"Digital camera, 2nd camera, digital player, GPS receiver, Wi-Fi hotspot, GLONASS receiver, voice recorder"},{"name":"Operating System","value":"Windows Phone OS 8"},{"name":"Rear-facing Camera Resolution","value":"8.7 Megapixel"},{"name":"Service Provider","value":"Not specified"},{"name":"Wireless Interface","value":"NFC, Wi-Fi, Bluetooth"},{"name":"Talk Time","value":"Up to 1116 minutes"},{"name":"Standby Time","value":"Up to 460 hours"},{"name":"Color","value":"White"},{"name":"Dimensions (WxDxH)","value":"2.8 in x 0.4 in x 5.1 in"},{"name":"Weight","value":"6.5"},{"name":"SAR Value","value":"0.7 W/kg"},{"name":"Display","value":"LCD display - color - 4.5\" - IPS"},{"name":"Mobile Broadband Generation","value":"4G"},{"name":"Form Factor","value":"Touch"},{"name":"Technology","value":"WCDMA (UMTS) / GSM"},{"name":"Band","value":"WCDMA (UMTS) / GSM 850/900/1800/1900"},{"name":"Protection","value":"Gorilla Glass (scratch resistant glass)"},{"name":"Playback Digital Standards","value":"WAV, WMA, AAC, ASF, AMR, MP3, AAC-LC, AAC +, eAAC+, M4A, HE-AAC, WMA 10 Pro, WMA 9 , VC-1, AVC, MPEG-4, WMV, ASF, 3GP, H.264, H.263, M4V"},{"name":"Supported Social Networks and Blogs","value":"Twitter, Flickr, Facebook, LinkedIn"},{"name":"Input Device(s)","value":"Touch sensitive screen (multi-touch)"},{"name":"Mobile Services","value":"Video Call, YouTube, Picasa, Gmail, Windows Live, Xbox LIVE, Yahoo! Mail, MSN Hotmail, Nokia Music, Nokia Mail, Office 365, Windows Live SkyDrive (7GB of free online cloud storage), Nokia Mix Radio"},{"name":"Microsoft Certification","value":"Compatible with Windows 7"},{"name":"Instant Messaging Services","value":"Facebook Chat, Microsoft Lync, Twitter IM"},{"name":"Smartphone Memory","value":"32 GB"},{"name":"Shipping Height","value":"5.1"},{"name":"Shipping Depth","value":"0.4"},{"name":"Shipping Width","value":"2.8"},{"name":"Shipping Weight","value":"0.4920"}]},{"skuId":14061,"sku":"LUMIA 920 RED testjoe","skuDescription":"Red","skuAttributes":[{"name":"Product Type","value":"Windows Phone"},{"name":"Integrated Components","value":"Digital camera, 2nd camera, digital player, GPS receiver, Wi-Fi hotspot, GLONASS receiver, voice recorder"},{"name":"Operating System","value":"Windows Phone OS 8"},{"name":"Rear-facing Camera Resolution","value":"8.7 Megapixel"},{"name":"Service Provider","value":"Not specified"},{"name":"Wireless Interface","value":"NFC, Wi-Fi, Bluetooth"},{"name":"Talk Time","value":"Up to 1116 minutes"},{"name":"Standby Time","value":"Up to 460 hours"},{"name":"Color","value":"Red"},{"name":"Dimensions (WxDxH)","value":"2.8 in x 0.4 in x 5.1 in"},{"name":"Weight","value":"6.5"},{"name":"SAR Value","value":"0.7 W/kg"},{"name":"Display","value":"LCD display - color - 4.5\" - IPS"},{"name":"Mobile Broadband Generation","value":"4G"},{"name":"Form Factor","value":"Touch"},{"name":"Technology","value":"WCDMA (UMTS) / GSM"},{"name":"Band","value":"WCDMA (UMTS) / GSM 850/900/1800/1900"},{"name":"Protection","value":"Gorilla Glass (scratch resistant glass)"},{"name":"Playback Digital Standards","value":"WAV, WMA, AAC, ASF, AMR, MP3, AAC-LC, AAC +, eAAC+, M4A, HE-AAC, WMA 10 Pro, WMA 9 , VC-1, AVC, MPEG-4, WMV, ASF, 3GP, H.264, H.263, M4V"},{"name":"Supported Social Networks and Blogs","value":"Twitter, Flickr, Facebook, LinkedIn"},{"name":"Input Device(s)","value":"Touch sensitive screen (multi-touch)"},{"name":"Mobile Services","value":"Video Call, YouTube, Picasa, Gmail, Windows Live, Xbox LIVE, Yahoo! Mail, MSN Hotmail, Nokia Music, Nokia Mail, Office 365, Windows Live SkyDrive (7GB of free online cloud storage), Nokia Mix Radio"},{"name":"Microsoft Certification","value":"Compatible with Windows 7"},{"name":"Instant Messaging Services","value":"Facebook Chat, Microsoft Lync, Twitter IM"},{"name":"Smartphone Memory","value":"32 GB"},{"name":"Shipping Height","value":"5.1"},{"name":"Shipping Depth","value":"0.4"},{"name":"Shipping Width","value":"2.8"},{"name":"Shipping Weight","value":"0.4920"}]},{"skuId":14062,"sku":"LUMIA 920 YELLOW testjoe","skuDescription":"Yellow","skuAttributes":[{"name":"Product Type","value":"Windows Phone"},{"name":"Integrated Components","value":"Digital camera, 2nd camera, digital player, GPS receiver, Wi-Fi hotspot, GLONASS receiver, voice recorder"},{"name":"Operating System","value":"Windows Phone OS 8"},{"name":"Rear-facing Camera Resolution","value":"8.7 Megapixel"},{"name":"Service Provider","value":"Not specified"},{"name":"Wireless Interface","value":"NFC, Wi-Fi, Bluetooth"},{"name":"Talk Time","value":"Up to 1116 minutes"},{"name":"Standby Time","value":"Up to 460 hours"},{"name":"Color","value":"Yellow"},{"name":"Dimensions (WxDxH)","value":"2.8 in x 0.4 in x 5.1 in"},{"name":"Weight","value":"6.5"},{"name":"SAR Value","value":"0.7 W/kg"},{"name":"Display","value":"LCD display - color - 4.5\" - IPS"},{"name":"Mobile Broadband Generation","value":"4G"},{"name":"Form Factor","value":"Touch"},{"name":"Technology","value":"WCDMA (UMTS) / GSM"},{"name":"Band","value":"WCDMA (UMTS) / GSM 850/900/1800/1900"},{"name":"Protection","value":"Gorilla Glass (scratch resistant glass)"},{"name":"Playback Digital Standards","value":"WAV, WMA, AAC, ASF, AMR, MP3, AAC-LC, AAC +, eAAC+, M4A, HE-AAC, WMA 10 Pro, WMA 9 , VC-1, AVC, MPEG-4, WMV, ASF, 3GP, H.264, H.263, M4V"},{"name":"Supported Social Networks and Blogs","value":"Twitter, Flickr, Facebook, LinkedIn"},{"name":"Input Device(s)","value":"Touch sensitive screen (multi-touch)"},{"name":"Mobile Services","value":"Video Call, YouTube, Picasa, Gmail, Windows Live, Xbox LIVE, Yahoo! Mail, MSN Hotmail, Nokia Music, Nokia Mail, Office 365, Windows Live SkyDrive (7GB of free online cloud storage), Nokia Mix Radio"},{"name":"Microsoft Certification","value":"Compatible with Windows 7"},{"name":"Instant Messaging Services","value":"Facebook Chat, Microsoft Lync, Twitter IM"},{"name":"Smartphone Memory","value":"32 GB"},{"name":"Shipping Height","value":"5.1"},{"name":"Shipping Depth","value":"0.4"},{"name":"Shipping Width","value":"2.8"},{"name":"Shipping Weight","value":"0.4920"}]},{"skuId":14063,"sku":"LUMIA920LIPSTKREDULK testjoe","skuDescription":"Lipstick red","skuAttributes":[{"name":"Product Type","value":"Windows Phone"},{"name":"Integrated Components","value":"Digital camera, 2nd camera, digital player, GPS receiver, Wi-Fi hotspot, GLONASS receiver, voice recorder"},{"name":"Operating System","value":"Windows Phone OS 8"},{"name":"Rear-facing Camera Resolution","value":"8.7 Megapixel"},{"name":"Service Provider","value":"Not specified"},{"name":"Wireless Interface","value":"NFC, Wi-Fi, Bluetooth"},{"name":"Talk Time","value":"Up to 1020 minutes"},{"name":"Standby Time","value":"Up to 400 hours"},{"name":"Color","value":"Lipstick red"},{"name":"Dimensions (WxDxH)","value":"2.8 in x 0.4 in x 5.1 in"},{"name":"Weight","value":"6.5"},{"name":"Display","value":"LCD display - color - 4.5\" - IPS"},{"name":"Mobile Broadband Generation","value":"4G"},{"name":"Form Factor","value":"Touch"},{"name":"Technology","value":"WCDMA (UMTS) / GSM"},{"name":"Band","value":"WCDMA (UMTS) / GSM 850/900/1800/1900"},{"name":"Protection","value":"Gorilla Glass (scratch resistant glass)"},{"name":"Playback Digital Standards","value":"WAV, AAC, ASF, AMR, MP3, AAC-LC, AAC +, eAAC+, M4A, HE-AAC, WMA 10 Pro, WMA 9 , VC-1, AVC, MPEG-4, WMV, ASF, 3GP, H.264, H.263, M4V"},{"name":"Supported Social Networks and Blogs","value":"Twitter, Flickr, Facebook, LinkedIn"},{"name":"Input Device(s)","value":"Touch sensitive screen (multi-touch)"},{"name":"Mobile Services","value":"Video Call, YouTube, Picasa, Gmail, Windows Live, Yahoo! Mail, MSN Hotmail, Nokia Music, Nokia Mail, Office 365, Windows Live SkyDrive (7GB of free online cloud storage), Nokia Mix Radio"},{"name":"Microsoft Certification","value":"Compatible with Windows 7"},{"name":"Instant Messaging Services","value":"Facebook Chat, Microsoft Lync, Twitter IM"},{"name":"Smartphone Memory","value":"32 GB"},{"name":"Shipping Height","value":"5.1"},{"name":"Shipping Depth","value":"0.4"},{"name":"Shipping Width","value":"2.8"},{"name":"Shipping Weight","value":"0.4920"}]},{"skuId":14064,"sku":"LUMIA920GRYULK testjoe","skuDescription":"Gray","skuAttributes":[{"name":"Product Type","value":"Windows Phone"},{"name":"Integrated Components","value":"Digital camera, 2nd camera, digital player, GPS receiver, Wi-Fi hotspot, GLONASS receiver, voice recorder"},{"name":"Operating System","value":"Windows Phone OS 8"},{"name":"Rear-facing Camera Resolution","value":"8.7 Megapixel"},{"name":"Service Provider","value":"Not specified"},{"name":"Wireless Interface","value":"NFC, Wi-Fi, Bluetooth"},{"name":"Talk Time","value":"Up to 1020 minutes"},{"name":"Standby Time","value":"Up to 400 hours"},{"name":"Color","value":"Gray"},{"name":"Dimensions (WxDxH)","value":"2.8 in x 0.4 in x 5.1 in"},{"name":"Weight","value":"6.5"},{"name":"Display","value":"LCD display - color - 4.5\" - IPS"},{"name":"Mobile Broadband Generation","value":"4G"},{"name":"Form Factor","value":"Touch"},{"name":"Technology","value":"WCDMA (UMTS) / GSM"},{"name":"Band","value":"WCDMA (UMTS) / GSM 850/900/1800/1900"},{"name":"Protection","value":"Gorilla Glass (scratch resistant glass)"},{"name":"Playback Digital Standards","value":"WAV, AAC, ASF, AMR, MP3, AAC-LC, AAC +, eAAC+, M4A, HE-AAC, WMA 10 Pro, WMA 9 , VC-1, AVC, MPEG-4, WMV, ASF, 3GP, H.264, H.263, M4V"},{"name":"Supported Social Networks and Blogs","value":"Twitter, Facebook, LinkedIn"},{"name":"Input Device(s)","value":"Touch sensitive screen (multi-touch)"},{"name":"Mobile Services","value":"Video Call, YouTube, Picasa, Gmail, Windows Live, Yahoo! Mail, MSN Hotmail, Nokia Music, Nokia Mail, Office 365, Windows Live SkyDrive (7GB of free online cloud storage), Nokia Mix Radio"},{"name":"Microsoft Certification","value":"Compatible with Windows 7"},{"name":"Instant Messaging Services","value":"Facebook Chat, Microsoft Lync, Twitter IM"},{"name":"Smartphone Memory","value":"32 GB"},{"name":"Shipping Height","value":"5.1"},{"name":"Shipping Depth","value":"0.4"},{"name":"Shipping Width","value":"2.8"},{"name":"Shipping Weight","value":"0.4920"}]},{"skuId":14066,"sku":"LUMIA 820 BLACK","skuDescription":"Black","skuAttributes":[{"name":"Product Type","value":"Windows Phone"},{"name":"Integrated Components","value":"Digital camera, 2nd camera, digital player, GPS receiver, Wi-Fi hotspot, GLONASS receiver, voice recorder"},{"name":"Operating System","value":"Windows Phone OS 8"},{"name":"Rear-facing Camera Resolution","value":"8 Megapixel"},{"name":"Service Provider","value":"Not specified"},{"name":"Wireless Interface","value":"Bluetooth, NFC, Wi-Fi"},{"name":"Talk Time","value":"Up to 840 minutes"},{"name":"Standby Time","value":"Up to 330 hours"},{"name":"Color","value":"Black"},{"name":"Dimensions (WxDxH)","value":"2.7 in x 0.4 in x 4.9 in"},{"name":"Weight","value":"5.6"},{"name":"SAR Value","value":"0.94 W/kg"},{"name":"Display","value":"OLED display - color - 4.3\" - ClearBlack"},{"name":"Mobile Broadband Generation","value":"4G"},{"name":"Form Factor","value":"Touch"},{"name":"Technology","value":"WCDMA (UMTS) / GSM"},{"name":"Band","value":"WCDMA (UMTS) / GSM 850/900/1800/1900"},{"name":"Playback Digital Standards","value":"WAV, WMA, AAC, ASF, AMR, MP3, AAC-LC, AAC +, eAAC+, M4A, HE-AAC, WMA 10 Pro, WMA 9 , VC-1, AVC, MPEG-4, ASF, 3GP, H.264, H.263, WMV9, M4V"},{"name":"Supported Memory Card","value":"microSDHC - up to 32 GB"},{"name":"Supported Social Networks and Blogs","value":"Twitter, Flickr, Facebook, LinkedIn"},{"name":"Input Device(s)","value":"Touch sensitive screen (multi-touch)"},{"name":"Mobile Services","value":"Video Call, YouTube, Picasa, Gmail, Windows Live, Xbox LIVE, Yahoo! Mail, MSN Hotmail, Nokia Music, Nokia Mail, Office 365, Windows Live SkyDrive (7GB of free online cloud storage), Nokia Mix Radio"},{"name":"Microsoft Certification","value":"Compatible with Windows 7"},{"name":"Instant Messaging Services","value":"Windows Live Messenger (MSN Messenger), Facebook Chat, Twitter IM"},{"name":"Smartphone Memory","value":"8 GB"},{"name":"Shipping Height","value":"4.9"},{"name":"Shipping Depth","value":"0.4"},{"name":"Shipping Width","value":"2.7"},{"name":"Shipping Weight","value":"0.4200"}]}]</u_bruin_skus>
         <u_bruin_stock_status/>
         <u_bruin_subcategory>TEST01</u_bruin_subcategory>
-        <u_bruin_sync_enabled>true</u_bruin_sync_enabled>
+        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
+        <u_bruin_visible>true</u_bruin_visible>
         <u_u_bruin_product_id/>
         <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>2</version>
+        <version>14</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>
         <workflow/>
+        <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sku/>
+        <x_g_mtcm_bruin_m_1_u_bruin_skus/>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=20302f57873b3ad0abc387f40cbb3595"/>
     <fx_price action="delete_multiple" query="id=20302f57873b3ad0abc387f40cbb3595"/>

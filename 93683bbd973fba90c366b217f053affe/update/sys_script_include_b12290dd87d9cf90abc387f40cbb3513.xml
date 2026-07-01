@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_g_mtcm_bruin_m_1.BruinScopedData</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Scoped helper for BruinAppDataAdmin: delete/restore records in the scoped user_favorites table (cross-scope writes must run in app scope).</description>
+        <mobile_callable>false</mobile_callable>
+        <name>BruinScopedData</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var BruinScopedData = Class.create();
+BruinScopedData.prototype = {
+  initialize: function(){},
+  TABLE: 'x_g_mtcm_bruin_m_1_user_favorites',
+  wipeFavorites: function(){ var gr=new GlideRecord(this.TABLE); if(!gr.isValid()) return 0; gr.setWorkflow(false); gr.query(); var n=0; while(gr.next()){ gr.deleteRecord(); n++; } return n; },
+  restoreFavorites: function(rowsJson){ var rows; try{ rows=JSON.parse(rowsJson||'[]'); }catch(e){ return 0; } var n=0; for(var r=0;r<rows.length;r++){ var row=rows[r]; var gr=new GlideRecord(this.TABLE); if(!gr.isValid()) break; gr.initialize(); for(var f in row){ if(f=='sys_id'||!row.hasOwnProperty(f)) continue; gr.setValue(f,row[f]); } if(row.sys_id) gr.setNewGuidValue(row.sys_id); gr.setWorkflow(false); gr.autoSysFields(false); gr.insert(); n++; } return n; },
+  type: 'BruinScopedData'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-04 15:02:30</sys_created_on>
+        <sys_id>b12290dd87d9cf90abc387f40cbb3513</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>BruinScopedData</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_script_include_b12290dd87d9cf90abc387f40cbb3513</sys_update_name>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-04 15:02:30</sys_updated_on>
+    </sys_script_include>
+</record_update>

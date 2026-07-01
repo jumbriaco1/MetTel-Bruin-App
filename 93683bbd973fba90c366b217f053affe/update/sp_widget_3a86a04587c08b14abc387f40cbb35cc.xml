@@ -1,0 +1,970 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope, spUtil, $location) {
+  var c = this;
+
+  c.activeAction          = null;
+  c.form                  = {};
+  c.submitting            = false;
+
+  // Device picker
+  c.devicePickerOpen      = false;
+  c.devicePickerLoading   = false;
+  c.devicePickerError     = null;
+  c.availableDevices      = [];
+  c.hoveredDevice         = null;
+  c.upgradeSelectedDevice = null;
+
+  // BSS upgrade data
+  c.upgradeLoading        = false;
+  c.upgradeError          = null;
+  c.upgradeData           = null;
+  c.upgradeSpecs          = {};
+  c.upgradeSelected       = {};
+  c.upgradeSku            = null;
+  c.upgradePlanSections   = [];
+  c.upgradeSelectedPlan   = null;
+  c.upgradeQty            = 1;
+
+  // ── Action tile handler ──────────────────────────────────
+  c.setAction = function(action) {
+    c.activeAction = action;
+    c.form         = {};
+    c.submitting   = false;
+    // Upgrade starts at picker — no auto-load
+  };
+
+  c.clearAction = function() {
+    c.activeAction          = null;
+    c.devicePickerOpen      = false;
+    c.devicePickerError     = null;
+    c.availableDevices      = [];
+    c.upgradeSelectedDevice = null;
+    c.upgradeData           = null;
+    c.upgradeError          = null;
+    c.upgradeSku            = null;
+    c.upgradeSpecs          = {};
+    c.upgradeSelected       = {};
+    c.upgradePlanSections   = [];
+    c.upgradeSelectedPlan   = null;
+    c.upgradeQty            = 1;
+  };
+
+  // ── Device Picker ────────────────────────────────────────
+  c.openDevicePicker = function() {
+    c.devicePickerOpen    = true;
+    c.devicePickerLoading = true;
+    c.devicePickerError   = null;
+    c.availableDevices    = [];
+
+    c.server.get({
+      action: 'get_available_devices'
+    }).then(function(r) {
+      c.devicePickerLoading = false;
+      if (r.data.devicePickerError) {
+        c.devicePickerError = r.data.devicePickerError;
+        return;
+      }
+      c.availableDevices = r.data.availableDevices || [];
+    }, function() {
+      c.devicePickerLoading = false;
+      c.devicePickerError   = 'Failed to load available devices. Please try again.';
+    });
+  };
+
+  c.closeDevicePicker = function() {
+    c.devicePickerOpen  = false;
+    c.devicePickerError = null;
+    c.availableDevices  = [];
+  };
+
+  c.selectUpgradeDevice = function(dev) {
+    c.upgradeSelectedDevice = dev;
+    c.devicePickerOpen      = false;
+    c.availableDevices      = [];
+    c._loadBssForDevice(dev.productId);
+  };
+
+  c.changeUpgradeDevice = function() {
+    c.upgradeSelectedDevice = null;
+    c.upgradeData           = null;
+    c.upgradeError          = null;
+    c.upgradeSku            = null;
+    c.upgradeSpecs          = {};
+    c.upgradeSelected       = {};
+    c.upgradePlanSections   = [];
+    c.upgradeSelectedPlan   = null;
+    c.openDevicePicker();
+  };
+
+  // ── Load BSS data for selected device ───────────────────
+  c._loadBssForDevice = function(productId) {
+    c.upgradeLoading = true;
+    c.upgradeError   = null;
+    c.upgradeData    = null;
+
+    c.server.get({
+      action:     'get_upgrade_options',
+      product_id: productId
+    }).then(function(r) {
+      c.upgradeLoading = false;
+      if (r.data.upgradeError) {
+        c.upgradeError = r.data.upgradeError;
+        return;
+      }
+      if (!r.data.upgradeData) {
+        c.upgradeError = 'No upgrade options available for this device.';
+        return;
+      }
+      c.upgradeData = r.data.upgradeData;
+      c._buildUpgradeSpecs();
+      c._buildUpgradePlanSections();
+    }, function() {
+      c.upgradeLoading = false;
+      c.upgradeError   = 'Failed to load upgrade options. Please try again.';
+    });
+  };
+
+  // ── Build spec selectors (Color, Memory, etc.) ───────────
+  c._buildUpgradeSpecs = function() {
+    var specs = {};
+    var skus  = (c.upgradeData && c.upgradeData.skus) || [];
+    skus.forEach(function(s) {
+      (s.specs || []).forEach(function(sp) {
+        if (!specs[sp.name]) specs[sp.name] = [];
+        if (specs[sp.name].indexOf(sp.value) === -1)
+          specs[sp.name].push(sp.value);
+      });
+    });
+    c.upgradeSpecs = specs;
+    Object.keys(specs).forEach(function(k) {
+      c.upgradeSelected[k] = specs[k][0];
+    });
+    c._matchUpgradeSku();
+  };
+
+  c.selectUpgradeSpec = function(specName, val) {
+    c.upgradeSelected[specName] = val;
+    c._matchUpgradeSku();
+  };
+
+  // ── Match SKU from current spec selections ───────────────
+  c._matchUpgradeSku = function() {
+    var skus = (c.upgradeData && c.upgradeData.skus) || [];
+    c.upgradeSku = null;
+    for (var i = 0; i < skus.length; i++) {
+      var s     = skus[i];
+      var match = true;
+      (s.specs || []).forEach(function(sp) {
+        if (c.upgradeSelected[sp.name] !== undefined &&
+            c.upgradeSelected[sp.name] !== sp.value)
+          match = false;
+      });
+      if (match) { c.upgradeSku = s; break; }
+    }
+  };
+
+  // ── Build plan sections ──────────────────────────────────
+  c._buildUpgradePlanSections = function() {
+    var sections = (c.upgradeData && c.upgradeData.planSections) || [];
+    c.upgradePlanSections = sections.filter(function(s) {
+      return s.typeId === 1 && !s.isSecondaryNetwork;
+    });
+  };
+
+  c.selectUpgradePlan = function(opt) {
+    c.upgradeSelectedPlan = opt.sku;
+  };
+
+  // ── Submit any action to server ──────────────────────────
+  c.submitAction = function(action) {
+    c.submitting = true;
+    c.server.get({
+      action:         action,
+      sys_id:         c.data.device.sysId,
+      service_number: c.data.device.serviceNumber,
+      description:    c.form.description || '',
+      sku:            c.upgradeSku            ? c.upgradeSku.sku : '',
+      plan_sku:       c.upgradeSelectedPlan   || '',
+      quantity:       c.upgradeQty            || 1,
+      upgrade_product_id: c.upgradeSelectedDevice ? c.upgradeSelectedDevice.productId : ''
+    }).then(function(r) {
+      c.submitting = false;
+      if (r.data.submitError) {
+        spUtil.addErrorMessage(r.data.submitError);
+        return;
+      }
+      c.data.successMessage = r.data.successMessage;
+      c.data.bruinTicketId  = r.data.bruinTicketId;
+      c.data.ritmLink       = r.data.ritmLink;
+      c.clearAction();
+    }, function() {
+      c.submitting = false;
+      spUtil.addErrorMessage('Submission failed. Please try again.');
+    });
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* ================================================================&#13;
+   BRUIN MOBILITY — Shared Theme CSS&#13;
+   Apply to: bruin-product-detail, bruin_device (and all future&#13;
+   Bruin widgets). Paste into each widget's CSS field.&#13;
+   ================================================================ */&#13;
+&#13;
+/* ── Layout ─────────────────────────────────────────────────────── */&#13;
+.bruin-breadcrumb { margin-bottom:8px; }&#13;
+.bruin-breadcrumb a { color:#0063a3; }&#13;
+.bruin-breadcrumb a:hover { text-decoration:underline; }&#13;
+.bruin-product  { padding:16px 0; }&#13;
+.bruin-device   { padding:16px 0; }&#13;
+&#13;
+/* ── Product image ──────────────────────────────────────────────── */&#13;
+.bruin-product-image { min-height:200px; display:flex; align-items:center; justify-content:center; }&#13;
+.product-img         { max-height:260px; border-radius:8px; max-width:100%; }&#13;
+.no-image-placeholder{ text-align:center; padding:40px 20px; }&#13;
+.bruin-cat-icon-large{ font-size:64px; }&#13;
+&#13;
+/* ── Product header ─────────────────────────────────────────────── */&#13;
+.product-title { font-size:20px; font-weight:600; margin-bottom:2px; }&#13;
+.product-brand { font-size:13px; margin-bottom:8px; }&#13;
+&#13;
+/* ── Selectors ──────────────────────────────────────────────────── */&#13;
+.selector-group   { margin-bottom:12px; }&#13;
+.selector-label   { display:block; font-size:11px; font-weight:700; letter-spacing:.08em;&#13;
+                    color:#555; margin-bottom:5px; text-transform:uppercase; }&#13;
+.selector-buttons { display:flex; flex-wrap:wrap; gap:5px; }&#13;
+.selector-btn {&#13;
+  padding:5px 12px; border:1.5px solid #c8d0d8; border-radius:5px;&#13;
+  background:#fff; cursor:pointer; font-size:12px; color:#333;&#13;
+  transition:all .15s; display:inline-flex; align-items:center; gap:3px;&#13;
+}&#13;
+.selector-btn:hover  { border-color:#0063a3; color:#0063a3; }&#13;
+.selector-btn.active { background:#0063a3; color:#fff; border-color:#0063a3; font-weight:600; }&#13;
+.selector-btn-color  { padding:5px 10px; }&#13;
+.selector-btn-carrier{ max-width:140px; }&#13;
+.selector-btn-sm     { padding:3px 8px; font-size:11px; }&#13;
+.bruin-region-select { max-width:220px; margin-top:2px; }&#13;
+&#13;
+/* ── SKU/Price inline box ───────────────────────────────────────── */&#13;
+.bruin-sku-price-box { background:#f8f9fa; border:1px solid #e5e9ef;&#13;
+                       border-radius:6px; padding:10px 14px; margin:12px 0; }&#13;
+.bspb-price          { font-size:22px; font-weight:700; color:#333; }&#13;
+.bspb-label          { font-size:12px; }&#13;
+&#13;
+/* ── Section blocks (Plans / Features / Dual SIM / Intl) ────────── */&#13;
+.bruin-section        { }&#13;
+.bruin-section-header { font-size:11px; font-weight:700; letter-spacing:.1em;&#13;
+                        text-transform:uppercase; color:#555;&#13;
+                        border-bottom:1px solid #e5e9ef; padding-bottom:6px;&#13;
+                        margin-bottom:8px; }&#13;
+.bruin-section-count  { background:#0063a3; color:#fff; border-radius:10px;&#13;
+                        padding:1px 7px; font-size:10px; margin-left:6px; }&#13;
+&#13;
+/* ── Plan tables ────────────────────────────────────────────────── */&#13;
+.bruin-plan-table              { margin-bottom:4px; }&#13;
+.bruin-plan-table thead th     { font-size:11px; color:#888; font-weight:600;&#13;
+                                  border-bottom:1px solid #dee2e6 !important; padding:4px 8px; }&#13;
+.bruin-plan-table tbody td     { padding:6px 8px; vertical-align:middle; font-size:13px; }&#13;
+.bruin-plan-table .plan-row    { cursor:pointer; }&#13;
+.bruin-plan-table .plan-row:hover    { background:#f0f6fb; }&#13;
+.bruin-plan-table .plan-row.selected { background:#e8f0fe; }&#13;
+.bruin-suboption-table         { background:#f8f9fa; margin-top:4px; }&#13;
+.bruin-suboption-table td      { padding:4px 8px; font-size:12px; }&#13;
+.bruin-add-option              { padding-left:16px; }&#13;
+&#13;
+/* ── Right price panel ──────────────────────────────────────────── */&#13;
+.bruin-price-panel      { background:#fff; border:1px solid #e5e9ef;&#13;
+                           border-radius:8px; padding:14px; position:sticky; top:80px; }&#13;
+.price-panel-section    { }&#13;
+.price-panel-header     { font-size:11px; font-weight:700; letter-spacing:.08em;&#13;
+                           text-transform:uppercase; color:#555; margin-bottom:8px; }&#13;
+.price-panel-row        { display:flex; justify-content:space-between;&#13;
+                           align-items:flex-start; margin-bottom:4px; }&#13;
+.price-panel-item       { flex:1; padding-right:8px; font-size:12px; color:#333; }&#13;
+.price-panel-amount     { font-weight:600; font-size:12px; white-space:nowrap; }&#13;
+.price-panel-total      { display:flex; justify-content:space-between;&#13;
+                           border-top:1px solid #dde3ea; margin-top:6px;&#13;
+                           padding-top:6px; font-size:12px; }&#13;
+&#13;
+/* ── Action tiles — compact (product widget right panel) ────────── */&#13;
+.action-tiles-label  { font-size:11px; font-weight:600; text-transform:uppercase;&#13;
+                        letter-spacing:.06em; color:#666; margin-bottom:8px; }&#13;
+.action-tile-grid-sm { display:grid; grid-template-columns:1fr 1fr; gap:6px; }&#13;
+&#13;
+/* ── Action tiles — full size (device widget) ───────────────────── */&#13;
+.action-tile-grid    { display:grid; grid-template-columns:repeat(4,1fr); gap:12px;&#13;
+                        margin-bottom:24px; }&#13;
+@media (max-width:768px) {&#13;
+  .action-tile-grid  { grid-template-columns:repeat(2,1fr); }&#13;
+}&#13;
+&#13;
+/* ── Action tile base ───────────────────────────────────────────── */&#13;
+.action-tile {&#13;
+  display:flex; flex-direction:column; align-items:center; padding:16px 8px;&#13;
+  border:1.5px solid #dde3ea; border-radius:8px; background:#fff;&#13;
+  cursor:pointer; transition:all .15s; text-align:center; width:100%;&#13;
+}&#13;
+.action-tile-grid-sm .action-tile { padding:10px 6px; }&#13;
+.action-tile:hover   { border-color:#0063a3; background:#f0f6fb; }&#13;
+.tile-icon           { font-size:22px; margin-bottom:4px; }&#13;
+.action-tile-grid-sm .tile-icon { font-size:18px; margin-bottom:2px; }&#13;
+.tile-name           { font-size:12px; font-weight:600; color:#333; }&#13;
+.action-tile-grid-sm .tile-name { font-size:11px; }&#13;
+&#13;
+/* ── Action tile hover colours ──────────────────────────────────── */&#13;
+.action-repair:hover     { border-color:#28a745; background:#f0fff4; }&#13;
+.action-suspend:hover    { border-color:#fd7e14; background:#fff8f0; }&#13;
+.action-upgrade:hover    { border-color:#6f42c1; background:#f8f4ff; }&#13;
+.action-disconnect:hover { border-color:#dc3545; background:#fff4f4; }&#13;
+.action-disconnect .tile-name { color:#dc3545; }&#13;
+&#13;
+/* ── Form headers ───────────────────────────────────────────────── */&#13;
+.bruin-form-header {&#13;
+  font-size:16px; font-weight:700; margin-bottom:16px;&#13;
+  padding-bottom:8px; border-bottom:2px solid #e5e9ef; color:#0063a3;&#13;
+}&#13;
+.bruin-form-header-danger { color:#dc3545; border-color:#dc3545; }&#13;
+.config-summary .label    { font-size:12px; padding:4px 8px; margin-right:4px; }&#13;
+&#13;
+/* ── Device detail table ────────────────────────────────────────── */&#13;
+.bruin-detail-table        { margin-bottom:0; }&#13;
+.bruin-detail-table td     { padding:5px 6px; font-size:13px;&#13;
+                              border-top:1px solid #f0f2f5 !important; }&#13;
+.bruin-detail-table td:first-child { width:120px; font-size:11px;&#13;
+                                      font-weight:600; color:#777;&#13;
+                                      text-transform:uppercase;&#13;
+                                      letter-spacing:.04em; }&#13;
+&#13;
+/* ── Device status badge ────────────────────────────────────────── */&#13;
+.bruin-status-row { margin-bottom:10px; }&#13;
+&#13;
+/* ── Add to Cart button ─────────────────────────────────────────── */&#13;
+.bruin-price-panel .btn-primary {&#13;
+  background-color:#0a8754 !important; border-color:#0a8754 !important;&#13;
+  font-weight:600;&#13;
+}&#13;
+.bruin-price-panel .btn-primary:hover {&#13;
+  background-color:#097a4b !important; border-color:#097a4b !important;&#13;
+}&#13;
+&#13;
+/* ── Misc ───────────────────────────────────────────────────────── */&#13;
+.alert-sm { padding:6px 10px; font-size:12px; margin-bottom:8px; }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>bruin_device</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>My Bruin Device Detail</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+
+  var SCOPE = 'x_g_mtcm_bruin_m_1_u_bruin_';
+
+  // ── Get available devices for upgrade picker ─────────────
+  if (input && input.action === 'get_available_devices') {
+    var devices = [];
+    var cat = new GlideRecord('sc_cat_item');
+    cat.addQuery('u_bruin_sync_enabled', true);
+    cat.addNotNullQuery('u_bruin_product_id');
+    cat.orderBy('name');
+    cat.setLimit(200);
+    cat.query();
+    while (cat.next()) {
+      devices.push({
+        productId:   cat.getValue('u_bruin_product_id'),
+        name:        cat.getDisplayValue('name'),
+        brand:       cat.getValue('u_bruin_brand')       || '',
+        productType: cat.getValue('u_bruin_product_type') || ''
+      });
+    }
+    data.availableDevices = devices;
+    return;
+  }
+
+  // ── Handle upgrade options fetch ─────────────────────────
+  if (input && input.action === 'get_upgrade_options') {
+    if (!input.product_id) {
+      data.upgradeError = 'No product linked to this device.';
+      return;
+    }
+    var upgradeResult = _getUpgradeOptions(input.product_id);
+    if (upgradeResult) {
+      data.upgradeData = upgradeResult;
+    } else {
+      data.upgradeError = 'Could not load upgrade options. BSS data may be unavailable.';
+    }
+    return;
+  }
+
+  // ── Handle action submissions ────────────────────────────
+  if (input && input.action && input.service_number &&
+      input.action !== 'getDevice') {
+    _handleSubmit(input);
+    return;
+  }
+
+  // ── Default: load device record ──────────────────────────
+  var sysId  = input && input.sysId         ? input.sysId         : $sp.getParameter('sys_id');
+  var svcNum = input && input.serviceNumber ? input.serviceNumber : $sp.getParameter('service_number');
+
+  if (!sysId && !svcNum) {
+    data.error = 'No device specified.';
+    return;
+  }
+
+  var ci = new GlideRecord('cmdb_ci_hardware');
+  if (sysId) {
+    ci.get(sysId);
+  } else {
+    ci.addQuery(SCOPE + 'service_number', svcNum);
+    ci.setLimit(1);
+    ci.query();
+    ci.next();
+  }
+
+  if (!ci.isValidRecord()) {
+    data.error = 'Device not found.';
+    return;
+  }
+
+  data.device = _mapDevice(ci);
+
+  // ── Map CI → device object ───────────────────────────────
+  function _mapDevice(ci) {
+    var frozen = ci.getValue(SCOPE + 'is_frozen');
+    return {
+      sysId:          ci.getUniqueValue(),
+      name:           ci.getDisplayValue('name'),
+      serviceNumber:  ci.getValue(SCOPE + 'service_number'),
+      inventoryId:    ci.getValue(SCOPE + 'inventory_id'),
+      lineStatus:     ci.getValue(SCOPE + 'line_status'),
+      network:        ci.getValue(SCOPE + 'network'),
+      siteLabel:      ci.getValue(SCOPE + 'site_label'),
+      address:        ci.getValue(SCOPE + 'address'),
+      costCenter:     ci.getValue(SCOPE + 'cost_center'),
+      hierarchy:      ci.getValue(SCOPE + 'hierarchy'),
+      assigneeName:   ci.getValue(SCOPE + 'assignee_name'),
+      assigneeEmail:  ci.getValue(SCOPE + 'assignee_email'),
+      imei:           ci.getValue(SCOPE + 'imei'),
+      iccid:          ci.getValue(SCOPE + 'iccid'),
+      btn:            ci.getValue(SCOPE + 'btn'),
+      pic:            ci.getValue(SCOPE + 'pic'),
+      isFrozen:       frozen === '1' || frozen === 'true',
+      lastSynced:     ci.getValue(SCOPE + 'last_synced'),
+      disconnectDate: ci.getValue(SCOPE + 'disconnect_date'),
+      productId:      _getProductId(ci)
+    };
+  }
+
+  // ── Resolve product ID from linked sc_cat_item ───────────
+  function _getProductId(ci) {
+    var direct = ci.getValue(SCOPE + 'product_id');
+    if (direct) return direct;
+    var ciName = ci.getDisplayValue('name');
+    if (!ciName) return null;
+    var cat = new GlideRecord('sc_cat_item');
+    cat.addQuery('name', ciName);
+    cat.addNotNullQuery('u_bruin_product_id');
+    cat.setLimit(1);
+    cat.query();
+    if (cat.next()) return cat.getValue('u_bruin_product_id');
+    return null;
+  }
+
+  // ── Fetch BSS upgrade options ────────────────────────────
+  function _getUpgradeOptions(productId) {
+    try {
+      var bssHelper = new x_g_mtcm_bruin_m_1.BruinBssHelper();
+      var bssData   = bssHelper.getProduct(productId);
+      if (!bssData) return null;
+
+      // Rule #37: ProductDetails.Product.Name
+      var productName = '';
+      if (bssData.ProductDetails && bssData.ProductDetails.Product) {
+        productName = bssData.ProductDetails.Product.Name || '';
+      }
+
+      // Rule #38: SKUS.PDPSKUs.Items[]
+      var skuItems = [];
+      if (bssData.SKUS && bssData.SKUS.PDPSKUs && bssData.SKUS.PDPSKUs.Items) {
+        skuItems = bssData.SKUS.PDPSKUs.Items;
+      }
+
+      return {
+        productName:  productName,
+        skus:         _buildSkuList(skuItems),
+        planSections: _buildPlanSections(bssData.PlanAndFeaturesSections || [])
+      };
+    } catch(e) {
+      gs.error('bruin_device _getUpgradeOptions error: ' + e.message);
+      return null;
+    }
+  }
+
+  function _buildSkuList(skuArr) {
+    var seen = {}, result = [];
+    for (var i = 0; i < skuArr.length; i++) {
+      var s = skuArr[i];
+      if (seen[s.SKU]) continue;
+      seen[s.SKU] = true;
+
+      var specs = [];
+      var specArr = s.ItemSpecifications || [];
+      for (var j = 0; j < specArr.length; j++) {
+        var sp   = specArr[j];
+        var val  = sp.ProductSpecificationValue     || '';
+        var unit = sp.ProductSpecificationValueUnit || '';
+        specs.push({
+          name:  sp.ProductSpecificationTypeName,
+          value: val + (unit ? ' ' + unit : '')
+        });
+      }
+
+      var purchasingOptions = [];
+      var poArr = s.PurchasingOptions || [];
+      for (var k = 0; k < poArr.length; k++) {
+        var p = poArr[k];
+        purchasingOptions.push({
+          name:  p.PurchasingOptionName || p.ContractTermName || '',
+          price: p.DiscountedPrice      || p.OriginalPrice    || 0
+        });
+      }
+
+      result.push({
+        sku:               s.SKU,
+        oneTimePrice:      s.DiscountedPrice || s.OriginalPrice || null,
+        inStock:           (s.StockStatus || '').toLowerCase().indexOf('out') === -1,
+        stockStatus:       s.StockStatus || '',
+        specs:             specs,
+        purchasingOptions: purchasingOptions
+      });
+    }
+    return result;
+  }
+
+  function _buildPlanSections(sections) {
+    var result = [];
+    for (var i = 0; i < sections.length; i++) {
+      var sec  = sections[i];
+      var info = sec.SectionInfo || {};
+      var opts = [], seen = {};
+      var pfArr = sec.PlanAndFeatures || [];
+      for (var j = 0; j < pfArr.length; j++) {
+        var pf = pfArr[j];
+        if (seen[pf.SKU]) continue;
+        seen[pf.SKU] = true;
+        opts.push({
+          sku:   pf.SKU,
+          name:  pf.Name,
+          price: pf.DiscountedPrice || pf.OriginalPrice || 0
+        });
+      }
+      result.push({
+        name:               info.SectionName,
+        typeId:             info.PlanAndFeatureSectionTypeId,
+        isSecondaryNetwork: info.IsSecondaryNetwork,
+        options:            opts
+      });
+    }
+    return result;
+  }
+
+  // ── Handle form submissions ──────────────────────────────
+  function _handleSubmit(inp) {
+    try {
+      var api    = new x_g_mtcm_bruin_m_1.BruinApiHelper();
+      var result;
+
+      if (inp.action === 'repair') {
+        var repairHelper = new x_g_mtcm_bruin_m_1.BruinRepairHelper();
+        result = repairHelper.submitRepair({
+          serviceNumber: inp.service_number,
+          description:   inp.description
+        });
+      } else {
+        var catMap = { suspend: 'SUS', disconnect: 'DIS', upgrade: 'UPG' };
+        result = api.submitTicket({
+          category:      catMap[inp.action],
+          serviceNumber: inp.service_number,
+          description:   inp.description || (inp.action + ' request'),
+          sku:           inp.sku                  || '',
+          planSku:       inp.plan_sku             || '',
+          quantity:      inp.quantity             || 1,
+          upgradeProductId: inp.upgrade_product_id || ''
+        });
+      }
+
+      if (result && result.ticketId) {
+        data.successMessage = inp.action.charAt(0).toUpperCase() +
+                              inp.action.slice(1) + ' request submitted successfully.';
+        data.bruinTicketId  = result.ticketId;
+        if (result.ritmSysId) {
+          data.ritmLink = '/sc_req_item.do?sys_id=' + result.ritmSysId;
+        }
+      } else {
+        data.submitError = 'Ticket submission failed. Please try again.';
+      }
+    } catch(e) {
+      gs.error('bruin_device _handleSubmit error: ' + e.message);
+      data.submitError = 'An error occurred: ' + e.message;
+    }
+  }
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-04-02 18:36:06</sys_created_on>
+        <sys_id>3a86a04587c08b14abc387f40cbb35cc</sys_id>
+        <sys_mod_count>7</sys_mod_count>
+        <sys_name>My Bruin Device Detail</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sp_widget_3a86a04587c08b14abc387f40cbb35cc</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-04-06 00:43:08</sys_updated_on>
+        <template><![CDATA[<div class="bruin-device" ng-if="c.data.device">
+
+  <!-- Success Banner -->
+  <div class="alert alert-success" ng-if="c.data.successMessage">
+    <strong>{{c.data.successMessage}}</strong>
+    <span ng-if="c.data.bruinTicketId"> — Bruin Ticket: {{c.data.bruinTicketId}}</span>
+    <span ng-if="c.data.ritmLink"> | <a ng-href="{{c.data.ritmLink}}" target="_blank">View RITM</a></span>
+  </div>
+
+  <div class="row">
+
+    <!-- LEFT: Device Card -->
+    <div class="col-md-4">
+      <div class="panel panel-default bruin-device-card">
+        <div class="panel-heading">
+          <h3 class="panel-title">{{c.data.device.name}}</h3>
+          <span class="label label-success" ng-if="c.data.device.lineStatus === 'A'">Active</span>
+          <span class="label label-warning" ng-if="c.data.device.lineStatus === 'S'">Suspended</span>
+          <span class="label label-danger"  ng-if="c.data.device.lineStatus === 'D'">Disconnected</span>
+          <span class="label label-default" ng-if="c.data.device.lineStatus === 'P'">Pending</span>
+          <span class="label label-danger"  ng-if="c.data.device.lineStatus === 'T'">Terminated</span>
+          <span class="label label-info"    ng-if="c.data.device.isFrozen">Frozen</span>
+        </div>
+        <div class="panel-body">
+          <table class="bruin-detail-table">
+            <tbody>
+              <tr><th>Service Number</th><td>{{c.data.device.serviceNumber}}</td></tr>
+              <tr><th>Network</th>       <td>{{c.data.device.network || '—'}}</td></tr>
+              <tr><th>Site</th>          <td>{{c.data.device.siteLabel || '—'}}</td></tr>
+              <tr><th>Address</th>       <td>{{c.data.device.address || '—'}}</td></tr>
+              <tr><th>Cost Center</th>   <td>{{c.data.device.costCenter || '—'}}</td></tr>
+              <tr><th>Hierarchy</th>     <td>{{c.data.device.hierarchy || '—'}}</td></tr>
+
+              <!-- Assigned User -->
+              <tr class="bruin-section-divider">
+                <th colspan="2">Assigned User</th>
+              </tr>
+              <tr><th>Name</th><td>{{c.data.device.assigneeName || '—'}}</td></tr>
+              <tr><th>Email</th>
+                <td>
+                  <a ng-if="c.data.device.assigneeEmail"
+                     ng-href="mailto:{{c.data.device.assigneeEmail}}">
+                    {{c.data.device.assigneeEmail}}
+                  </a>
+                  <span ng-if="!c.data.device.assigneeEmail">—</span>
+                </td>
+              </tr>
+
+              <!-- Device Identifiers — always show all 4 rows -->
+              <tr class="bruin-section-divider">
+                <th colspan="2">Device Identifiers</th>
+              </tr>
+              <tr><th>IMEI</th>  <td>{{c.data.device.imei  || '—'}}</td></tr>
+              <tr><th>ICCID</th> <td>{{c.data.device.iccid || '—'}}</td></tr>
+              <tr><th>BTN</th>   <td>{{c.data.device.btn   || '—'}}</td></tr>
+              <tr><th>PIC</th>   <td>{{c.data.device.pic   || '—'}}</td></tr>
+
+              <!-- Dates -->
+              <tr class="bruin-section-divider">
+                <th colspan="2">Dates</th>
+              </tr>
+              <tr><th>Last Synced</th>     <td>{{c.data.device.lastSynced || '—'}}</td></tr>
+              <tr><th>Disconnect Date</th> <td>{{c.data.device.disconnectDate || '—'}}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Actions -->
+    <div class="col-md-8">
+
+      <!-- Action Tiles -->
+      <div class="action-tile-grid" ng-if="!c.activeAction">
+        <div class="action-tile action-tile-repair"
+             ng-click="c.setAction('repair')">
+          <i class="fa fa-wrench fa-2x"></i><br>Repair
+        </div>
+        <div class="action-tile action-tile-suspend"
+             ng-click="c.setAction('suspend')">
+          <i class="fa fa-pause fa-2x"></i><br>Suspend
+        </div>
+        <div class="action-tile action-tile-upgrade"
+             ng-click="c.setAction('upgrade')">
+          <i class="fa fa-arrow-up fa-2x"></i><br>Upgrade
+        </div>
+        <div class="action-tile action-tile-disconnect"
+             ng-click="c.setAction('disconnect')">
+          <i class="fa fa-times fa-2x"></i><br>Disconnect
+        </div>
+      </div>
+
+      <!-- Back button -->
+      <div ng-if="c.activeAction" class="bruin-back-btn-wrap" style="margin-bottom:12px;">
+        <button class="btn btn-default btn-sm" ng-click="c.clearAction()">
+          <i class="fa fa-arrow-left"></i> Back
+        </button>
+      </div>
+
+      <!-- REPAIR FORM -->
+      <div ng-if="c.activeAction === 'repair'" class="bruin-action-form">
+        <div class="bruin-form-header">
+          <i class="fa fa-wrench"></i> Submit Repair Request
+        </div>
+        <div class="form-group">
+          <label>Problem Description</label>
+          <textarea class="form-control" ng-model="c.form.description" rows="4"
+                    placeholder="Describe the issue..."></textarea>
+        </div>
+        <button class="btn btn-primary" ng-click="c.submitAction('repair')"
+                ng-disabled="c.submitting">
+          {{c.submitting ? 'Submitting...' : 'Submit Repair'}}
+        </button>
+      </div>
+
+      <!-- SUSPEND FORM -->
+      <div ng-if="c.activeAction === 'suspend'" class="bruin-action-form">
+        <div class="bruin-form-header">
+          <i class="fa fa-pause"></i> Suspend Line
+        </div>
+        <div class="form-group">
+          <label>Reason</label>
+          <textarea class="form-control" ng-model="c.form.description" rows="3"
+                    placeholder="Reason for suspension..."></textarea>
+        </div>
+        <button class="btn btn-warning" ng-click="c.submitAction('suspend')"
+                ng-disabled="c.submitting">
+          {{c.submitting ? 'Submitting...' : 'Suspend Line'}}
+        </button>
+      </div>
+
+      <!-- DISCONNECT FORM -->
+      <div ng-if="c.activeAction === 'disconnect'" class="bruin-action-form">
+        <div class="bruin-form-header bruin-form-header-danger">
+          <i class="fa fa-times"></i> Disconnect Line
+        </div>
+        <p class="text-danger">This action will permanently disconnect this line.</p>
+        <div class="form-group">
+          <label>Reason</label>
+          <textarea class="form-control" ng-model="c.form.description" rows="3"
+                    placeholder="Reason for disconnection..."></textarea>
+        </div>
+        <button class="btn btn-danger" ng-click="c.submitAction('disconnect')"
+                ng-disabled="c.submitting">
+          {{c.submitting ? 'Submitting...' : 'Disconnect Line'}}
+        </button>
+      </div>
+
+      <!-- UPGRADE SECTION -->
+      <div ng-if="c.activeAction === 'upgrade'" class="bruin-action-form">
+        <div class="bruin-form-header">
+          <i class="fa fa-arrow-up"></i> Upgrade Device
+        </div>
+
+        <!-- Step 1: No device selected yet — show picker button -->
+        <div ng-if="!c.upgradeSelectedDevice && !c.devicePickerOpen">
+          <p class="text-muted" style="margin-bottom:16px;">
+            Select a new device to upgrade from <strong>{{c.data.device.name}}</strong>.
+          </p>
+          <button class="btn btn-primary" ng-click="c.openDevicePicker()">
+            <i class="fa fa-th-large"></i> Select from Available Devices
+          </button>
+        </div>
+
+        <!-- Device Picker Grid -->
+        <div ng-if="c.devicePickerOpen && !c.upgradeSelectedDevice">
+
+          <div ng-if="c.devicePickerLoading" class="text-center" style="padding:30px 0;">
+            <i class="fa fa-spinner fa-spin fa-2x"></i>
+            <p style="margin-top:10px;">Loading available devices...</p>
+          </div>
+
+          <div ng-if="c.devicePickerError" class="alert alert-warning">
+            {{c.devicePickerError}}
+          </div>
+
+          <div ng-if="!c.devicePickerLoading && c.availableDevices.length">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+              <strong>Available Devices ({{c.availableDevices.length}})</strong>
+              <button class="btn btn-default btn-xs" ng-click="c.closeDevicePicker()">
+                <i class="fa fa-times"></i> Cancel
+              </button>
+            </div>
+            <div class="row">
+              <div class="col-sm-6 col-md-4"
+                   ng-repeat="dev in c.availableDevices"
+                   style="margin-bottom:14px;">
+                <div class="bruin-device-picker-card"
+                     ng-click="c.selectUpgradeDevice(dev)"
+                     style="border:1px solid #ddd;border-radius:6px;padding:12px;cursor:pointer;transition:box-shadow 0.15s;"
+                     ng-style="{'box-shadow': c.hoveredDevice === dev ? '0 2px 8px rgba(0,0,0,0.15)' : 'none'}"
+                     ng-mouseenter="c.hoveredDevice = dev"
+                     ng-mouseleave="c.hoveredDevice = null">
+                  <div style="font-weight:600;font-size:14px;margin-bottom:4px;">{{dev.name}}</div>
+                  <div style="font-size:12px;color:#888;">{{dev.brand}}</div>
+                  <div style="font-size:12px;color:#888;">{{dev.productType}}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div ng-if="!c.devicePickerLoading && !c.devicePickerError && c.availableDevices.length === 0"
+               class="alert alert-info">
+            No devices available for upgrade.
+          </div>
+        </div>
+
+        <!-- Step 2: Device selected — show SKU/plan form -->
+        <div ng-if="c.upgradeSelectedDevice">
+
+          <!-- Selected device header + change button -->
+          <div style="display:flex;align-items:center;justify-content:space-between;
+                      background:#f0f4ff;border:1px solid #c8d6ff;border-radius:6px;
+                      padding:10px 14px;margin-bottom:16px;">
+            <div>
+              <div style="font-weight:600;">{{c.upgradeSelectedDevice.name}}</div>
+              <div style="font-size:12px;color:#666;">{{c.upgradeSelectedDevice.brand}} · {{c.upgradeSelectedDevice.productType}}</div>
+            </div>
+            <button class="btn btn-default btn-xs" ng-click="c.changeUpgradeDevice()">
+              <i class="fa fa-exchange"></i> Change
+            </button>
+          </div>
+
+          <!-- Loading BSS data -->
+          <div ng-if="c.upgradeLoading" class="text-center" style="padding:20px 0;">
+            <i class="fa fa-spinner fa-spin fa-2x"></i>
+            <p style="margin-top:10px;">Loading options...</p>
+          </div>
+
+          <div ng-if="c.upgradeError" class="alert alert-warning">
+            {{c.upgradeError}}
+          </div>
+
+          <div ng-if="!c.upgradeLoading && c.upgradeData">
+
+            <!-- SKU Spec Selectors -->
+            <div ng-repeat="(specName, specVals) in c.upgradeSpecs"
+                 class="bruin-selector-row" style="margin-bottom:12px;">
+              <div class="selector-label">{{specName}}</div>
+              <div class="selector-group">
+                <button class="selector-btn"
+                        ng-repeat="val in specVals"
+                        ng-class="{'active': c.upgradeSelected[specName] === val}"
+                        ng-click="c.selectUpgradeSpec(specName, val)">
+                  {{val}}
+                </button>
+              </div>
+            </div>
+
+            <!-- Matched SKU + Price Box -->
+            <div ng-if="c.upgradeSku" class="bruin-upgrade-price-box"
+                 style="background:#f8f9fa;border:1px solid #ddd;border-radius:4px;
+                        padding:14px;margin:16px 0;">
+              <div class="row">
+                <div class="col-sm-6">
+                  <div style="font-size:12px;color:#888;">SKU: {{c.upgradeSku.sku}}</div>
+                  <div ng-if="c.upgradeSku.stockStatus"
+                       style="margin-top:4px;display:inline-block;padding:2px 8px;
+                              border-radius:10px;font-size:12px;"
+                       ng-style="c.upgradeSku.inStock ?
+                         {'background':'#d4edda','color':'#155724'} :
+                         {'background':'#fff3cd','color':'#856404'}">
+                    {{c.upgradeSku.stockStatus}}
+                  </div>
+                </div>
+                <div class="col-sm-6 text-right">
+                  <div ng-if="c.upgradeSku.oneTimePrice"
+                       style="font-size:15px;font-weight:600;">
+                    One-time: ${{c.upgradeSku.oneTimePrice}}
+                  </div>
+                  <div ng-repeat="opt in c.upgradeSku.purchasingOptions"
+                       style="font-size:13px;color:#555;">
+                    {{opt.name}}: <strong>${{opt.price}}/mo</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Plan Sections -->
+            <div ng-if="c.upgradePlanSections.length">
+              <div class="bruin-section-header" style="margin-top:20px;">Select a Plan</div>
+              <div ng-repeat="section in c.upgradePlanSections" style="margin-bottom:16px;">
+                <div style="font-weight:600;margin-bottom:6px;">{{section.name}}</div>
+                <table class="bruin-plan-table" style="width:100%;">
+                  <thead>
+                    <tr><th>Plan</th><th>Price</th><th></th></tr>
+                  </thead>
+                  <tbody>
+                    <tr ng-repeat="opt in section.options"
+                        ng-class="{'active': c.upgradeSelectedPlan === opt.sku}">
+                      <td>{{opt.name}}</td>
+                      <td>${{opt.price}}/mo</td>
+                      <td>
+                        <button class="btn btn-xs"
+                                ng-class="c.upgradeSelectedPlan === opt.sku ?
+                                  'btn-success' : 'btn-default'"
+                                ng-click="c.selectUpgradePlan(opt)">
+                          {{c.upgradeSelectedPlan === opt.sku ? 'Selected' : 'Select'}}
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Quantity + Submit -->
+            <div style="margin-top:20px;display:flex;align-items:center;gap:16px;">
+              <div class="form-group" style="margin:0;">
+                <label style="margin-right:6px;">Quantity</label>
+                <select class="form-control input-sm" ng-model="c.upgradeQty"
+                        style="display:inline-block;width:70px;">
+                  <option ng-repeat="n in [1,2,3,4,5]" value="{{n}}">{{n}}</option>
+                </select>
+              </div>
+              <button class="btn btn-primary"
+                      ng-click="c.submitAction('upgrade')"
+                      ng-disabled="c.submitting || !c.upgradeSku">
+                {{c.submitting ? 'Submitting...' : 'Submit Upgrade Request'}}
+              </button>
+            </div>
+
+          </div><!-- end upgradeData -->
+        </div><!-- end upgradeSelectedDevice -->
+      </div><!-- end upgrade section -->
+
+    </div><!-- end col-md-8 -->
+  </div><!-- end row -->
+</div>
+
+<div ng-if="!c.data.device" class="alert alert-warning" style="margin-top:20px;">
+  Device not found. Please check the URL parameters.
+</div>]]></template>
+    </sp_widget>
+</record_update>

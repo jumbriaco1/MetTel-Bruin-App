@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="x_g_mtcm_bruin_m_1_u_bruin_disconnect_date" label="Bruin Disconnect Date" language="en" table="cmdb_ci">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>x_g_mtcm_bruin_m_1_u_bruin_disconnect_date</element>
+            <help/>
+            <hint/>
+            <label>Bruin Disconnect Date</label>
+            <language>en</language>
+            <name>cmdb_ci</name>
+            <plural>Bruin Disconnect Dates</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+            <sys_created_on>2026-04-09 14:08:33</sys_created_on>
+            <sys_id>65cc2bc397844750c366b217f053afb1</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Bruin Disconnect Date</sys_name>
+            <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+            <sys_update_name>sys_documentation_cmdb_ci_x_g_mtcm_bruin_m_1_u_bruin_disconnect_date_en</sys_update_name>
+            <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+            <sys_updated_on>2026-04-09 14:08:33</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

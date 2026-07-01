@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties">
+    <sys_properties action="INSERT_OR_UPDATE">
+        <choices/>
+        <description>Uninstall feedback audit/gate store</description>
+        <ignore_cache>false</ignore_cache>
+        <is_private>false</is_private>
+        <name>x_g_mtcm_bruin_m_1.uninstall_feedback</name>
+        <read_roles/>
+        <suffix>uninstall_feedback</suffix>
+        <sys_class_name>sys_properties</sys_class_name>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-09 15:24:51</sys_created_on>
+        <sys_id>b5370afe9755cf10c366b217f053af3d</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>x_g_mtcm_bruin_m_1.uninstall_feedback</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_properties_b5370afe9755cf10c366b217f053af3d</sys_update_name>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-09 15:27:33</sys_updated_on>
+        <type>string</type>
+        <value>[]</value>
+        <write_roles/>
+    </sys_properties>
+    <sys_translated_text action="delete_multiple" query="documentkey=b5370afe9755cf10c366b217f053af3d"/>
+</record_update>

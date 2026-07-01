@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_g_mtcm_bruin_m_1.BruinJobLog</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Lightweight scheduled-job run log stored in sys_property x_g_mtcm_bruin_m_1.job_runs</description>
+        <mobile_callable>false</mobile_callable>
+        <name>BruinJobLog</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var BruinJobLog = Class.create();
+BruinJobLog.prototype = {
+    initialize: function() {},
+    PROP: 'x_g_mtcm_bruin_m_1.job_runs',
+    record: function(jobKey, data) {
+        try {
+            var all = this.recent();
+            data = data || {};
+            var gdt = new GlideDateTime();
+            var entry = {
+                at: gdt.getDisplayValue(),
+                atMs: gdt.getNumericValue(),
+                status: data.status || 'success',
+                durationMs: (data.durationMs != null ? data.durationMs : null),
+                count: (data.count != null ? data.count : null),
+                errors: (data.errors != null ? data.errors : null),
+                error: (data.error != null ? ('' + data.error).substr(0, 500) : null)
+            };
+            all[jobKey] = entry;
+            var hk = jobKey + '__hist';
+            var hist = all[hk] || [];
+            hist.unshift({ atMs: entry.atMs, status: entry.status });
+            if (hist.length > 20) hist = hist.slice(0, 20);
+            all[hk] = hist;
+            gs.setProperty(this.PROP, JSON.stringify(all));
+            return true;
+        } catch (e) { gs.warn('BruinJobLog.record failed: ' + e); return false; }
+    },
+    recent: function() {
+        var raw = gs.getProperty(this.PROP, '{}');
+        try { return JSON.parse(raw) || {}; } catch (e) { return {}; }
+    },
+    type: 'BruinJobLog'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-05 17:15:52</sys_created_on>
+        <sys_id>014a35ed871907d0abc387f40cbb35e2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>BruinJobLog</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_script_include_014a35ed871907d0abc387f40cbb35e2</sys_update_name>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-05 17:15:52</sys_updated_on>
+    </sys_script_include>
+</record_update>

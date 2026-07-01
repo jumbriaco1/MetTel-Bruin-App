@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
     <sp_widget action="INSERT_OR_UPDATE">
         <category>custom</category>
-        <client_script><![CDATA[api.controller = function($scope) {
+        <client_script><![CDATA[api.controller = function($scope, $location) {
     var c = this;
     c.loading     = true;
     c.search      = '';
@@ -26,14 +26,9 @@
         'default'       : { icon: ']]>📋<![CDATA[', color: '#6b7280' }
     };
 
-    c.catIcon = function(type) {
-        return (catMeta[type] || catMeta['default']).icon;
-    };
-    c.catColor = function(type) {
-        return (catMeta[type] || catMeta['default']).color;
-    };
+    c.catIcon  = function(type) { return (catMeta[type] || catMeta['default']).icon; };
+    c.catColor = function(type) { return (catMeta[type] || catMeta['default']).color; };
 
-    // Categories to hide (test/dev/QA)
     var hiddenCats = ['CTEST','QA','QA QA','QA TEST','DEV TEST','DEV TEST 02',
                       'DEV_Category','Cigniti','Cigniti_Test','Cigniti_QA',
                       'TEST_Category','TEST_Managed Services','Test1','SRE',
@@ -44,7 +39,7 @@
         c.loading  = false;
         c.products = r.data.products || [];
 
-        // Build category list — exclude test/dev categories
+        // Build category list
         var catMap = {};
         c.products.forEach(function(p) {
             var t = p.u_bruin_product_type || 'General';
@@ -70,7 +65,6 @@
         var cat = c.selectedCat;
         c.filtered = c.products.filter(function(p) {
             var t = p.u_bruin_product_type || 'General';
-            // Hide test categories unless explicitly selected
             if (!cat && hiddenCats.indexOf(t) > -1) return false;
             var matchCat  = !cat || t === cat;
             var matchText = !s ||
@@ -79,10 +73,17 @@
                 (p.u_bruin_sku || '').toLowerCase().indexOf(s) > -1;
             return matchCat && matchText;
         });
+        // Preserve tier sort within filtered results (server already sorted,
+        // but re-sort here so search/filter doesn't break order)
+        c.filtered.sort(function(a, b) {
+            if (b.tier !== a.tier) return b.tier - a.tier;
+            return (a.name || '').toLowerCase() > (b.name || '').toLowerCase() ? 1 : -1;
+        });
     };
 
     c.orderItem = function(item) {
-        window.location.href = '/sp?id=bruin_product&bruin_product_id=' + item.u_bruin_product_id;
+        if (!item.u_bruin_product_id) return;
+        $location.search({ id: 'bruin_product', bruin_product_id: item.u_bruin_product_id });
     };
 };]]></client_script>
         <controller_as>c</controller_as>
@@ -154,16 +155,39 @@
         item.orderBy('name');
         item.query();
         while (item.next()) {
+            var bssSpec      = item.getValue('u_bruin_bss_spec')       || '';
+            var stockStatus  = item.getValue('u_bruin_stock_status')   || '';
+            var purchaseOpts = item.getValue('u_bruin_purchase_options')|| '';
+            var billName     = item.getValue('u_bruin_bill_name')       || '';
+            var colors       = item.getValue('u_bruin_colors')         || '';
+            var hasBss       = !!(bssSpec || stockStatus || purchaseOpts || billName || colors);
+
+            // Tier: 2 = full BSS (stock + pricing), 1 = partial BSS, 0 = general only
+            var tier = 0;
+            if (hasBss && stockStatus && purchaseOpts) tier = 2;
+            else if (hasBss) tier = 1;
+
             products.push({
-                sys_id               : item.getValue('sys_id')               || '',
-                name                 : item.getValue('name')                 || '',
-                u_bruin_product_type : item.getValue('u_bruin_product_type') || '',
-                u_bruin_subcategory  : item.getValue('u_bruin_subcategory')  || '',
-                u_bruin_sku          : item.getValue('u_bruin_sku')          || '',
-                u_bruin_brand        : item.getValue('u_bruin_brand')        || '',
-                u_bruin_product_id   : item.getValue('u_bruin_product_id')   || ''
+                sys_id               : item.getValue('sys_id')                || '',
+                name                 : item.getValue('name')                  || '',
+                u_bruin_product_type : item.getValue('u_bruin_product_type')  || '',
+                u_bruin_subcategory  : item.getValue('u_bruin_subcategory')   || '',
+                u_bruin_sku          : item.getValue('u_bruin_sku')           || '',
+                u_bruin_brand        : item.getValue('u_bruin_brand')         || '',
+                u_bruin_product_id   : item.getValue('u_bruin_product_id')    || '',
+                u_bruin_bill_name    : billName,
+                u_bruin_stock_status : stockStatus,
+                hasBss               : hasBss,
+                tier                 : tier
             });
         }
+
+        // Sort: tier 2 → tier 1 → tier 0, then alphabetical within tier
+        products.sort(function(a, b) {
+            if (b.tier !== a.tier) return b.tier - a.tier;
+            return (a.name || '').toLowerCase() > (b.name || '').toLowerCase() ? 1 : -1;
+        });
+
         data.products = products;
         data.count    = products.length;
     }
@@ -173,14 +197,14 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-29 01:45:44</sys_created_on>
         <sys_id>248554af87b37ad0abc387f40cbb354f</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>3</sys_mod_count>
         <sys_name>Bruin Product Catalog</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sp_widget_248554af87b37ad0abc387f40cbb354f</sys_update_name>
         <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-03-29 02:02:07</sys_updated_on>
+        <sys_updated_on>2026-04-06 01:16:27</sys_updated_on>
         <template><![CDATA[<div class="bruin-catalog">
   <div class="bruin-header">
     <div class="bruin-logo">bruin</div>
@@ -195,7 +219,8 @@
   </div>
 
   <div class="bruin-cats">
-    <button class="bruin-cat-pill" ng-class="{'active': c.selectedCat === ''}" ng-click="c.selectCat('')">All</button>
+    <button class="bruin-cat-pill" ng-class="{'active': c.selectedCat === ''}"
+            ng-click="c.selectCat('')">All</button>
     <button class="bruin-cat-pill" ng-repeat="cat in c.categories"
             ng-class="{'active': c.selectedCat === cat.name}"
             ng-click="c.selectCat(cat.name)">
@@ -211,37 +236,80 @@
     </span>
   </div>
 
+  <!-- Loading -->
   <div class="bruin-empty" ng-if="c.loading">
     <div class="bruin-spinner"></div>
     <p>Loading Bruin catalog...</p>
   </div>
 
+  <!-- Product Grid -->
   <div class="bruin-grid" ng-if="!c.loading">
     <div class="bruin-product-card"
          ng-repeat="item in c.filtered | limitTo: c.pageSize"
-         ng-click="c.orderItem(item)">
-      <div class="bruin-card-banner" ng-style="{'background': c.catColor(item.u_bruin_product_type)}">
+         ng-click="c.orderItem(item)"
+         style="cursor:pointer;position:relative;">
+
+      <!-- BSS badge -->
+      <div ng-if="item.hasBss"
+           style="position:absolute;top:8px;right:8px;
+                  background:#0057B8;color:#fff;
+                  font-size:10px;font-weight:700;
+                  padding:2px 7px;border-radius:10px;
+                  letter-spacing:0.5px;z-index:1;">
+        BSS
+      </div>
+
+      <!-- Full detail badge (tier 2) -->
+      <div ng-if="item.tier === 2"
+           style="position:absolute;top:8px;left:8px;
+                  background:#059669;color:#fff;
+                  font-size:10px;font-weight:700;
+                  padding:2px 7px;border-radius:10px;
+                  letter-spacing:0.5px;z-index:1;">
+        ✓ Full Details
+      </div>
+
+      <div class="bruin-card-banner"
+           ng-style="{'background': c.catColor(item.u_bruin_product_type)}">
         <span class="bruin-card-icon">{{c.catIcon(item.u_bruin_product_type)}}</span>
       </div>
+
       <div class="bruin-card-body">
         <div class="bruin-card-cat">{{item.u_bruin_product_type || 'General'}}</div>
         <div class="bruin-card-name">{{item.name}}</div>
         <div class="bruin-card-sub">{{item.u_bruin_subcategory}}</div>
+        <div class="bruin-card-sub" ng-if="item.u_bruin_bill_name"
+             style="color:#0057B8;font-size:11px;">
+          {{item.u_bruin_bill_name}}
+        </div>
         <div class="bruin-card-sku" ng-if="item.u_bruin_sku">SKU: {{item.u_bruin_sku}}</div>
+        <div ng-if="item.u_bruin_stock_status"
+             style="margin-top:4px;display:inline-block;
+                    padding:2px 8px;border-radius:10px;font-size:11px;"
+             ng-style="item.u_bruin_stock_status.toLowerCase().indexOf('out') === -1 ?
+               {'background':'#d4edda','color':'#155724'} :
+               {'background':'#fff3cd','color':'#856404'}">
+          {{item.u_bruin_stock_status}}
+        </div>
       </div>
+
       <div class="bruin-card-footer">
         <span class="bruin-card-brand">{{item.u_bruin_brand}}</span>
-        <button class="bruin-order-btn">Order ›</button>
+        <button class="bruin-order-btn" ng-click="$event.stopPropagation(); c.orderItem(item)">
+          Order ›
+        </button>
       </div>
     </div>
   </div>
 
+  <!-- Load More -->
   <div class="bruin-load-more" ng-if="c.filtered.length > c.pageSize">
     <button class="bruin-loadmore-btn" ng-click="c.pageSize = c.pageSize + 48">
       Load More ({{c.filtered.length - c.pageSize}} remaining)
     </button>
   </div>
 
+  <!-- Empty state -->
   <div class="bruin-empty" ng-if="c.filtered.length === 0 && !c.loading">
     <p style="font-size:48px">&#128269;</p>
     <p>No products found for "{{c.search}}"</p>

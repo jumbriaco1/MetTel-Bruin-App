@@ -13,48 +13,188 @@
 BruinApiHelper.prototype = {
     initialize: function() {
         this.baseUrl  = gs.getProperty('x_g_mtcm_bruin_m_1.api_base_url');
-        this.clientId = gs.getProperty('x_g_mtcm_bruin_m_1.client_id');
-        var auth      = new x_g_mtcm_bruin_m_1.BruinAuthHelper();
-        this.token    = auth.getValidToken();
+        this.clientId = gs.getProperty('x_g_mtcm_bruin_m_1.bruin_client_id');
+        this.auth     = new x_g_mtcm_bruin_m_1.BruinAuthHelper();
+        this._lastError = '';
     },
 
+    _getToken: function() {
+        return this.auth.getValidToken();
+    },
+
+    // Returns the last error message from makeRequest (used by widget server script)
+    getLastError: function() {
+        return this._lastError || '';
+    },
+
+    // ── makeRequest ───────────────────────────────────────────────────────
+    // Generic REST helper. Returns parsed JSON on 200/201, null on any failure.
+    // Timeout reduced to 10s so portal never hangs indefinitely.
+    makeRequest: function(method, path, body) {
+        this._lastError = '';
+        try {
+            var token = this._getToken();
+            if (!token) {
+                this._lastError = 'No auth token for ' + path;
+                gs.error('BruinApiHelper.makeRequest: ' + this._lastError);
+                return null;
+            }
+            var rm = new sn_ws.RESTMessageV2();
+            rm.setEndpoint(this.baseUrl + path);
+            rm.setHttpMethod(method);
+            rm.setRequestHeader('Authorization', 'Bearer ' + token);
+            rm.setRequestHeader('Content-Type', 'application/json');
+            rm.setHttpTimeout(10000); // FIX: was 30000 — reduced so portal unfreezes quickly
+            if (body) rm.setRequestBody(JSON.stringify(body));
+            var resp     = rm.execute();
+            var status   = resp.getStatusCode();
+            var respBody = resp.getBody();
+            if (status === 200 || status === 201) {
+                return JSON.parse(respBody);
+            }
+            this._lastError = 'HTTP ' + status + ' — ' + respBody.substring(0, 300);
+            gs.error('BruinApiHelper.makeRequest: ' + this._lastError + ' for ' + path);
+            return null;
+        } catch(e) {
+            this._lastError = e.message;
+            gs.error('BruinApiHelper.makeRequest error for ' + path + ': ' + e.message);
+            return null;
+        }
+    },
+
+    // ── makeHostRequest ───────────────────────────────────────────────────
+    // Same as makeRequest but targets a specific host (default: pricing_base_url / apifeature22).
+    // Reuses the same bearer token (same devbruin identity realm).
+    makeHostRequest: function(host, method, path, body) {
+        this._lastError = '';
+        try {
+            var token = this._getToken();
+            if (!token) { this._lastError = 'No auth token for ' + path; return null; }
+            var base = host || gs.getProperty('x_g_mtcm_bruin_m_1.pricing_base_url') || this.baseUrl;
+            var rm = new sn_ws.RESTMessageV2();
+            rm.setEndpoint(base + path);
+            rm.setHttpMethod(method);
+            rm.setRequestHeader('Authorization', 'Bearer ' + token);
+            rm.setRequestHeader('Content-Type', 'application/json');
+            rm.setHttpTimeout(10000);
+            if (body) rm.setRequestBody(JSON.stringify(body));
+            var resp = rm.execute();
+            var status = resp.getStatusCode();
+            var respBody = resp.getBody();
+            if (status === 200 || status === 201) { return JSON.parse(respBody); }
+            this._lastError = 'HTTP ' + status + ' \u2014 ' + respBody.substring(0, 300);
+            gs.error('BruinApiHelper.makeHostRequest: ' + this._lastError + ' for ' + path);
+            return null;
+        } catch(e) { this._lastError = e.message; gs.error('BruinApiHelper.makeHostRequest error for ' + path + ': ' + e.message); return null; }
+    },
+
+    // ── submitTicket ──────────────────────────────────────────────────────
+    submitTicket: function(options) {
+        options = options || {};
+        this._lastError = '';
+        try {
+            var token = this._getToken();
+            if (!token) { gs.error('BruinApiHelper.submitTicket: No auth token.'); return null; }
+            var email = options.contactEmail || gs.getProperty('x_g_mtcm_bruin_m_1.default_contact_email', 'api_3321@bruin.com');
+            var phone = options.contactPhone || gs.getProperty('x_g_mtcm_bruin_m_1.default_contact_phone', '8886382232');
+            var name  = options.contactName  || gs.getProperty('x_g_mtcm_bruin_m_1.default_contact_name',  'MetTel Wireless Admin');
+            var noteText = options.notes || options.description || 'Submitted via ServiceNow';
+            var deviceCategories   = { 'SUS': true, 'DIS': true, 'REP': true, 'UPG': true };
+            var newOrderCategories = { '010': true };
+            var cat = options.category || '010';
+            var payload = {
+                clientId: parseInt(this.clientId),
+                category: cat,
+                notes: [{ noteType: 'MTK', noteValue: noteText }],
+                contacts: [
+                    { email: email, phone: phone, name: name, type: 'Site'   },
+                    { email: email, phone: phone, name: name, type: 'Ticket' }
+                ]
+            };
+            if (options.serviceNumber) {
+                payload.services = [{ serviceNumber: options.serviceNumber }];
+            } else if (deviceCategories[cat]) {
+                gs.error('BruinApiHelper.submitTicket: category ' + cat + ' requires serviceNumber.');
+                return null;
+            } else if (newOrderCategories[cat]) {
+                if (options.inventoryId) payload.services = [{ inventoryId: options.inventoryId }];
+            }
+            var rm = new sn_ws.RESTMessageV2();
+            rm.setEndpoint(this.baseUrl + '/api/Ticket');
+            rm.setHttpMethod('POST');
+            rm.setRequestHeader('Authorization', 'Bearer ' + token);
+            rm.setRequestHeader('Content-Type', 'application/json');
+            rm.setRequestBody(JSON.stringify(payload));
+            rm.setHttpTimeout(15000); // FIX: was 60000
+            var resp   = rm.execute();
+            var status = resp.getStatusCode();
+            var body   = resp.getBody();
+            if (status !== 200 && status !== 201) {
+                this._lastError = 'HTTP ' + status + ' — ' + body.substring(0, 300);
+                gs.error('BruinApiHelper.submitTicket: ' + this._lastError);
+                return null;
+            }
+            var result = JSON.parse(body);
+            var ticketId = null;
+            if (result.ticketIds && result.ticketIds.length) ticketId = result.ticketIds[0];
+            else if (result.ticketId) ticketId = result.ticketId;
+            else if (result.TicketId) ticketId = result.TicketId;
+            if (!ticketId) { gs.error('BruinApiHelper.submitTicket: No ticketId in response — ' + body.substring(0, 300)); return null; }
+            gs.info('BruinApiHelper.submitTicket: Created Bruin ticket ' + ticketId);
+            if (options.ritmSysId) {
+                var ritm = new GlideRecord('sc_req_item');
+                if (ritm.get(options.ritmSysId)) {
+                    ritm.setValue('x_g_mtcm_bruin_m_1_bruin_ticket_id',    ticketId + '');
+                    ritm.setValue('x_g_mtcm_bruin_m_1_bruin_line_status',  'New');
+                    ritm.setValue('x_g_mtcm_bruin_m_1_bruin_last_synced',  new GlideDateTime());
+                    if (options.serviceNumber) ritm.setValue('x_g_mtcm_bruin_m_1_bruin_service_number', options.serviceNumber);
+                    ritm.work_notes = '[ServiceNow] Bruin ticket created: ' + ticketId;
+                    ritm.update();
+                }
+            }
+            return { ticketId: ticketId + '', ritmSysId: options.ritmSysId || '', ritmNumber: options.ritmNumber || '' };
+        } catch(e) {
+            this._lastError = e.message;
+            gs.error('BruinApiHelper.submitTicket error: ' + e.message);
+            return null;
+        }
+    },
+
+    // ── getAllProducts ────────────────────────────────────────────────────
     getAllProducts: function() {
         try {
+            var token = this._getToken();
             var rm = new sn_ws.RESTMessageV2('Bruin Mobility API', 'GetAllProducts');
             rm.setStringParameterNoEscape('base_url', this.baseUrl);
-            rm.setStringParameterNoEscape('token', this.token);
+            rm.setStringParameterNoEscape('token', token);
             rm.setStringParameterNoEscape('client_id', this.clientId);
             var resp = rm.execute();
-            if (resp.getStatusCode() == 200)
-                return JSON.parse(resp.getBody());
-            gs.error('BruinApiHelper: getAllProducts — HTTP ' +
-                     resp.getStatusCode() + ' ' + resp.getBody());
-        } catch(e) {
-            gs.error('BruinApiHelper: getAllProducts — ' + e.getMessage());
-        }
+            if (resp.getStatusCode() == 200) return JSON.parse(resp.getBody());
+            gs.error('BruinApiHelper: getAllProducts — HTTP ' + resp.getStatusCode() + ' ' + resp.getBody());
+        } catch(e) { gs.error('BruinApiHelper: getAllProducts — ' + e.getMessage()); }
         return null;
     },
 
+    // ── getFavoriteOrders ─────────────────────────────────────────────────
     getFavoriteOrders: function() {
         try {
+            var token = this._getToken();
             var rm = new sn_ws.RESTMessageV2();
-            rm.setEndpoint(this.baseUrl + '/api/Ticket/FavoriteOrders?clientId=' +
-                           this.clientId);
+            rm.setEndpoint(this.baseUrl + '/api/Ticket/FavoriteOrders?clientId=' + this.clientId);
             rm.setHttpMethod('GET');
-            rm.setRequestHeader('Authorization', 'Bearer ' + this.token);
+            rm.setRequestHeader('Authorization', 'Bearer ' + token);
+            rm.setHttpTimeout(15000);
             var resp = rm.execute();
             if (resp.getStatusCode() == 200) {
                 var body = JSON.parse(resp.getBody());
                 return body.responses || [];
             }
-            gs.error('BruinApiHelper: getFavoriteOrders — HTTP ' +
-                     resp.getStatusCode());
-        } catch(e) {
-            gs.error('BruinApiHelper: getFavoriteOrders — ' + e.getMessage());
-        }
+            gs.error('BruinApiHelper: getFavoriteOrders — HTTP ' + resp.getStatusCode());
+        } catch(e) { gs.error('BruinApiHelper: getFavoriteOrders — ' + e.getMessage()); }
         return [];
     },
 
+    // ── findFavoriteOrderBySku ────────────────────────────────────────────
     findFavoriteOrderBySku: function(sku) {
         try {
             var orders = this.getFavoriteOrders();
@@ -62,115 +202,294 @@ BruinApiHelper.prototype = {
                 var o = orders[i];
                 var products = o.productName || [];
                 for (var j = 0; j < products.length; j++) {
-                    if (products[j].sku &&
-                        products[j].sku.toLowerCase() === sku.toLowerCase()) {
-                        return o;
-                    }
+                    if (products[j].sku && products[j].sku.toLowerCase() === sku.toLowerCase()) return o;
                 }
             }
-            // If no SKU match, return first "New Order" topic as fallback
             for (var k = 0; k < orders.length; k++) {
                 if (orders[k].ticketTopic === 'New Order') {
-                    gs.warn('BruinApiHelper: No SKU match found for ' + sku +
-                            ', using fallback favorite order ' +
-                            orders[k].favoriteOrderId);
+                    gs.warn('BruinApiHelper: No SKU match for ' + sku + ', using fallback favoriteOrderId ' + orders[k].favoriteOrderId);
                     return orders[k];
                 }
             }
-        } catch(e) {
-            gs.error('BruinApiHelper: findFavoriteOrderBySku — ' + e.getMessage());
-        }
+        } catch(e) { gs.error('BruinApiHelper: findFavoriteOrderBySku — ' + e.getMessage()); }
         return null;
     },
 
-    createTicket: function(ritmGR) {
+    // ── submitRepairTicket ───────────────────────────────────────────────
+    submitRepairTicket: function(options) {
+        options = options || {};
+        this._lastError = '';
         try {
-            var sku = ritmGR.cat_item.u_bruin_sku + '';
-
-            // Find matching favorite order by SKU
-            var favoriteOrder = this.findFavoriteOrderBySku(sku);
-            if (!favoriteOrder) {
-                gs.error('BruinApiHelper: No favorite order found for SKU ' + sku);
+            var token = this._getToken();
+            if (!token) { gs.error('BruinApiHelper.submitRepairTicket: No auth token.'); return null; }
+            if (!options.serviceNumber) { gs.error('BruinApiHelper.submitRepairTicket: serviceNumber required.'); return null; }
+            var email = options.contactEmail || gs.getProperty('x_g_mtcm_bruin_m_1.default_contact_email', 'api_3321@bruin.com');
+            var phone = options.contactPhone || gs.getProperty('x_g_mtcm_bruin_m_1.default_contact_phone', '8886382232');
+            var name  = options.contactName  || gs.getProperty('x_g_mtcm_bruin_m_1.default_contact_name',  'MetTel Wireless Admin');
+            var serviceEntry = { serviceNumber: options.serviceNumber };
+            if (options.serviceEvent)      serviceEntry.serviceEvent      = options.serviceEvent;
+            if (options.serviceInterfaces) serviceEntry.serviceInterfaces = options.serviceInterfaces;
+            var payload = {
+                clientId:           parseInt(this.clientId),
+                requestDescription: options.notes || options.description || 'Repair request submitted via ServiceNow',
+                services:           [serviceEntry],
+                localContact:  { name: name, phone: phone, email: email },
+                ticketContact: { name: name, phone: phone, email: email }
+            };
+            var rm = new sn_ws.RESTMessageV2();
+            rm.setEndpoint(this.baseUrl + '/api/Ticket/repair');
+            rm.setHttpMethod('POST');
+            rm.setRequestHeader('Authorization', 'Bearer ' + token);
+            rm.setRequestHeader('Content-Type', 'application/json');
+            rm.setRequestBody(JSON.stringify(payload));
+            rm.setHttpTimeout(15000); // FIX: was 60000
+            var resp   = rm.execute();
+            var status = resp.getStatusCode();
+            var body   = resp.getBody();
+            if (status !== 200 && status !== 201) {
+                this._lastError = 'HTTP ' + status + ' — ' + body.substring(0, 300);
+                gs.error('BruinApiHelper.submitRepairTicket: ' + this._lastError);
                 return null;
             }
+            var result = JSON.parse(body);
+            var items  = result.items || [];
+            if (!items.length || !items[0].ticketId) { gs.error('BruinApiHelper.submitRepairTicket: No ticketId — ' + body.substring(0, 300)); return null; }
+            var ticketId = items[0].ticketId;
+            gs.info('BruinApiHelper.submitRepairTicket: Created repair ticket ' + ticketId);
+            if (options.ritmSysId) {
+                var ritm = new GlideRecord('sc_req_item');
+                if (ritm.get(options.ritmSysId)) {
+                    ritm.setValue('x_g_mtcm_bruin_m_1_bruin_ticket_id',      ticketId + '');
+                    ritm.setValue('x_g_mtcm_bruin_m_1_bruin_line_status',    'New');
+                    ritm.setValue('x_g_mtcm_bruin_m_1_bruin_last_synced',    new GlideDateTime());
+                    ritm.setValue('x_g_mtcm_bruin_m_1_bruin_service_number', options.serviceNumber);
+                    ritm.work_notes = '[ServiceNow] Bruin repair ticket created: ' + ticketId;
+                    ritm.update();
+                }
+            }
+            return { ticketId: ticketId + '', ritmSysId: options.ritmSysId || '', ritmNumber: options.ritmNumber || '' };
+        } catch(e) {
+            this._lastError = e.message;
+            gs.error('BruinApiHelper.submitRepairTicket error: ' + e.message);
+            return null;
+        }
+    },
 
-            gs.info('BruinApiHelper: Using favoriteOrderId ' +
-                    favoriteOrder.favoriteOrderId + ' for SKU ' + sku);
-
+    // ── submitServiceChangeTicket ────────────────────────────────────────
+    submitServiceChangeTicket: function(options) {
+        options = options || {};
+        this._lastError = '';
+        try {
+            var token = this._getToken();
+            if (!token) { gs.error('BruinApiHelper.submitServiceChangeTicket: No auth token.'); return null; }
+            if (!options.serviceNumber) { gs.error('BruinApiHelper.submitServiceChangeTicket: serviceNumber required.'); return null; }
+            var email = options.contactEmail || gs.getProperty('x_g_mtcm_bruin_m_1.default_contact_email', 'api_3321@bruin.com');
+            var phone = options.contactPhone || gs.getProperty('x_g_mtcm_bruin_m_1.default_contact_phone', '8886382232');
+            var name  = options.contactName  || gs.getProperty('x_g_mtcm_bruin_m_1.default_contact_name',  'MetTel Wireless Admin');
+            var noteText = options.notes || options.description || 'Service change submitted via ServiceNow';
+            var serviceEntry = { serviceNumber: options.serviceNumber };
+            if (options.inventoryId) serviceEntry.inventoryId = options.inventoryId;
+            if (options.addressId)   serviceEntry.addressId   = options.addressId;
+            if (options.skus && options.skus.length) serviceEntry.skus = options.skus;
             var payload = {
-                favoriteOrderId              : favoriteOrder.favoriteOrderId,
-                clientId                     : parseInt(this.clientId),
-                originalFavoriteOrderCreator : favoriteOrder.createdByemail
+                clientId:              parseInt(this.clientId),
+                category:              options.category || 'UPG',
+                ticketCreatorUsername: email,
+                ticketNotes: [{ noteType: 'MTK', noteValue: noteText }],
+                services:  [serviceEntry],
+                contacts:  [{ name: name, email: email, type: 'Site' }, { name: name, email: email, type: 'Ticket' }]
             };
+            var rm = new sn_ws.RESTMessageV2();
+            rm.setEndpoint(this.baseUrl + '/api/Ticket/servicechange');
+            rm.setHttpMethod('POST');
+            rm.setRequestHeader('Authorization', 'Bearer ' + token);
+            rm.setRequestHeader('Content-Type', 'application/json');
+            rm.setRequestBody(JSON.stringify(payload));
+            rm.setHttpTimeout(15000); // FIX: was 60000
+            var resp   = rm.execute();
+            var status = resp.getStatusCode();
+            var body   = resp.getBody();
+            if (status !== 200 && status !== 201) {
+                this._lastError = 'HTTP ' + status + ' — ' + body.substring(0, 300);
+                gs.error('BruinApiHelper.submitServiceChangeTicket: ' + this._lastError);
+                return null;
+            }
+            var result   = JSON.parse(body);
+            var ticketId = result.ticketId || result.TicketId || null;
+            if (!ticketId) { gs.error('BruinApiHelper.submitServiceChangeTicket: No ticketId — ' + body.substring(0, 300)); return null; }
+            gs.info('BruinApiHelper.submitServiceChangeTicket: Created ticket ' + ticketId);
+            if (options.ritmSysId) {
+                var ritm = new GlideRecord('sc_req_item');
+                if (ritm.get(options.ritmSysId)) {
+                    ritm.setValue('x_g_mtcm_bruin_m_1_bruin_ticket_id',      ticketId + '');
+                    ritm.setValue('x_g_mtcm_bruin_m_1_bruin_line_status',    'New');
+                    ritm.setValue('x_g_mtcm_bruin_m_1_bruin_last_synced',    new GlideDateTime());
+                    ritm.setValue('x_g_mtcm_bruin_m_1_bruin_service_number', options.serviceNumber);
+                    ritm.work_notes = '[ServiceNow] Bruin service change ticket created: ' + ticketId;
+                    ritm.update();
+                }
+            }
+            return { ticketId: ticketId + '', ritmSysId: options.ritmSysId || '', ritmNumber: options.ritmNumber || '' };
+        } catch(e) {
+            this._lastError = e.message;
+            gs.error('BruinApiHelper.submitServiceChangeTicket error: ' + e.message);
+            return null;
+        }
+    },
 
+    // ── placeOrder ───────────────────────────────────────────────────────
+    placeOrder: function(options) {
+        options = options || {};
+        this._lastError = '';
+        try {
+            var token = this._getToken();
+            if (!token) { gs.error('BruinApiHelper.placeOrder: No auth token.'); return null; }
+            if (!options.sku)            { gs.error('BruinApiHelper.placeOrder: sku required.'); return null; }
+            if (!options.billingAccount) { gs.error('BruinApiHelper.placeOrder: billingAccount required.'); return null; }
+            var defaultEmail = gs.getProperty('x_g_mtcm_bruin_m_1.default_contact_email', 'api_3321@bruin.com');
+            var defaultPhone = gs.getProperty('x_g_mtcm_bruin_m_1.default_contact_phone', '8886382232');
+            var defaultName  = gs.getProperty('x_g_mtcm_bruin_m_1.default_contact_name',  'MetTel Wireless Admin');
+            var nameParts = (options.contactName || defaultName).split(' ');
+            var firstName = options.contactFirstName || nameParts[0] || 'MetTel';
+            var lastName  = options.contactLastName  || (nameParts.length > 1 ? nameParts.slice(1).join(' ') : 'Admin');
+            var item = { sku: options.sku, purchaseOption: options.purchaseOption || 'Equipment Purchase' };
+            if (options.carrier)                                              item.carrier = options.carrier;
+            if (options.addOns && options.addOns.length)                     item.addOns  = options.addOns;
+            if (options.userInfo && (options.userInfo.firstName || options.userInfo.email)) item.userInfo = options.userInfo;
+            var payload = {
+                clientId:       parseInt(this.clientId),
+                scenario:       options.scenario || 'deviceAndService',
+                region:         options.region   || 'US',
+                billingAccount: options.billingAccount + '',
+                orderContact: { firstName: firstName, lastName: lastName, email: options.contactEmail || defaultEmail, phoneNumber: options.contactPhone || defaultPhone },
+                items: [item],
+                notes: options.notes || 'New order submitted via ServiceNow'
+            };
+            if (options.customerRef) payload.customerReference = options.customerRef;
+            if (options.shippingStreet) payload.shippingAddress = { street: options.shippingStreet, city: options.shippingCity || '', state: options.shippingState || '', zip: options.shippingZip || '' };
+            var rm = new sn_ws.RESTMessageV2();
+            rm.setEndpoint(this.baseUrl + '/api/Ticket/PlaceOrder');
+            rm.setHttpMethod('POST');
+            rm.setRequestHeader('Authorization', 'Bearer ' + token);
+            rm.setRequestHeader('Content-Type', 'application/json');
+            rm.setRequestBody(JSON.stringify(payload));
+            rm.setHttpTimeout(15000); // FIX: was 60000
+            var resp   = rm.execute();
+            var status = resp.getStatusCode();
+            var body   = resp.getBody();
+            if (status !== 200 && status !== 201) {
+                this._lastError = 'HTTP ' + status + ' — ' + body.substring(0, 300);
+                gs.error('BruinApiHelper.placeOrder: ' + this._lastError);
+                return null;
+            }
+            var result   = JSON.parse(body);
+            var ticketId = result.ticketId || null;
+            if (!ticketId) { gs.error('BruinApiHelper.placeOrder: No ticketId — ' + body.substring(0, 300)); return null; }
+            gs.info('BruinApiHelper.placeOrder: Created order ticket ' + ticketId);
+            if (options.ritmSysId) {
+                var ritm = new GlideRecord('sc_req_item');
+                if (ritm.get(options.ritmSysId)) {
+                    ritm.setValue('x_g_mtcm_bruin_m_1_bruin_ticket_id',   ticketId + '');
+                    ritm.setValue('x_g_mtcm_bruin_m_1_bruin_line_status', 'New');
+                    ritm.setValue('x_g_mtcm_bruin_m_1_bruin_last_synced', new GlideDateTime());
+                    ritm.work_notes = '[ServiceNow] Bruin order ticket created: ' + ticketId;
+                    ritm.update();
+                }
+            }
+            return { ticketId: ticketId + '', pricing: result.pricing || {}, items: result.items || [], ritmSysId: options.ritmSysId || '', ritmNumber: options.ritmNumber || '' };
+        } catch(e) {
+            this._lastError = e.message;
+            gs.error('BruinApiHelper.placeOrder error: ' + e.message);
+            return null;
+        }
+    },
+
+    // ── createTicket (FavoriteReorder) ────────────────────────────────────
+    createTicket: function(ritmGR, options) {
+        this._lastError = '';
+        try {
+            var token = this._getToken();
+            options = options || {};
+            var sku = options.sku || '';
+            if (!sku && ritmGR && ritmGR.cat_item) sku = ritmGR.cat_item.u_bruin_sku + '';
+            var favoriteOrder = this.findFavoriteOrderBySku(sku);
+            if (!favoriteOrder) { gs.error('BruinApiHelper: No favorite order for SKU "' + sku + '"'); return null; }
+            var payload = {
+                clientId:                     parseInt(this.clientId),
+                favoriteOrderId:              favoriteOrder.favoriteOrderId,
+                originalFavoriteOrderCreator: favoriteOrder.createdByemail || ''
+            };
+            if (options.shippingAddress)    payload.shippingAddress    = options.shippingAddress;
+            if (options.shippingAddressZip) payload.shippingAddressZip = options.shippingAddressZip;
+            if (options.ticketContactEmail) payload.ticketContactEmail  = options.ticketContactEmail;
+            if (options.serviceNumber)      payload.serviceNumber       = options.serviceNumber;
+            if (options.inventoryId)        payload.inventoryId         = options.inventoryId;
             var rm = new sn_ws.RESTMessageV2();
             rm.setEndpoint(this.baseUrl + '/api/Ticket/FavoriteReorder');
             rm.setHttpMethod('POST');
-            rm.setRequestHeader('Authorization', 'Bearer ' + this.token);
+            rm.setRequestHeader('Authorization', 'Bearer ' + token);
             rm.setRequestHeader('Content-Type', 'application/json');
             rm.setRequestBody(JSON.stringify(payload));
-            var resp = rm.execute();
-
-            if (resp.getStatusCode() == 200 || resp.getStatusCode() == 201) {
-                var result = JSON.parse(resp.getBody());
-                gs.info('BruinApiHelper: Created ticket ' + result.ticketId +
-                        ' via FavoriteReorder');
-                return result.ticketId;
+            rm.setHttpTimeout(15000); // FIX: was 60000
+            var resp   = rm.execute();
+            var status = resp.getStatusCode();
+            var body   = resp.getBody();
+            if (status === 200 || status === 201) {
+                var result   = JSON.parse(body);
+                var ticketId = result.ticketId || result.TicketId || null;
+                gs.info('BruinApiHelper: Created ticket ' + ticketId + ' via FavoriteReorder');
+                return ticketId;
             }
-            gs.error('BruinApiHelper: createTicket failed — HTTP ' +
-                     resp.getStatusCode() + ' ' + resp.getBody());
+            this._lastError = 'HTTP ' + status + ' — ' + body.substring(0, 300);
+            gs.error('BruinApiHelper: createTicket failed — ' + this._lastError);
         } catch(e) {
+            this._lastError = e.message;
             gs.error('BruinApiHelper: createTicket — ' + e.getMessage());
         }
         return null;
     },
 
+    // ── getTicketDetails ──────────────────────────────────────────────────
     getTicketDetails: function(bruinTicketId) {
         try {
+            var token = this._getToken();
             var rm = new sn_ws.RESTMessageV2('Bruin Mobility API', 'GetTicketDetails');
             rm.setStringParameterNoEscape('base_url', this.baseUrl);
-            rm.setStringParameterNoEscape('token', this.token);
+            rm.setStringParameterNoEscape('token', token);
             rm.setStringParameterNoEscape('ticket_id', bruinTicketId + '');
             var resp = rm.execute();
-            if (resp.getStatusCode() == 200)
-                return JSON.parse(resp.getBody());
-            gs.error('BruinApiHelper: getTicketDetails — HTTP ' +
-                     resp.getStatusCode());
-        } catch(e) {
-            gs.error('BruinApiHelper: getTicketDetails — ' + e.getMessage());
-        }
+            if (resp.getStatusCode() == 200) return JSON.parse(resp.getBody());
+            gs.error('BruinApiHelper: getTicketDetails — HTTP ' + resp.getStatusCode());
+        } catch(e) { gs.error('BruinApiHelper: getTicketDetails — ' + e.getMessage()); }
         return null;
     },
 
+    // ── getInventory ──────────────────────────────────────────────────────
     getInventory: function() {
         try {
+            var token = this._getToken();
             var rm = new sn_ws.RESTMessageV2('Bruin Mobility API', 'GetInventory');
             rm.setStringParameterNoEscape('base_url', this.baseUrl);
-            rm.setStringParameterNoEscape('token', this.token);
+            rm.setStringParameterNoEscape('token', token);
             rm.setStringParameterNoEscape('client_id', this.clientId);
             var resp = rm.execute();
-            if (resp.getStatusCode() == 200)
-                return JSON.parse(resp.getBody());
-            gs.error('BruinApiHelper: getInventory — HTTP ' +
-                     resp.getStatusCode());
-        } catch(e) {
-            gs.error('BruinApiHelper: getInventory — ' + e.getMessage());
-        }
+            if (resp.getStatusCode() == 200) return JSON.parse(resp.getBody());
+            gs.error('BruinApiHelper: getInventory — HTTP ' + resp.getStatusCode());
+        } catch(e) { gs.error('BruinApiHelper: getInventory — ' + e.getMessage()); }
         return null;
     },
 
+    // ── getSubcategories ──────────────────────────────────────────────────
     getSubcategories: function() {
         try {
+            var token = this._getToken();
             var rm = new sn_ws.RESTMessageV2('Bruin Mobility API', 'GetSubcategory');
             rm.setStringParameterNoEscape('base_url', this.baseUrl);
-            rm.setStringParameterNoEscape('token', this.token);
+            rm.setStringParameterNoEscape('token', token);
             rm.setStringParameterNoEscape('client_id', this.clientId);
             var resp = rm.execute();
-            if (resp.getStatusCode() == 200)
-                return JSON.parse(resp.getBody());
-        } catch(e) {
-            gs.error('BruinApiHelper: getSubcategories — ' + e.getMessage());
-        }
+            if (resp.getStatusCode() == 200) return JSON.parse(resp.getBody());
+        } catch(e) { gs.error('BruinApiHelper: getSubcategories — ' + e.getMessage()); }
         return null;
     },
 
@@ -180,13 +499,13 @@ BruinApiHelper.prototype = {
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-24 20:14:26</sys_created_on>
         <sys_id>edf6a28a97bb3e90c366b217f053afb4</sys_id>
-        <sys_mod_count>6</sys_mod_count>
+        <sys_mod_count>16</sys_mod_count>
         <sys_name>BruinApiHelper</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sys_script_include_edf6a28a97bb3e90c366b217f053afb4</sys_update_name>
-        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-03-29 03:33:48</sys_updated_on>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-22 18:06:41</sys_updated_on>
     </sys_script_include>
 </record_update>
