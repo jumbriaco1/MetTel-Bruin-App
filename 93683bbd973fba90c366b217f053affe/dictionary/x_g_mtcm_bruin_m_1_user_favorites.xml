@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="9422283297cd0750c366b217f053af3e" label="Bruin User Favorites" max_length="40" name="x_g_mtcm_bruin_m_1_user_favorites" type="collection">
+        <element label="Favorites JSON" max_length="8000" name="u_favorites_json" type="string"/>
+        <element label="User" max_length="32" name="u_user" reference="sys_user" type="reference"/>
+        <index name="index">
+            <element name="u_user"/>
+        </index>
+    </element>
+</database>

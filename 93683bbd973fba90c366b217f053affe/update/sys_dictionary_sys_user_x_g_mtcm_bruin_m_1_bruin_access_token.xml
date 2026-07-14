@@ -52,7 +52,6 @@
         <sys_class_name>sys_dictionary</sys_class_name>
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-24 07:54:32</sys_created_on>
-        <sys_id>d75db7f9977fba90c366b217f053af4f</sys_id>
         <sys_name>Bruin Access Token</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>

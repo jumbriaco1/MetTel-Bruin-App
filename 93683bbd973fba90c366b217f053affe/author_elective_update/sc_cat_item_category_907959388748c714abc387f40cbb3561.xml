@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_category">
+    <sc_cat_item_category action="DELETE">
+        <sc_cat_item display_value="Call Waiting ID">b95f53d787f73ad0abc387f40cbb356d</sc_cat_item>
+        <sc_category display_value="Voice">693955b48748c714abc387f40cbb3553</sc_category>
+        <sys_class_name>sc_cat_item_category</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-04-02 03:38:31</sys_created_on>
+        <sys_id>907959388748c714abc387f40cbb3561</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Voice.Call Waiting ID</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sc_cat_item_category_907959388748c714abc387f40cbb3561</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-04-02 03:38:31</sys_updated_on>
+    </sc_cat_item_category>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</application>
+        <file_path/>
+        <instance_id>2895bfca1bb3b15099372179bc4bcb27</instance_id>
+        <instance_name>mettelcorpdev</instance_name>
+        <name>sc_cat_item_category_907959388748c714abc387f40cbb3561</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_category"><sc_cat_item_category action="INSERT_OR_UPDATE"><sc_cat_item display_value="Call Waiting ID">b95f53d787f73ad0abc387f40cbb356d</sc_cat_item><sc_category display_value="Voice">693955b48748c714abc387f40cbb3553</sc_category><sys_class_name>sc_cat_item_category</sys_class_name><sys_created_by>oajisebutu@mettel.net</sys_created_by><sys_created_on>2026-04-02 03:38:31</sys_created_on><sys_id>907959388748c714abc387f40cbb3561</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Voice.Call Waiting ID</sys_name><sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package><sys_policy/><sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope><sys_update_name>sc_cat_item_category_907959388748c714abc387f40cbb3561</sys_update_name><sys_updated_by>oajisebutu@mettel.net</sys_updated_by><sys_updated_on>2026-04-02 03:38:31</sys_updated_on></sc_cat_item_category></record_update>]]></payload>
+        <payload_hash>8967934</payload_hash>
+        <record_name>Voice.Call Waiting ID</record_name>
+        <reverted_from/>
+        <source>01c9814097484314c366b217f053af60</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-04-02 03:38:31</sys_created_on>
+        <sys_id>5c7959388748c714abc387f40cbb35b1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19d4c456c9c0000001</sys_recorded_at>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-04-02 03:38:31</sys_updated_on>
+        <type>Catalog Item Category</type>
+        <update_guid>5c7959389248c71414193b4493a40a65</update_guid>
+        <update_guid_history>5c7959389248c71414193b4493a40a65:8967934</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="Voice.Call Waiting ID">e3f9cf1e97098f10c366b217f053afee</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-05-26 20:43:56</sys_created_on>
+        <sys_db_object display_value="" name="sc_cat_item_category">sc_cat_item_category</sys_db_object>
+        <sys_id>22d73a195ed843e49044a16a63ef3d10</sys_id>
+        <sys_metadata>907959388748c714abc387f40cbb3561</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Voice.Call Waiting ID</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_scope_delete display_value="">1b347241fd4a4072b0c533c7db007504</sys_scope_delete>
+        <sys_update_name>sc_cat_item_category_907959388748c714abc387f40cbb3561</sys_update_name>
+        <sys_update_version display_value="sc_cat_item_category_907959388748c714abc387f40cbb3561">5c7959388748c714abc387f40cbb35b1</sys_update_version>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-05-26 20:43:56</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

@@ -25,7 +25,7 @@
   };
   if (legacyId && legacyMap[legacyId]) {
     c.page = legacyMap[legacyId];
-    if (c.page === 'catalog') c.catLoad();
+    $scope.$evalAsync(function () { if (c.page === 'catalog') c.catLoad(); });
   }
 
   // New Request
@@ -532,149 +532,338 @@
   };
 };]]></client_script>
         <controller_as>c</controller_as>
-        <css>/* ================================================================&#13;
-   BRUIN MOBILITY — Shared Theme CSS&#13;
-   Apply to: bruin-product-detail, bruin_device (and all future&#13;
-   Bruin widgets). Paste into each widget's CSS field.&#13;
-   ================================================================ */&#13;
-&#13;
-/* ── Layout ─────────────────────────────────────────────────────── */&#13;
-.bruin-breadcrumb { margin-bottom:8px; }&#13;
-.bruin-breadcrumb a { color:#0063a3; }&#13;
-.bruin-breadcrumb a:hover { text-decoration:underline; }&#13;
-.bruin-product  { padding:16px 0; }&#13;
-.bruin-device   { padding:16px 0; }&#13;
-&#13;
-/* ── Product image ──────────────────────────────────────────────── */&#13;
-.bruin-product-image { min-height:200px; display:flex; align-items:center; justify-content:center; }&#13;
-.product-img         { max-height:260px; border-radius:8px; max-width:100%; }&#13;
-.no-image-placeholder{ text-align:center; padding:40px 20px; }&#13;
-.bruin-cat-icon-large{ font-size:64px; }&#13;
-&#13;
-/* ── Product header ─────────────────────────────────────────────── */&#13;
-.product-title { font-size:20px; font-weight:600; margin-bottom:2px; }&#13;
-.product-brand { font-size:13px; margin-bottom:8px; }&#13;
-&#13;
-/* ── Selectors ──────────────────────────────────────────────────── */&#13;
-.selector-group   { margin-bottom:12px; }&#13;
-.selector-label   { display:block; font-size:11px; font-weight:700; letter-spacing:.08em;&#13;
-                    color:#555; margin-bottom:5px; text-transform:uppercase; }&#13;
-.selector-buttons { display:flex; flex-wrap:wrap; gap:5px; }&#13;
-.selector-btn {&#13;
-  padding:5px 12px; border:1.5px solid #c8d0d8; border-radius:5px;&#13;
-  background:#fff; cursor:pointer; font-size:12px; color:#333;&#13;
-  transition:all .15s; display:inline-flex; align-items:center; gap:3px;&#13;
-}&#13;
-.selector-btn:hover  { border-color:#0063a3; color:#0063a3; }&#13;
-.selector-btn.active { background:#0063a3; color:#fff; border-color:#0063a3; font-weight:600; }&#13;
-.selector-btn-color  { padding:5px 10px; }&#13;
-.selector-btn-carrier{ max-width:140px; }&#13;
-.selector-btn-sm     { padding:3px 8px; font-size:11px; }&#13;
-.bruin-region-select { max-width:220px; margin-top:2px; }&#13;
-&#13;
-/* ── SKU/Price inline box ───────────────────────────────────────── */&#13;
-.bruin-sku-price-box { background:#f8f9fa; border:1px solid #e5e9ef;&#13;
-                       border-radius:6px; padding:10px 14px; margin:12px 0; }&#13;
-.bspb-price          { font-size:22px; font-weight:700; color:#333; }&#13;
-.bspb-label          { font-size:12px; }&#13;
-&#13;
-/* ── Section blocks (Plans / Features / Dual SIM / Intl) ────────── */&#13;
-.bruin-section        { }&#13;
-.bruin-section-header { font-size:11px; font-weight:700; letter-spacing:.1em;&#13;
-                        text-transform:uppercase; color:#555;&#13;
-                        border-bottom:1px solid #e5e9ef; padding-bottom:6px;&#13;
-                        margin-bottom:8px; }&#13;
-.bruin-section-count  { background:#0063a3; color:#fff; border-radius:10px;&#13;
-                        padding:1px 7px; font-size:10px; margin-left:6px; }&#13;
-&#13;
-/* ── Plan tables ────────────────────────────────────────────────── */&#13;
-.bruin-plan-table              { margin-bottom:4px; }&#13;
-.bruin-plan-table thead th     { font-size:11px; color:#888; font-weight:600;&#13;
-                                  border-bottom:1px solid #dee2e6 !important; padding:4px 8px; }&#13;
-.bruin-plan-table tbody td     { padding:6px 8px; vertical-align:middle; font-size:13px; }&#13;
-.bruin-plan-table .plan-row    { cursor:pointer; }&#13;
-.bruin-plan-table .plan-row:hover    { background:#f0f6fb; }&#13;
-.bruin-plan-table .plan-row.selected { background:#e8f0fe; }&#13;
-.bruin-suboption-table         { background:#f8f9fa; margin-top:4px; }&#13;
-.bruin-suboption-table td      { padding:4px 8px; font-size:12px; }&#13;
-.bruin-add-option              { padding-left:16px; }&#13;
-&#13;
-/* ── Right price panel ──────────────────────────────────────────── */&#13;
-.bruin-price-panel      { background:#fff; border:1px solid #e5e9ef;&#13;
-                           border-radius:8px; padding:14px; position:sticky; top:80px; }&#13;
-.price-panel-section    { }&#13;
-.price-panel-header     { font-size:11px; font-weight:700; letter-spacing:.08em;&#13;
-                           text-transform:uppercase; color:#555; margin-bottom:8px; }&#13;
-.price-panel-row        { display:flex; justify-content:space-between;&#13;
-                           align-items:flex-start; margin-bottom:4px; }&#13;
-.price-panel-item       { flex:1; padding-right:8px; font-size:12px; color:#333; }&#13;
-.price-panel-amount     { font-weight:600; font-size:12px; white-space:nowrap; }&#13;
-.price-panel-total      { display:flex; justify-content:space-between;&#13;
-                           border-top:1px solid #dde3ea; margin-top:6px;&#13;
-                           padding-top:6px; font-size:12px; }&#13;
-&#13;
-/* ── Action tiles — compact (product widget right panel) ────────── */&#13;
-.action-tiles-label  { font-size:11px; font-weight:600; text-transform:uppercase;&#13;
-                        letter-spacing:.06em; color:#666; margin-bottom:8px; }&#13;
-.action-tile-grid-sm { display:grid; grid-template-columns:1fr 1fr; gap:6px; }&#13;
-&#13;
-/* ── Action tiles — full size (device widget) ───────────────────── */&#13;
-.action-tile-grid    { display:grid; grid-template-columns:repeat(4,1fr); gap:12px;&#13;
-                        margin-bottom:24px; }&#13;
-@media (max-width:768px) {&#13;
-  .action-tile-grid  { grid-template-columns:repeat(2,1fr); }&#13;
-}&#13;
-&#13;
-/* ── Action tile base ───────────────────────────────────────────── */&#13;
-.action-tile {&#13;
-  display:flex; flex-direction:column; align-items:center; padding:16px 8px;&#13;
-  border:1.5px solid #dde3ea; border-radius:8px; background:#fff;&#13;
-  cursor:pointer; transition:all .15s; text-align:center; width:100%;&#13;
-}&#13;
-.action-tile-grid-sm .action-tile { padding:10px 6px; }&#13;
-.action-tile:hover   { border-color:#0063a3; background:#f0f6fb; }&#13;
-.tile-icon           { font-size:22px; margin-bottom:4px; }&#13;
-.action-tile-grid-sm .tile-icon { font-size:18px; margin-bottom:2px; }&#13;
-.tile-name           { font-size:12px; font-weight:600; color:#333; }&#13;
-.action-tile-grid-sm .tile-name { font-size:11px; }&#13;
-&#13;
-/* ── Action tile hover colours ──────────────────────────────────── */&#13;
-.action-repair:hover     { border-color:#28a745; background:#f0fff4; }&#13;
-.action-suspend:hover    { border-color:#fd7e14; background:#fff8f0; }&#13;
-.action-upgrade:hover    { border-color:#6f42c1; background:#f8f4ff; }&#13;
-.action-disconnect:hover { border-color:#dc3545; background:#fff4f4; }&#13;
-.action-disconnect .tile-name { color:#dc3545; }&#13;
-&#13;
-/* ── Form headers ───────────────────────────────────────────────── */&#13;
-.bruin-form-header {&#13;
-  font-size:16px; font-weight:700; margin-bottom:16px;&#13;
-  padding-bottom:8px; border-bottom:2px solid #e5e9ef; color:#0063a3;&#13;
-}&#13;
-.bruin-form-header-danger { color:#dc3545; border-color:#dc3545; }&#13;
-.config-summary .label    { font-size:12px; padding:4px 8px; margin-right:4px; }&#13;
-&#13;
-/* ── Device detail table ────────────────────────────────────────── */&#13;
-.bruin-detail-table        { margin-bottom:0; }&#13;
-.bruin-detail-table td     { padding:5px 6px; font-size:13px;&#13;
-                              border-top:1px solid #f0f2f5 !important; }&#13;
-.bruin-detail-table td:first-child { width:120px; font-size:11px;&#13;
-                                      font-weight:600; color:#777;&#13;
-                                      text-transform:uppercase;&#13;
-                                      letter-spacing:.04em; }&#13;
-&#13;
-/* ── Device status badge ────────────────────────────────────────── */&#13;
-.bruin-status-row { margin-bottom:10px; }&#13;
-&#13;
-/* ── Add to Cart button ─────────────────────────────────────────── */&#13;
-.bruin-price-panel .btn-primary {&#13;
-  background-color:#0a8754 !important; border-color:#0a8754 !important;&#13;
-  font-weight:600;&#13;
-}&#13;
-.bruin-price-panel .btn-primary:hover {&#13;
-  background-color:#097a4b !important; border-color:#097a4b !important;&#13;
-}&#13;
-&#13;
-/* ── Misc ───────────────────────────────────────────────────────── */&#13;
+        <css>:root {
+  /* ===== COLORS — named palette (verbatim from Bruin Style Guide) ===== */
+
+  /* Neutrals — cool gray-teal spine */
+  --bruin-black:        #000000;
+  --bruin-daintree:     #032630; /* primary text / near-black w/ teal undertone */
+  --bruin-tealblue:     #0A4758; /* dark headers, dark surfaces */
+  --bruin-casal:        #316275; /* secondary text */
+  --bruin-palesky:      #627A84; /* tertiary text */
+  --bruin-balihai:      #899FA8; /* disabled text, icons */
+  --bruin-iron:         #D1D7DA; /* borders, dividers */
+  --bruin-athensgray:   #EAEFF1; /* surface, card backgrounds */
+  --bruin-desertstorm:  #F7F8F9; /* near-white background */
+  --bruin-white:        #FFFFFF;
+
+  /* Brand teals / cyans — primary identity */
+  --bruin-bluelagoon:         #0A7787; /* PRIMARY brand, primary actions */
+  --bruin-bluelagoon-pressed: #096776; /* hover / active */
+  --bruin-bluechill:    #008297;
+  --bruin-bondiblue:    #0089A2;
+  --bruin-cerulean:     #00B0D1;
+  --bruin-java:         #20ADC5;
+  --bruin-persiangreen: #009894;
+  --bruin-freshmint:    #6EE9C5; /* success accent / mint */
+  --bruin-catskillwhite:#ECF7F9; /* pale cyan, info background */
+
+  /* Accents — status + focus */
+  --bruin-mexicanred:   #A52E2E; /* destructive deep */
+  --bruin-punch:        #DC3535; /* error / destructive */
+  --bruin-texasrose:    #FFB84A; /* warning amber */
+  --bruin-primrose:     #EAE8A2; /* soft yellow highlight */
+  --bruin-cerise:       #D22B79; /* MAGENTA — focus indicators */
+
+  /* ===== SEMANTIC COLORS — use these in components ===== */
+  /* Foreground / text */
+  --fg-default:    var(--bruin-daintree);  /* body text */
+  --fg-strong:     var(--bruin-daintree);  /* headers */
+  --fg-secondary:  var(--bruin-casal);     /* secondary copy */
+  --fg-tertiary:   var(--bruin-palesky);   /* tertiary copy, placeholders */
+  --fg-disabled:   var(--bruin-balihai);   /* disabled text &amp; icons */
+  --fg-on-dark:    var(--bruin-white);
+  --fg-on-brand:   var(--bruin-white);
+  --fg-link:       var(--bruin-bluelagoon); /* links + text buttons */
+  --fg-link-hover: var(--bruin-bluelagoon-pressed);
+
+  /* Backgrounds / surfaces */
+  --bg-page:    var(--bruin-desertstorm); /* page background */
+  --bg-surface: var(--bruin-white);       /* cards, modals */
+  --bg-subtle:  var(--bruin-athensgray);  /* subtle fills, card bg */
+  --bg-info:    var(--bruin-catskillwhite); /* info / selected */
+  --bg-dark:    var(--bruin-tealblue);    /* dark headers (light-mode), nav */
+  --bg-darker:  var(--bruin-daintree);    /* dark-mode body */
+
+  /* Borders &amp; dividers */
+  --border-default: var(--bruin-iron);
+  --border-strong:  var(--bruin-balihai);
+  --border-on-dark: rgba(255,255,255,0.16);
+
+  /* Brand / interactive */
+  --brand:           var(--bruin-bluelagoon);
+  --brand-pressed:   var(--bruin-bluelagoon-pressed);
+  --brand-secondary: var(--bruin-bluechill);
+
+  /* Status */
+  --status-success:     var(--bruin-persiangreen);
+  --status-success-bg:  #E6F3F2;
+  --status-info:        var(--bruin-bondiblue);
+  --status-info-bg:     var(--bruin-catskillwhite);
+  --status-warning:     var(--bruin-texasrose);
+  --status-warning-bg:  #FFF4E0;
+  --status-danger:      var(--bruin-punch);
+  --status-danger-bg:   #FBE4E4;
+  --status-danger-deep: var(--bruin-mexicanred);
+
+  /* Focus — signature magenta corner brackets */
+  --focus: var(--bruin-cerise);
+
+  /* Grid / table row states (verbatim from style guide) */
+  --row-default:         var(--bruin-white);
+  --row-hover:           #FBFAEC; /* warm cream */
+  --row-selected:        var(--bruin-catskillwhite);
+  --row-selected-hover:  #ECF4E8;
+  --row-zebra:           var(--bruin-athensgray);
+  --row-zebra-hover:     #EAEEE1;
+  --row-zebra-selected:  #D6E8EC;
+  --row-zebra-sel-hover: #DAE8DE;
+
+  /* ===== TYPOGRAPHY ===== */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --fw-regular: 400;
+  --fw-bold:    700;
+  --fw-black:   900;
+
+  /* Style-guide named text styles (small by intent — dense data app) */
+  --text-h1-size: 18px;          --text-h1-weight: 700;
+  --text-h2-size: 16px;          --text-h2-weight: 700;
+  --text-h3-strong-size: 14px;   --text-h3-strong-weight: 700;
+  --text-h3-size: 14px;          --text-h3-weight: 400;
+  --text-body-strong-size: 12px; --text-body-strong-weight: 700;
+  --text-body-size: 12px;        --text-body-weight: 400;
+  --text-body-emphasis-size: 12px; --text-body-emphasis-style: italic;
+  --text-overline-size: 12px;    --text-overline-weight: 400;
+  --text-button-size: 12px;      --text-button-weight: 400;
+
+  /* Marketing / display sizes (bruin.com, not in app) */
+  --text-display-1: 56px;
+  --text-display-2: 40px;
+  --text-display-3: 28px;
+
+  --leading-tight:   1.2;
+  --leading-default: 1.45;
+  --leading-loose:   1.6;
+
+  /* ===== SPACING — 4px base grid ===== */
+  --space-0: 0;    --space-1: 2px;  --space-2: 4px;  --space-3: 8px;
+  --space-4: 12px; --space-5: 16px; --space-6: 20px; --space-7: 24px;
+  --space-8: 32px; --space-9: 40px; --space-10: 48px; --space-12: 64px;
+
+  /* ===== RADII — restrained, tool-like ===== */
+  --radius-xs:   2px;    /* inputs */
+  --radius-sm:   2.5px;  /* small chrome */
+  --radius-md:   6px;    /* buttons */
+  --radius-lg:   6px;    /* cards */
+  --radius-xl:   10px;   /* modals */
+  --radius-pill: 9999px;
+
+  /* ===== ELEVATION (borders do the work; shadows only floating chrome) ===== */
+  --elev-0: none;
+  --elev-1: 0 1px 2px rgba(3,38,48,0.06);
+  --elev-2: 0 2px 6px rgba(3,38,48,0.08), 0 1px 2px rgba(3,38,48,0.04);
+  --elev-3: 0 8px 24px rgba(3,38,48,0.12), 0 2px 6px rgba(3,38,48,0.06);
+  --elev-4: 0 24px 48px rgba(3,38,48,0.18), 0 4px 12px rgba(3,38,48,0.08);
+
+  /* ===== MOTION — ease-out only ===== */
+  --ease-out:    cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.6, 0.1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 240ms;
+}
+
+/* ============================================================
+   DARK MODE — Bruin is "dark-mode first". Palette stays the same;
+   surfaces and text invert.
+   ============================================================ */
+:root[data-theme="dark"], .bruin-dark {
+  --fg-default:    #E7ECEE;
+  --fg-strong:     #FFFFFF;
+  --fg-secondary:  #A8BAC1;
+  --fg-tertiary:   #7A8E97;
+  --fg-disabled:   #5A6E77;
+  --fg-link:       #6FD6E8;
+  --fg-link-hover: #9AE3F1;
+
+  --bg-page:    #021A21; /* darker Daintree */
+  --bg-surface: #052832; /* Daintree-ish card */
+  --bg-subtle:  #0A3845; /* deeper teal surface */
+  --bg-info:    #0E4A5A;
+  --bg-dark:    var(--bruin-daintree);
+  --bg-darker:  #000010;
+
+  --border-default: rgba(255,255,255,0.10);
+  --border-strong:  rgba(255,255,255,0.22);
+
+  --brand:         #20BCD3;
+  --brand-pressed: #0FA5BC;
+
+  --row-default:         #052832;
+  --row-hover:           #0A3845;
+  --row-selected:        #0E4A5A;
+  --row-selected-hover:  #115769;
+  --row-zebra:           #07313D;
+  --row-zebra-hover:     #0A3F4F;
+  --row-zebra-selected:  #0E4A5A;
+  --row-zebra-sel-hover: #125B6E;
+
+  --status-success-bg: rgba(110,233,197,0.10);
+  --status-info-bg:    rgba(0,176,209,0.12);
+  --status-warning-bg: rgba(255,184,74,0.12);
+  --status-danger-bg:  rgba(220,53,53,0.14);
+
+  --elev-1: 0 1px 2px rgba(0,0,0,0.40);
+  --elev-2: 0 2px 6px rgba(0,0,0,0.45), 0 1px 2px rgba(0,0,0,0.30);
+  --elev-3: 0 8px 24px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.35);
+  --elev-4: 0 24px 48px rgba(0,0,0,0.65), 0 4px 12px rgba(0,0,0,0.40);
+}
+
+/* ================================================================
+   BRUIN MOBILITY — Shared Theme CSS
+   Apply to: bruin-product-detail, bruin_device (and all future
+   Bruin widgets). Paste into each widget's CSS field.
+   ================================================================ */
+
+/* ── Layout ─────────────────────────────────────────────────────── */
+.bruin-breadcrumb { margin-bottom:8px; }
+.bruin-breadcrumb a { color:var(--brand,#0063a3); }
+.bruin-breadcrumb a:hover { text-decoration:underline; }
+.bruin-product  { padding:16px 0; }
+.bruin-device   { padding:16px 0; }
+
+/* ── Product image ──────────────────────────────────────────────── */
+.bruin-product-image { min-height:200px; display:flex; align-items:center; justify-content:center; }
+.product-img         { max-height:260px; border-radius:8px; max-width:100%; }
+.no-image-placeholder{ text-align:center; padding:40px 20px; }
+.bruin-cat-icon-large{ font-size:64px; }
+
+/* ── Product header ─────────────────────────────────────────────── */
+.product-title { font-size:20px; font-weight:600; margin-bottom:2px; }
+.product-brand { font-size:13px; margin-bottom:8px; }
+
+/* ── Selectors ──────────────────────────────────────────────────── */
+.selector-group   { margin-bottom:12px; }
+.selector-label   { display:block; font-size:11px; font-weight:700; letter-spacing:.08em;
+                    color:var(--fg-tertiary,#555); margin-bottom:5px; text-transform:uppercase; }
+.selector-buttons { display:flex; flex-wrap:wrap; gap:5px; }
+.selector-btn {
+  padding:5px 12px; border:1.5px solid var(--border-default,#c8d0d8); border-radius:5px;
+  background:var(--bg-surface,#fff); cursor:pointer; font-size:12px; color:var(--fg-default,#333);
+  transition:all .15s; display:inline-flex; align-items:center; gap:3px;
+}
+.selector-btn:hover  { border-color:#0063a3; color:#0063a3; }
+.selector-btn.active { background:var(--brand,#0063a3); color:var(--fg-on-brand,#fff); border-color:var(--brand,#0063a3); font-weight:600; }
+.selector-btn-color  { padding:5px 10px; }
+.selector-btn-carrier{ max-width:140px; }
+.selector-btn-sm     { padding:3px 8px; font-size:11px; }
+.bruin-region-select { max-width:220px; margin-top:2px; }
+
+/* ── SKU/Price inline box ───────────────────────────────────────── */
+.bruin-sku-price-box { background:var(--bg-subtle,#f8f9fa); border:1px solid var(--border-default,#e5e9ef);
+                       border-radius:6px; padding:10px 14px; margin:12px 0; }
+.bspb-price          { font-size:22px; font-weight:700; color:var(--fg-default,#333); }
+.bspb-label          { font-size:12px; }
+
+/* ── Section blocks (Plans / Features / Dual SIM / Intl) ────────── */
+.bruin-section        { }
+.bruin-section-header { font-size:11px; font-weight:700; letter-spacing:.1em;
+                        text-transform:uppercase; color:var(--fg-tertiary,#555);
+                        border-bottom:1px solid var(--border-default,#e5e9ef); padding-bottom:6px;
+                        margin-bottom:8px; }
+.bruin-section-count  { background:var(--brand,#0063a3); color:var(--fg-on-brand,#fff); border-radius:10px;
+                        padding:1px 7px; font-size:10px; margin-left:6px; }
+
+/* ── Plan tables ────────────────────────────────────────────────── */
+.bruin-plan-table              { margin-bottom:4px; }
+.bruin-plan-table thead th     { font-size:11px; color:var(--fg-tertiary,#888); font-weight:600;
+                                  border-bottom:1px solid var(--border-default,#dee2e6) !important; padding:4px 8px; }
+.bruin-plan-table tbody td     { padding:6px 8px; vertical-align:middle; font-size:13px; }
+.bruin-plan-table .plan-row    { cursor:pointer; }
+.bruin-plan-table .plan-row:hover    { background:#f0f6fb; }
+.bruin-plan-table .plan-row.selected { background:var(--bg-info,#e8f0fe); }
+.bruin-suboption-table         { background:var(--bg-subtle,#f8f9fa); margin-top:4px; }
+.bruin-suboption-table td      { padding:4px 8px; font-size:12px; }
+.bruin-add-option              { padding-left:16px; }
+
+/* ── Right price panel ──────────────────────────────────────────── */
+.bruin-price-panel      { background:var(--bg-surface,#fff); border:1px solid var(--border-default,#e5e9ef);
+                           border-radius:var(--radius-md,6px); padding:14px; position:sticky; top:80px; }
+.price-panel-section    { }
+.price-panel-header     { font-size:11px; font-weight:700; letter-spacing:.08em;
+                           text-transform:uppercase; color:var(--fg-tertiary,#555); margin-bottom:8px; }
+.price-panel-row        { display:flex; justify-content:space-between;
+                           align-items:flex-start; margin-bottom:4px; }
+.price-panel-item       { flex:1; padding-right:8px; font-size:12px; color:var(--fg-default,#333); }
+.price-panel-amount     { font-weight:600; font-size:12px; white-space:nowrap; }
+.price-panel-total      { display:flex; justify-content:space-between;
+                           border-top:1px solid var(--border-default,#dde3ea); margin-top:6px;
+                           padding-top:6px; font-size:12px; }
+
+/* ── Action tiles — compact (product widget right panel) ────────── */
+.action-tiles-label  { font-size:11px; font-weight:600; text-transform:uppercase;
+                        letter-spacing:.06em; color:var(--fg-tertiary,#666); margin-bottom:8px; }
+.action-tile-grid-sm { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+
+/* ── Action tiles — full size (device widget) ───────────────────── */
+.action-tile-grid    { display:grid; grid-template-columns:repeat(4,1fr); gap:12px;
+                        margin-bottom:24px; }
+@media (max-width:768px) {
+  .action-tile-grid  { grid-template-columns:repeat(2,1fr); }
+}
+
+/* ── Action tile base ───────────────────────────────────────────── */
+.action-tile {
+  display:flex; flex-direction:column; align-items:center; padding:16px 8px;
+  border:1.5px solid var(--border-default,#dde3ea); border-radius:var(--radius-md,6px); background:var(--bg-surface,#fff);
+  cursor:pointer; transition:all .15s; text-align:center; width:100%;
+}
+.action-tile-grid-sm .action-tile { padding:10px 6px; }
+.action-tile:hover   { border-color:#0063a3; background:#f0f6fb; }
+.tile-icon           { font-size:22px; margin-bottom:4px; }
+.action-tile-grid-sm .tile-icon { font-size:18px; margin-bottom:2px; }
+.tile-name           { font-size:12px; font-weight:600; color:var(--fg-default,#333); }
+.action-tile-grid-sm .tile-name { font-size:11px; }
+
+/* ── Action tile hover colours ──────────────────────────────────── */
+.action-repair:hover     { border-color:#28a745; background:#f0fff4; }
+.action-suspend:hover    { border-color:#fd7e14; background:#fff8f0; }
+.action-upgrade:hover    { border-color:#6f42c1; background:#f8f4ff; }
+.action-disconnect:hover { border-color:#dc3545; background:#fff4f4; }
+.action-disconnect .tile-name { color:var(--status-danger,#dc3545); }
+
+/* ── Form headers ───────────────────────────────────────────────── */
+.bruin-form-header {
+  font-size:16px; font-weight:700; margin-bottom:16px;
+  padding-bottom:8px; border-bottom:2px solid var(--border-default,#e5e9ef); color:var(--brand,#0063a3);
+}
+.bruin-form-header-danger { color:var(--status-danger,#dc3545); border-color:var(--status-danger,#dc3545); }
+.config-summary .label    { font-size:12px; padding:4px 8px; margin-right:4px; }
+
+/* ── Device detail table ────────────────────────────────────────── */
+.bruin-detail-table        { margin-bottom:0; }
+.bruin-detail-table td     { padding:5px 6px; font-size:13px;
+                              border-top:1px solid var(--border-default,#f0f2f5) !important; }
+.bruin-detail-table td:first-child { width:120px; font-size:11px;
+                                      font-weight:600; color:var(--fg-tertiary,#777);
+                                      text-transform:uppercase;
+                                      letter-spacing:.04em; }
+
+/* ── Device status badge ────────────────────────────────────────── */
+.bruin-status-row { margin-bottom:10px; }
+
+/* ── Add to Cart button ─────────────────────────────────────────── */
+.bruin-price-panel .btn-primary {
+  background-color:var(--status-success,#0a8754) !important; border-color:var(--status-success,#0a8754) !important;
+  font-weight:600;
+}
+.bruin-price-panel .btn-primary:hover {
+  background-color:#097a4b !important; border-color:#097a4b !important;
+}
+
+/* ── Misc ───────────────────────────────────────────────────────── */
 .alert-sm { padding:6px 10px; font-size:12px; margin-bottom:8px; }</css>
         <data_table>sp_instance</data_table>
         <demo_data/>
@@ -1096,14 +1285,14 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-26 01:04:50</sys_created_on>
         <sys_id>4603f4e287f3fe90abc387f40cbb356c</sys_id>
-        <sys_mod_count>33</sys_mod_count>
+        <sys_mod_count>36</sys_mod_count>
         <sys_name>Bruin Product Detail</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sp_widget_4603f4e287f3fe90abc387f40cbb356c</sys_update_name>
         <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-05-21 17:58:36</sys_updated_on>
+        <sys_updated_on>2026-07-07 17:38:11</sys_updated_on>
         <template><![CDATA[<div class="bruin-product" ng-if="!c.loading && c.product">
 
   <!-- Breadcrumb -->
@@ -1134,7 +1323,7 @@
         <table class="table table-condensed" style="font-size:12px;">
           <tbody>
             <tr ng-repeat="spec in c.specs">
-              <td style="color:#666;width:45%;">{{spec.name}}</td>
+              <td style="color:var(--fg-tertiary,#666);width:45%;">{{spec.name}}</td>
               <td>
                 <span ng-repeat="v in spec.values">
                   {{v.name || v.value}}<span ng-if="!$last">, </span>
@@ -1374,7 +1563,7 @@
       <!-- Description -->
       <div ng-if="c.product.description" style="margin-top:16px;">
         <div class="bruin-section-header">Description</div>
-        <p style="font-size:13px;color:#555;">{{c.product.description}}</p>
+        <p style="font-size:13px;color:var(--fg-tertiary,#555);">{{c.product.description}}</p>
       </div>
 
     </div><!-- end col-md-6 -->
@@ -1512,8 +1701,8 @@
 
 <!-- Loading state -->
 <div ng-if="c.loading" class="text-center" style="padding:60px 0;">
-  <i class="fa fa-spinner fa-spin fa-3x" style="color:#00857d;"></i>
-  <p style="margin-top:16px;color:#666;">Loading product details...</p>
+  <i class="fa fa-spinner fa-spin fa-3x" style="color:var(--brand,#00857d);"></i>
+  <p style="margin-top:16px;color:var(--fg-tertiary,#666);">Loading product details...</p>
 </div>
 
 <!-- Error state -->

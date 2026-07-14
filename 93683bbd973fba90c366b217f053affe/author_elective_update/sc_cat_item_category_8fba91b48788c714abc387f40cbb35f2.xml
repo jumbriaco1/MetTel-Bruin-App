@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_category">
+    <sc_cat_item_category action="DELETE">
+        <sc_cat_item display_value="Samsung Galaxy Tab">8230a397873b3ad0abc387f40cbb3574</sc_cat_item>
+        <sc_category display_value="CTEST">693955b48748c714abc387f40cbb35c9</sc_category>
+        <sys_class_name>sc_cat_item_category</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-04-02 03:44:10</sys_created_on>
+        <sys_id>8fba91b48788c714abc387f40cbb35f2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>CTEST.Samsung Galaxy Tab</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sc_cat_item_category_8fba91b48788c714abc387f40cbb35f2</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-04-02 03:44:10</sys_updated_on>
+    </sc_cat_item_category>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</application>
+        <file_path/>
+        <instance_id>2895bfca1bb3b15099372179bc4bcb27</instance_id>
+        <instance_name>mettelcorpdev</instance_name>
+        <name>sc_cat_item_category_8fba91b48788c714abc387f40cbb35f2</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_category"><sc_cat_item_category action="INSERT_OR_UPDATE"><sc_cat_item display_value="Samsung Galaxy Tab">8230a397873b3ad0abc387f40cbb3574</sc_cat_item><sc_category display_value="CTEST">693955b48748c714abc387f40cbb35c9</sc_category><sys_class_name>sc_cat_item_category</sys_class_name><sys_created_by>oajisebutu@mettel.net</sys_created_by><sys_created_on>2026-04-02 03:44:10</sys_created_on><sys_id>8fba91b48788c714abc387f40cbb35f2</sys_id><sys_mod_count>0</sys_mod_count><sys_name>CTEST.Samsung Galaxy Tab</sys_name><sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package><sys_policy/><sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope><sys_update_name>sc_cat_item_category_8fba91b48788c714abc387f40cbb35f2</sys_update_name><sys_updated_by>oajisebutu@mettel.net</sys_updated_by><sys_updated_on>2026-04-02 03:44:10</sys_updated_on></sc_cat_item_category></record_update>]]></payload>
+        <payload_hash>-240413941</payload_hash>
+        <record_name>CTEST.Samsung Galaxy Tab</record_name>
+        <reverted_from/>
+        <source>01c9814097484314c366b217f053af60</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-04-02 03:44:10</sys_created_on>
+        <sys_id>cfba91b48788c714abc387f40cbb35f8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19d4c4a98a10000001</sys_recorded_at>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-04-02 03:44:10</sys_updated_on>
+        <type>Catalog Item Category</type>
+        <update_guid>4bba91b41888c71452ceda59788aaff7</update_guid>
+        <update_guid_history>4bba91b41888c71452ceda59788aaff7:-240413941</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="CTEST.Samsung Galaxy Tab">843b8f5297898f10c366b217f053af27</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-05-26 20:49:10</sys_created_on>
+        <sys_db_object display_value="" name="sc_cat_item_category">sc_cat_item_category</sys_db_object>
+        <sys_id>07320973cdb340949ad07b6a5fd9a844</sys_id>
+        <sys_metadata>8fba91b48788c714abc387f40cbb35f2</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>CTEST.Samsung Galaxy Tab</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_scope_delete display_value="">1b347241fd4a4072b0c533c7db007504</sys_scope_delete>
+        <sys_update_name>sc_cat_item_category_8fba91b48788c714abc387f40cbb35f2</sys_update_name>
+        <sys_update_version display_value="sc_cat_item_category_8fba91b48788c714abc387f40cbb35f2">cfba91b48788c714abc387f40cbb35f8</sys_update_version>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-05-26 20:49:10</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

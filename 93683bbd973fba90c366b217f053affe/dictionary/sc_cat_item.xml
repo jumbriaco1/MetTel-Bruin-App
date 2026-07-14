@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="all_tables.synch_attachments=true,all_tables.text_index_translations=true,global_search_config_handler=CatalogItem,kagami_csindex_enabled=true,text_wiki_translations=true,update_synch=true" db_object_id="0ca0d01e87b331104ad8ca680cbb351c" extends="sys_metadata" label="Catalog Item" max_length="40" name="sc_cat_item" read_roles="catalog,itil" text_index="true" type="collection">
+        <element label="Bruin Attributes JSON" max_length="8000" name="x_g_mtcm_bruin_m_1_u_bruin_attributes" type="string"/>
+        <element label="Bruin Last Synced" max_length="40" name="x_g_mtcm_bruin_m_1_u_bruin_last_synced" type="glide_date_time"/>
+        <element label="Bruin SKU" max_length="255" name="x_g_mtcm_bruin_m_1_u_bruin_sku" type="string"/>
+        <element label="Bruin SKUs JSON" max_length="8000" name="x_g_mtcm_bruin_m_1_u_bruin_skus" type="string"/>
+    </element>
+</database>

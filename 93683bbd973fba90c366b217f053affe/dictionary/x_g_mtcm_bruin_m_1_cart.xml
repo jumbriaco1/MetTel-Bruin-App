@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="3457c66787bdcb10abc387f40cbb3540" label="Bruin Cart" max_length="40" name="x_g_mtcm_bruin_m_1_cart" type="collection">
+        <element label="Billing Account" max_length="100" name="billing_account" type="string"/>
+        <element label="Carrier" max_length="100" name="carrier" type="string"/>
+        <element label="Checked Out" max_length="40" name="checked_out" type="boolean"/>
+        <element label="Price" max_length="20" name="price" type="decimal"/>
+        <element label="Product ID" max_length="100" name="product_id" type="string"/>
+        <element label="Product Name" max_length="200" name="product_name" type="string"/>
+        <element label="Quantity" max_length="40" name="quantity" type="integer"/>
+        <element label="SKU" max_length="100" name="sku" type="string"/>
+        <element label="Request Sub Type" max_length="60" name="sub_type" type="string"/>
+        <element label="User" max_length="32" name="user" reference="sys_user" type="reference"/>
+        <index name="index">
+            <element name="user"/>
+        </index>
+    </element>
+</database>

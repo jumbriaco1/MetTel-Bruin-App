@@ -28,43 +28,241 @@
   };
 };]]></client_script>
         <controller_as>c</controller_as>
-        <css>.bruin-devices-page { padding:24px; }
+        <css>/* ============================================================
+   Bruin 2.0 Design System — embedded token layer
+   (copied verbatim from design-system/colors_and_type.css)
+   SP widget CSS is global, so :root resolves on this page.
+   ============================================================ */
+:root {
+  /* ===== COLORS — named palette (verbatim from Bruin Style Guide) ===== */
+
+  /* Neutrals — cool gray-teal spine */
+  --bruin-black:        #000000;
+  --bruin-daintree:     #032630; /* primary text / near-black w/ teal undertone */
+  --bruin-tealblue:     #0A4758; /* dark headers, dark surfaces */
+  --bruin-casal:        #316275; /* secondary text */
+  --bruin-palesky:      #627A84; /* tertiary text */
+  --bruin-balihai:      #899FA8; /* disabled text, icons */
+  --bruin-iron:         #D1D7DA; /* borders, dividers */
+  --bruin-athensgray:   #EAEFF1; /* surface, card backgrounds */
+  --bruin-desertstorm:  #F7F8F9; /* near-white background */
+  --bruin-white:        #FFFFFF;
+
+  /* Brand teals / cyans — primary identity */
+  --bruin-bluelagoon:         #0A7787; /* PRIMARY brand, primary actions */
+  --bruin-bluelagoon-pressed: #096776; /* hover / active */
+  --bruin-bluechill:    #008297;
+  --bruin-bondiblue:    #0089A2;
+  --bruin-cerulean:     #00B0D1;
+  --bruin-java:         #20ADC5;
+  --bruin-persiangreen: #009894;
+  --bruin-freshmint:    #6EE9C5; /* success accent / mint */
+  --bruin-catskillwhite:#ECF7F9; /* pale cyan, info background */
+
+  /* Accents — status + focus */
+  --bruin-mexicanred:   #A52E2E; /* destructive deep */
+  --bruin-punch:        #DC3535; /* error / destructive */
+  --bruin-texasrose:    #FFB84A; /* warning amber */
+  --bruin-primrose:     #EAE8A2; /* soft yellow highlight */
+  --bruin-cerise:       #D22B79; /* MAGENTA — focus indicators */
+
+  /* ===== SEMANTIC COLORS — use these in components ===== */
+  /* Foreground / text */
+  --fg-default:    var(--bruin-daintree);  /* body text */
+  --fg-strong:     var(--bruin-daintree);  /* headers */
+  --fg-secondary:  var(--bruin-casal);     /* secondary copy */
+  --fg-tertiary:   var(--bruin-palesky);   /* tertiary copy, placeholders */
+  --fg-disabled:   var(--bruin-balihai);   /* disabled text &amp; icons */
+  --fg-on-dark:    var(--bruin-white);
+  --fg-on-brand:   var(--bruin-white);
+  --fg-link:       var(--bruin-bluelagoon); /* links + text buttons */
+  --fg-link-hover: var(--bruin-bluelagoon-pressed);
+
+  /* Backgrounds / surfaces */
+  --bg-page:    var(--bruin-desertstorm); /* page background */
+  --bg-surface: var(--bruin-white);       /* cards, modals */
+  --bg-subtle:  var(--bruin-athensgray);  /* subtle fills, card bg */
+  --bg-info:    var(--bruin-catskillwhite); /* info / selected */
+  --bg-dark:    var(--bruin-tealblue);    /* dark headers (light-mode), nav */
+  --bg-darker:  var(--bruin-daintree);    /* dark-mode body */
+
+  /* Borders &amp; dividers */
+  --border-default: var(--bruin-iron);
+  --border-strong:  var(--bruin-balihai);
+  --border-on-dark: rgba(255,255,255,0.16);
+
+  /* Brand / interactive */
+  --brand:           var(--bruin-bluelagoon);
+  --brand-pressed:   var(--bruin-bluelagoon-pressed);
+  --brand-secondary: var(--bruin-bluechill);
+
+  /* Status */
+  --status-success:     var(--bruin-persiangreen);
+  --status-success-bg:  #E6F3F2;
+  --status-info:        var(--bruin-bondiblue);
+  --status-info-bg:     var(--bruin-catskillwhite);
+  --status-warning:     var(--bruin-texasrose);
+  --status-warning-bg:  #FFF4E0;
+  --status-danger:      var(--bruin-punch);
+  --status-danger-bg:   #FBE4E4;
+  --status-danger-deep: var(--bruin-mexicanred);
+
+  /* Focus — signature magenta corner brackets */
+  --focus: var(--bruin-cerise);
+
+  /* Grid / table row states (verbatim from style guide) */
+  --row-default:         var(--bruin-white);
+  --row-hover:           #FBFAEC; /* warm cream */
+  --row-selected:        var(--bruin-catskillwhite);
+  --row-selected-hover:  #ECF4E8;
+  --row-zebra:           var(--bruin-athensgray);
+  --row-zebra-hover:     #EAEEE1;
+  --row-zebra-selected:  #D6E8EC;
+  --row-zebra-sel-hover: #DAE8DE;
+
+  /* ===== TYPOGRAPHY ===== */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --fw-regular: 400;
+  --fw-bold:    700;
+  --fw-black:   900;
+
+  /* Style-guide named text styles (small by intent — dense data app) */
+  --text-h1-size: 18px;          --text-h1-weight: 700;
+  --text-h2-size: 16px;          --text-h2-weight: 700;
+  --text-h3-strong-size: 14px;   --text-h3-strong-weight: 700;
+  --text-h3-size: 14px;          --text-h3-weight: 400;
+  --text-body-strong-size: 12px; --text-body-strong-weight: 700;
+  --text-body-size: 12px;        --text-body-weight: 400;
+  --text-body-emphasis-size: 12px; --text-body-emphasis-style: italic;
+  --text-overline-size: 12px;    --text-overline-weight: 400;
+  --text-button-size: 12px;      --text-button-weight: 400;
+
+  /* Marketing / display sizes (bruin.com, not in app) */
+  --text-display-1: 56px;
+  --text-display-2: 40px;
+  --text-display-3: 28px;
+
+  --leading-tight:   1.2;
+  --leading-default: 1.45;
+  --leading-loose:   1.6;
+
+  /* ===== SPACING — 4px base grid ===== */
+  --space-0: 0;    --space-1: 2px;  --space-2: 4px;  --space-3: 8px;
+  --space-4: 12px; --space-5: 16px; --space-6: 20px; --space-7: 24px;
+  --space-8: 32px; --space-9: 40px; --space-10: 48px; --space-12: 64px;
+
+  /* ===== RADII — restrained, tool-like ===== */
+  --radius-xs:   2px;    /* inputs */
+  --radius-sm:   2.5px;  /* small chrome */
+  --radius-md:   6px;    /* buttons */
+  --radius-lg:   6px;    /* cards */
+  --radius-xl:   10px;   /* modals */
+  --radius-pill: 9999px;
+
+  /* ===== ELEVATION (borders do the work; shadows only floating chrome) ===== */
+  --elev-0: none;
+  --elev-1: 0 1px 2px rgba(3,38,48,0.06);
+  --elev-2: 0 2px 6px rgba(3,38,48,0.08), 0 1px 2px rgba(3,38,48,0.04);
+  --elev-3: 0 8px 24px rgba(3,38,48,0.12), 0 2px 6px rgba(3,38,48,0.06);
+  --elev-4: 0 24px 48px rgba(3,38,48,0.18), 0 4px 12px rgba(3,38,48,0.08);
+
+  /* ===== MOTION — ease-out only ===== */
+  --ease-out:    cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.6, 0.1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 240ms;
+}
+
+/* ============================================================
+   DARK MODE — Bruin is "dark-mode first". Palette stays the same;
+   surfaces and text invert.
+   ============================================================ */
+:root[data-theme="dark"], .bruin-dark {
+  --fg-default:    #E7ECEE;
+  --fg-strong:     #FFFFFF;
+  --fg-secondary:  #A8BAC1;
+  --fg-tertiary:   #7A8E97;
+  --fg-disabled:   #5A6E77;
+  --fg-link:       #6FD6E8;
+  --fg-link-hover: #9AE3F1;
+
+  --bg-page:    #021A21; /* darker Daintree */
+  --bg-surface: #052832; /* Daintree-ish card */
+  --bg-subtle:  #0A3845; /* deeper teal surface */
+  --bg-info:    #0E4A5A;
+  --bg-dark:    var(--bruin-daintree);
+  --bg-darker:  #000010;
+
+  --border-default: rgba(255,255,255,0.10);
+  --border-strong:  rgba(255,255,255,0.22);
+
+  --brand:         #20BCD3;
+  --brand-pressed: #0FA5BC;
+
+  --row-default:         #052832;
+  --row-hover:           #0A3845;
+  --row-selected:        #0E4A5A;
+  --row-selected-hover:  #115769;
+  --row-zebra:           #07313D;
+  --row-zebra-hover:     #0A3F4F;
+  --row-zebra-selected:  #0E4A5A;
+  --row-zebra-sel-hover: #125B6E;
+
+  --status-success-bg: rgba(110,233,197,0.10);
+  --status-info-bg:    rgba(0,176,209,0.12);
+  --status-warning-bg: rgba(255,184,74,0.12);
+  --status-danger-bg:  rgba(220,53,53,0.14);
+
+  --elev-1: 0 1px 2px rgba(0,0,0,0.40);
+  --elev-2: 0 2px 6px rgba(0,0,0,0.45), 0 1px 2px rgba(0,0,0,0.30);
+  --elev-3: 0 8px 24px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.35);
+  --elev-4: 0 24px 48px rgba(0,0,0,0.65), 0 4px 12px rgba(0,0,0,0.40);
+}
+
+/* ================================================================
+   MY BRUIN DEVICES — device list widget (restyled to Bruin 2.0 tokens)
+   ================================================================ */
+.bruin-devices-page { padding:24px; }
 .org-header { display:flex; justify-content:space-between; align-items:center;
-  background:linear-gradient(135deg,#1a1a2e,#0f3460); color:#fff;
-  border-radius:10px; padding:24px 28px; margin-bottom:28px; }
+  background:linear-gradient(135deg,#1a1a2e,#0f3460); color:var(--fg-on-dark,#fff);
+  border-radius:var(--radius-md,6px); padding:24px 28px; margin-bottom:28px; }
 .org-name { font-size:22px; font-weight:700; margin-bottom:4px; }
 .org-meta { font-size:13px; opacity:.8; }
 .stat-pill { background:rgba(255,255,255,.15); border-radius:20px; padding:6px 16px; font-size:13px; }
 .category-section { margin-bottom:32px; }
 .category-header { display:flex; align-items:center; gap:10px; font-size:17px; font-weight:600;
-  color:#1a1a2e; border-bottom:2px solid #e0e0e0; padding-bottom:10px; margin-bottom:16px; }
-.category-header i { color:#0f3460; width:18px; text-align:center; }
-.cat-count { margin-left:auto; background:#e8f4fd; color:#1a6fa8;
+  color:var(--fg-strong,#1a1a2e); border-bottom:2px solid var(--border-default,#e0e0e0); padding-bottom:10px; margin-bottom:16px; }
+.category-header i { color:var(--fg-strong,#0f3460); width:18px; text-align:center; }
+.cat-count { margin-left:auto; background:var(--bg-subtle,#e8f4fd); color:var(--brand,#1a6fa8);
   border-radius:12px; padding:1px 10px; font-size:12px; font-weight:600; }
 .page-header { display:flex; align-items:center; gap:12px; margin-bottom:24px; }
 .page-header h2 { margin:0; font-size:22px; font-weight:600; }
-.device-count-pill { background:#e8f4fd; color:#1a6fa8; padding:2px 10px; border-radius:12px; font-size:13px; }
+.device-count-pill { background:var(--bg-subtle,#e8f4fd); color:var(--brand,#1a6fa8); padding:2px 10px; border-radius:12px; font-size:13px; }
 .device-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px; }
-.device-card { background:#fff; border:1px solid #e0e0e0; border-radius:8px;
+.device-card { background:var(--bg-surface,#fff); border:1px solid var(--border-default,#e0e0e0); border-radius:var(--radius-md,6px);
   cursor:pointer; transition:box-shadow .18s,transform .18s; }
 .device-card:hover { box-shadow:0 4px 18px rgba(0,0,0,.11); transform:translateY(-2px); }
 .device-card-header { padding:12px 14px 0; display:flex; gap:8px; align-items:center; }
 .device-card-body { padding:10px 14px; }
-.device-card-footer { padding:8px 14px 10px; border-top:1px solid #f0f0f0;
-  text-align:right; font-size:12px; color:#1a6fa8; }
-.device-name { font-size:14px; font-weight:600; margin-bottom:7px; color:#1a1a2e; }
-.device-meta { font-size:12px; color:#555; margin-bottom:3px; }
-.device-meta .lbl { font-weight:600; color:#333; margin-right:4px; }
+.device-card-footer { padding:8px 14px 10px; border-top:1px solid var(--border-default,#f0f0f0);
+  text-align:right; font-size:12px; color:var(--brand,#1a6fa8); }
+.device-name { font-size:14px; font-weight:600; margin-bottom:7px; color:var(--fg-strong,#1a1a2e); }
+.device-meta { font-size:12px; color:var(--fg-tertiary,#555); margin-bottom:3px; }
+.device-meta .lbl { font-weight:600; color:var(--fg-default,#333); margin-right:4px; }
 .status-badge { padding:2px 8px; border-radius:10px; font-size:11px;
   font-weight:700; text-transform:uppercase; }
-.status-active       { background:#d4edda; color:#155724; }
-.status-disconnected { background:#f8d7da; color:#721c24; }
-.status-suspended    { background:#fff3cd; color:#856404; }
-.status-pending      { background:#d1ecf1; color:#0c5460; }
-.status-terminated   { background:#e2e3e5; color:#383d41; }
-.status-unknown      { background:#f0f0f0; color:#666; }
-.frozen-badge { font-size:12px; color:#856404; }
-.empty-state { text-align:center; padding:60px 20px; color:#bbb; }</css>
+.status-active       { background:var(--status-success-bg,#d4edda); color:var(--status-success,#155724); }
+.status-disconnected { background:var(--status-danger-bg,#f8d7da); color:var(--status-danger,#721c24); }
+.status-suspended    { background:var(--status-warning-bg,#fff3cd); color:var(--status-warning,#856404); }
+.status-pending      { background:var(--status-info-bg,#d1ecf1); color:var(--status-info,#0c5460); }
+.status-terminated   { background:var(--bg-subtle,#e2e3e5); color:var(--fg-default,#383d41); }
+.status-unknown      { background:var(--bg-subtle,#f0f0f0); color:var(--fg-tertiary,#666); }
+.frozen-badge { font-size:12px; color:var(--status-warning,#856404); }
+.empty-state { text-align:center; padding:60px 20px; color:var(--fg-tertiary,#bbb); }
+</css>
         <data_table>sp_instance</data_table>
         <demo_data/>
         <description/>
@@ -132,14 +330,14 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-04-02 20:17:54</sys_created_on>
         <sys_id>772e704987c48b14abc387f40cbb35f6</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>3</sys_mod_count>
         <sys_name>My Bruin Devices</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sp_widget_772e704987c48b14abc387f40cbb35f6</sys_update_name>
-        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-04-05 19:20:03</sys_updated_on>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-07-07 17:42:07</sys_updated_on>
         <template><![CDATA[<div class="bruin-devices-page">
 
   <!-- MANAGER VIEW -->

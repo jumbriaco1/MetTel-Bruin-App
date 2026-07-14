@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_category">
+    <sc_cat_item_category action="DELETE">
+        <sc_cat_item display_value="Missouri Spectra - RG 16">40cf9f5f87f73ad0abc387f40cbb3555</sc_cat_item>
+        <sc_category display_value="Lookups">a53955b48748c714abc387f40cbb356b</sc_category>
+        <sys_class_name>sc_cat_item_category</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-04-02 03:41:12</sys_created_on>
+        <sys_id>ef0a5dbc8748c714abc387f40cbb35c0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Lookups.Missouri Spectra - RG 16</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sc_cat_item_category_ef0a5dbc8748c714abc387f40cbb35c0</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-04-02 03:41:12</sys_updated_on>
+    </sc_cat_item_category>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</application>
+        <file_path/>
+        <instance_id>2895bfca1bb3b15099372179bc4bcb27</instance_id>
+        <instance_name>mettelcorpdev</instance_name>
+        <name>sc_cat_item_category_ef0a5dbc8748c714abc387f40cbb35c0</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_category"><sc_cat_item_category action="INSERT_OR_UPDATE"><sc_cat_item display_value="Missouri Spectra - RG 16">40cf9f5f87f73ad0abc387f40cbb3555</sc_cat_item><sc_category display_value="Lookups">a53955b48748c714abc387f40cbb356b</sc_category><sys_class_name>sc_cat_item_category</sys_class_name><sys_created_by>oajisebutu@mettel.net</sys_created_by><sys_created_on>2026-04-02 03:41:12</sys_created_on><sys_id>ef0a5dbc8748c714abc387f40cbb35c0</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Lookups.Missouri Spectra - RG 16</sys_name><sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package><sys_policy/><sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope><sys_update_name>sc_cat_item_category_ef0a5dbc8748c714abc387f40cbb35c0</sys_update_name><sys_updated_by>oajisebutu@mettel.net</sys_updated_by><sys_updated_on>2026-04-02 03:41:12</sys_updated_on></sc_cat_item_category></record_update>]]></payload>
+        <payload_hash>-1841156007</payload_hash>
+        <record_name>Lookups.Missouri Spectra - RG 16</record_name>
+        <reverted_from/>
+        <source>01c9814097484314c366b217f053af60</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-04-02 03:41:12</sys_created_on>
+        <sys_id>230a5dbc8748c714abc387f40cbb35c7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19d4c47e04f0000001</sys_recorded_at>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-04-02 03:41:12</sys_updated_on>
+        <type>Catalog Item Category</type>
+        <update_guid>ab0a5dbcf348c714b53a5d4d4a6450c5</update_guid>
+        <update_guid_history>ab0a5dbcf348c714b53a5d4d4a6450c5:-1841156007</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="Lookups.Missouri Spectra - RG 16">368a079697498f10c366b217f053af90</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-05-26 20:46:20</sys_created_on>
+        <sys_db_object display_value="" name="sc_cat_item_category">sc_cat_item_category</sys_db_object>
+        <sys_id>7eae424b610c4a528753c70ec78e9b39</sys_id>
+        <sys_metadata>ef0a5dbc8748c714abc387f40cbb35c0</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Lookups.Missouri Spectra - RG 16</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_scope_delete display_value="">1b347241fd4a4072b0c533c7db007504</sys_scope_delete>
+        <sys_update_name>sc_cat_item_category_ef0a5dbc8748c714abc387f40cbb35c0</sys_update_name>
+        <sys_update_version display_value="sc_cat_item_category_ef0a5dbc8748c714abc387f40cbb35c0">230a5dbc8748c714abc387f40cbb35c7</sys_update_version>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-05-26 20:46:20</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

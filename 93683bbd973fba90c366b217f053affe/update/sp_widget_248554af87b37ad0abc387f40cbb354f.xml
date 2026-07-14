@@ -87,49 +87,238 @@
     };
 };]]></client_script>
         <controller_as>c</controller_as>
-        <css>.bruin-catalog { font-family: 'Source Sans Pro', Arial, sans-serif; background: #f4f5f7; min-height: 80vh; padding-bottom: 40px; }&#13;
-&#13;
-.bruin-header { background: #00857d; padding: 20px 32px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }&#13;
-.bruin-logo { background: #fff; color: #00857d; font-size: 22px; font-weight: 900; padding: 4px 14px; border-radius: 6px; flex-shrink: 0; letter-spacing: -1px; }&#13;
-.bruin-header-text h2 { color: #fff; font-size: 18px; font-weight: 600; margin: 0; }&#13;
-.bruin-header-text p { color: #b2ebe8; font-size: 12px; margin: 2px 0 0; }&#13;
-.bruin-header-right { margin-left: auto; }&#13;
-.bruin-search { padding: 8px 16px; border-radius: 20px; border: none; font-size: 14px; width: 260px; outline: none; }&#13;
-&#13;
-.bruin-cats { background: #fff; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 4px rgba(0,0,0,0.06); }&#13;
-.bruin-cat-pill { padding: 6px 14px; border-radius: 20px; border: 1px solid #d1d5db; background: #f9fafb; font-size: 13px; cursor: pointer; color: #374151; font-weight: 500; transition: all .2s; }&#13;
-.bruin-cat-pill:hover { border-color: #00857d; color: #00857d; }&#13;
-.bruin-cat-pill.active { background: #00857d; color: #fff; border-color: #00857d; }&#13;
-.bruin-cat-count { background: #e5e7eb; color: #6b7280; border-radius: 10px; padding: 1px 6px; font-size: 11px; margin-left: 4px; }&#13;
-.bruin-cat-pill.active .bruin-cat-count { background: rgba(255,255,255,0.3); color: #fff; }&#13;
-&#13;
-.bruin-results-bar { padding: 12px 32px; font-size: 13px; color: #6b7280; display: flex; align-items: center; gap: 12px; }&#13;
-.bruin-active-filter { background: #e0f5f4; color: #00857d; padding: 2px 10px; border-radius: 12px; font-weight: 600; }&#13;
-.bruin-active-filter a { color: #00857d; text-decoration: none; margin-left: 4px; }&#13;
-&#13;
-.bruin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; padding: 16px 32px; }&#13;
-&#13;
-.bruin-product-card { background: #fff; border-radius: 12px; border: 1px solid #e5e7eb; overflow: hidden; cursor: pointer; transition: transform .2s, box-shadow .2s; display: flex; flex-direction: column; }&#13;
-.bruin-product-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,133,125,0.15); border-color: #00857d; }&#13;
-.bruin-card-banner { height: 80px; display: flex; align-items: center; justify-content: center; }&#13;
-.bruin-card-icon { font-size: 36px; }&#13;
-.bruin-card-body { padding: 12px 16px; flex: 1; }&#13;
-.bruin-card-cat { font-size: 11px; font-weight: 600; color: #00857d; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 4px; }&#13;
-.bruin-card-name { font-size: 14px; font-weight: 600; color: #111827; line-height: 1.3; margin-bottom: 4px; }&#13;
-.bruin-card-sub { font-size: 12px; color: #6b7280; margin-bottom: 4px; }&#13;
-.bruin-card-sku { font-size: 11px; color: #9ca3af; font-family: monospace; }&#13;
-.bruin-card-footer { padding: 10px 16px; border-top: 1px solid #f3f4f6; display: flex; align-items: center; justify-content: space-between; }&#13;
-.bruin-card-brand { font-size: 11px; color: #9ca3af; font-weight: 600; text-transform: uppercase; }&#13;
-.bruin-order-btn { background: #00857d; color: #fff; border: none; padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; transition: background .2s; }&#13;
-.bruin-order-btn:hover { background: #006d66; }&#13;
-&#13;
-.bruin-load-more { text-align: center; padding: 24px; }&#13;
-.bruin-loadmore-btn { background: #fff; border: 2px solid #00857d; color: #00857d; padding: 10px 32px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all .2s; }&#13;
-.bruin-loadmore-btn:hover { background: #00857d; color: #fff; }&#13;
-&#13;
-.bruin-empty { text-align: center; padding: 60px 24px; color: #9ca3af; }&#13;
-.bruin-empty p { margin-top: 12px; font-size: 16px; }&#13;
-.bruin-spinner { width: 40px; height: 40px; border: 4px solid #e5e7eb; border-top-color: #00857d; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto; }&#13;
+        <css>:root {
+  /* ===== COLORS — named palette (verbatim from Bruin Style Guide) ===== */
+
+  /* Neutrals — cool gray-teal spine */
+  --bruin-black:        #000000;
+  --bruin-daintree:     #032630; /* primary text / near-black w/ teal undertone */
+  --bruin-tealblue:     #0A4758; /* dark headers, dark surfaces */
+  --bruin-casal:        #316275; /* secondary text */
+  --bruin-palesky:      #627A84; /* tertiary text */
+  --bruin-balihai:      #899FA8; /* disabled text, icons */
+  --bruin-iron:         #D1D7DA; /* borders, dividers */
+  --bruin-athensgray:   #EAEFF1; /* surface, card backgrounds */
+  --bruin-desertstorm:  #F7F8F9; /* near-white background */
+  --bruin-white:        #FFFFFF;
+
+  /* Brand teals / cyans — primary identity */
+  --bruin-bluelagoon:         #0A7787; /* PRIMARY brand, primary actions */
+  --bruin-bluelagoon-pressed: #096776; /* hover / active */
+  --bruin-bluechill:    #008297;
+  --bruin-bondiblue:    #0089A2;
+  --bruin-cerulean:     #00B0D1;
+  --bruin-java:         #20ADC5;
+  --bruin-persiangreen: #009894;
+  --bruin-freshmint:    #6EE9C5; /* success accent / mint */
+  --bruin-catskillwhite:#ECF7F9; /* pale cyan, info background */
+
+  /* Accents — status + focus */
+  --bruin-mexicanred:   #A52E2E; /* destructive deep */
+  --bruin-punch:        #DC3535; /* error / destructive */
+  --bruin-texasrose:    #FFB84A; /* warning amber */
+  --bruin-primrose:     #EAE8A2; /* soft yellow highlight */
+  --bruin-cerise:       #D22B79; /* MAGENTA — focus indicators */
+
+  /* ===== SEMANTIC COLORS — use these in components ===== */
+  /* Foreground / text */
+  --fg-default:    var(--bruin-daintree);  /* body text */
+  --fg-strong:     var(--bruin-daintree);  /* headers */
+  --fg-secondary:  var(--bruin-casal);     /* secondary copy */
+  --fg-tertiary:   var(--bruin-palesky);   /* tertiary copy, placeholders */
+  --fg-disabled:   var(--bruin-balihai);   /* disabled text &amp; icons */
+  --fg-on-dark:    var(--bruin-white);
+  --fg-on-brand:   var(--bruin-white);
+  --fg-link:       var(--bruin-bluelagoon); /* links + text buttons */
+  --fg-link-hover: var(--bruin-bluelagoon-pressed);
+
+  /* Backgrounds / surfaces */
+  --bg-page:    var(--bruin-desertstorm); /* page background */
+  --bg-surface: var(--bruin-white);       /* cards, modals */
+  --bg-subtle:  var(--bruin-athensgray);  /* subtle fills, card bg */
+  --bg-info:    var(--bruin-catskillwhite); /* info / selected */
+  --bg-dark:    var(--bruin-tealblue);    /* dark headers (light-mode), nav */
+  --bg-darker:  var(--bruin-daintree);    /* dark-mode body */
+
+  /* Borders &amp; dividers */
+  --border-default: var(--bruin-iron);
+  --border-strong:  var(--bruin-balihai);
+  --border-on-dark: rgba(255,255,255,0.16);
+
+  /* Brand / interactive */
+  --brand:           var(--bruin-bluelagoon);
+  --brand-pressed:   var(--bruin-bluelagoon-pressed);
+  --brand-secondary: var(--bruin-bluechill);
+
+  /* Status */
+  --status-success:     var(--bruin-persiangreen);
+  --status-success-bg:  #E6F3F2;
+  --status-info:        var(--bruin-bondiblue);
+  --status-info-bg:     var(--bruin-catskillwhite);
+  --status-warning:     var(--bruin-texasrose);
+  --status-warning-bg:  #FFF4E0;
+  --status-danger:      var(--bruin-punch);
+  --status-danger-bg:   #FBE4E4;
+  --status-danger-deep: var(--bruin-mexicanred);
+
+  /* Focus — signature magenta corner brackets */
+  --focus: var(--bruin-cerise);
+
+  /* Grid / table row states (verbatim from style guide) */
+  --row-default:         var(--bruin-white);
+  --row-hover:           #FBFAEC; /* warm cream */
+  --row-selected:        var(--bruin-catskillwhite);
+  --row-selected-hover:  #ECF4E8;
+  --row-zebra:           var(--bruin-athensgray);
+  --row-zebra-hover:     #EAEEE1;
+  --row-zebra-selected:  #D6E8EC;
+  --row-zebra-sel-hover: #DAE8DE;
+
+  /* ===== TYPOGRAPHY ===== */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --fw-regular: 400;
+  --fw-bold:    700;
+  --fw-black:   900;
+
+  /* Style-guide named text styles (small by intent — dense data app) */
+  --text-h1-size: 18px;          --text-h1-weight: 700;
+  --text-h2-size: 16px;          --text-h2-weight: 700;
+  --text-h3-strong-size: 14px;   --text-h3-strong-weight: 700;
+  --text-h3-size: 14px;          --text-h3-weight: 400;
+  --text-body-strong-size: 12px; --text-body-strong-weight: 700;
+  --text-body-size: 12px;        --text-body-weight: 400;
+  --text-body-emphasis-size: 12px; --text-body-emphasis-style: italic;
+  --text-overline-size: 12px;    --text-overline-weight: 400;
+  --text-button-size: 12px;      --text-button-weight: 400;
+
+  /* Marketing / display sizes (bruin.com, not in app) */
+  --text-display-1: 56px;
+  --text-display-2: 40px;
+  --text-display-3: 28px;
+
+  --leading-tight:   1.2;
+  --leading-default: 1.45;
+  --leading-loose:   1.6;
+
+  /* ===== SPACING — 4px base grid ===== */
+  --space-0: 0;    --space-1: 2px;  --space-2: 4px;  --space-3: 8px;
+  --space-4: 12px; --space-5: 16px; --space-6: 20px; --space-7: 24px;
+  --space-8: 32px; --space-9: 40px; --space-10: 48px; --space-12: 64px;
+
+  /* ===== RADII — restrained, tool-like ===== */
+  --radius-xs:   2px;    /* inputs */
+  --radius-sm:   2.5px;  /* small chrome */
+  --radius-md:   6px;    /* buttons */
+  --radius-lg:   6px;    /* cards */
+  --radius-xl:   10px;   /* modals */
+  --radius-pill: 9999px;
+
+  /* ===== ELEVATION (borders do the work; shadows only floating chrome) ===== */
+  --elev-0: none;
+  --elev-1: 0 1px 2px rgba(3,38,48,0.06);
+  --elev-2: 0 2px 6px rgba(3,38,48,0.08), 0 1px 2px rgba(3,38,48,0.04);
+  --elev-3: 0 8px 24px rgba(3,38,48,0.12), 0 2px 6px rgba(3,38,48,0.06);
+  --elev-4: 0 24px 48px rgba(3,38,48,0.18), 0 4px 12px rgba(3,38,48,0.08);
+
+  /* ===== MOTION — ease-out only ===== */
+  --ease-out:    cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.6, 0.1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 240ms;
+}
+
+/* ============================================================
+   DARK MODE — Bruin is "dark-mode first". Palette stays the same;
+   surfaces and text invert.
+   ============================================================ */
+:root[data-theme="dark"], .bruin-dark {
+  --fg-default:    #E7ECEE;
+  --fg-strong:     #FFFFFF;
+  --fg-secondary:  #A8BAC1;
+  --fg-tertiary:   #7A8E97;
+  --fg-disabled:   #5A6E77;
+  --fg-link:       #6FD6E8;
+  --fg-link-hover: #9AE3F1;
+
+  --bg-page:    #021A21; /* darker Daintree */
+  --bg-surface: #052832; /* Daintree-ish card */
+  --bg-subtle:  #0A3845; /* deeper teal surface */
+  --bg-info:    #0E4A5A;
+  --bg-dark:    var(--bruin-daintree);
+  --bg-darker:  #000010;
+
+  --border-default: rgba(255,255,255,0.10);
+  --border-strong:  rgba(255,255,255,0.22);
+
+  --brand:         #20BCD3;
+  --brand-pressed: #0FA5BC;
+
+  --row-default:         #052832;
+  --row-hover:           #0A3845;
+  --row-selected:        #0E4A5A;
+  --row-selected-hover:  #115769;
+  --row-zebra:           #07313D;
+  --row-zebra-hover:     #0A3F4F;
+  --row-zebra-selected:  #0E4A5A;
+  --row-zebra-sel-hover: #125B6E;
+
+  --status-success-bg: rgba(110,233,197,0.10);
+  --status-info-bg:    rgba(0,176,209,0.12);
+  --status-warning-bg: rgba(255,184,74,0.12);
+  --status-danger-bg:  rgba(220,53,53,0.14);
+
+  --elev-1: 0 1px 2px rgba(0,0,0,0.40);
+  --elev-2: 0 2px 6px rgba(0,0,0,0.45), 0 1px 2px rgba(0,0,0,0.30);
+  --elev-3: 0 8px 24px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.35);
+  --elev-4: 0 24px 48px rgba(0,0,0,0.65), 0 4px 12px rgba(0,0,0,0.40);
+}
+
+.bruin-catalog { font-family: 'Source Sans Pro', Arial, sans-serif; background: var(--bg-page,#f4f5f7); min-height: 80vh; padding-bottom: 40px; }
+
+.bruin-header { background: var(--brand,#00857d); padding: 20px 32px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.bruin-logo { background: var(--bg-surface,#fff); color: var(--brand,#00857d); font-size: 22px; font-weight: 900; padding: 4px 14px; border-radius: 6px; flex-shrink: 0; letter-spacing: -1px; }
+.bruin-header-text h2 { color: var(--fg-on-brand,#fff); font-size: 18px; font-weight: 600; margin: 0; }
+.bruin-header-text p { color: #b2ebe8; font-size: 12px; margin: 2px 0 0; }
+.bruin-header-right { margin-left: auto; }
+.bruin-search { padding: 8px 16px; border-radius: 20px; border: none; font-size: 14px; width: 260px; outline: none; }
+
+.bruin-cats { background: var(--bg-surface,#fff); padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--border-default,#e5e7eb); position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 4px rgba(0,0,0,0.06); }
+.bruin-cat-pill { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border-default,#d1d5db); background: var(--bg-subtle,#f9fafb); font-size: 13px; cursor: pointer; color: var(--fg-default,#374151); font-weight: 500; transition: all .2s; }
+.bruin-cat-pill:hover { border-color: #00857d; color: #00857d; }
+.bruin-cat-pill.active { background: var(--brand,#00857d); color: var(--fg-on-brand,#fff); border-color: var(--brand,#00857d); }
+.bruin-cat-count { background: var(--bg-subtle,#e5e7eb); color: var(--fg-tertiary,#6b7280); border-radius: 10px; padding: 1px 6px; font-size: 11px; margin-left: 4px; }
+.bruin-cat-pill.active .bruin-cat-count { background: rgba(255,255,255,0.3); color: var(--fg-on-brand,#fff); }
+
+.bruin-results-bar { padding: 12px 32px; font-size: 13px; color: var(--fg-tertiary,#6b7280); display: flex; align-items: center; gap: 12px; }
+.bruin-active-filter { background: var(--bg-info,#e0f5f4); color: var(--brand,#00857d); padding: 2px 10px; border-radius: 12px; font-weight: 600; }
+.bruin-active-filter a { color: var(--brand,#00857d); text-decoration: none; margin-left: 4px; }
+
+.bruin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; padding: 16px 32px; }
+
+.bruin-product-card { background: var(--bg-surface,#fff); border-radius: var(--radius-md,6px); border: 1px solid var(--border-default,#e5e7eb); overflow: hidden; cursor: pointer; transition: transform .2s, box-shadow .2s; display: flex; flex-direction: column; }
+.bruin-product-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,133,125,0.15); border-color: #00857d; }
+.bruin-card-banner { height: 80px; display: flex; align-items: center; justify-content: center; }
+.bruin-card-icon { font-size: 36px; }
+.bruin-card-body { padding: 12px 16px; flex: 1; }
+.bruin-card-cat { font-size: 11px; font-weight: 600; color: var(--brand,#00857d); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 4px; }
+.bruin-card-name { font-size: 14px; font-weight: 600; color: var(--fg-strong,#111827); line-height: 1.3; margin-bottom: 4px; }
+.bruin-card-sub { font-size: 12px; color: var(--fg-tertiary,#6b7280); margin-bottom: 4px; }
+.bruin-card-sku { font-size: 11px; color: var(--fg-disabled,#9ca3af); font-family: monospace; }
+.bruin-card-footer { padding: 10px 16px; border-top: 1px solid var(--border-default,#f3f4f6); display: flex; align-items: center; justify-content: space-between; }
+.bruin-card-brand { font-size: 11px; color: var(--fg-disabled,#9ca3af); font-weight: 600; text-transform: uppercase; }
+.bruin-order-btn { background: var(--brand,#00857d); color: var(--fg-on-brand,#fff); border: none; padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; transition: background .2s; }
+.bruin-order-btn:hover { background: #006d66; }
+
+.bruin-load-more { text-align: center; padding: 24px; }
+.bruin-loadmore-btn { background: var(--bg-surface,#fff); border: 2px solid var(--brand,#00857d); color: var(--brand,#00857d); padding: 10px 32px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all .2s; }
+.bruin-loadmore-btn:hover { background: #00857d; color: #fff; }
+
+.bruin-empty { text-align: center; padding: 60px 24px; color: var(--fg-disabled,#9ca3af); }
+.bruin-empty p { margin-top: 12px; font-size: 16px; }
+.bruin-spinner { width: 40px; height: 40px; border: 4px solid var(--border-default,#e5e7eb); border-top-color: var(--brand,#00857d); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto; }
 @keyframes spin { to { transform: rotate(360deg); } }</css>
         <data_table>sp_instance</data_table>
         <demo_data/>
@@ -197,14 +386,14 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-29 01:45:44</sys_created_on>
         <sys_id>248554af87b37ad0abc387f40cbb354f</sys_id>
-        <sys_mod_count>3</sys_mod_count>
+        <sys_mod_count>5</sys_mod_count>
         <sys_name>Bruin Product Catalog</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sp_widget_248554af87b37ad0abc387f40cbb354f</sys_update_name>
-        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-04-06 01:16:27</sys_updated_on>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-07-07 17:38:13</sys_updated_on>
         <template><![CDATA[<div class="bruin-catalog">
   <div class="bruin-header">
     <div class="bruin-logo">bruin</div>
@@ -252,7 +441,7 @@
       <!-- BSS badge -->
       <div ng-if="item.hasBss"
            style="position:absolute;top:8px;right:8px;
-                  background:#0057B8;color:#fff;
+                  background:#0057B8;color:var(--fg-on-brand,#fff);
                   font-size:10px;font-weight:700;
                   padding:2px 7px;border-radius:10px;
                   letter-spacing:0.5px;z-index:1;">
@@ -262,7 +451,7 @@
       <!-- Full detail badge (tier 2) -->
       <div ng-if="item.tier === 2"
            style="position:absolute;top:8px;left:8px;
-                  background:#059669;color:#fff;
+                  background:var(--status-success,#059669);color:var(--fg-on-brand,#fff);
                   font-size:10px;font-weight:700;
                   padding:2px 7px;border-radius:10px;
                   letter-spacing:0.5px;z-index:1;">
@@ -287,8 +476,8 @@
              style="margin-top:4px;display:inline-block;
                     padding:2px 8px;border-radius:10px;font-size:11px;"
              ng-style="item.u_bruin_stock_status.toLowerCase().indexOf('out') === -1 ?
-               {'background':'#d4edda','color':'#155724'} :
-               {'background':'#fff3cd','color':'#856404'}">
+               {'background':'var(--status-success-bg,#d4edda)','color':'var(--status-success,#155724)'} :
+               {'background':'var(--status-warning-bg,#fff3cd)','color':'var(--status-warning,#856404)'}">
           {{item.u_bruin_stock_status}}
         </div>
       </div>

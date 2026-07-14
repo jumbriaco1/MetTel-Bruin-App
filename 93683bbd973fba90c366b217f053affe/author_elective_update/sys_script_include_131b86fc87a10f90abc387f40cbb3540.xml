@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="DELETE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_g_mtcm_bruin_m_1.BruinRunSync</api_name>
+        <caller_access/>
+        <client_callable>true</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>BruinRunSync</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var BruinRunSync = Class.create();
+BruinRunSync.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
+ run: function(){ var o={}; try{
+  var gr=new GlideRecord('sysauto_script'); if(gr.get('aae907db87f33ad0abc387f40cbb35e4')){ var tid=gs.executeNow(gr); o.queued=true; o.trigger=(''+tid).slice(0,40); o.name=gr.getValue('name'); } else { o.notfound=true; }
+ }catch(e){ o.err=''+e; } return JSON.stringify(o); },
+ type:'BruinRunSync'
+});]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-15 20:49:43</sys_created_on>
+        <sys_id>131b86fc87a10f90abc387f40cbb3540</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>BruinRunSync</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_script_include_131b86fc87a10f90abc387f40cbb3540</sys_update_name>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-15 20:49:43</sys_updated_on>
+    </sys_script_include>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</application>
+        <file_path/>
+        <instance_id>2895bfca1bb3b15099372179bc4bcb27</instance_id>
+        <instance_name>mettelcorpdev</instance_name>
+        <name>sys_script_include_131b86fc87a10f90abc387f40cbb3540</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_script_include"&gt;&lt;sys_script_include action="INSERT_OR_UPDATE"&gt;&lt;access&gt;public&lt;/access&gt;&lt;active&gt;true&lt;/active&gt;&lt;api_name&gt;x_g_mtcm_bruin_m_1.BruinRunSync&lt;/api_name&gt;&lt;caller_access/&gt;&lt;client_callable&gt;true&lt;/client_callable&gt;&lt;description/&gt;&lt;mobile_callable&gt;false&lt;/mobile_callable&gt;&lt;name&gt;BruinRunSync&lt;/name&gt;&lt;sandbox_callable&gt;false&lt;/sandbox_callable&gt;&lt;script&gt;&lt;![CDATA[var BruinRunSync = Class.create();
+BruinRunSync.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
+ run: function(){ var o={}; try{
+  var gr=new GlideRecord('sysauto_script'); if(gr.get('aae907db87f33ad0abc387f40cbb35e4')){ var tid=gs.executeNow(gr); o.queued=true; o.trigger=(''+tid).slice(0,40); o.name=gr.getValue('name'); } else { o.notfound=true; }
+ }catch(e){ o.err=''+e; } return JSON.stringify(o); },
+ type:'BruinRunSync'
+});]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script_include&lt;/sys_class_name&gt;&lt;sys_created_by&gt;jumbriaco@mettel.net&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-06-15 20:49:43&lt;/sys_created_on&gt;&lt;sys_id&gt;131b86fc87a10f90abc387f40cbb3540&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;BruinRunSync&lt;/sys_name&gt;&lt;sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1"&gt;93683bbd973fba90c366b217f053affe&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Bruin Mobility"&gt;93683bbd973fba90c366b217f053affe&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_include_131b86fc87a10f90abc387f40cbb3540&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;jumbriaco@mettel.net&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-06-15 20:49:43&lt;/sys_updated_on&gt;&lt;/sys_script_include&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>1266135708</payload_hash>
+        <record_name>BruinRunSync</record_name>
+        <reverted_from/>
+        <source>e3fa6a2097dd83d0c366b217f053af8e</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-15 20:49:43</sys_created_on>
+        <sys_id>671b86fc87a10f90abc387f40cbb3547</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19ecd0c1e180000001</sys_recorded_at>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-15 20:49:43</sys_updated_on>
+        <type>Script Include</type>
+        <update_guid>a31b86fce8a10f90c5597156173f1e46</update_guid>
+        <update_guid_history>a31b86fce8a10f90c5597156173f1e46:1266135708</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-15 20:49:45</sys_created_on>
+        <sys_db_object display_value="" name="sys_script_include">sys_script_include</sys_db_object>
+        <sys_id>0752d99232a24290a06d14fa8c168040</sys_id>
+        <sys_metadata>131b86fc87a10f90abc387f40cbb3540</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>BruinRunSync</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_scope_delete display_value="">1b347241fd4a4072b0c533c7db007504</sys_scope_delete>
+        <sys_update_name>sys_script_include_131b86fc87a10f90abc387f40cbb3540</sys_update_name>
+        <sys_update_version display_value="sys_script_include_131b86fc87a10f90abc387f40cbb3540">671b86fc87a10f90abc387f40cbb3547</sys_update_version>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-15 20:49:45</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

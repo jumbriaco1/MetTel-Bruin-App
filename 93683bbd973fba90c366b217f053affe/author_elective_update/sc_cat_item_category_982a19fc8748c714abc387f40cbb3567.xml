@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_category">
+    <sc_cat_item_category action="DELETE">
+        <sc_cat_item display_value="Minnesota Frontier RG 28">becf5f9f87f73ad0abc387f40cbb350a</sc_cat_item>
+        <sc_category display_value="Lookups">a53955b48748c714abc387f40cbb356b</sc_category>
+        <sys_class_name>sc_cat_item_category</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-04-02 03:41:31</sys_created_on>
+        <sys_id>982a19fc8748c714abc387f40cbb3567</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Lookups.Minnesota Frontier RG 28</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sc_cat_item_category_982a19fc8748c714abc387f40cbb3567</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-04-02 03:41:31</sys_updated_on>
+    </sc_cat_item_category>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</application>
+        <file_path/>
+        <instance_id>2895bfca1bb3b15099372179bc4bcb27</instance_id>
+        <instance_name>mettelcorpdev</instance_name>
+        <name>sc_cat_item_category_982a19fc8748c714abc387f40cbb3567</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_category"><sc_cat_item_category action="INSERT_OR_UPDATE"><sc_cat_item display_value="Minnesota Frontier RG 28">becf5f9f87f73ad0abc387f40cbb350a</sc_cat_item><sc_category display_value="Lookups">a53955b48748c714abc387f40cbb356b</sc_category><sys_class_name>sc_cat_item_category</sys_class_name><sys_created_by>oajisebutu@mettel.net</sys_created_by><sys_created_on>2026-04-02 03:41:31</sys_created_on><sys_id>982a19fc8748c714abc387f40cbb3567</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Lookups.Minnesota Frontier RG 28</sys_name><sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package><sys_policy/><sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope><sys_update_name>sc_cat_item_category_982a19fc8748c714abc387f40cbb3567</sys_update_name><sys_updated_by>oajisebutu@mettel.net</sys_updated_by><sys_updated_on>2026-04-02 03:41:31</sys_updated_on></sc_cat_item_category></record_update>]]></payload>
+        <payload_hash>-1780104603</payload_hash>
+        <record_name>Lookups.Minnesota Frontier RG 28</record_name>
+        <reverted_from/>
+        <source>01c9814097484314c366b217f053af60</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-04-02 03:41:31</sys_created_on>
+        <sys_id>902a19fc8748c714abc387f40cbb357a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19d4c482b9f0000001</sys_recorded_at>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-04-02 03:41:31</sys_updated_on>
+        <type>Catalog Item Category</type>
+        <update_guid>1c2a19fccc48c71473830d5387bf5c78</update_guid>
+        <update_guid_history>1c2a19fccc48c71473830d5387bf5c78:-1780104603</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="Lookups.Minnesota Frontier RG 28">139a4bd697498f10c366b217f053aff1</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-05-26 20:46:39</sys_created_on>
+        <sys_db_object display_value="" name="sc_cat_item_category">sc_cat_item_category</sys_db_object>
+        <sys_id>23824a2273c84f0486e8be375a507010</sys_id>
+        <sys_metadata>982a19fc8748c714abc387f40cbb3567</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Lookups.Minnesota Frontier RG 28</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_scope_delete display_value="">1b347241fd4a4072b0c533c7db007504</sys_scope_delete>
+        <sys_update_name>sc_cat_item_category_982a19fc8748c714abc387f40cbb3567</sys_update_name>
+        <sys_update_version display_value="sc_cat_item_category_982a19fc8748c714abc387f40cbb3567">902a19fc8748c714abc387f40cbb357a</sys_update_version>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-05-26 20:46:39</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

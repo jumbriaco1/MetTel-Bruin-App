@@ -68,14 +68,14 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-04-14 15:21:51</sys_created_on>
         <sys_id>988d657c87944790abc387f40cbb353e</sys_id>
-        <sys_mod_count>75</sys_mod_count>
+        <sys_mod_count>101</sys_mod_count>
         <sys_name>blizz test product- test</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_988d657c87944790abc387f40cbb353e</sys_update_name>
         <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-07-01 09:02:58</sys_updated_on>
+        <sys_updated_on>2026-07-14 09:03:05</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
@@ -83,7 +83,7 @@
         <u_bruin_attributes/>
         <u_bruin_bill_name/>
         <u_bruin_brand>ABC</u_bruin_brand>
-        <u_bruin_bss_spec>{"imageUrl":"https://d3qikp41v4aj3j.cloudfront.net/6b0144f9-44ad-4fbc-b2e2-8ec137f1f442.jpg","imageDataUrl":"https://d3qikp41v4aj3j.cloudfront.net/6b0144f9-44ad-4fbc-b2e2-8ec137f1f442.jpg","carriers":[{"id":360,"name":"Rogers","groupId":32735,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/9e1bd954-f4f6-4e16-9949-44369ccdea39.png"},{"id":359,"name":"Sprint","groupId":32735,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/1bb4dc9c-19fc-472c-bc2e-31db14802bb8.png"},{"id":9033,"name":" SingleSIM 5G","groupId":32735,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/e1aa0082-8e88-4b0c-b197-55f1ce799e18.png"},{"id":9,"name":"AT&amp;T","groupId":32735,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/69665f13-4b9e-4843-9e14-69069cf7f9a2.png"}],"plans":[{"section":"Single Sel","isSecondary":false,"items":[{"name":"ATT Test Plan2501-12","price":16,"billingFrequency":"","recurring":false},{"name":"2GB Data Pooled","price":36.99,"billingFrequency":"","recurring":false}]},{"section":"Features","isSecondary":false,"items":[{"name":"ZXCVB-AutomationFeature-1","price":11,"billingFrequency":"","recurring":false},{"name":"ZXCVB-AutomationFeature-2","price":16,"billingFrequency":"","recurring":false},{"name":"ZXCVB-AutomationFeature-3","price":15,"billingFrequency":"","recurring":false}]}],"tethering":"","scenarioOptions":[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"code":"changeService","label":"Change Service"},{"code":"changeDevice","label":"Change Device"}],"skus":[{"sku":"testblizz1","bruinSkuId":89188,"name":"blizz test product- test 128 GB","price":100,"inStock":true,"specs":{},"purchasingOptions":[{"name":"One Time","price":100,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"13","bruinSkuId":89166,"name":"blizz test product- test 128 GB","price":2,"inStock":true,"specs":{},"purchasingOptions":[]},{"sku":"22221333s","bruinSkuId":89754,"name":"blizz test product- test 128 GB","price":799,"inStock":true,"specs":{"Storage":"128 GB"},"purchasingOptions":[{"name":"One Time","price":799,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]}]}</u_bruin_bss_spec>
+        <u_bruin_bss_spec>{"imageUrl":"https://d3qikp41v4aj3j.cloudfront.net/6b0144f9-44ad-4fbc-b2e2-8ec137f1f442.jpg","imageDataUrl":"https://d3qikp41v4aj3j.cloudfront.net/6b0144f9-44ad-4fbc-b2e2-8ec137f1f442.jpg","carriers":[],"plans":[{"section":"Single Sel","isSecondary":false,"items":[{"name":"ATT Test Plan2501-12","price":16,"billingFrequency":"","recurring":false}]},{"section":"Features","isSecondary":false,"items":[{"name":"ZXCVB-AutomationFeature-1","price":11,"billingFrequency":"","recurring":false},{"name":"ZXCVB-AutomationFeature-2","price":16,"billingFrequency":"","recurring":false},{"name":"ZXCVB-AutomationFeature-3","price":15,"billingFrequency":"","recurring":false}]}],"tethering":"","scenarioOptions":[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"code":"changeService","label":"Change Service"},{"code":"changeDevice","label":"Change Device"}],"skus":[{"sku":"testblizz1","bruinSkuId":89188,"name":"blizz test product- test 128 GB","price":100,"inStock":true,"specs":{},"purchasingOptions":[{"name":"One Time","price":100,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"13","bruinSkuId":89166,"name":"blizz test product- test 128 GB","price":2,"inStock":true,"specs":{},"purchasingOptions":[]},{"sku":"22221333s","bruinSkuId":89754,"name":"blizz test product- test 128 GB","price":799,"inStock":true,"specs":{"Storage":"128 GB"},"purchasingOptions":[{"name":"One Time","price":799,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]}]}</u_bruin_bss_spec>
         <u_bruin_colors/>
         <u_bruin_mettel_product_type/>
         <u_bruin_product_id>1893</u_bruin_product_id>
@@ -99,7 +99,7 @@
         <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>75</version>
+        <version>101</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>

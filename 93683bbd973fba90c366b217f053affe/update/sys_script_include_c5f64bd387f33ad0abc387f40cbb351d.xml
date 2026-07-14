@@ -152,7 +152,7 @@ BruinInventorySync.prototype = {
         var hierarchy     = (item.hierarchy      || item.Hierarchy     || '') + '';
         var assigneeName  = (item.assignee       || item.assigneeName  || item.AssigneeName  || '') + '';
         var assigneeEmail = (item.assigneeEmail  || item.AssigneeEmail || '') + '';
-        var productType   = (item.productType    || item.ProductType   || item.productCategory || '') + ''; var __pt=(''+productType).trim().toLowerCase(); var __allow={'smart phone':1,'smart phones':1,'tablet':1,'tablets':1,'laptop':1,'laptops':1,'basic phone':1,'mobile broadband':1,'sim cards':1,'sim card':1,'sim card kits':1,'secondary sim card':1,'wireless router':1,'accessories':1,'mettel accessories':1,'router accessories':1,'machine to machine':1,'iot':1,'bring your own device':1,'byod':1}; if(!__allow[__pt]){ this.scopeSkipped=(this.scopeSkipped||0)+1; return; }
+        var productType   = (item.productType    || item.ProductType   || item.productCategory || '') + ''; var __pt=(''+productType).trim().toLowerCase(); var __allow={'smart phone':1,'smart phones':1,'tablet':1,'tablets':1,'laptop':1,'laptops':1,'basic phone':1,'mobile broadband':1,'sim cards':1,'sim card':1,'sim card kits':1,'secondary sim card':1,'wireless router':1,'accessories':1,'mettel accessories':1,'router accessories':1,'machine to machine':1,'iot':1,'bring your own device':1,'byod':1}; if(!__allow[__pt]){ if(__pt==='unclassified' || __pt===''){ var __cu=this.classifyUnclassified((item.productName||item.ProductName||item.name||item.Name||''), (item.vendor||item.Vendor||'')); if(__cu){ productType=__cu; } else { this.scopeSkipped=(this.scopeSkipped||0)+1; return; } } else { this.scopeSkipped=(this.scopeSkipped||0)+1; return; } }
         var disconnectDate= (item.disconnectDate || item.DisconnectDate|| '') + '';
 
         // Build address string from nested address object
@@ -263,19 +263,31 @@ BruinInventorySync.prototype = {
         return this.carrierFromIccid(iccid) || this.normalizeCarrier(attrNetwork) || this.normalizeCarrier(rawNetwork) || this.normalizeCarrier(vendor) || '';
     },
 
+    // Wireless-aware classifier for 'Unclassified'/blank product types.
+    // Returns a normalized type to INCLUDE, or null to skip. Excludes taxes/fees/rebills/credits.
+    classifyUnclassified: function(name, vendor){
+        var n=(''+(name||'')).toLowerCase();
+        // Vendor gate relaxed: rely on deny-list + wireless-specific name patterns.
+        if(/tax|surcharge|\bfee\b|e911|911|regulatory|recovery|rebill|^rbl$|credit|adjustment|proration|discount|late charge/.test(n)) return null;
+        if(/iphone|ipad|galaxy|pixel|motorola|moto |convoy|kyocera|sonim|duraforce|watch|mifi|jetpack|hotspot|tablet|smartphone|smart phone|\bbyod\b/.test(n)) return 'Wireless Device';
+        if(/\d+\s?(gb|mb)|data (only|device|plan)|pooled data|talk (\&|and) text|unlimited|\bminutes\b|push to talk|wireless (data|voice)|flex.*(data|business|smartphn|basic)/.test(n)) return 'Wireless Plan';
+        if(/equipment coverage|asurion|insurance|roadside|messaging|voicemail|caller id/.test(n)) return 'Wireless Feature';
+        return null;
+    },
+
     type: 'BruinInventorySync'
 };]]></script>
         <sys_class_name>sys_script_include</sys_class_name>
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-28 19:46:23</sys_created_on>
         <sys_id>c5f64bd387f33ad0abc387f40cbb351d</sys_id>
-        <sys_mod_count>26</sys_mod_count>
+        <sys_mod_count>32</sys_mod_count>
         <sys_name>BruinInventorySync</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy>read</sys_policy>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sys_script_include_c5f64bd387f33ad0abc387f40cbb351d</sys_update_name>
         <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-06-24 15:01:49</sys_updated_on>
+        <sys_updated_on>2026-07-02 00:13:41</sys_updated_on>
     </sys_script_include>
 </record_update>

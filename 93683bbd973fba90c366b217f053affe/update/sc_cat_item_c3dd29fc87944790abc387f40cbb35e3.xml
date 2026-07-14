@@ -68,14 +68,14 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-04-14 15:23:25</sys_created_on>
         <sys_id>c3dd29fc87944790abc387f40cbb35e3</sys_id>
-        <sys_mod_count>9</sys_mod_count>
+        <sys_mod_count>10</sys_mod_count>
         <sys_name>BYOD Tablet</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_c3dd29fc87944790abc387f40cbb35e3</sys_update_name>
         <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-06-25 09:02:52</sys_updated_on>
+        <sys_updated_on>2026-07-07 09:02:42</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
@@ -83,7 +83,7 @@
         <u_bruin_attributes/>
         <u_bruin_bill_name/>
         <u_bruin_brand/>
-        <u_bruin_bss_spec>{"imageUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/660901e7-3d6b-4dba-a137-f9e42d8e54ab.jpg","imageDataUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/660901e7-3d6b-4dba-a137-f9e42d8e54ab.jpg","carriers":[],"plans":[],"tethering":"","scenarioOptions":[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"code":"changeService","label":"Change Service"},{"code":"changeDevice","label":"Change Device"},{"code":"changeDeviceAndService","label":"Change Device &amp; Service"}],"skus":[{"sku":"BYODTablet","bruinSkuId":73812,"name":"BYOD Tablet","price":0,"inStock":true,"specs":{},"purchasingOptions":[{"name":"One Time","price":0,"term":0,"recurring":false,"suf":""}]}]}</u_bruin_bss_spec>
+        <u_bruin_bss_spec>{"imageUrl":"https://d3qikp41v4aj3j.cloudfront.net/660901e7-3d6b-4dba-a137-f9e42d8e54ab.jpg","imageDataUrl":"https://d3qikp41v4aj3j.cloudfront.net/660901e7-3d6b-4dba-a137-f9e42d8e54ab.jpg","carriers":[{"id":86,"name":"T-Mobile","groupId":23764,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/9aa16d0f-edc7-4edc-883f-c3ac7bcf8197.png"},{"id":9,"name":"AT&amp;T","groupId":23764,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/69665f13-4b9e-4843-9e14-69069cf7f9a2.png"},{"id":85,"name":"Verizon","groupId":23764,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/ef2c80c5-504e-43ce-929a-8f688cbfa011.png"}],"plans":[{"section":"Talk, Text, Data plan","isSecondary":false,"items":[{"name":"Unlimited Talk, Text &amp; 4GB Data Pooled","price":55.99,"billingFrequency":"","recurring":false},{"name":"Unlimited Talk, Text &amp; 4GB Data Pooled","price":55.99,"billingFrequency":"","recurring":false},{"name":"Unlimited Talk, Text &amp; 10GB Data Pooled","price":97.99,"billingFrequency":"","recurring":false},{"name":"Unlimited Talk, Text &amp; 1GB Data Pooled","price":34.99,"billingFrequency":"","recurring":false},{"name":"Unlimited Talk, Text &amp; 20GB Data Pooled","price":162.99,"billingFrequency":"","recurring":false},{"name":"Unlimited Talk, Text &amp; 3GB Data Pooled","price":48.99,"billingFrequency":"","recurring":false},{"name":"Unlimited Talk, Text &amp; 5GB Data Pooled","price":62.99,"billingFrequency":"","recurring":false},{"name":"Unlimited Talk, Text &amp; 6GB Data Pooled","price":69.99,"billingFrequency":"","recurring":false},{"name":"Unlimited Talk, Text &amp; 7GB Data Pooled","price":76.99,"billingFrequency":"","recurring":false},{"name":"Unlimited Talk, Text &amp; 8GB Data Pooled","price":83.99,"billingFrequency":"","recurring":false},{"name":"Unlimited Talk, Text &amp; 9GB Data Pooled","price":90.99,"billingFrequency":"","recurring":false}]},{"section":"Control feature","isSecondary":false,"items":[{"name":"Cloud Storage 100Gb - PON RDY","price":2.99,"billingFrequency":"","recurring":false},{"name":"Cloud Storage 100Gb - PON RDY","price":2.99,"billingFrequency":"","recurring":false},{"name":"Data Tethering","price":0,"billingFrequency":"","recurring":false},{"name":"Data Tethering","price":0,"billingFrequency":"","recurring":false}]},{"section":"Secondary Network Plans","isSecondary":true,"items":[{"name":"Second Network - AutomationPlan","price":12,"billingFrequency":"","recurring":false}]}],"tethering":"Data Tethering","scenarioOptions":[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"code":"changeService","label":"Change Service"},{"code":"changeDevice","label":"Change Device"},{"code":"changeDeviceAndService","label":"Change Device &amp; Service"}],"skus":[{"sku":"BYODTablet","bruinSkuId":73812,"name":"BYOD Tablet","price":0,"inStock":true,"specs":{},"purchasingOptions":[{"name":"One Time","price":0,"term":0,"recurring":false,"suf":""}]}]}</u_bruin_bss_spec>
         <u_bruin_colors/>
         <u_bruin_mettel_product_type/>
         <u_bruin_product_id>1388</u_bruin_product_id>
@@ -99,7 +99,7 @@
         <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>9</version>
+        <version>10</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>

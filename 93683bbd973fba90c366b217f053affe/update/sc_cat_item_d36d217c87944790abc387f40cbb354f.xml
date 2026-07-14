@@ -68,14 +68,14 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-04-14 15:21:32</sys_created_on>
         <sys_id>d36d217c87944790abc387f40cbb354f</sys_id>
-        <sys_mod_count>13</sys_mod_count>
+        <sys_mod_count>16</sys_mod_count>
         <sys_name>Apple iPhone 12</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_d36d217c87944790abc387f40cbb354f</sys_update_name>
         <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-06-30 09:00:44</sys_updated_on>
+        <sys_updated_on>2026-07-05 09:00:45</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
@@ -83,7 +83,7 @@
         <u_bruin_attributes/>
         <u_bruin_bill_name>Apple iPhone 16 Pro Max</u_bruin_bill_name>
         <u_bruin_brand>Apple</u_bruin_brand>
-        <u_bruin_bss_spec>{"imageUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/9d6249f3-cf32-439c-a5f0-6d41149b9903.png","imageDataUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/9d6249f3-cf32-439c-a5f0-6d41149b9903.png","carriers":[{"id":86,"name":"T-Mobile","groupId":37369,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/9aa16d0f-edc7-4edc-883f-c3ac7bcf8197.png"},{"id":85,"name":"Verizon","groupId":37369,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/ef2c80c5-504e-43ce-929a-8f688cbfa011.png"},{"id":9,"name":"AT&amp;T","groupId":37369,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/69665f13-4b9e-4843-9e14-69069cf7f9a2.png"}],"plans":[{"section":"Plans","isSecondary":false,"items":[{"name":"Unlimited Talk, Text &amp; 2GB Data Pooled","price":41.99,"billingFrequency":"","recurring":false}]}],"tethering":"","scenarioOptions":[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"code":"changeService","label":"Change Service"},{"code":"changeDevice","label":"Change Device"},{"code":"changeDeviceAndService","label":"Change Device &amp; Service"}],"skus":[{"sku":"MGHC3LL/A","bruinSkuId":68297,"name":"Apple iPhone 12 256 GB - Black","price":500,"inStock":true,"specs":{"Color":"Black","Storage":"256 GB"},"purchasingOptions":[{"name":"One Time","price":500,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]}]}</u_bruin_bss_spec>
+        <u_bruin_bss_spec>{"imageUrl":"https://d3qikp41v4aj3j.cloudfront.net/9d6249f3-cf32-439c-a5f0-6d41149b9903.png","imageDataUrl":"https://d3qikp41v4aj3j.cloudfront.net/9d6249f3-cf32-439c-a5f0-6d41149b9903.png","carriers":[{"id":86,"name":"T-Mobile","groupId":37369,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/9aa16d0f-edc7-4edc-883f-c3ac7bcf8197.png"},{"id":85,"name":"Verizon","groupId":37369,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/ef2c80c5-504e-43ce-929a-8f688cbfa011.png"},{"id":9,"name":"AT&amp;T","groupId":37369,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/69665f13-4b9e-4843-9e14-69069cf7f9a2.png"}],"plans":[{"section":"Plans","isSecondary":false,"items":[{"name":"Unlimited Talk, Text &amp; 2GB Data Pooled","price":41.99,"billingFrequency":"","recurring":false}]}],"tethering":"","scenarioOptions":[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"code":"changeService","label":"Change Service"},{"code":"changeDevice","label":"Change Device"},{"code":"changeDeviceAndService","label":"Change Device &amp; Service"}],"skus":[{"sku":"MGHC3LL/A","bruinSkuId":68297,"name":"Apple iPhone 12 256 GB - Black","price":500,"inStock":true,"specs":{"Color":"Black","Storage":"256 GB"},"purchasingOptions":[{"name":"One Time","price":500,"term":0,"recurring":false,"suf":""}]}]}</u_bruin_bss_spec>
         <u_bruin_colors>Black</u_bruin_colors>
         <u_bruin_mettel_product_type>EM</u_bruin_mettel_product_type>
         <u_bruin_product_id>2035</u_bruin_product_id>
@@ -99,7 +99,7 @@
         <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>13</version>
+        <version>16</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>

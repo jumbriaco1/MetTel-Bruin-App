@@ -68,14 +68,14 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-06-21 09:01:33</sys_created_on>
         <sys_id>5892a6ea97ed8750c366b217f053afd6</sys_id>
-        <sys_mod_count>4</sys_mod_count>
+        <sys_mod_count>13</sys_mod_count>
         <sys_name>20W USB-C Wall Charger</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_5892a6ea97ed8750c366b217f053afd6</sys_update_name>
-        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-07-01 16:37:10</sys_updated_on>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-07-10 09:01:34</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
@@ -83,7 +83,7 @@
         <u_bruin_attributes/>
         <u_bruin_bill_name>MetTel 20W USB-C Wall Charger</u_bruin_bill_name>
         <u_bruin_brand/>
-        <u_bruin_bss_spec>{"imageUrl":"","imageDataUrl":"","carriers":[],"plans":[],"tethering":"","scenarioOptions":[{"name":"Device &amp; Service","code":"deviceAndService","order":1},{"name":"Device Only","code":"device","order":2},{"name":"Change Service","code":"changeService","order":3},{"name":"Change Device","code":"changeDevice","order":4},{"name":"Change Device &amp; Service","code":"changeDeviceAndService","order":5},{"name":"Device Only + MRC","code":"deviceMRC","order":6}],"skus":[{"sku":"MTL-20W-WC","bruinSkuId":89603,"name":"20W USB-C Wall Charger","price":19.99,"inStock":true,"specs":{},"purchasingOptions":[{"name":"Equipment Purchase","price":19.99,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":1.76,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":0.92,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":0.64,"term":0,"recurring":true,"suf":"/mo"}]}]}</u_bruin_bss_spec>
+        <u_bruin_bss_spec>{"imageUrl":"","imageDataUrl":"","carriers":[],"plans":[],"tethering":"","scenarioOptions":[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"code":"changeService","label":"Change Service"},{"code":"changeDevice","label":"Change Device"},{"code":"changeDeviceAndService","label":"Change Device &amp; Service"},{"code":"deviceMRC","label":"Device Only + MRC"}],"skus":[{"sku":"MTL-20W-WC","bruinSkuId":89603,"name":"20W USB-C Wall Charger","price":19.99,"inStock":true,"specs":{},"purchasingOptions":[{"name":"Equipment Purchase","price":19.99,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":1.76,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":0.92,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":0.64,"term":0,"recurring":true,"suf":"/mo"}]}]}</u_bruin_bss_spec>
         <u_bruin_colors/>
         <u_bruin_mettel_product_type>EM</u_bruin_mettel_product_type>
         <u_bruin_product_id>2810</u_bruin_product_id>
@@ -99,7 +99,7 @@
         <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>4</version>
+        <version>13</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>

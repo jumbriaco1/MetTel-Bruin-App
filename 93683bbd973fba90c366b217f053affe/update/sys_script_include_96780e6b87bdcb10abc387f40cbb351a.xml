@@ -1,0 +1,541 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_g_mtcm_bruin_m_1.BruinTicketAjax</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Ticket server actions carved from bruin_portal_home (strangler). Used by bruin_tickets widget.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>BruinTicketAjax</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var BruinTicketAjax = Class.create();
+BruinTicketAjax.prototype = {
+  initialize: function() {},
+
+  // Ticket actions + shared preamble carved from bruin_portal_home (strangler).
+  process: function(input, data) {
+    // shared preamble (verbatim from bruin_portal_home)
+
+
+  var SCOPE = 'x_g_mtcm_bruin_m_1_u_bruin_';
+  var user  = gs.getUser();
+  var isManager = gs.hasRole('x_g_mtcm_bruin_m_1.manager') ||
+                  gs.hasRole('x_g_mtcm_bruin_m_1.admin')   ||
+                  gs.hasRole('admin')                        ||
+                  gs.hasRole('itil_admin');
+
+  data.firstName    = user.getFirstName();
+  data.fullName     = user.getFirstName() + ' ' + user.getLastName();
+  data.initials     = (user.getFirstName().charAt(0) + user.getLastName().charAt(0)).toUpperCase();
+  data.meFirst = user.getFirstName() || '';
+  data.meLast  = user.getLastName() || '';
+  data.meEmail = (user.getEmail && user.getEmail()) || '';
+  data.mePhone = ''; data.meEmployeeId = '';
+  try { var _mu = new GlideRecord('sys_user'); if (_mu.get(user.getID())) { data.meEmail = data.meEmail || (_mu.getValue('email')||''); data.mePhone = _mu.getValue('mobile_phone') || _mu.getValue('phone') || ''; data.meEmployeeId = _mu.getValue('employee_number') || ''; } } catch(_me){}
+  data.isManager    = isManager;
+  data.orgName        = gs.getProperty('x_g_mtcm_bruin_m_1.org_name', 'MetTel');
+  data.bruinLogo = gs.getProperty('x_g_mtcm_bruin_m_1.bruin_logo', '') || 'data:image/jpeg;base64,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';
+  data.clientId       = gs.getProperty('x_g_mtcm_bruin_m_1.bruin_client_id', '9994');
+  data.billingAccount = gs.getProperty('x_g_mtcm_bruin_m_1.billing_account', '');
+  data.cmdbItemCount = (function(){ try { var ga = new GlideAggregate('cmdb_ci'); ga.addNotNullQuery(SCOPE + 'inventory_id'); ga.addQuery(SCOPE + 'inventory_id','!=',''); ga.addAggregate('COUNT'); ga.query(); return ga.next() ? parseInt(ga.getAggregate('COUNT'),10) : 0; } catch(e){ return 0; } })();
+
+  
+
+    if (input) {
+      if (input.action === 'getUserTickets') {
+                var out = { all: 0, open: 0 };
+                try {
+                  var api = new x_g_mtcm_bruin_m_1.BruinApiHelper();
+                  var cid = gs.getProperty('x_g_mtcm_bruin_m_1.bruin_client_id','9994');
+                  var sns = input.serviceNumbers; if (typeof sns === 'string') { try { sns = JSON.parse(sns); } catch(e) { sns = sns ? [sns] : []; } }
+                  sns = sns || []; var all = 0, open = 0;
+                  for (var ti = 0; ti < sns.length && ti < 25; ti++) { var sn = sns[ti]; if (!sn) continue;
+                    var resp = api.makeRequest('GET', '/api/Ticket?ClientId=' + encodeURIComponent(cid) + '&ServiceNumber=' + encodeURIComponent(sn), null);
+                    var docs = resp && (resp.responses || resp.documents || resp.data || (resp instanceof Array ? resp : null));
+                    if (docs && docs.length) { all += docs.length;
+                      for (var tj = 0; tj < docs.length; tj++) { var st = (('' + (docs[tj].ticketStatus || docs[tj].status || ''))).toLowerCase();
+                        if (st && st.indexOf('clos') < 0 && st.indexOf('resol') < 0 && st.indexOf('complete') < 0 && st.indexOf('cancel') < 0) open++; } } }
+                  out.all = all; out.open = open;
+                } catch(e) { gs.warn('getUserTickets: ' + e); }
+                data.userTickets = out;
+                return;
+                    }
+
+      if (input.action === 'getTicketList') {
+      try {
+        var pageNum  = parseInt(input.pageNumber) || 1;
+        var pageSize = parseInt(input.pageSize)   || 25;
+        var searchText   = (input.filterServiceNumber || '').trim();
+        var filterStatus = (input.filterStatus && input.filterStatus !== 'All') ? input.filterStatus : '';
+        var filterUserSysId = (input.filterUserSysId || '').trim();
+        var ritms = new GlideRecord('sc_req_item');
+        ritms.addNotNullQuery('x_g_mtcm_bruin_m_1_bruin_ticket_id');
+        if (filterUserSysId) {
+          var uListQ = ritms.addQuery('requested_for', filterUserSysId);
+          uListQ.addOrCondition('opened_by', filterUserSysId);
+        } else if (!isManager) {
+          var tListUserQ = ritms.addQuery('requested_for', user.getID());
+          tListUserQ.addOrCondition('opened_by', user.getID());
+        }
+        if (filterStatus) ritms.addQuery('x_g_mtcm_bruin_m_1_bruin_ticket_status', filterStatus);
+        if (searchText)   ritms.addQuery('x_g_mtcm_bruin_m_1_bruin_service_number', 'CONTAINS', searchText);
+        if (input.filterStartDate) ritms.addQuery('sys_created_on', '>=', input.filterStartDate);
+        if (input.filterEndDate)   ritms.addQuery('sys_created_on', '<=', input.filterEndDate + ' 23:59:59');
+        ritms.orderByDesc('sys_created_on');
+        var countGr = new GlideRecord('sc_req_item');
+        countGr.addNotNullQuery('x_g_mtcm_bruin_m_1_bruin_ticket_id');
+        if (filterUserSysId) {
+          var countUQ = countGr.addQuery('requested_for', filterUserSysId);
+          countUQ.addOrCondition('opened_by', filterUserSysId);
+        } else if (!isManager) {
+          var countUserQ = countGr.addQuery('requested_for', user.getID());
+          countUserQ.addOrCondition('opened_by', user.getID());
+        }
+        if (filterStatus) countGr.addQuery('x_g_mtcm_bruin_m_1_bruin_ticket_status', filterStatus);
+        if (searchText)   countGr.addQuery('x_g_mtcm_bruin_m_1_bruin_service_number', 'CONTAINS', searchText);
+        countGr.setLimit(5000);
+        countGr.query();
+        var total = countGr.getRowCount();
+        ritms.setLimit(pageSize);
+        ritms.chooseWindow((pageNum - 1) * pageSize, pageNum * pageSize);
+        ritms.query();
+        var tickets = [];
+        while (ritms.next()) {
+          var bruinId   = ritms.getValue('x_g_mtcm_bruin_m_1_bruin_ticket_id') || '';
+          var svcNum    = ritms.getValue('x_g_mtcm_bruin_m_1_bruin_service_number') || '';
+          var tStatus   = ritms.getValue('x_g_mtcm_bruin_m_1_bruin_ticket_status') || 'New';
+          var ritmState = ritms.getValue('state') || '1';
+          var ritmNum   = ritms.getValue('number') || '';
+          var ritmSysId = ritms.getUniqueValue();
+          var shortDesc = ritms.getValue('short_description') || '';
+          var productType = '', productId = '';
+          var catItemSysId = ritms.getValue('cat_item');
+          if (catItemSysId) {
+            var ci2 = new GlideRecord('sc_cat_item');
+            if (ci2.get(catItemSysId)) {
+              productType = ci2.getValue('name') || '';
+              productId   = ci2.getValue('u_bruin_product_id') || '';
+            }
+          }
+          if (!productType) {
+            var parts = shortDesc.split(' — ');
+            productType = parts.length >= 3 ? parts[2].trim() : (parts.length === 2 ? parts[1].trim() : shortDesc);
+          }
+          tickets.push({
+            ticketID:       bruinId,
+            ticketStatus:   tStatus,
+            ritm_state:     ritmState,
+            category:       shortDesc.split(' — ')[0] || '',
+            createDate:     ritms.getDisplayValue('sys_created_on'),
+            createdBy:      ritms.getDisplayValue('requested_for'),
+            serviceNumbers: svcNum ? [svcNum] : [],
+            ritmNumber:     ritmNum,
+            ritmSysId:      ritmSysId,
+            productType:    productType,
+            productId:      productId,
+            snTicket:       ritmNum
+          });
+        }
+        data.response = { success: true, tickets: tickets, total: total,
+                          pageNumber: pageNum, pageSize: pageSize,
+                          totalPages: Math.ceil(total / pageSize) };
+      } catch(e) { gs.error('getTicketList: ' + e.message); data.response = { success: false, error: e.message }; }
+      return;
+          }
+
+      if (input.action === 'getTicketDetail') {
+      try {
+        var api = new x_g_mtcm_bruin_m_1.BruinApiHelper();
+        var tid = input.bruinTicketId;
+        if (!tid) { data.response = { success: false, error: 'bruinTicketId required' }; return; }
+        var clientId2 = gs.getProperty('x_g_mtcm_bruin_m_1.bruin_client_id', '');
+        var ticketData = api.makeRequest('GET', '/api/Ticket/' + tid + '?clientId=' + clientId2, null);
+        var ticket = {};
+        if (ticketData) {
+          ticket = { ticketID: tid, ticketStatus: ticketData.ticketStatus || ticketData.status || '',
+                     category: ticketData.category || '', createDate: ticketData.createDate || '',
+                     createdBy: ticketData.createdBy || '' };
+        }
+        var detailsData = api.makeRequest('GET', '/api/Ticket/' + tid + '/details', null);
+        var details = [];
+        if (detailsData && detailsData.ticketDetails) {
+          details = detailsData.ticketDetails.map(function(d) {
+            return { detailID: d.detailID, detailType: d.detailType || '', detailStatus: d.detailStatus || '',
+                     detailValue: d.detailValue || d.detailType || '', currentTaskName: d.currentTaskName || '' };
+          });
+        }
+        var notesPath = '/api/Ticket/' + tid + '/notes?startPage=0&pageSize=50';
+        var notesData = api.makeRequest('GET', notesPath, null);
+        var notes = [];
+        var rawNotesArr = (notesData && notesData.notes) ? notesData.notes : [];
+        if (rawNotesArr.length) {
+          notes = rawNotesArr.map(function(n) {
+            var nv = n.noteValue || '';
+            var createdBy = n.createdByUserFullName || n.createdByUserFirstName
+              ? ((n.createdByUserFirstName || '') + ' ' + (n.createdByUserLastName || '')).trim()
+              : (n.creator || 'Bruin');
+            return { noteId: String(n.noteId || n.noteID || ''), noteValue: nv,
+                     createdAt: n.createdAt || n.createdDate || '', createdBy: createdBy || 'Bruin',
+                     isSnow: nv.indexOf('[ServiceNow]') === 0 };
+          });
+        }
+        data.response = { success: true, ticket: ticket, details: details, notes: notes };
+      } catch(e) { gs.error('getTicketDetail: ' + e.message); data.response = { success: false, error: e.message }; }
+      return;
+          }
+
+      if (input.action === 'postTicketNote') {
+      try {
+        var api = new x_g_mtcm_bruin_m_1.BruinApiHelper();
+        if (!input.noteText || !input.noteText.trim()) { data.response = { success: false, error: 'Note text is required' }; return; }
+        var noteText = input.noteText.trim();
+        if (noteText.indexOf('[ServiceNow]') !== 0) noteText = '[ServiceNow] ' + noteText;
+        var noteBody = { note: noteText };
+        if (input.serviceNumber) noteBody.serviceNumbers = [input.serviceNumber];
+        var result = api.makeRequest('POST', '/api/Ticket/' + input.bruinTicketId + '/notes', noteBody);
+        if (result) {
+          if (input.ritmSysId) {
+            var ritm = new GlideRecord('sc_req_item');
+            if (ritm.get(input.ritmSysId)) { ritm.work_notes = noteText; ritm.update(); }
+          }
+          data.response = { success: true };
+        } else {
+          data.response = { success: false, error: 'Bruin returned no response.' };
+        }
+      } catch(e) { gs.error('postTicketNote: ' + e.message); data.response = { success: false, error: e.message }; }
+      return;
+          }
+
+      if (input.action === 'getPauseReasons') {
+      try {
+        var api = new x_g_mtcm_bruin_m_1.BruinApiHelper();
+        var result = api.makeRequest('GET', '/api/Ticket/PauseReasons', null);
+        var raw = (result && result.ticketPauseResonOptions) ? result.ticketPauseResonOptions : [];
+        data.response = { success: true, reasons: raw.map(function(r) {
+          return { reasonId: r.reasonId, reason: r.reason, maxAllowedDays: r.maxeAllowedPauseDays || 30 };
+        }) };
+      } catch(e) { gs.error('getPauseReasons: ' + e.message); data.response = { success: false, error: e.message }; }
+      return;
+          }
+
+      if (input.action === 'pauseTicketDetail') {
+      try {
+        var api = new x_g_mtcm_bruin_m_1.BruinApiHelper();
+        var pauseRequest = {};
+        if (input.detailId)      pauseRequest.detailId = parseInt(input.detailId);
+        if (input.serviceNumber) pauseRequest.serviceNumber = input.serviceNumber;
+        if (input.pauseMode === 'days' && input.desirePauseDays) pauseRequest.desirePauseDays = parseInt(input.desirePauseDays);
+        else if (input.pauseMode === 'datetime' && input.expectedUnpauseDateTime) pauseRequest.expectedUnpauseDateTime = input.expectedUnpauseDateTime;
+        else { data.response = { success: false, error: 'Pause duration required' }; return; }
+        if (input.pauseReasonId) pauseRequest.pauseReasonId = parseInt(input.pauseReasonId);
+        var result = api.makeRequest('PUT', '/api/Ticket/' + input.bruinTicketId + '/detail/pause', pauseRequest);
+        if (result !== null && result !== undefined) {
+          if (input.ritmSysId) {
+            var ritmNote = new GlideRecord('sc_req_item');
+            if (ritmNote.get(input.ritmSysId)) { ritmNote.work_notes = '[ServiceNow] Detail paused.'; ritmNote.update(); }
+          }
+          data.response = { success: true }; try{ new global.BruinNotify().notifyStatusByRitm(input.ritmSysId, 'Paused'); }catch(__bse){}
+        } else { data.response = { success: false, error: 'Bruin pause request failed' }; }
+      } catch(e) { gs.error('pauseTicketDetail: ' + e.message); data.response = { success: false, error: e.message }; }
+      return;
+          }
+
+      if (input.action === 'unpauseTicketDetail') {
+      try {
+        var api = new x_g_mtcm_bruin_m_1.BruinApiHelper();
+        var unpauseRequest = {};
+        if (input.detailId)      unpauseRequest.detailId = parseInt(input.detailId);
+        if (input.serviceNumber) unpauseRequest.serviceNumber = input.serviceNumber;
+        var result = api.makeRequest('POST', '/api/Ticket/' + input.bruinTicketId + '/detail/unpause', unpauseRequest);
+        if (result !== null && result !== undefined) {
+          if (input.ritmSysId) { var rn = new GlideRecord('sc_req_item'); if (rn.get(input.ritmSysId)) { rn.work_notes = '[ServiceNow] Detail unpaused.'; rn.update(); } }
+          data.response = { success: true }; try{ new global.BruinNotify().notifyStatusByRitm(input.ritmSysId, 'Resumed'); }catch(__bse){}
+        } else { data.response = { success: false, error: 'Unpause failed' }; }
+      } catch(e) { gs.error('unpauseTicketDetail: ' + e.message); data.response = { success: false, error: e.message }; }
+      return;
+          }
+
+      if (input.action === 'closeBruinTicket') {
+      try {
+        var api = new x_g_mtcm_bruin_m_1.BruinApiHelper();
+        var closeNote = (input.closeNote && input.closeNote.trim())
+          ? '[ServiceNow] ' + input.closeNote
+          : '[ServiceNow] Ticket closed from portal by ' + user.getFirstName() + ' ' + user.getLastName() + '.';
+        var result = api.makeRequest('PUT', '/api/Ticket/' + input.bruinTicketId + '/close', { note: closeNote });
+        if (result) {
+          if (input.ritmSysId) {
+            var ritm = new GlideRecord('sc_req_item');
+            if (ritm.get(input.ritmSysId)) {
+              ritm.setValue('state', '3');
+              ritm.work_notes = '[ServiceNow] Bruin ticket ' + input.bruinTicketId + ' closed from portal.';
+              ritm.update();
+            }
+          }
+          data.response = { success: true }; try{ new global.BruinNotify().notifyStatusByRitm(input.ritmSysId, 'Closed'); }catch(__bse){}
+        } else { data.response = { success: false, error: 'Bruin could not close ticket.' }; }
+      } catch(e) { gs.error('closeBruinTicket: ' + e.message); data.response = { success: false, error: e.message }; }
+      return;
+          }
+
+      if (input.action === 'resolveTicketDetail') {
+      try {
+        var api = new x_g_mtcm_bruin_m_1.BruinApiHelper();
+        var result = api.makeRequest('PUT',
+          '/api/Ticket/' + input.bruinTicketId + '/details/' + input.detailId + '/status', { status: 'Resolved' });
+        if (result !== null && result !== undefined) {
+          if (input.ritmSysId) { var ritmNote = new GlideRecord('sc_req_item'); if (ritmNote.get(input.ritmSysId)) { ritmNote.work_notes = '[ServiceNow] Detail resolved from portal.'; ritmNote.update(); } }
+          data.response = { success: true }; try{ new global.BruinNotify().notifyStatusByRitm(input.ritmSysId, 'Resolved'); }catch(__bse){}
+        } else { data.response = { success: false, error: 'Could not resolve detail.' }; }
+      } catch(e) { gs.error('resolveTicketDetail: ' + e.message); data.response = { success: false, error: e.message }; }
+      return;
+          }
+
+      if (input.action === 'getActivityLogs') {
+      var logs = [];
+      var logGr = new GlideRecord('syslog_app_scope');
+      var since = new GlideDateTime();
+      since.addSeconds(-86400);
+      logGr.addQuery('sys_created_on', '>=', since);
+      logGr.orderByDesc('sys_created_on');
+      logGr.setLimit(500);
+      logGr.query();
+      var infoCount = 0, warnCount = 0, errCount = 0;
+      var typeCounts = {}, hourB = []; for (var _hb=0;_hb<24;_hb++) hourB.push(0); var nowG = new GlideDateTime();
+      while (logGr.next()) {
+        var lvl = logGr.getValue('level') || '0';
+        var msg = logGr.getValue('message') || '';
+        var status = lvl === '2' ? 'error' : lvl === '1' ? 'warning' : 'success';
+        if (status === 'success') infoCount++;
+        else if (status === 'warning') warnCount++;
+        else errCount++;
+        var event = 'API Call';
+        if (msg.indexOf('InventorySync') > -1) event = 'Inventory Sync';
+        else if (msg.indexOf('CatalogSync') > -1) event = 'Catalog Sync';
+        else if (msg.indexOf('ticket') > -1 || msg.indexOf('Ticket') > -1) event = 'Ticket Sync';
+        else if (msg.indexOf('note') > -1 || msg.indexOf('Note') > -1) event = 'Notes Sync';
+        else if (msg.indexOf('Token') > -1 || msg.indexOf('token') > -1) event = 'Auth Token';
+        else if (msg.indexOf('portal') > -1) event = 'Portal Action';
+        typeCounts[event] = (typeCounts[event]||0) + 1;
+        try { var _g = new GlideDateTime(logGr.getValue('sys_created_on')); var _dh = Math.floor((nowG.getNumericValue() - _g.getNumericValue())/3600000); if (_dh>=0 && _dh<24) hourB[23-_dh]++; } catch(_e){}
+        logs.push({ time: logGr.getDisplayValue('sys_created_on'), event: event,
+                    status: status, detail: msg.substring(0, 300) });
+      }
+      var _byType=[]; for (var _tk in typeCounts){ if(typeCounts.hasOwnProperty(_tk)) _byType.push({label:_tk, n:typeCounts[_tk]}); } _byType.sort(function(a,b){return b.n-a.n;});
+      data.activityByType  = _byType;
+      data.activityByHour  = hourB;
+      data.logs            = logs;
+      data.activityInfo    = infoCount;
+      data.activityWarnings= warnCount;
+      data.activityErrors  = errCount;
+      return;
+          }
+
+      // ── markTicketInProgress ─────────────────────────────────────────────────
+      // Ported verbatim from BruinPortalWidget/server.js L1106-1126.
+      if (input.action === 'markTicketInProgress') {
+      try {
+        var api = new x_g_mtcm_bruin_m_1.BruinApiHelper();
+        var note = '[ServiceNow] Ticket marked In Progress by ' + user.getFirstName() + ' ' + user.getLastName() +
+                   (input.note ? ': ' + input.note : '.');
+        var result = api.makeRequest('POST', '/api/Ticket/' + input.bruinTicketId + '/notes', { note: note });
+        if (result) {
+          if (input.ritmSysId) {
+            var ritm = new GlideRecord('sc_req_item');
+            if (ritm.get(input.ritmSysId)) {
+              ritm.setValue('state', '2');
+              ritm.setValue('x_g_mtcm_bruin_m_1_bruin_ticket_status', 'InProgress');
+              ritm.work_notes = '[ServiceNow] Ticket marked In Progress from portal.';
+              ritm.update();
+            }
+          }
+          data.response = { success: true }; try{ new global.BruinNotify().notifyStatusByRitm(input.ritmSysId, 'In Progress'); }catch(__bse){}
+        } else { data.response = { success: false, error: 'Could not update Bruin.' }; }
+      } catch(e) { gs.error('markTicketInProgress: ' + e.message); data.response = { success: false, error: e.message }; }
+      return;
+          }
+
+      // ── updateTicketSeverity ─────────────────────────────────────────────────
+      // Ported verbatim from BruinPortalWidget/server.js L1166-1177.
+      if (input.action === 'updateTicketSeverity') {
+      try {
+        var api = new x_g_mtcm_bruin_m_1.BruinApiHelper();
+        var result = api.makeRequest('PUT', '/api/Ticket/' + input.bruinTicketId + '/severity',
+                                    { severity: input.severity, reason: input.reason });
+        if (result !== null && result !== undefined) {
+          if (input.ritmSysId) { var ritmNote = new GlideRecord('sc_req_item'); if (ritmNote.get(input.ritmSysId)) { ritmNote.work_notes = '[ServiceNow] Severity updated to ' + input.severity; ritmNote.update(); } }
+          data.response = { success: true };
+        } else { data.response = { success: false, error: 'Severity update failed' }; }
+      } catch(e) { gs.error('updateTicketSeverity: ' + e.message); data.response = { success: false, error: e.message }; }
+      return;
+          }
+
+      // ── getOrders ────────────────────────────────────────────────────────────
+      // Ported verbatim from BruinPortalWidget/server.js L224-264. Ticket/order LIST
+      // data source: populates data.myOrders + data.openRequestCount.
+      if (input.action === 'getOrders') {
+      var freshOrders = [];
+      var oGr = new GlideRecord('sc_req_item');
+      oGr.addQuery('x_g_mtcm_bruin_m_1_bruin_line_status', 'ISNOTEMPTY', '');
+      oGr.addQuery('short_description', 'CONTAINS', ' — ');
+      oGr.addQuery('state', 'NOT IN', '3,4,7');
+      if (!isManager) {
+        var oGrUserQ = oGr.addQuery('requested_for', user.getID());
+        oGrUserQ.addOrCondition('opened_by', user.getID());
+      }
+      oGr.orderByDesc('sys_created_on');
+
+      oGr.query();
+      while (oGr.next()) {
+        freshOrders.push({
+          bruinTicketId: oGr.getValue('x_g_mtcm_bruin_m_1_bruin_ticket_id') || 'Pending',
+          ritmNumber:    oGr.getDisplayValue('number'),
+          ritmSysId:     oGr.getUniqueValue(),
+          type:          oGr.getDisplayValue('cat_item') || oGr.getValue('short_description') || '—',
+          device:        oGr.getValue('x_g_mtcm_bruin_m_1_bruin_service_number') || '—',
+          requestedFor:  oGr.getDisplayValue('requested_for'),
+          bruinStatus:   oGr.getValue('x_g_mtcm_bruin_m_1_bruin_ticket_status') || 'New',
+          ritm_state:    oGr.getValue('state') || '1',
+          snStatus:      oGr.getDisplayValue('state'),
+          date:          oGr.getDisplayValue('sys_created_on').split(' ')[0]
+        });
+      }
+      data.myOrders = freshOrders;
+      var oRitm = new GlideRecord('sc_req_item');
+      oRitm.addQuery('state', 'NOT IN', '3,4,7');
+      oRitm.addQuery('x_g_mtcm_bruin_m_1_bruin_line_status', 'ISNOTEMPTY', '');
+      oRitm.addQuery('short_description', 'CONTAINS', ' — ');
+      if (!isManager) {
+        var oRitmUserQ = oRitm.addQuery('requested_for', user.getID());
+        oRitmUserQ.addOrCondition('opened_by', user.getID());
+      }
+
+      oRitm.query();
+      data.openRequestCount = oRitm.getRowCount();
+      return;
+          }
+
+      // ── getRitmForBruinTicket ────────────────────────────────────────────────
+      // NOT present in monolith server.js (client called an unhandled action -
+      // documented parity gap in BruinTickets/CARVE_MANIFEST.md). Implemented here
+      // faithfully against sc_req_item, matching client contract
+      // (client.draft.js c.loadRitmForTicket, L386): data.response =
+      // { success, ritmSysId, ritmNumber }.
+      if (input.action === 'getRitmForBruinTicket') {
+      try {
+        var bid = input.bruinTicketId;
+        if (!bid) { data.response = { success: false, error: 'bruinTicketId required' }; return; }
+        var rGr = new GlideRecord('sc_req_item');
+        rGr.addQuery('x_g_mtcm_bruin_m_1_bruin_ticket_id', String(bid));
+        if (!isManager) {
+          var rUserQ = rGr.addQuery('requested_for', user.getID());
+          rUserQ.addOrCondition('opened_by', user.getID());
+        }
+        rGr.orderByDesc('sys_created_on');
+        rGr.setLimit(1);
+        rGr.query();
+        if (rGr.next()) {
+          data.response = { success: true, ritmSysId: rGr.getUniqueValue(), ritmNumber: rGr.getValue('number') || '' };
+        } else {
+          data.response = { success: false, error: 'No RITM found for Bruin ticket ' + bid };
+        }
+      } catch(e) { gs.error('getRitmForBruinTicket: ' + e.message); data.response = { success: false, error: e.message }; }
+      return;
+          }
+
+      // ── getTicketDetailsForAction ────────────────────────────────────────────
+      // NOT present in monolith server.js (client called an unhandled action -
+      // documented parity gap in BruinTickets/CARVE_MANIFEST.md). Implemented here
+      // faithfully by reusing the same Bruin /details endpoint + mapping already
+      // used by the existing getTicketDetail handler. Matches client contract
+      // (client.draft.js c.loadTicketDetailsForAction, L434): data.response =
+      // { success, details: [...] }.
+      if (input.action === 'getTicketDetailsForAction') {
+      try {
+        var api = new x_g_mtcm_bruin_m_1.BruinApiHelper();
+        var tidA = input.bruinTicketId;
+        if (!tidA) { data.response = { success: false, error: 'bruinTicketId required' }; return; }
+        var detailsDataA = api.makeRequest('GET', '/api/Ticket/' + tidA + '/details', null);
+        var detailsA = [];
+        if (detailsDataA && detailsDataA.ticketDetails) {
+          detailsA = detailsDataA.ticketDetails.map(function(d) {
+            return { detailID: d.detailID, detailType: d.detailType || '', detailStatus: d.detailStatus || '',
+                     detailValue: d.detailValue || d.detailType || '', currentTaskName: d.currentTaskName || '' };
+          });
+        }
+        data.response = { success: true, details: detailsA };
+      } catch(e) { gs.error('getTicketDetailsForAction: ' + e.message); data.response = { success: false, error: e.message }; }
+      return;
+          }
+
+      // ── getOrderInfo ─────────────────────────────────────────────────────────
+      // NOT present in monolith server.js (client called an unhandled action -
+      // documented parity gap in BruinTickets/CARVE_MANIFEST.md). No source body and
+      // no known Bruin endpoint located in this repo slice, so this is a best-effort
+      // implementation returning the client-expected shape (client.draft.js
+      // c.loadOrderInfo, L414): data.response =
+      // { success, shippingStatus, trackingInfo, serviceRequests: [], details: [] }.
+      // TODO(carve): confirm the real Bruin order-info endpoint + response fields
+      // against the live BruinApiHelper before enabling in prod. The '/orderinfo'
+      // path below is a PLACEHOLDER guess and may need correcting.
+      if (input.action === 'getOrderInfo') {
+      try {
+        var tidO = input.bruinTicketId;
+        if (!tidO) { data.response = { success: false, error: 'bruinTicketId required' }; return; }
+        var apiO = new x_g_mtcm_bruin_m_1.BruinApiHelper();
+        var orderData = null;
+        try { orderData = apiO.makeRequest('GET', '/api/Ticket/' + tidO + '/orderinfo', null); } catch(_oe) { orderData = null; }
+        if (orderData) {
+          data.response = {
+            success: true,
+            shippingStatus:  orderData.shippingStatus  || '',
+            trackingInfo:    orderData.trackingInfo    || '',
+            serviceRequests: orderData.serviceRequests || [],
+            details:         orderData.details         || []
+          };
+        } else {
+          data.response = { success: true, shippingStatus: '', trackingInfo: '', serviceRequests: [], details: [] };
+        }
+      } catch(e) { gs.error('getOrderInfo: ' + e.message); data.response = { success: false, error: e.message }; }
+      return;
+          }
+
+      // ── getTicketTopics ──────────────────────────────────────────────────────
+      // NOT present in monolith server.js (client called an unhandled action -
+      // documented parity gap in BruinTickets/CARVE_MANIFEST.md). No source body and
+      // no known Bruin endpoint located in this repo slice. Client contract
+      // (client.draft.js c.loadTicketTopics, L424): data.ticketTopics = [].
+      // TODO(carve): confirm the real Bruin ticket-topics endpoint (keyed by
+      // serviceNumber) + response field against the live BruinApiHelper before
+      // enabling in prod. The '/Topics' path below is a PLACEHOLDER guess.
+      if (input.action === 'getTicketTopics') {
+      try {
+        var sn = input.serviceNumber;
+        if (!sn) { data.ticketTopics = []; return; }
+        var apiT = new x_g_mtcm_bruin_m_1.BruinApiHelper();
+        var topicsData = null;
+        try { topicsData = apiT.makeRequest('GET', '/api/Ticket/Topics?serviceNumber=' + encodeURIComponent(sn), null); } catch(_te) { topicsData = null; }
+        var rawTopics = (topicsData && (topicsData.ticketTopics || topicsData.topics)) || [];
+        data.ticketTopics = rawTopics;
+      } catch(e) { gs.error('getTicketTopics: ' + e.message); data.ticketTopics = []; }
+      return;
+          }
+    }
+  },
+
+  type: 'BruinTicketAjax'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-07-06 19:57:11</sys_created_on>
+        <sys_id>96780e6b87bdcb10abc387f40cbb351a</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>BruinTicketAjax</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_script_include_96780e6b87bdcb10abc387f40cbb351a</sys_update_name>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-07-07 14:41:02</sys_updated_on>
+    </sys_script_include>
+</record_update>

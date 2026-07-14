@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="a61d889e873331104ad8ca680cbb3551" defaultsort="-1" dynamic_creation_script="// default on the table level is to create a server&#13;&#10;&#13;&#10;var gr = new GlideRecord(&quot;cmdb_ci_server&quot;);&#13;&#10;gr.initialize();&#13;&#10;gr.name=value;&#13;&#10;gr.insert();" extends="cmdb" label="CMDB CI" max_length="40" name="cmdb_ci" type="collection">
+        <element label="Bruin Address" max_length="500" name="x_g_mtcm_bruin_m_1_u_bruin_address" type="string"/>
+        <element label="Bruin Assignee Email" max_length="200" name="x_g_mtcm_bruin_m_1_u_bruin_assignee_email" type="string"/>
+        <element label="Bruin Assignee Name" max_length="200" name="x_g_mtcm_bruin_m_1_u_bruin_assignee_name" type="string"/>
+        <element label="Bruin BTN" max_length="50" name="x_g_mtcm_bruin_m_1_u_bruin_btn" type="string"/>
+        <element label="Bruin Cost Center" max_length="100" name="x_g_mtcm_bruin_m_1_u_bruin_cost_center" type="string"/>
+        <element label="Bruin Disconnect Date" max_length="40" name="x_g_mtcm_bruin_m_1_u_bruin_disconnect_date" type="glide_date"/>
+        <element label="Bruin Hierarchy" max_length="500" name="x_g_mtcm_bruin_m_1_u_bruin_hierarchy" type="string"/>
+        <element label="Bruin ICCID" max_length="50" name="x_g_mtcm_bruin_m_1_u_bruin_iccid" type="string"/>
+        <element label="Bruin IMEI" max_length="50" name="x_g_mtcm_bruin_m_1_u_bruin_imei" type="string"/>
+        <element label="Bruin Inventory ID" max_length="50" name="x_g_mtcm_bruin_m_1_u_bruin_inventory_id" type="string"/>
+        <element label="Bruin Is Frozen" max_length="40" name="x_g_mtcm_bruin_m_1_u_bruin_is_frozen" type="boolean"/>
+        <element label="Bruin Last Synced" max_length="40" name="x_g_mtcm_bruin_m_1_u_bruin_last_synced" type="glide_date_time"/>
+        <element label="Bruin Line Status" max_length="50" name="x_g_mtcm_bruin_m_1_u_bruin_line_status" type="string"/>
+        <element label="Bruin Network" max_length="50" name="x_g_mtcm_bruin_m_1_u_bruin_network" type="string"/>
+        <element label="Bruin PIC" max_length="50" name="x_g_mtcm_bruin_m_1_u_bruin_pic" type="string"/>
+        <element label="Bruin Product ID" max_length="50" name="x_g_mtcm_bruin_m_1_u_bruin_product_id" type="string"/>
+        <element label="Bruin Product Type" max_length="100" name="x_g_mtcm_bruin_m_1_u_bruin_product_type" type="string"/>
+        <element label="Bruin Service Number" max_length="50" name="x_g_mtcm_bruin_m_1_u_bruin_service_number" type="string"/>
+        <element label="Bruin Site Label" max_length="200" name="x_g_mtcm_bruin_m_1_u_bruin_site_label" type="string"/>
+        <element label="Bruin Sync Enabled" max_length="40" name="x_g_mtcm_bruin_m_1_u_bruin_sync_enabled" type="boolean"/>
+        <element label="Bruin Ticket Status" max_length="100" name="x_g_mtcm_bruin_m_1_u_bruin_ticket_status" type="string"/>
+    </element>
+</database>

@@ -68,14 +68,14 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-04-14 15:21:48</sys_created_on>
         <sys_id>277d257c87944790abc387f40cbb3513</sys_id>
-        <sys_mod_count>73</sys_mod_count>
+        <sys_mod_count>99</sys_mod_count>
         <sys_name>Test-15904</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_277d257c87944790abc387f40cbb3513</sys_update_name>
         <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-07-01 09:02:56</sys_updated_on>
+        <sys_updated_on>2026-07-14 09:03:01</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
@@ -83,7 +83,7 @@
         <u_bruin_attributes/>
         <u_bruin_bill_name/>
         <u_bruin_brand>Apple</u_bruin_brand>
-        <u_bruin_bss_spec>{"imageUrl":"","imageDataUrl":"","carriers":[{"id":9033,"name":" SingleSIM 5G","groupId":33428,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/e1aa0082-8e88-4b0c-b197-55f1ce799e18.png"},{"id":9,"name":"AT&amp;T","groupId":33428,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/69665f13-4b9e-4843-9e14-69069cf7f9a2.png"}],"plans":[{"section":"test","isSecondary":false,"items":[{"name":"2GB Data Pooled","price":36.99,"billingFrequency":"","recurring":false}]}],"tethering":"","scenarioOptions":[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"code":"changeService","label":"Change Service"},{"code":"changeDevice","label":"Change Device"},{"code":"changeDeviceAndService","label":"Change Device &amp; Service"},{"code":"deviceMRC","label":"Device Only + MRC"}],"skus":[{"sku":"2222","bruinSkuId":89228,"name":"Test-15904","price":99,"inStock":true,"specs":{},"purchasingOptions":[]}]}</u_bruin_bss_spec>
+        <u_bruin_bss_spec>{"imageUrl":"","imageDataUrl":"","carriers":[],"plans":[],"tethering":"","scenarioOptions":[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"code":"changeService","label":"Change Service"},{"code":"changeDevice","label":"Change Device"},{"code":"changeDeviceAndService","label":"Change Device &amp; Service"},{"code":"deviceMRC","label":"Device Only + MRC"}],"skus":[{"sku":"2222","bruinSkuId":89228,"name":"Test-15904","price":99,"inStock":true,"specs":{},"purchasingOptions":[]}]}</u_bruin_bss_spec>
         <u_bruin_colors/>
         <u_bruin_mettel_product_type/>
         <u_bruin_product_id>1923</u_bruin_product_id>
@@ -99,7 +99,7 @@
         <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>73</version>
+        <version>99</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="DELETE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_g_mtcm_bruin_m_1.BruinProbe</api_name>
+        <caller_access/>
+        <client_callable>true</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>BruinProbe</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var BruinProbe = Class.create();
+BruinProbe.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
+ run: function(){ var out={}; try{
+  var api = new x_g_mtcm_bruin_m_1.BruinApiHelper();
+  var cid = gs.getProperty('x_g_mtcm_bruin_m_1.bruin_client_id','9994'); out.clientId=cid;
+  var tries=['/api/User?clientId='+cid,'/api/User']; out.users=[];
+  for(var i=0;i<tries.length;i++){ var r=api.makeRequest('GET',tries[i],null); var info={path:tries[i],err:(api.getLastError()||'').slice(0,80),type:(r===null?'null':(r instanceof Array?'array':typeof r))};
+   if(r){ var arr=(r instanceof Array)?r:(r.data||r.results||r.items||r.users||r.value||null); info.isArray=(arr instanceof Array); info.count=(arr instanceof Array)?arr.length:null;
+    var first=(arr instanceof Array&&arr.length)?arr[0]:(!(r instanceof Array)?r:null); if(first&&typeof first==='object') info.keys=Object.keys(first).slice(0,70); if(!(arr instanceof Array)&&r&&typeof r==='object') info.topKeys=Object.keys(r).slice(0,40); }
+   out.users.push(info); if(info.count) break; }
+  var inv=api.getInventory(); var iArr=(inv instanceof Array)?inv:(inv&&(inv.data||inv.results||inv.items||inv.value)); out.invType=(inv===null?'null':typeof inv); out.invCount=(iArr instanceof Array)?iArr.length:null;
+  if(iArr instanceof Array&&iArr.length){ out.invKeys=Object.keys(iArr[0]).slice(0,70); } else if(inv&&typeof inv==='object'){ out.invTopKeys=Object.keys(inv).slice(0,40); }
+ }catch(e){ out.err=''+e; } return JSON.stringify(out); },
+ type:'BruinProbe'
+});]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-11 20:12:10</sys_created_on>
+        <sys_id>d22c95a78791c750abc387f40cbb358a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>BruinProbe</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_script_include_d22c95a78791c750abc387f40cbb358a</sys_update_name>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-11 20:12:10</sys_updated_on>
+    </sys_script_include>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</application>
+        <file_path/>
+        <instance_id>2895bfca1bb3b15099372179bc4bcb27</instance_id>
+        <instance_name>mettelcorpdev</instance_name>
+        <name>sys_script_include_d22c95a78791c750abc387f40cbb358a</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_script_include"&gt;&lt;sys_script_include action="INSERT_OR_UPDATE"&gt;&lt;access&gt;public&lt;/access&gt;&lt;active&gt;true&lt;/active&gt;&lt;api_name&gt;x_g_mtcm_bruin_m_1.BruinProbe&lt;/api_name&gt;&lt;caller_access/&gt;&lt;client_callable&gt;true&lt;/client_callable&gt;&lt;description/&gt;&lt;mobile_callable&gt;false&lt;/mobile_callable&gt;&lt;name&gt;BruinProbe&lt;/name&gt;&lt;sandbox_callable&gt;false&lt;/sandbox_callable&gt;&lt;script&gt;&lt;![CDATA[var BruinProbe = Class.create();
+BruinProbe.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
+ run: function(){ var out={}; try{
+  var api = new x_g_mtcm_bruin_m_1.BruinApiHelper();
+  var cid = gs.getProperty('x_g_mtcm_bruin_m_1.bruin_client_id','9994'); out.clientId=cid;
+  var tries=['/api/User?clientId='+cid,'/api/User']; out.users=[];
+  for(var i=0;i&lt;tries.length;i++){ var r=api.makeRequest('GET',tries[i],null); var info={path:tries[i],err:(api.getLastError()||'').slice(0,80),type:(r===null?'null':(r instanceof Array?'array':typeof r))};
+   if(r){ var arr=(r instanceof Array)?r:(r.data||r.results||r.items||r.users||r.value||null); info.isArray=(arr instanceof Array); info.count=(arr instanceof Array)?arr.length:null;
+    var first=(arr instanceof Array&amp;&amp;arr.length)?arr[0]:(!(r instanceof Array)?r:null); if(first&amp;&amp;typeof first==='object') info.keys=Object.keys(first).slice(0,70); if(!(arr instanceof Array)&amp;&amp;r&amp;&amp;typeof r==='object') info.topKeys=Object.keys(r).slice(0,40); }
+   out.users.push(info); if(info.count) break; }
+  var inv=api.getInventory(); var iArr=(inv instanceof Array)?inv:(inv&amp;&amp;(inv.data||inv.results||inv.items||inv.value)); out.invType=(inv===null?'null':typeof inv); out.invCount=(iArr instanceof Array)?iArr.length:null;
+  if(iArr instanceof Array&amp;&amp;iArr.length){ out.invKeys=Object.keys(iArr[0]).slice(0,70); } else if(inv&amp;&amp;typeof inv==='object'){ out.invTopKeys=Object.keys(inv).slice(0,40); }
+ }catch(e){ out.err=''+e; } return JSON.stringify(out); },
+ type:'BruinProbe'
+});]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script_include&lt;/sys_class_name&gt;&lt;sys_created_by&gt;jumbriaco@mettel.net&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-06-11 20:12:10&lt;/sys_created_on&gt;&lt;sys_id&gt;d22c95a78791c750abc387f40cbb358a&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;BruinProbe&lt;/sys_name&gt;&lt;sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1"&gt;93683bbd973fba90c366b217f053affe&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Bruin Mobility"&gt;93683bbd973fba90c366b217f053affe&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_include_d22c95a78791c750abc387f40cbb358a&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;jumbriaco@mettel.net&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-06-11 20:12:10&lt;/sys_updated_on&gt;&lt;/sys_script_include&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>1634731996</payload_hash>
+        <record_name>BruinProbe</record_name>
+        <reverted_from/>
+        <source>e3fa6a2097dd83d0c366b217f053af8e</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-11 20:12:10</sys_created_on>
+        <sys_id>1e2c95a78791c750abc387f40cbb3592</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19eb8504c380000001</sys_recorded_at>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-11 20:12:10</sys_updated_on>
+        <type>Script Include</type>
+        <update_guid>562c95a76091c750a08e83d3d82e5a91</update_guid>
+        <update_guid_history>562c95a76091c750a08e83d3d82e5a91:1634731996</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-11 20:12:23</sys_created_on>
+        <sys_db_object display_value="" name="sys_script_include">sys_script_include</sys_db_object>
+        <sys_id>03d3a19320d14e8d80ffb2ef2da78ff9</sys_id>
+        <sys_metadata>d22c95a78791c750abc387f40cbb358a</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>BruinProbe</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_scope_delete display_value="">1b347241fd4a4072b0c533c7db007504</sys_scope_delete>
+        <sys_update_name>sys_script_include_d22c95a78791c750abc387f40cbb358a</sys_update_name>
+        <sys_update_version display_value="sys_script_include_d22c95a78791c750abc387f40cbb358a">1e2c95a78791c750abc387f40cbb3592</sys_update_version>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-11 20:12:23</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

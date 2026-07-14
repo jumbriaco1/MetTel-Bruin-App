@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="DELETE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_g_mtcm_bruin_m_1.BruinStatBuild</api_name>
+        <caller_access/>
+        <client_callable>true</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>BruinStatBuild</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var BruinStatBuild = Class.create();
+BruinStatBuild.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
+ run: function(){ var o={}; try{
+  var gr=new GlideRecord('sp_widget'); if(!gr.get('b54eb08987c48b14abc387f40cbb358a')){ return JSON.stringify({err:'nowidget'}); }
+  var sv=gr.getValue('script'); var cs=gr.getValue('client_script'); var t=gr.getValue('template');
+  var aSv='data.userRosterTotal = docs.length;'; o.aSv=sv.indexOf(aSv)>=0;
+  if(o.aSv){ sv = sv.replace(aSv, aSv + ' var __act=0,__adm=0; for(var ai=0;ai<docs.length;ai++){ var du=docs[ai]; if((\'\'+(du.status||\'\')).toUpperCase()===\'A\') __act++; if(/admin/i.test(du.role||\'\')) __adm++; } data.userRosterActive=__act; data.userRosterAdmins=__adm;'); }
+  var aCs='c.umRosterTotal=(r.data&&r.data.userRosterTotal)||0;'; o.aCs=cs.indexOf(aCs)>=0;
+  if(o.aCs){ cs = cs.replace(aCs, aCs + ' c.umRosterActive=(r.data&&r.data.userRosterActive)||0; c.umRosterAdmins=(r.data&&r.data.userRosterAdmins)||0;'); }
+  var ums=t.indexOf('<!-- USER MANAGEMENT -->'); var ume=t.indexOf('Assigned users', ums); o.ums=ums; o.ume=ume;
+  if(ums>=0 && ume>ums){ var seg=t.substring(ums,ume); var b={};
+    var c1f='{{c.data.allUsers.length||0}}</div><div class="bp-scl">Total Users</div><span class="bp-sct bp-bb">Directory'; b.c1=seg.indexOf(c1f)>=0; if(b.c1) seg=seg.replace(c1f, '{{c.umRosterTotal||0}}</div><div class="bp-scl">Total Users</div><span class="bp-sct bp-bb">Bruin client 9994');
+    var c2f='{{c.data.activeUsers||0}}'; b.c2=seg.indexOf(c2f)>=0; if(b.c2) seg=seg.replace(c2f,'{{c.umRosterActive||0}}');
+    var c3f='{{c.data.adminCount||0}}'; b.c3=seg.indexOf(c3f)>=0; if(b.c3) seg=seg.replace(c3f,'{{c.umRosterAdmins||0}}');
+    var c4f='{{c.data.devices.length}}</div><div class="bp-scl">Assigned Devices</div><span class="bp-sct bp-bt">CMDB linked'; b.c4=seg.indexOf(c4f)>=0; if(b.c4) seg=seg.replace(c4f,'{{c.umRoster.length}}</div><div class="bp-scl">Showing</div><span class="bp-sct bp-bt">On this page');
+    o.tpl=b; t = t.substring(0,ums) + seg + t.substring(ume);
+  }
+  gr.setValue('script', sv); gr.setValue('client_script', cs); gr.setValue('template', t); gr.update();
+  o.ok=true;
+ }catch(e){ o.err=''+e; } return JSON.stringify(o); },
+ type:'BruinStatBuild'
+});]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-12 17:18:14</sys_created_on>
+        <sys_id>8cfd39bb97994f50c366b217f053af32</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>BruinStatBuild</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_script_include_8cfd39bb97994f50c366b217f053af32</sys_update_name>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-12 17:18:14</sys_updated_on>
+    </sys_script_include>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</application>
+        <file_path/>
+        <instance_id>2895bfca1bb3b15099372179bc4bcb27</instance_id>
+        <instance_name>mettelcorpdev</instance_name>
+        <name>sys_script_include_8cfd39bb97994f50c366b217f053af32</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_script_include"&gt;&lt;sys_script_include action="INSERT_OR_UPDATE"&gt;&lt;access&gt;public&lt;/access&gt;&lt;active&gt;true&lt;/active&gt;&lt;api_name&gt;x_g_mtcm_bruin_m_1.BruinStatBuild&lt;/api_name&gt;&lt;caller_access/&gt;&lt;client_callable&gt;true&lt;/client_callable&gt;&lt;description/&gt;&lt;mobile_callable&gt;false&lt;/mobile_callable&gt;&lt;name&gt;BruinStatBuild&lt;/name&gt;&lt;sandbox_callable&gt;false&lt;/sandbox_callable&gt;&lt;script&gt;&lt;![CDATA[var BruinStatBuild = Class.create();
+BruinStatBuild.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
+ run: function(){ var o={}; try{
+  var gr=new GlideRecord('sp_widget'); if(!gr.get('b54eb08987c48b14abc387f40cbb358a')){ return JSON.stringify({err:'nowidget'}); }
+  var sv=gr.getValue('script'); var cs=gr.getValue('client_script'); var t=gr.getValue('template');
+  var aSv='data.userRosterTotal = docs.length;'; o.aSv=sv.indexOf(aSv)&gt;=0;
+  if(o.aSv){ sv = sv.replace(aSv, aSv + ' var __act=0,__adm=0; for(var ai=0;ai&lt;docs.length;ai++){ var du=docs[ai]; if((\'\'+(du.status||\'\')).toUpperCase()===\'A\') __act++; if(/admin/i.test(du.role||\'\')) __adm++; } data.userRosterActive=__act; data.userRosterAdmins=__adm;'); }
+  var aCs='c.umRosterTotal=(r.data&amp;&amp;r.data.userRosterTotal)||0;'; o.aCs=cs.indexOf(aCs)&gt;=0;
+  if(o.aCs){ cs = cs.replace(aCs, aCs + ' c.umRosterActive=(r.data&amp;&amp;r.data.userRosterActive)||0; c.umRosterAdmins=(r.data&amp;&amp;r.data.userRosterAdmins)||0;'); }
+  var ums=t.indexOf('&lt;!-- USER MANAGEMENT --&gt;'); var ume=t.indexOf('Assigned users', ums); o.ums=ums; o.ume=ume;
+  if(ums&gt;=0 &amp;&amp; ume&gt;ums){ var seg=t.substring(ums,ume); var b={};
+    var c1f='{{c.data.allUsers.length||0}}&lt;/div&gt;&lt;div class="bp-scl"&gt;Total Users&lt;/div&gt;&lt;span class="bp-sct bp-bb"&gt;Directory'; b.c1=seg.indexOf(c1f)&gt;=0; if(b.c1) seg=seg.replace(c1f, '{{c.umRosterTotal||0}}&lt;/div&gt;&lt;div class="bp-scl"&gt;Total Users&lt;/div&gt;&lt;span class="bp-sct bp-bb"&gt;Bruin client 9994');
+    var c2f='{{c.data.activeUsers||0}}'; b.c2=seg.indexOf(c2f)&gt;=0; if(b.c2) seg=seg.replace(c2f,'{{c.umRosterActive||0}}');
+    var c3f='{{c.data.adminCount||0}}'; b.c3=seg.indexOf(c3f)&gt;=0; if(b.c3) seg=seg.replace(c3f,'{{c.umRosterAdmins||0}}');
+    var c4f='{{c.data.devices.length}}&lt;/div&gt;&lt;div class="bp-scl"&gt;Assigned Devices&lt;/div&gt;&lt;span class="bp-sct bp-bt"&gt;CMDB linked'; b.c4=seg.indexOf(c4f)&gt;=0; if(b.c4) seg=seg.replace(c4f,'{{c.umRoster.length}}&lt;/div&gt;&lt;div class="bp-scl"&gt;Showing&lt;/div&gt;&lt;span class="bp-sct bp-bt"&gt;On this page');
+    o.tpl=b; t = t.substring(0,ums) + seg + t.substring(ume);
+  }
+  gr.setValue('script', sv); gr.setValue('client_script', cs); gr.setValue('template', t); gr.update();
+  o.ok=true;
+ }catch(e){ o.err=''+e; } return JSON.stringify(o); },
+ type:'BruinStatBuild'
+});]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script_include&lt;/sys_class_name&gt;&lt;sys_created_by&gt;jumbriaco@mettel.net&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-06-12 17:18:14&lt;/sys_created_on&gt;&lt;sys_id&gt;8cfd39bb97994f50c366b217f053af32&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;BruinStatBuild&lt;/sys_name&gt;&lt;sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1"&gt;93683bbd973fba90c366b217f053affe&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Bruin Mobility"&gt;93683bbd973fba90c366b217f053affe&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_include_8cfd39bb97994f50c366b217f053af32&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;jumbriaco@mettel.net&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-06-12 17:18:14&lt;/sys_updated_on&gt;&lt;/sys_script_include&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>674699269</payload_hash>
+        <record_name>BruinStatBuild</record_name>
+        <reverted_from/>
+        <source>e3fa6a2097dd83d0c366b217f053af8e</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-12 17:18:14</sys_created_on>
+        <sys_id>c0fd39bb97994f50c366b217f053af3c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19ebcd768980000001</sys_recorded_at>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-12 17:18:14</sys_updated_on>
+        <type>Script Include</type>
+        <update_guid>00fd39bb30994f50527b518779d3183b</update_guid>
+        <update_guid_history>00fd39bb30994f50527b518779d3183b:674699269</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-12 17:18:15</sys_created_on>
+        <sys_db_object display_value="" name="sys_script_include">sys_script_include</sys_db_object>
+        <sys_id>16a9328481cc4ee48222ecf190127d64</sys_id>
+        <sys_metadata>8cfd39bb97994f50c366b217f053af32</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>BruinStatBuild</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_scope_delete display_value="">1b347241fd4a4072b0c533c7db007504</sys_scope_delete>
+        <sys_update_name>sys_script_include_8cfd39bb97994f50c366b217f053af32</sys_update_name>
+        <sys_update_version display_value="sys_script_include_8cfd39bb97994f50c366b217f053af32">c0fd39bb97994f50c366b217f053af3c</sys_update_version>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-12 17:18:15</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

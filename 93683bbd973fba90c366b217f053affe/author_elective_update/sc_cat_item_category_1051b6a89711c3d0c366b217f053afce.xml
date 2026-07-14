@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_category">
+    <sc_cat_item_category action="DELETE">
+        <sc_cat_item display_value="Gadget Guard Glass Screen Protector for Samsung Galaxy S25 Ultra">d451b6a89711c3d0c366b217f053afb6</sc_cat_item>
+        <sc_category display_value="Accessories">9cb2000397408350c366b217f053af7f</sc_category>
+        <sys_class_name>sc_cat_item_category</sys_class_name>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-02 18:42:27</sys_created_on>
+        <sys_id>1051b6a89711c3d0c366b217f053afce</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Accessories.Gadget Guard Glass Screen Protector for Samsung Galaxy S25 Ultra</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sc_cat_item_category_1051b6a89711c3d0c366b217f053afce</sys_update_name>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-02 18:42:27</sys_updated_on>
+    </sc_cat_item_category>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</application>
+        <file_path/>
+        <instance_id>2895bfca1bb3b15099372179bc4bcb27</instance_id>
+        <instance_name>mettelcorpdev</instance_name>
+        <name>sc_cat_item_category_1051b6a89711c3d0c366b217f053afce</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_category"><sc_cat_item_category action="INSERT_OR_UPDATE"><sc_cat_item display_value="Gadget Guard Glass Screen Protector for Samsung Galaxy S25 Ultra">d451b6a89711c3d0c366b217f053afb6</sc_cat_item><sc_category display_value="Accessories">9cb2000397408350c366b217f053af7f</sc_category><sys_class_name>sc_cat_item_category</sys_class_name><sys_created_by>jumbriaco@mettel.net</sys_created_by><sys_created_on>2026-06-02 18:42:27</sys_created_on><sys_id>1051b6a89711c3d0c366b217f053afce</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Accessories.Gadget Guard Glass Screen Protector for Samsung Galaxy S25 Ultra</sys_name><sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package><sys_policy/><sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope><sys_update_name>sc_cat_item_category_1051b6a89711c3d0c366b217f053afce</sys_update_name><sys_updated_by>jumbriaco@mettel.net</sys_updated_by><sys_updated_on>2026-06-02 18:42:27</sys_updated_on></sc_cat_item_category></record_update>]]></payload>
+        <payload_hash>-1892629805</payload_hash>
+        <record_name>Accessories.Gadget Guard Glass Screen Protector for Samsung Galaxy S25 Ultra</record_name>
+        <reverted_from/>
+        <source>e3fa6a2097dd83d0c366b217f053af8e</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-02 18:42:27</sys_created_on>
+        <sys_id>5851b6a89711c3d0c366b217f053afe0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19e89a4ed200000001</sys_recorded_at>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-02 18:42:27</sys_updated_on>
+        <type>Catalog Item Category</type>
+        <update_guid>d051b6a8de11c3d0cb91446528645fdf</update_guid>
+        <update_guid_history>d051b6a8de11c3d0cb91446528645fdf:-1892629805</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="Accessories.Gadget Guard Glass Screen Protector for Samsung Galaxy S25 Ultra">7c33b6609751c3d0c366b217f053af3c</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-02 18:50:41</sys_created_on>
+        <sys_db_object display_value="" name="sc_cat_item_category">sc_cat_item_category</sys_db_object>
+        <sys_id>a0124d4c48694b56972ffce36ebbec44</sys_id>
+        <sys_metadata>1051b6a89711c3d0c366b217f053afce</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Accessories.Gadget Guard Glass Screen Protector for Samsung Galaxy S25 Ultra</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_scope_delete display_value="">1b347241fd4a4072b0c533c7db007504</sys_scope_delete>
+        <sys_update_name>sc_cat_item_category_1051b6a89711c3d0c366b217f053afce</sys_update_name>
+        <sys_update_version display_value="sc_cat_item_category_1051b6a89711c3d0c366b217f053afce">5851b6a89711c3d0c366b217f053afe0</sys_update_version>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-02 18:50:41</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

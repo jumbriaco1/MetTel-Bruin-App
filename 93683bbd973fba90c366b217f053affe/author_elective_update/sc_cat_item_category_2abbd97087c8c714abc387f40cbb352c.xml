@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_category">
+    <sc_cat_item_category action="DELETE">
+        <sc_cat_item display_value="Cisco SFP-10G-SR Compatible 10GBASE-SR SFP+850nm 300m DOM lC">cfe0abd3877b3ad0abc387f40cbb35bc</sc_cat_item>
+        <sc_category display_value="SGA">753995b48748c714abc387f40cbb352b</sc_category>
+        <sys_class_name>sc_cat_item_category</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-04-02 03:48:30</sys_created_on>
+        <sys_id>2abbd97087c8c714abc387f40cbb352c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SGA.Cisco SFP-10G-SR Compatible 10GBASE-SR SFP+850nm 300m DOM lC</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sc_cat_item_category_2abbd97087c8c714abc387f40cbb352c</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-04-02 03:48:30</sys_updated_on>
+    </sc_cat_item_category>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</application>
+        <file_path/>
+        <instance_id>2895bfca1bb3b15099372179bc4bcb27</instance_id>
+        <instance_name>mettelcorpdev</instance_name>
+        <name>sc_cat_item_category_2abbd97087c8c714abc387f40cbb352c</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_category"><sc_cat_item_category action="INSERT_OR_UPDATE"><sc_cat_item display_value="Cisco SFP-10G-SR Compatible 10GBASE-SR SFP+850nm 300m DOM lC">cfe0abd3877b3ad0abc387f40cbb35bc</sc_cat_item><sc_category display_value="SGA">753995b48748c714abc387f40cbb352b</sc_category><sys_class_name>sc_cat_item_category</sys_class_name><sys_created_by>oajisebutu@mettel.net</sys_created_by><sys_created_on>2026-04-02 03:48:30</sys_created_on><sys_id>2abbd97087c8c714abc387f40cbb352c</sys_id><sys_mod_count>0</sys_mod_count><sys_name>SGA.Cisco SFP-10G-SR Compatible 10GBASE-SR SFP+850nm 300m DOM lC</sys_name><sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package><sys_policy/><sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope><sys_update_name>sc_cat_item_category_2abbd97087c8c714abc387f40cbb352c</sys_update_name><sys_updated_by>oajisebutu@mettel.net</sys_updated_by><sys_updated_on>2026-04-02 03:48:30</sys_updated_on></sc_cat_item_category></record_update>]]></payload>
+        <payload_hash>1239878937</payload_hash>
+        <record_name>SGA.Cisco SFP-10G-SR Compatible 10GBASE-SR SFP+850nm 300m DOM lC</record_name>
+        <reverted_from/>
+        <source>01c9814097484314c366b217f053af60</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-04-02 03:48:30</sys_created_on>
+        <sys_id>6abbd97087c8c714abc387f40cbb3532</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19d4c4e8fba0000001</sys_recorded_at>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-04-02 03:48:30</sys_updated_on>
+        <type>Catalog Item Category</type>
+        <update_guid>e2bbd970f7c8c7146f0421a1b0560f31</update_guid>
+        <update_guid_history>e2bbd970f7c8c7146f0421a1b0560f31:1239878937</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="SGA.Cisco SFP-10G-SR Compatible 10GBASE-SR SFP+850nm 300m DOM lC">393c4b9297c98f10c366b217f053af18</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-05-26 20:53:39</sys_created_on>
+        <sys_db_object display_value="" name="sc_cat_item_category">sc_cat_item_category</sys_db_object>
+        <sys_id>17e894a8536143be87f0e39653992e19</sys_id>
+        <sys_metadata>2abbd97087c8c714abc387f40cbb352c</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SGA.Cisco SFP-10G-SR Compatible 10GBASE-SR SFP+850nm 300m DOM lC</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_scope_delete display_value="">1b347241fd4a4072b0c533c7db007504</sys_scope_delete>
+        <sys_update_name>sc_cat_item_category_2abbd97087c8c714abc387f40cbb352c</sys_update_name>
+        <sys_update_version display_value="sc_cat_item_category_2abbd97087c8c714abc387f40cbb352c">6abbd97087c8c714abc387f40cbb3532</sys_update_version>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-05-26 20:53:39</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

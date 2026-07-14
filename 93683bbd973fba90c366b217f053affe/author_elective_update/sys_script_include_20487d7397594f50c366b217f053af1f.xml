@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="DELETE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_g_mtcm_bruin_m_1.BruinBillProbe</api_name>
+        <caller_access/>
+        <client_callable>true</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>BruinBillProbe</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var BruinBillProbe = Class.create();
+BruinBillProbe.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
+ run: function(){ var o={}; try{
+  var gr=new GlideRecord('sp_widget'); gr.get('b54eb08987c48b14abc387f40cbb358a'); var cs=gr.getValue('client_script')||''; var sv=gr.getValue('script')||'';
+  var i=sv.indexOf("'validateBillingAccount'"); o.valAction = i<0?'MISS':sv.substring(i,i+700).replace(/=/g,'!EQ!');
+  var api=new x_g_mtcm_bruin_m_1.BruinApiHelper(); var cid='9994';
+  function probe(path){ var r=api.makeRequest('GET',path,null); var info={path:path, err:(api.getLastError()||'').slice(0,60)}; if(r){ var acc=r.accounts||r.documents||r.data||(r instanceof Array?r:null); info.isObj=true; info.topKeys=Object.keys(r).slice(0,8); info.accCount=(acc instanceof Array)?acc.length:null; if(acc instanceof Array && acc.length){ info.keys=Object.keys(acc[0]).slice(0,40); var n9994=0; for(var k=0;k<acc.length;k++){ if(''+acc[k].clientID==='9994'||''+acc[k].clientId==='9994') n9994++; } info.count9994=n9994; } } else { info.null=true; } return info; }
+  o.p_rows = probe('/api/Account/BillingAccounts?rows=200');
+  o.p_empty = probe('/api/Account/BillingAccounts?accountNumber=&rows=200');
+ }catch(e){ o.err=''+e; } return JSON.stringify(o); },
+ type:'BruinBillProbe'
+});]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-12 16:53:25</sys_created_on>
+        <sys_id>20487d7397594f50c366b217f053af1f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>BruinBillProbe</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_script_include_20487d7397594f50c366b217f053af1f</sys_update_name>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-12 16:53:25</sys_updated_on>
+    </sys_script_include>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</application>
+        <file_path/>
+        <instance_id>2895bfca1bb3b15099372179bc4bcb27</instance_id>
+        <instance_name>mettelcorpdev</instance_name>
+        <name>sys_script_include_20487d7397594f50c366b217f053af1f</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_script_include"&gt;&lt;sys_script_include action="INSERT_OR_UPDATE"&gt;&lt;access&gt;public&lt;/access&gt;&lt;active&gt;true&lt;/active&gt;&lt;api_name&gt;x_g_mtcm_bruin_m_1.BruinBillProbe&lt;/api_name&gt;&lt;caller_access/&gt;&lt;client_callable&gt;true&lt;/client_callable&gt;&lt;description/&gt;&lt;mobile_callable&gt;false&lt;/mobile_callable&gt;&lt;name&gt;BruinBillProbe&lt;/name&gt;&lt;sandbox_callable&gt;false&lt;/sandbox_callable&gt;&lt;script&gt;&lt;![CDATA[var BruinBillProbe = Class.create();
+BruinBillProbe.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
+ run: function(){ var o={}; try{
+  var gr=new GlideRecord('sp_widget'); gr.get('b54eb08987c48b14abc387f40cbb358a'); var cs=gr.getValue('client_script')||''; var sv=gr.getValue('script')||'';
+  var i=sv.indexOf("'validateBillingAccount'"); o.valAction = i&lt;0?'MISS':sv.substring(i,i+700).replace(/=/g,'!EQ!');
+  var api=new x_g_mtcm_bruin_m_1.BruinApiHelper(); var cid='9994';
+  function probe(path){ var r=api.makeRequest('GET',path,null); var info={path:path, err:(api.getLastError()||'').slice(0,60)}; if(r){ var acc=r.accounts||r.documents||r.data||(r instanceof Array?r:null); info.isObj=true; info.topKeys=Object.keys(r).slice(0,8); info.accCount=(acc instanceof Array)?acc.length:null; if(acc instanceof Array &amp;&amp; acc.length){ info.keys=Object.keys(acc[0]).slice(0,40); var n9994=0; for(var k=0;k&lt;acc.length;k++){ if(''+acc[k].clientID==='9994'||''+acc[k].clientId==='9994') n9994++; } info.count9994=n9994; } } else { info.null=true; } return info; }
+  o.p_rows = probe('/api/Account/BillingAccounts?rows=200');
+  o.p_empty = probe('/api/Account/BillingAccounts?accountNumber=&amp;rows=200');
+ }catch(e){ o.err=''+e; } return JSON.stringify(o); },
+ type:'BruinBillProbe'
+});]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script_include&lt;/sys_class_name&gt;&lt;sys_created_by&gt;jumbriaco@mettel.net&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-06-12 16:53:25&lt;/sys_created_on&gt;&lt;sys_id&gt;20487d7397594f50c366b217f053af1f&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;BruinBillProbe&lt;/sys_name&gt;&lt;sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1"&gt;93683bbd973fba90c366b217f053affe&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Bruin Mobility"&gt;93683bbd973fba90c366b217f053affe&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_include_20487d7397594f50c366b217f053af1f&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;jumbriaco@mettel.net&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-06-12 16:53:25&lt;/sys_updated_on&gt;&lt;/sys_script_include&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>-257185247</payload_hash>
+        <record_name>BruinBillProbe</record_name>
+        <reverted_from/>
+        <source>e3fa6a2097dd83d0c366b217f053af8e</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-12 16:53:25</sys_created_on>
+        <sys_id>60487d7397594f50c366b217f053af27</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19ebcc0b14a0000001</sys_recorded_at>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-12 16:53:25</sys_updated_on>
+        <type>Script Include</type>
+        <update_guid>ac487d73ea594f503f5da1f93c0dcc25</update_guid>
+        <update_guid_history>ac487d73ea594f503f5da1f93c0dcc25:-257185247</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-06-12 16:53:27</sys_created_on>
+        <sys_db_object display_value="" name="sys_script_include">sys_script_include</sys_db_object>
+        <sys_id>0a85769e0c4f40aa8115c77654ead3c9</sys_id>
+        <sys_metadata>20487d7397594f50c366b217f053af1f</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>BruinBillProbe</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_scope_delete display_value="">1b347241fd4a4072b0c533c7db007504</sys_scope_delete>
+        <sys_update_name>sys_script_include_20487d7397594f50c366b217f053af1f</sys_update_name>
+        <sys_update_version display_value="sys_script_include_20487d7397594f50c366b217f053af1f">60487d7397594f50c366b217f053af27</sys_update_version>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-06-12 16:53:27</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

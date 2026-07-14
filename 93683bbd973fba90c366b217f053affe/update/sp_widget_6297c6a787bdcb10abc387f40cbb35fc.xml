@@ -1,0 +1,1402 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope, spUtil, $location, $timeout, $rootScope, $interval, $sce) {
+  var c = this;
+
+  // ==========================================================================
+  // BruinTickets widget — CLIENT tier (carved from BruinPortalWidget)
+  // Server delegates every input.action to x_g_mtcm_bruin_m_1.BruinTicketAjax,
+  // so c.server.get({action:'...'}) calls are preserved verbatim.
+  //
+  // NOTE(carve): c.page defaults to 'tickets' here (the monolith default was
+  // 'store'). This widget owns the ticket pages only: 'tickets',
+  // 'open-tickets', 'ticket-detail'. Adjust to your template's routing.
+  // ==========================================================================
+
+  c.page = 'open-tickets';
+  c.tkDark = false;
+
+  // --------------------------------------------------------------------------
+  // Ticket-domain controller state (defaults copied verbatim from monolith)
+  // --------------------------------------------------------------------------
+  c.ticketSearch = '';
+  c.ticketStatusFilter = '';
+  c.ticketDateFilter = '';
+  c.ordColFilter = { rf:'', dev:'', bid:'', item:'', sn:'', date:'', status:'' };
+  c.ordSort = { key:'', dir:1 };
+  c.activeStatBox = null;
+  c.selectedTicket = null;
+
+  // Ticket enums / label maps (used by ticket list + detail rendering)
+  c.TICKET_STATUSES = [
+    { value: 'All',        label: 'All statuses' },
+    { value: 'New',        label: 'New' },
+    { value: 'InProgress', label: 'In Progress' },
+    { value: 'InReview',   label: 'In Review' },
+    { value: 'Resolved',   label: 'Resolved' },
+    { value: 'Closed',     label: 'Closed' },
+    { value: 'Draft',      label: 'Draft' }
+  ];
+
+  c.TICKET_CATEGORIES = [
+    { value: 'All',  label: 'All categories' },
+    { value: 'SUS',  label: 'Suspend' },
+    { value: 'REP',  label: 'Repair' },
+    { value: 'DIS',  label: 'Disconnect' },
+    { value: 'UPG',  label: 'Upgrade' },
+    { value: 'CHG',  label: 'Change' },
+    { value: 'NEW',  label: 'New Order' }
+  ];
+
+  c.TICKET_SEVERITIES = [
+    { value: 'All', label: 'All severities' },
+    { value: '1',   label: 'High' },
+    { value: '2',   label: 'Medium High' },
+    { value: '3',   label: 'Medium Low' },
+    { value: '4',   label: 'Low' }
+  ];
+
+  c.SEV_CLASSES  = { 1: 'sev-high', 2: 'sev-medhigh', 3: 'sev-medlow', 4: 'sev-low' };
+  c.STATUS_CLASSES = {
+    'New':        'status-new',
+    'InProgress': 'status-inprogress',
+    'InReview':   'status-inreview',
+    'Resolved':   'status-resolved',
+    'Closed':     'status-closed',
+    'Draft':      'status-draft'
+  };
+
+  c.SEVERITY_OPTIONS = [
+    { value: 'High',       label: 'High' },
+    { value: 'MediumHigh', label: 'Medium High' },
+    { value: 'MediumLow',  label: 'Medium Low' },
+    { value: 'Low',        label: 'Low' }
+  ];
+
+  c.PAGE_SIZE_OPTIONS = [20, 50, 100];
+
+  // pagination state read by the ticket list (SHARED paginate helpers below)
+  c.pgOpenTickets = { page: 1, pageSize: 20 };
+
+  c.ticketList = {
+    tickets: [], total: 0, pageNumber: 1, pageSize: 20, totalPages: 0,
+    loading: false, error: null, filtersOpen: false,
+    filterStatus: 'All', filterCategory: 'All', filterSeverity: 'All',
+    filterServiceNumber: '', filterStartDate: '', filterEndDate: '',
+    sortField: 'TicketStartTime', sortOrder: 'DESC'
+  };
+
+  c.currentTicket = {
+    bruin_ticket_id: '', ticketStatus: '', category: '',
+    severity: 0, severityLabel: '', createDate: '',
+    serviceNumbers: [], details: [], ritm_sys_id: ''
+  };
+
+  c.ticketDetail = {
+    loading: false, error: null, ticket: {}, details: [], notes: [],
+    notesTotal: 0, notesPage: 0, noteText: '', notePosting: false,
+    noteError: null, ritmSysId: null, ritmNumber: null
+  };
+
+  c.ticketAction = {
+    modal: null, loading: false, error: null, success: null,
+    pauseReasons: [], pauseDetail: null, pauseMode: 'days',
+    pauseDays: '', pauseDatetime: '', pauseReasonId: null, pauseReasonMax: 30,
+    closeNote: '', severity: 'High', severityReason: ''
+  };
+
+  c.ticketTopics = [];
+
+  // c.data.myOrders is the source for the "my orders / open tickets" list.
+  // NOTE(carve): the new widget's server must supply c.data.myOrders and
+  // c.data.openRequestCount (via getOrders through BruinTicketAjax) for
+  // baseOrders()/refreshOrders() to work; ensure the server data script or
+  // an initial refreshOrders() call populates it. Guard against missing data.
+  c.data = c.data || {};
+
+  // ==========================================================================
+  // SHARED helpers (duplicated from monolith — new controller has its own `c`)
+  // ==========================================================================
+
+  // --- pagination (SHARED) ---
+  c.paginate = function(arr, pg) {
+    var start = (pg.page - 1) * pg.pageSize;
+    return (arr || []).slice(start, start + pg.pageSize);
+  };
+  c.totalPages = function(arr, pg) {
+    return Math.max(1, Math.ceil((arr || []).length / pg.pageSize));
+  };
+  c.pgNext = function(pg, arr) { if (pg.page < c.totalPages(arr, pg)) pg.page++; };
+  c.pgPrev = function(pg) { if (pg.page > 1) pg.page--; };
+  c.pgSetSize = function(pg, size) { pg.pageSize = size; pg.page = 1; };
+
+  // --- navigation (SHARED, simplified) ---
+  // NOTE(carve): monolith c.nav()/c.navSafe() carried a large amount of
+  // cross-domain reset logic (orders/devices/wizard/cart/onboarding) that does
+  // not belong to the ticket widget. Reduced to the ticket-relevant behavior:
+  // set the page and (re)load ticket data for ticket pages, plus status polling.
+  c.nav = function(page) {
+    c.page = page;
+    c.pgOpenTickets.page = 1;
+    if (page === 'tickets' || page === 'open-tickets') {
+      c.refreshOrders();
+      c.loadTicketList(true);
+      try { c.startStatusPolling(); } catch(e) {}
+    } else if (page !== 'ticket-detail') {
+      c.stopStatusPolling();
+    }
+  };
+  // In the monolith navSafe guarded against unsaved order/wizard forms. This
+  // widget has no such forms, so navSafe is a thin alias of nav.
+  c.navSafe = function(page) { if (page === c.page) return; c.nav(page); };
+
+  // --- formatting / label helpers (SHARED) ---
+  c.getStatusClass = function(status) { return c.STATUS_CLASSES[status] || 'status-default'; };
+  c.getSeverityClass = function(sev) { return c.SEV_CLASSES[sev] || ''; };
+
+  c.formatDate = function(dateStr) {
+    if (!dateStr) return '—';
+    try { var d = new Date(dateStr); if (isNaN(d.getTime())) return dateStr; return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); } catch(e) { return dateStr; }
+  };
+
+  c.formatDateTime = function(dateStr) {
+    if (!dateStr) return '—';
+    try { var d = new Date(dateStr); if (isNaN(d.getTime())) return dateStr; return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch(e) { return dateStr; }
+  };
+
+  c.stripNotePrefix = function(noteValue) {
+    return (noteValue || '').replace(/^\[ServiceNow\]\s*/, '').replace(/^\[Bruin \|[^\]]*\]\s*/, '');
+  };
+
+  c.sortIndicator = function(field) {
+    if (c.ticketList.sortField !== field) return '';
+    return c.ticketList.sortOrder === 'DESC' ? ' ↓' : ' ↑';
+  };
+
+  c.isDetailPaused = function(detail) {
+    return detail && detail.detailStatus && detail.detailStatus !== 'O';
+  };
+
+  // ==========================================================================
+  // MOVED — ticket list filtering / stats / pagination
+  // ==========================================================================
+
+  c.setOrdSort = function(k){ if(c.ordSort.key===k){ c.ordSort.dir=-c.ordSort.dir; } else { c.ordSort.key=k; c.ordSort.dir=1; } if(c.pgOpenTickets) c.pgOpenTickets.page=1; };
+  c.ordSortIcon = function(k){ if(c.ordSort.key!==k) return '↕'; return c.ordSort.dir>0?'↑':'↓'; };
+  c.clearOrdColFilters = function(){ c.ordColFilter = { rf:'', dev:'', bid:'', item:'', sn:'', date:'', status:'' }; if(c.pgOpenTickets) c.pgOpenTickets.page=1; };
+
+  c.baseOrders = function() {
+    if (!c.data || !c.data.myOrders) return [];
+    var s = (c.ticketSearch || '').toLowerCase();
+    var sf = (c.ticketStatusFilter || '').toLowerCase();
+    var df = c.ticketDateFilter;
+    var _o = c.data.myOrders.filter(function(t) {
+      if (!t) return false;
+      if (s) {
+        if (((t.ritmNumber || '') + '').toLowerCase().indexOf(s) < 0 &&
+            ((t.bruinTicketId || '') + '').toLowerCase().indexOf(s) < 0 &&
+            ((t.type || '') + '').toLowerCase().indexOf(s) < 0 &&
+            ((t.device || '') + '').toLowerCase().indexOf(s) < 0) return false;
+      }
+      if (sf) {
+        var ts0 = (t.bruinStatus || t.snStatus || '').toString().toLowerCase();
+        var isClosed = /clos|resol|cancel|complete|fulfil/.test(ts0);
+        if (sf === 'open') { if (isClosed) return false; }
+        else if (sf === 'closed') { if (!isClosed) return false; }
+        else if (sf === 'resolved') { if (!/resol/.test(ts0)) return false; }
+        else if (ts0 !== sf) return false;
+      }
+      if (df) {
+        var days = parseInt(df, 10);
+        if (days && t.date) {
+          var cut = new Date();
+          cut.setDate(cut.getDate() - days);
+          if (new Date(t.date) < cut) return false;
+        }
+      }
+      return true;
+    });
+    var f=c.ordColFilter||{};
+    function _inc(v,q){ return !q || ((''+(v||'')).toLowerCase().indexOf((''+q).toLowerCase())>-1); }
+    _o = _o.filter(function(t){
+      return _inc(t.requestedFor,f.rf) && _inc(t.device,f.dev) && _inc(t.bruinTicketId,f.bid)
+        && _inc((t.orderType||t.type||'')+' '+(t.itemDesc||''),f.item) && _inc(t.ritmNumber,f.sn)
+        && _inc(t.date,f.date) && _inc((t.statusLabel||t.bruinStatus||''),f.status);
+    });
+    if(c.ordSort && c.ordSort.key){ var d=c.ordSort.dir||1, k=c.ordSort.key;
+      _o=_o.slice().sort(function(a,b){
+        if(k==='date'){ return ((new Date(a.date||0))-(new Date(b.date||0)))*d; }
+        function val(t){ if(k==='rf')return t.requestedFor; if(k==='dev')return t.device; if(k==='bid')return t.bruinTicketId; if(k==='item')return t.orderType||t.type; if(k==='sn')return t.ritmNumber; if(k==='status')return t.statusLabel||t.bruinStatus; return ''; }
+        var va=(''+(val(a)||'')).toLowerCase(), vb=(''+(val(b)||'')).toLowerCase();
+        if(va<vb)return -d; if(va>vb)return d; return 0;
+      });
+    }
+    return _o;
+  };
+
+  c.filteredOrders = function() {
+    if (!c.activeStatBox) return c.baseOrders();
+    return c.baseOrders().filter(function(t) {
+      var st = (t.bruinStatus || t.snStatus || '').toString().toLowerCase();
+      if (c.activeStatBox === 'needAttention') {
+        return st !== 'pending approval' && st !== 'closed' && st !== 'resolved';
+      } else if (c.activeStatBox === 'blocked') {
+        return st === 'pending approval';
+      }
+      return true;
+    });
+  };
+
+  // MOVED: legacy ticket-list quick filters (from monolith line ~329).
+  // NOTE(carve): the monolith also defined a SECOND c.clearTicketFilters at
+  // line ~2621 that resets c.ticketList.* and reloads. Both are ticket-domain.
+  // They collided in the monolith (last definition wins). Renamed the quick
+  // filter reset to c.clearQuickTicketFilters to avoid the collision. Update
+  // template bindings accordingly, or restore the collision if the template
+  // relies on only the second definition being active.
+  c.clearQuickTicketFilters = function() {
+    if(c.ordColFilter){ c.ordColFilter.rf=c.ordColFilter.dev=c.ordColFilter.bid=c.ordColFilter.item=c.ordColFilter.sn=c.ordColFilter.date=c.ordColFilter.status=''; }
+    c.ticketSearch = '';
+    c.ticketStatusFilter = '';
+    c.ticketDateFilter = '';
+    c.selectedTicket = null;
+    c.activeStatBox = null;
+  };
+
+  c.setStatFilter = function(type) {
+    c.activeStatBox = (c.activeStatBox === type) ? null : type;
+    c.selectedTicket = null;
+  };
+
+  c.openTicketCount = function() {
+    return c.baseOrders().filter(function(t) {
+      var s = (t.bruinStatus || t.snStatus || '').toString().toLowerCase();
+      return !/clos|resol|cancel|complete|fulfil/.test(s) && s !== 'pending approval';
+    }).length;
+  };
+
+  c.pendingTicketCount = function() {
+    return c.baseOrders().filter(function(t) {
+      return (t.bruinStatus || t.snStatus || '').toString().toLowerCase() === 'pending approval';
+    }).length;
+  };
+
+  // ==========================================================================
+  // MOVED — my-orders / ticket-list data loads + status polling
+  // ==========================================================================
+
+  c.refreshOrders = function() {
+    c.server.get({ action: 'getOrders' }).then(function(r) {
+      if (r.data.myOrders)   c.data.myOrders   = r.data.myOrders;
+      if (r.data.openRequestCount !== undefined) c.data.openRequestCount = r.data.openRequestCount;
+      var _n = new Date(); c.lastRefreshed = _n.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"});
+    });
+  };
+
+  var _statusPollInterval = null;
+  c.startStatusPolling = function() {
+    c.stopStatusPolling();
+    _statusPollInterval = $interval(function() {
+      if (c.page === 'tickets' || c.page === 'open-tickets' || c.page === 'ticket-detail' || c.page === 'my-orders') { c.refreshOrders(); if (c.page === 'tickets') c.loadTicketList(false); }
+      else { c.stopStatusPolling(); }
+    }, 60000);
+  };
+  c.stopStatusPolling = function() { if (_statusPollInterval) { $interval.cancel(_statusPollInterval); _statusPollInterval = null; } };
+
+  c.loadTicketList = function(resetPage) {
+    if (resetPage) c.ticketList.pageNumber = 1;
+    c.ticketList.loading = true; c.ticketList.error = null;
+    c.server.get({ action: 'getTicketList', pageNumber: c.ticketList.pageNumber, pageSize: c.ticketList.pageSize, sortField: c.ticketList.sortField, sortOrder: c.ticketList.sortOrder, filterStatus: c.ticketList.filterStatus, filterCategory: c.ticketList.filterCategory === 'All' ? '' : c.ticketList.filterCategory, filterServiceNumber: c.ticketList.filterServiceNumber, filterStartDate: c.ticketList.filterStartDate, filterEndDate: c.ticketList.filterEndDate }).then(function(r) {
+      c.ticketList.loading = false; var resp = r.data.response || {};
+      if (resp.success) { c.ticketList.tickets = resp.tickets || []; c.ticketList.total = resp.total || 0; c.ticketList.totalPages = resp.totalPages || 0; c.ticketList.pageNumber = resp.pageNumber || 1; }
+      else c.ticketList.error = resp.error || 'Failed to load tickets';
+    });
+  };
+
+  c.ticketListNextPage = function() { if (c.ticketList.pageNumber < c.ticketList.totalPages) { c.ticketList.pageNumber++; c.loadTicketList(false); } };
+  c.ticketListPrevPage = function() { if (c.ticketList.pageNumber > 1) { c.ticketList.pageNumber--; c.loadTicketList(false); } };
+  c.ticketListGoToPage = function(page) { if (page >= 1 && page <= c.ticketList.totalPages) { c.ticketList.pageNumber = page; c.loadTicketList(false); } };
+  c.applyTicketFilters  = function() { c.ticketList.filtersOpen = false; c.loadTicketList(true); };
+  c.clearTicketFilters  = function() { c.ticketList.filterStatus = 'All'; c.ticketList.filterCategory = 'All'; c.ticketList.filterSeverity = 'All'; c.ticketList.filterServiceNumber = ''; c.ticketList.filterStartDate = ''; c.ticketList.filterEndDate = ''; c.loadTicketList(true); };
+  c.toggleTicketFilters = function() { c.ticketList.filtersOpen = !c.ticketList.filtersOpen; };
+
+  c.sortTicketsBy = function(field) {
+    if (c.ticketList.sortField === field) c.ticketList.sortOrder = c.ticketList.sortOrder === 'DESC' ? 'ASC' : 'DESC';
+    else { c.ticketList.sortField = field; c.ticketList.sortOrder = 'DESC'; }
+    c.loadTicketList(true);
+  };
+
+  c.activeFilterCount = function() {
+    var count = 0;
+    if (c.ticketList.filterStatus        !== 'All') count++;
+    if (c.ticketList.filterCategory      !== 'All') count++;
+    if (c.ticketList.filterSeverity      !== 'All') count++;
+    if (c.ticketList.filterServiceNumber)           count++;
+    if (c.ticketList.filterStartDate)               count++;
+    if (c.ticketList.filterEndDate)                 count++;
+    return count;
+  };
+
+  c.getPageNumbers = function() {
+    var total = c.ticketList.totalPages; var current = c.ticketList.pageNumber;
+    var start = Math.max(1, current - 2); var end = Math.min(total, start + 4);
+    if (end - start < 4) start = Math.max(1, end - 4);
+    var pages = []; for (var p = start; p <= end; p++) pages.push(p); return pages;
+  };
+
+  // ==========================================================================
+  // MOVED — ticket detail: open / load / notes / order info / topics
+  // ==========================================================================
+
+  c.openTicketById = function(bruinTicketId, ritmNumber, ritmSysId) {
+    c.currentTicket = { bruin_ticket_id: bruinTicketId, ritm_sys_id: ritmSysId };
+    c.ticketDetail = { loading: true, ticket: {}, details: [], notes: [], noteText: '', notePosting: false, noteError: null };
+    c.nav('ticket-detail');
+    c.server.get({ action: 'getTicketDetail', bruinTicketId: bruinTicketId, ritmSysId: ritmSysId, notesPage: 0, notesPageSize: 50 }).then(function(r) {
+      c.ticketDetail.loading = false;
+      var resp = r.data.response || {};
+      if (resp.success) {
+        c.ticketDetail.ticket   = resp.ticket   || {};
+        c.ticketDetail.details  = resp.details  || [];
+        c.ticketDetail.notes    = resp.notes    || [];
+        var td = resp.ticket || {};
+        if (td.category === '010' || (c.currentTicket && c.currentTicket.bruin_ticket_id)) {
+          c.loadOrderInfo(c.currentTicket.bruin_ticket_id);
+        }
+        c.ticketDetail.ritmNumber = ritmNumber  || '';
+      } else { c.ticketDetail.error = resp.error || 'Failed to load ticket'; }
+    });
+  };
+
+  c.openTicketDetail = function(ticket) {
+    c.ticketAction.success = null; c.ticketAction.error = null; c.ticketAction.modal = null;
+    c.currentTicket = { bruin_ticket_id: String(ticket.ticketID), ticketStatus: ticket.ticketStatus, category: ticket.category, severity: ticket.severity, severityLabel: ticket.severityLabel || '', createDate: ticket.createDate, serviceNumbers: ticket.serviceNumbers || [], details: [], ritm_sys_id: ticket.ritmSysId || '' };
+    c.ticketDetail.loading = true; c.ticketDetail.error = null; c.ticketDetail.ticket = {}; c.ticketDetail.details = []; c.ticketDetail.notes = []; c.ticketDetail.noteText = ''; c.ticketDetail.noteError = null;
+    c.ticketDetail.ritmSysId  = ticket.ritmSysId  || null;
+    c.ticketDetail.ritmNumber = ticket.ritmNumber  || null;
+    c.nav('ticket-detail');
+    c.loadTicketDetailData(ticket.ticketID);
+  };
+
+  c.loadTicketDetailData = function(bruinTicketId) {
+    c.server.get({ action: 'getTicketDetail', bruinTicketId: String(bruinTicketId), notesPage: 0, notesPageSize: 50 }).then(function(r) {
+      c.ticketDetail.loading = false; var resp = r.data.response || {};
+      if (resp.success) { c.ticketDetail.ticket = resp.ticket || {}; c.ticketDetail.details = resp.details || []; c.ticketDetail.notes = resp.notes || []; c.ticketDetail.notesTotal = resp.notesTotal || 0; c.ticketDetail.notesPage = resp.notesPage || 0; c.currentTicket.details = resp.details || []; }
+      else c.ticketDetail.error = resp.error || 'Failed to load ticket detail';
+    });
+  };
+
+  c.loadRitmForTicket = function(bruinTicketId) {
+    c.server.get({ action: 'getRitmForBruinTicket', bruinTicketId: String(bruinTicketId) }).then(function(r) {
+      var resp = r.data.response || {};
+      if (resp.success && resp.ritmSysId) { c.ticketDetail.ritmSysId = resp.ritmSysId; c.ticketDetail.ritmNumber = resp.ritmNumber; c.currentTicket.ritm_sys_id = resp.ritmSysId; }
+    });
+  };
+
+  c.loadMoreNotes = function() {
+    var nextPage = c.ticketDetail.notesPage + 1;
+    c.server.get({ action: 'getTicketDetail', bruinTicketId: String(c.currentTicket.bruin_ticket_id), notesPage: nextPage, notesPageSize: 50 }).then(function(r) {
+      var resp = r.data.response || {};
+      if (resp.success && resp.notes && resp.notes.length > 0) { c.ticketDetail.notes = c.ticketDetail.notes.concat(resp.notes); c.ticketDetail.notesPage = nextPage; }
+    });
+  };
+
+  c.submitTicketNote = function() {
+    if (!c.ticketDetail.noteText || !c.ticketDetail.noteText.trim()) return;
+    c.ticketDetail.notePosting = true; c.ticketDetail.noteError = null;
+    c.server.get({ action: 'postTicketNote', bruinTicketId: String(c.currentTicket.bruin_ticket_id), noteText: c.ticketDetail.noteText.trim(), ritmSysId: c.ticketDetail.ritmSysId || '' }).then(function(r) {
+      c.ticketDetail.notePosting = false; var resp = r.data.response || {};
+      if (resp.success) { c.ticketDetail.notes.unshift({ noteId: 'local-' + Date.now(), noteValue: '[ServiceNow] ' + c.ticketDetail.noteText.trim(), createdAt: new Date().toISOString(), createdBy: 'You', isSnow: true, isBruin: false, isUrgent: false, isPinned: false, attachments: [] }); c.ticketDetail.noteText = ''; }
+      else c.ticketDetail.noteError = resp.error || 'Failed to post note';
+    });
+  };
+
+  c.noteKeyDown    = function($event) { if (($event.ctrlKey || $event.metaKey) && $event.keyCode === 13) c.submitTicketNote(); };
+  c.backToTicketList = function() { c.nav('tickets'); };
+
+  c.loadOrderInfo = function(bruinTicketId) {
+    if (!bruinTicketId) return;
+    c.ticketDetail.orderInfoLoading = true;
+    c.server.get({ action: 'getOrderInfo', bruinTicketId: bruinTicketId }).then(function(r) {
+      c.ticketDetail.orderInfoLoading = false;
+      var resp = r.data.response || {};
+      if (resp.success) { c.ticketDetail.shippingStatus = resp.shippingStatus || ''; c.ticketDetail.trackingInfo = resp.trackingInfo || ''; c.ticketDetail.serviceRequests = resp.serviceRequests || []; c.ticketDetail.orderDetails = resp.details || []; }
+    });
+  };
+
+  c.loadTicketTopics = function(serviceNumber) {
+    if (!serviceNumber) { c.ticketTopics = []; return; }
+    c.server.get({ action: 'getTicketTopics', serviceNumber: serviceNumber }).then(function(r) { c.ticketTopics = r.data.ticketTopics || []; });
+  };
+
+  // ==========================================================================
+  // MOVED — ticket action modals (pause / unpause / close / in-progress /
+  //         resolve-detail / severity) + details-for-action loader
+  // ==========================================================================
+
+  c.loadTicketDetailsForAction = function(bruinTicketId) {
+    c.server.get({ action: 'getTicketDetailsForAction', bruinTicketId: bruinTicketId }).then(function(r) {
+      var resp = r.data.response || {};
+      if (resp.success) c.currentTicket.details = resp.details || [];
+    });
+  };
+
+  c.openPauseModal = function(detail) {
+    c.ticketAction.modal = 'pause'; c.ticketAction.error = null; c.ticketAction.success = null; c.ticketAction.pauseDetail = detail; c.ticketAction.pauseMode = 'days'; c.ticketAction.pauseDays = ''; c.ticketAction.pauseDatetime = ''; c.ticketAction.pauseReasonId = null; c.ticketAction.pauseReasonMax = 30; c.ticketAction.loading = true;
+    c.server.get({ action: 'getPauseReasons' }).then(function(r) { c.ticketAction.loading = false; var resp = r.data.response || {}; if (resp.success) c.ticketAction.pauseReasons = resp.reasons || []; else c.ticketAction.error = 'Could not load pause reasons.'; });
+  };
+
+  c.openUnpauseModal     = function(detail) { c.ticketAction.modal = 'unpause';        c.ticketAction.error = null; c.ticketAction.success = null; c.ticketAction.pauseDetail = detail; };
+  c.openCloseModal       = function()       { c.ticketAction.modal = 'close';           c.ticketAction.error = null; c.ticketAction.success = null; c.ticketAction.closeNote = ''; };
+  c.openInProgressModal  = function()       { c.ticketAction.modal = 'inprogress';      c.ticketAction.error = null; c.ticketAction.success = null; c.ticketAction.inProgressNote = ''; };
+  c.openResolveDetailModal = function(detail) { c.ticketAction.modal = 'resolve-detail'; c.ticketAction.error = null; c.ticketAction.success = null; c.ticketAction.resolveDetail = detail; };
+  c.openSeverityModal    = function()       { c.ticketAction.modal = 'severity';        c.ticketAction.error = null; c.ticketAction.success = null; c.ticketAction.severity = 'High'; c.ticketAction.severityReason = ''; };
+  c.closeActionModal     = function()       { c.ticketAction.modal = null;              c.ticketAction.error = null; c.ticketAction.success = null; c.ticketAction.loading = false; };
+
+  c.onPauseReasonChange = function() {
+    var selected = c.ticketAction.pauseReasons.filter(function(r) { return r.reasonId == c.ticketAction.pauseReasonId; })[0];
+    c.ticketAction.pauseReasonMax = selected ? selected.maxAllowedDays : 30;
+    if (parseInt(c.ticketAction.pauseDays) > c.ticketAction.pauseReasonMax) c.ticketAction.pauseDays = '';
+  };
+
+  c.submitPause = function() {
+    if (!c.ticketAction.pauseReasonId) { c.ticketAction.error = 'Please select a pause reason.'; return; }
+    if (c.ticketAction.pauseMode === 'days') { var days = parseInt(c.ticketAction.pauseDays); if (!days || days < 1) { c.ticketAction.error = 'Please enter a valid number of days.'; return; } if (days > c.ticketAction.pauseReasonMax) { c.ticketAction.error = 'Maximum allowed days for this reason is ' + c.ticketAction.pauseReasonMax + '.'; return; } }
+    else { if (!c.ticketAction.pauseDatetime) { c.ticketAction.error = 'Please enter an unpause date/time.'; return; } }
+    c.ticketAction.loading = true; c.ticketAction.error = null;
+    var selected = c.ticketAction.pauseReasons.filter(function(r) { return r.reasonId == c.ticketAction.pauseReasonId; })[0];
+    c.server.get({ action: 'pauseTicketDetail', bruinTicketId: c.currentTicket.bruin_ticket_id, detailId: c.ticketAction.pauseDetail.detailID, serviceNumber: c.ticketAction.pauseDetail.detailValue, pauseMode: c.ticketAction.pauseMode, desirePauseDays: c.ticketAction.pauseMode === 'days' ? c.ticketAction.pauseDays : '', expectedUnpauseDateTime: c.ticketAction.pauseMode === 'datetime' ? c.ticketAction.pauseDatetime : '', pauseReasonId: c.ticketAction.pauseReasonId, pauseReason: selected ? selected.reason : '', ritmSysId: c.currentTicket.ritm_sys_id || '' }).then(function(r) {
+      c.ticketAction.loading = false; var resp = r.data.response || {};
+      if (resp.success) { c.ticketAction.success = 'Detail paused successfully.'; c.ticketAction.modal = null; c.loadTicketDetailsForAction(c.currentTicket.bruin_ticket_id); }
+      else c.ticketAction.error = resp.error || 'Pause failed. Please try again.';
+    });
+  };
+
+  c.submitUnpause = function() {
+    c.ticketAction.loading = true; c.ticketAction.error = null;
+    c.server.get({ action: 'unpauseTicketDetail', bruinTicketId: c.currentTicket.bruin_ticket_id, detailId: c.ticketAction.pauseDetail.detailID, serviceNumber: c.ticketAction.pauseDetail.detailValue, ritmSysId: c.currentTicket.ritm_sys_id || '' }).then(function(r) {
+      c.ticketAction.loading = false; var resp = r.data.response || {};
+      if (resp.success) { c.ticketAction.success = 'Detail unpaused successfully.'; c.ticketAction.modal = null; c.loadTicketDetailsForAction(c.currentTicket.bruin_ticket_id); }
+      else c.ticketAction.error = resp.error || 'Unpause failed.';
+    });
+  };
+
+  c.submitClose = function() {
+    if (!confirm('Close this Bruin ticket? This cannot be undone.')) return;
+    c.ticketAction.loading = true; c.ticketAction.error = null;
+    c.server.get({ action: 'closeBruinTicket', bruinTicketId: c.currentTicket.bruin_ticket_id, closeNote: c.ticketAction.closeNote, ritmSysId: c.currentTicket.ritm_sys_id || '' }).then(function(r) {
+      c.ticketAction.loading = false; var resp = r.data.response || {};
+      if (resp.success) { c.ticketAction.success = 'Ticket closed successfully.'; c.ticketAction.modal = null; c.refreshOrders(); setTimeout(function() { c.loadTicketList(true); c.nav('tickets'); }, 1500); }
+      else c.ticketAction.error = resp.error || 'Close failed. Ensure all details are resolved first.';
+    });
+  };
+
+  c.submitInProgress = function() {
+    c.ticketAction.loading = true; c.ticketAction.error = null;
+    c.server.get({ action: 'markTicketInProgress', bruinTicketId: c.currentTicket.bruin_ticket_id, ritmSysId: c.currentTicket.ritm_sys_id || '', note: c.ticketAction.inProgressNote || '' }).then(function(r) {
+      c.ticketAction.loading = false; var resp = r.data.response || {};
+      if (resp.success) { c.ticketAction.success = 'Ticket marked as In Progress.'; c.ticketAction.modal = null; c.ticketDetail.ticket.ticketStatus = 'InProgress'; $timeout(function() { c.refreshOrders(); }, 1000); }
+      else { c.ticketAction.error = resp.error || 'Failed to update status.'; }
+    });
+  };
+
+  c.submitResolveDetail = function() {
+    if (!c.ticketAction.resolveDetail) return;
+    c.ticketAction.loading = true; c.ticketAction.error = null;
+    var detail = c.ticketAction.resolveDetail;
+    c.server.get({ action: 'resolveTicketDetail', bruinTicketId: c.currentTicket.bruin_ticket_id, ritmSysId: c.currentTicket.ritm_sys_id || '', detailId: detail.detailID || detail.detailId || '', serviceNumber: detail.detailValue || '' }).then(function(r) {
+      c.ticketAction.loading = false; var resp = r.data.response || {};
+      if (resp.success) { c.ticketAction.success = 'Detail resolved.'; c.ticketAction.modal = null; for (var i = 0; i < c.ticketDetail.details.length; i++) { if (c.ticketDetail.details[i].detailID === detail.detailID) { c.ticketDetail.details[i].detailStatus = 'Resolved'; break; } } }
+      else { c.ticketAction.error = resp.error || 'Could not resolve detail. Try resolving in Bruin directly.'; }
+    });
+  };
+
+  c.submitSeverity = function() {
+    if (!c.ticketAction.severityReason.trim()) { c.ticketAction.error = 'Please provide a reason for the severity change.'; return; }
+    c.ticketAction.loading = true; c.ticketAction.error = null;
+    c.server.get({ action: 'updateTicketSeverity', bruinTicketId: c.currentTicket.bruin_ticket_id, severity: c.ticketAction.severity, reason: c.ticketAction.severityReason, ritmSysId: c.currentTicket.ritm_sys_id || '' }).then(function(r) {
+      c.ticketAction.loading = false; var resp = r.data.response || {};
+      if (resp.success) { c.ticketAction.success = 'Severity updated to ' + c.ticketAction.severity + '.'; c.ticketAction.modal = null; }
+      else c.ticketAction.error = resp.error || 'Severity update failed.';
+    });
+  };
+  // --------------------------------------------------------------------------
+  // Cross-domain navigation (safe no-throw; TODO(carve): wire to portal routes).
+  // --------------------------------------------------------------------------
+  c.openRitmInNewTab = function(ritmSysId) {
+    if (!ritmSysId) return;
+    try { window.open('/nav_to.do?uri=%2Fsc_req_item.do%3Fsys_id%3D' + ritmSysId, '_blank'); } catch (e) {}
+  };
+  c.openRitm = function(o) { if (o && o.ritmSysId) { c.openRitmInNewTab(o.ritmSysId); } };
+  c.openUserByName = function(name) { /* TODO(carve): route to user page */ };
+  c.openDeviceBySN = function(sn) { /* TODO(carve): route to devices page */ };
+  c.reorderToCart = function(o) { /* TODO(carve): route to catalog/cart */ };
+  c.data.activeDeviceCount = c.data.activeDeviceCount || '';
+
+  // ==========================================================================
+  // Bootstrap
+  // ==========================================================================
+  $timeout(function() { c.refreshOrders(); }, 500);
+  if (c.page === 'tickets' || c.page === 'open-tickets') {
+    c.loadTicketList(true);
+    try { c.startStatusPolling(); } catch(e) {}
+  }
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* ============================================================================
+   BruinTickets widget - CSS (Bruin 2.0 Design System)
+   Everything scoped under .bp-tickets-shell so it can't leak into other widgets.
+   Theme-reactive via CSS custom properties:
+     - light defaults on .bp-tickets-shell
+     - dark under .bp-tickets-shell[data-bp-theme='dark'] (own toggle)
+       AND under [data-theme='dark'] .bp-tickets-shell (app-level theme)
+   Palette + semantics per Bruin 2.0 reference (Daintree/BlueLagoon/Cerise spine).
+   ============================================================================ */
+
+/* ---------------------------------------------------------------------------
+   1. TOKEN LAYER — light defaults
+   --------------------------------------------------------------------------- */
+.bp-tickets-shell {
+  /* ===== Bruin 2.0 named palette (verbatim from colors_and_type.css) ===== */
+  /* Neutrals */
+  --bruin-black:        #000000;
+  --bruin-daintree:     #032630;
+  --bruin-tealblue:     #0A4758;
+  --bruin-casal:        #316275;
+  --bruin-palesky:      #627A84;
+  --bruin-balihai:      #899FA8;
+  --bruin-iron:         #D1D7DA;
+  --bruin-athensgray:   #EAEFF1;
+  --bruin-desertstorm:  #F7F8F9;
+  --bruin-white:        #FFFFFF;
+  /* Brand teals / cyans */
+  --bruin-bluelagoon:         #0A7787;
+  --bruin-bluelagoon-pressed: #096776;
+  --bruin-bluechill:    #008297;
+  --bruin-bondiblue:    #0089A2;
+  --bruin-cerulean:     #00B0D1;
+  --bruin-java:         #20ADC5;
+  --bruin-persiangreen: #009894;
+  --bruin-freshmint:    #6EE9C5;
+  --bruin-catskillwhite:#ECF7F9;
+  /* Accents — status + focus */
+  --bruin-mexicanred:   #A52E2E;
+  --bruin-punch:        #DC3535;
+  --bruin-texasrose:    #FFB84A;
+  --bruin-primrose:     #EAE8A2;
+  --bruin-cerise:       #D22B79;
+
+  /* ===== Semantic tokens — exact LIGHT values ===== */
+  /* Foreground / text */
+  --fg-default:    var(--bruin-daintree);
+  --fg-strong:     var(--bruin-daintree);
+  --fg-secondary:  var(--bruin-casal);
+  --fg-tertiary:   var(--bruin-palesky);
+  --fg-disabled:   var(--bruin-balihai);
+  --fg-on-dark:    var(--bruin-white);
+  --fg-on-brand:   var(--bruin-white);
+  --fg-link:       var(--bruin-bluelagoon);
+  --fg-link-hover: var(--bruin-bluelagoon-pressed);
+
+  /* Backgrounds / surfaces */
+  --bg-page:    var(--bruin-desertstorm);
+  --bg-surface: var(--bruin-white);
+  --bg-subtle:  var(--bruin-athensgray);
+  --bg-info:    var(--bruin-catskillwhite);
+  --bg-dark:    var(--bruin-tealblue);
+  --bg-darker:  var(--bruin-daintree);
+
+  /* Borders &amp; dividers */
+  --border-default: var(--bruin-iron);
+  --border-strong:  var(--bruin-balihai);
+  --border-on-dark: rgba(255,255,255,0.16);
+
+  /* Brand / interactive */
+  --brand:           var(--bruin-bluelagoon);
+  --brand-pressed:   var(--bruin-bluelagoon-pressed);
+  --brand-secondary: var(--bruin-bluechill);
+
+  /* Status */
+  --status-success:     var(--bruin-persiangreen);
+  --status-success-bg:  #E6F3F2;
+  --status-info:        var(--bruin-bondiblue);
+  --status-info-bg:     var(--bruin-catskillwhite);
+  --status-warning:     var(--bruin-texasrose);
+  --status-warning-bg:  #FFF4E0;
+  --status-danger:      var(--bruin-punch);
+  --status-danger-bg:   #FBE4E4;
+  --status-danger-deep: var(--bruin-mexicanred);
+
+  /* Focus — signature magenta corner brackets */
+  --focus: var(--bruin-cerise);
+
+  /* Grid / table row states */
+  --row-default:         var(--bruin-white);
+  --row-hover:           #FBFAEC;
+  --row-selected:        var(--bruin-catskillwhite);
+  --row-selected-hover:  #ECF4E8;
+  --row-zebra:           var(--bruin-athensgray);
+  --row-zebra-hover:     #EAEEE1;
+  --row-zebra-selected:  #D6E8EC;
+  --row-zebra-sel-hover: #DAE8DE;
+
+  /* ===== Type / radii / motion — exact values ===== */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --fw-regular: 400;
+  --fw-bold:    700;
+  --fw-black:   900;
+  --text-h1-size: 18px;
+  --text-h2-size: 16px;
+  --text-h3-strong-size: 14px;
+  --text-h3-size: 14px;
+  --text-body-strong-size: 12px;
+  --text-body-size: 12px;
+  --text-overline-size: 12px;
+  --text-button-size: 12px;
+  --leading-tight:   1.2;
+  --leading-default: 1.45;
+
+  --radius-xs:   2px;    /* inputs */
+  --radius-sm:   2.5px;
+  --radius-md:   6px;    /* buttons */
+  --radius-lg:   6px;    /* cards */
+  --radius-xl:   10px;
+  --radius-pill: 9999px;
+
+  /* ===== Widget-local aliases — keep every existing var() name resolving ===== */
+  --fg: var(--fg-default);            /* body text (Daintree) */
+  --border: var(--border-default);    /* Iron */
+  --primary: var(--brand);            /* BlueLagoon */
+  --primary-hover: var(--brand-pressed);
+  --selected: var(--row-selected);    /* CatskillWhite selected row */
+  --cerise: var(--focus);             /* Cerise magenta (focus brackets + sorted header) */
+
+  /* status foreground aliases */
+  --danger:  var(--status-danger);
+  --warning: var(--status-warning);
+  --warning-fg: #92400E;              /* readable warning text on tinted bg */
+  --success: var(--status-success);
+  --info:    var(--status-info);
+
+  /* status tinted pill background aliases */
+  --danger-bg: var(--status-danger-bg);
+  --danger-border: #f5c6cb;
+  --warning-bg: var(--status-warning-bg);
+  --success-bg: var(--status-success-bg);
+  --success-border: var(--bruin-freshmint);
+  --info-bg: var(--status-info-bg);
+
+  /* table header (Daintree spine in light) */
+  --table-head-bg: var(--bruin-daintree);
+  --table-head-fg: var(--bruin-white);
+
+  /* legacy aliases still referenced by the template */
+  --navy: var(--fg);
+  --muted: var(--fg-tertiary);
+  --mettel-blue: var(--info);
+
+  /* motion */
+  --bp-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --bp-dur-fast: 120ms;
+  --bp-dur: 180ms;
+  --bp-dur-slow: 240ms;
+
+  font-family: var(--font-sans);
+  color: var(--fg);
+  background: var(--bg-page);
+}
+
+/* ---------------------------------------------------------------------------
+   1b. TOKEN LAYER — dark overrides (own toggle + app-level theme)
+   --------------------------------------------------------------------------- */
+.bp-tickets-shell[data-bp-theme='dark'],
+[data-theme='dark'] .bp-tickets-shell {
+  /* ===== Semantic tokens — exact DARK values (colors_and_type.css) ===== */
+  /* Foreground / text */
+  --fg-default:    #E7ECEE;
+  --fg-strong:     #FFFFFF;
+  --fg-secondary:  #A8BAC1;
+  --fg-tertiary:   #7A8E97;
+  --fg-disabled:   #5A6E77;
+  --fg-link:       #6FD6E8;
+  --fg-link-hover: #9AE3F1;
+
+  /* Backgrounds / surfaces */
+  --bg-page:    #021A21;   /* darker Daintree */
+  --bg-surface: #052832;   /* Daintree-ish card */
+  --bg-subtle:  #0A3845;   /* deeper teal surface */
+  --bg-info:    #0E4A5A;
+  --bg-dark:    var(--bruin-daintree);
+  --bg-darker:  #000010;
+
+  /* Borders &amp; dividers */
+  --border-default: rgba(255,255,255,0.10);
+  --border-strong:  rgba(255,255,255,0.22);
+
+  /* Brand / interactive */
+  --brand:         #20BCD3;
+  --brand-pressed: #0FA5BC;
+
+  /* Grid / table row states */
+  --row-default:         #052832;
+  --row-hover:           #0A3845;
+  --row-selected:        #0E4A5A;
+  --row-selected-hover:  #115769;
+  --row-zebra:           #07313D;
+  --row-zebra-hover:     #0A3F4F;
+  --row-zebra-selected:  #0E4A5A;
+  --row-zebra-sel-hover: #125B6E;
+
+  /* Status tinted backgrounds */
+  --status-success-bg: rgba(110,233,197,0.10);
+  --status-info-bg:    rgba(0,176,209,0.12);
+  --status-warning-bg: rgba(255,184,74,0.12);
+  --status-danger-bg:  rgba(220,53,53,0.14);
+
+  /* ===== Widget-local alias overrides for dark ===== */
+  --fg: var(--fg-default);
+  --border: var(--border-default);
+  --primary: var(--brand);
+  --primary-hover: var(--brand-pressed);
+  --selected: var(--row-selected);
+
+  /* status foreground (dark-tuned, readable on tinted bg) */
+  --danger:  #FF6B6B;
+  --warning: var(--bruin-texasrose);
+  --warning-fg: #FFD79A;
+  --success: var(--bruin-freshmint);
+  --info:    var(--bruin-cerulean);
+
+  /* status tinted pill backgrounds */
+  --danger-bg: var(--status-danger-bg);
+  --danger-border: rgba(255, 107, 107, 0.35);
+  --warning-bg: var(--status-warning-bg);
+  --success-bg: var(--status-success-bg);
+  --success-border: rgba(110, 233, 197, 0.40);
+  --info-bg: var(--status-info-bg);
+
+  /* table header — TealBlue spine in dark */
+  --table-head-bg: var(--bruin-tealblue);
+  --table-head-fg: var(--fg-default);
+}
+
+/* ---------------------------------------------------------------------------
+   2. COMPONENT RULES
+   --------------------------------------------------------------------------- */
+
+/* --- shell / page --- */
+.bp-tickets-shell {
+  box-sizing: border-box;
+}
+.bp-tickets-shell *,
+.bp-tickets-shell *::before,
+.bp-tickets-shell *::after {
+  box-sizing: border-box;
+}
+.bp-page {
+  color: var(--fg);
+  background: var(--bg-page);
+  padding: 4px 0;
+}
+
+/* --- page header / title --- */
+.bp-ph {
+  margin-bottom: 16px;
+}
+.bp-pgt {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: -0.01em;
+}
+
+/* --- back button (tertiary/link) --- */
+.bp-back-btn {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 2px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  transition: color var(--bp-dur-fast) var(--bp-ease);
+}
+
+/* --- spinner / loading --- */
+.bp-spinner {
+  color: var(--fg-tertiary);
+  font-size: 13px;
+  padding: 24px 0;
+  text-align: center;
+}
+
+/* --- empty state (muted, one factual line) --- */
+.bp-empty {
+  color: var(--fg-tertiary);
+  font-size: 13px;
+  padding: 28px 0;
+  text-align: center;
+}
+
+/* --- stat card row --- */
+.bp-srow {
+  display: grid;
+  gap: 12px;
+}
+.bp-sc {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 14px;
+  transition: border-color var(--bp-dur-fast) var(--bp-ease),
+              background var(--bp-dur-fast) var(--bp-ease);
+}
+.bp-scn {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--fg);
+  line-height: 1.1;
+}
+.bp-scl {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg-secondary);
+  margin-top: 2px;
+}
+.bp-sct {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  margin-top: 8px;
+}
+/* stat-card badge status variants */
+.bp-bb { background: var(--info-bg);    color: var(--info); }
+.bp-br { background: var(--warning-bg); color: var(--warning-fg); }
+.bp-ba { background: var(--danger-bg);  color: var(--danger); }
+.bp-bg { background: var(--success-bg); color: var(--success); }
+
+/* --- table wrapper + tables --- */
+.bp-tw {
+  background: var(--bg-surface);
+  border-radius: 6px;
+}
+.bp-tickets-shell table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-surface);
+  color: var(--fg);
+}
+.bp-tickets-shell thead th {
+  background: var(--table-head-bg);
+  color: var(--table-head-fg);
+  padding: 9px 12px;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+.bp-tickets-shell tbody td {
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--fg);
+  border-bottom: 1px solid var(--bg-page);
+}
+/* zebra */
+.bp-tickets-shell tbody tr:nth-child(even) {
+  background: var(--bg-page);
+}
+.bp-tickets-shell tbody tr:nth-child(odd) {
+  background: var(--bg-surface);
+}
+/* row hover (warm cream) + selected */
+.bp-tickets-shell tbody tr.selected,
+.bp-tickets-shell tbody tr[aria-selected='true'] {
+  background: var(--selected);
+}
+
+/* --- sort indicator; sorted header = Cerise magenta, white uppercase --- */
+.bp-sort {
+  color: var(--table-head-fg);
+  opacity: 0.7;
+  font-size: 10px;
+  margin-left: 2px;
+}
+.bp-sort.sorted,
+.bp-tickets-shell thead th.sorted {
+  color: #ffffff;
+}
+.bp-tickets-shell thead th.sorted {
+  background: var(--cerise);
+  text-transform: uppercase;
+}
+.bp-tickets-shell thead th.sorted .bp-sort {
+  color: #ffffff;
+  opacity: 1;
+}
+
+/* --- column filter inputs / quick-filter chips --- */
+.bp-filter-row th {
+  background: var(--bg-subtle);
+  padding: 6px 12px;
+}
+.bp-colf {
+  width: 100%;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font-size: 11px;
+  color: var(--fg);
+  background: var(--bg-surface);
+  font-family: inherit;
+}
+.bp-colf:focus {
+  outline: none;
+  border-color: var(--cerise);
+}
+
+/* --- cell link --- */
+.bp-cell-link {
+  color: var(--primary);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* --- form group / label --- */
+.bp-form-group {
+  margin-bottom: 16px;
+}
+.bp-form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fg);
+  margin-bottom: 6px;
+}
+
+/* ---------------------------------------------------------------------------
+   Inputs — 2-3px radius, 1px Iron border,
+   focus = Cerise magenta corner brackets (NOT a ring), via layered box-shadow.
+   --------------------------------------------------------------------------- */
+.bp-input,
+.bp-inp,
+.bp-tickets-shell input[type='text'],
+.bp-tickets-shell input[type='number'],
+.bp-tickets-shell input[type='datetime-local'],
+.bp-tickets-shell select,
+.bp-tickets-shell textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font-size: 12px;
+  color: var(--fg);
+  background: var(--bg-surface);
+  font-family: inherit;
+  transition: border-color var(--bp-dur-fast) var(--bp-ease),
+              box-shadow var(--bp-dur-fast) var(--bp-ease);
+}
+.bp-input::placeholder,
+.bp-inp::placeholder,
+.bp-tickets-shell input::placeholder,
+.bp-tickets-shell textarea::placeholder {
+  color: var(--fg-tertiary);
+  font-style: italic;
+}
+/* Cerise corner brackets: four short inset shadows drawn only at the corners
+   using layered box-shadows (top-left + bottom-right pairs). No glow ring. */
+.bp-input:focus,
+.bp-inp:focus,
+.bp-colf:focus,
+.bp-tickets-shell input:focus,
+.bp-tickets-shell select:focus,
+.bp-tickets-shell textarea:focus {
+  outline: none;
+  border-color: var(--border-strong);
+  box-shadow:
+    /* top-left corner bracket */
+    inset  2px  0   0 -1px var(--cerise),
+    inset  0    2px 0 -1px var(--cerise),
+    /* bottom-right corner bracket */
+    inset -2px  0   0 -1px var(--cerise),
+    inset  0   -2px 0 -1px var(--cerise),
+    /* the bracket "legs" */
+    -1px -1px 0 0 var(--cerise),
+     1px  1px 0 0 var(--cerise);
+}
+/* Reliable magenta corner brackets via ::before/::after L-shaped accents.
+   Wrap focusable inputs where possible; when not wrapped, the box-shadow above
+   still renders the magenta corner accent. */
+.bp-field {
+  position: relative;
+  display: block;
+}
+.bp-field::before,
+.bp-field::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--cerise);
+  opacity: 0;
+  transition: opacity var(--bp-dur-fast) var(--bp-ease);
+  pointer-events: none;
+}
+.bp-field::before {
+  top: -2px; left: -2px;
+  border-right: none; border-bottom: none;
+}
+.bp-field::after {
+  bottom: -2px; right: -2px;
+  border-left: none; border-top: none;
+}
+.bp-field:focus-within::before,
+.bp-field:focus-within::after {
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------------------------
+   Buttons — 6px radius, tight padding, ease-out motion, no bounce/scale
+   --------------------------------------------------------------------------- */
+.bp-btn-p,
+.bp-btn-g,
+.bp-btn-link {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 10px 16px;
+  cursor: pointer;
+  line-height: 1.2;
+  transition: background var(--bp-dur-fast) var(--bp-ease),
+              border-color var(--bp-dur-fast) var(--bp-ease),
+              color var(--bp-dur-fast) var(--bp-ease);
+}
+
+/* primary = BlueLagoon fill / white text, hover #096776 */
+.bp-btn-p {
+  background: var(--primary);
+  color: #ffffff;
+  border: 1px solid var(--primary);
+}
+.bp-btn-p:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* secondary = surface + Iron border + AthensGray hover fill */
+.bp-btn-g {
+  background: var(--bg-surface);
+  color: var(--fg);
+  border: 1px solid var(--border);
+}
+
+/* text / link = BlueLagoon text, no fill */
+.bp-btn-link {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-weight: 600;
+  padding: 4px 6px;
+}
+
+/* small button scale (25/34h) */
+.bp-btn-sm {
+  padding: 5px 12px;
+  font-size: 11px;
+  border-radius: 6px;
+}
+
+/* focus brackets on buttons too (magenta corners, not ring) */
+.bp-btn-p:focus-visible,
+.bp-btn-g:focus-visible,
+.bp-btn-link:focus-visible,
+.bp-back-btn:focus-visible {
+  outline: none;
+  box-shadow:
+    -1px -1px 0 1px var(--cerise),
+     1px  1px 0 1px var(--cerise);
+}
+
+/* ---------------------------------------------------------------------------
+   Cards / surfaces (bordered, no shadow), scrollbars kept subtle
+   --------------------------------------------------------------------------- */
+.bp-tickets-shell .bp-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>bruin_tickets</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Bruin Tickets</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function(){
+  if (input && input.action) {
+    new x_g_mtcm_bruin_m_1.BruinTicketAjax().process(input, data);
+    return;
+  }
+  data.msg = 'Bruin Tickets — server carved into BruinTicketAjax. UI migration pending.';
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-07-06 19:53:22</sys_created_on>
+        <sys_id>6297c6a787bdcb10abc387f40cbb35fc</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>Bruin Tickets</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sp_widget_6297c6a787bdcb10abc387f40cbb35fc</sys_update_name>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-07-07 16:52:33</sys_updated_on>
+        <template><![CDATA[<!-- ============================================================================
+     BruinTickets widget - TEMPLATE (carved from BruinPortalWidget/template.html)
+     Ticket UI extracted from the monolith. Bind targets live in client.draft.js.
+     Root wrapper added for standalone widget; internal ng-if page switching kept.
+     Extracted monolith regions:
+       - tickets page (static mockup)      monolith L1513-1578
+       - ticket-detail page (wired)        monolith L1634-1711
+       - open-tickets page (wired list)    monolith L1712-1746
+       - PHASE 2 action modals (wired)     monolith L2377-2466
+     RENAME applied: quick-filter clear at monolith L1722 clearTicketFilters()
+       -> clearQuickTicketFilters() (per CARVE_MANIFEST coupling #3).
+     NOTE: monolith DIRTY-FORM modal (L2468-2478, c.navConfirm) deliberately
+       EXCLUDED - not ticket domain (nav dirty-form guard dropped in the carve).
+     ============================================================================ -->
+<div class="bp-tickets-shell" ng-attr-data-bp-theme="{{c.tkDark ? 'dark' : 'light'}}">
+
+
+
+  <!-- ============ TICKET DETAIL PAGE (wired to controller) ============ -->
+      <div ng-if="c.page==='ticket-detail'" class="bp-page">
+        <button class="bp-back-btn" ng-click="c.backToTicketList()">&#8592; Back to tickets</button>
+        <div ng-if="c.ticketDetail.loading" class="bp-spinner">Loading ticket...</div>
+        <div ng-if="!c.ticketDetail.loading&&c.ticketDetail.error" style="background:var(--danger-bg);border:1px solid var(--danger-border);border-radius:8px;padding:14px;color:var(--danger)">{{c.ticketDetail.error}}</div>
+        <div ng-if="!c.ticketDetail.loading">
+          <div style="border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:20px">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+              <h2 style="font-size:18px;font-weight:700;color:var(--navy);margin:0">Ticket #{{c.ticketDetail.ticket.ticketID||c.currentTicket.bruin_ticket_id}}</h2>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                <div style="display:flex;align-items:center;gap:4px"><span style="font-size:9px;font-weight:700;color:var(--fg-tertiary);text-transform:uppercase;letter-spacing:.5px">Bruin</span><span style="font-size:12px;font-weight:700;padding:3px 10px;border-radius:10px" ng-style="{'background':c.ticketDetail.ticket.ticketStatus==='New'||c.ticketDetail.ticket.ticketStatus==='Draft'?'var(--selected)':c.ticketDetail.ticket.ticketStatus==='InProgress'||c.ticketDetail.ticket.ticketStatus==='InReview'?'var(--warning-bg)':c.ticketDetail.ticket.ticketStatus==='Resolved'||c.ticketDetail.ticket.ticketStatus==='Closed'?'var(--selected)':'var(--bg-page)','color':c.ticketDetail.ticket.ticketStatus==='New'||c.ticketDetail.ticket.ticketStatus==='Draft'?'var(--primary)':c.ticketDetail.ticket.ticketStatus==='InProgress'||c.ticketDetail.ticket.ticketStatus==='InReview'?'var(--warning-fg)':c.ticketDetail.ticket.ticketStatus==='Resolved'||c.ticketDetail.ticket.ticketStatus==='Closed'?'var(--success)':'var(--fg)'}">{{c.ticketDetail.ticket.ticketStatus||c.currentTicket.ticketStatus||'New'}}</span></div>
+                <span style="color:var(--border);font-size:14px">&#8594;</span>
+                <div style="display:flex;align-items:center;gap:4px"><span style="font-size:9px;font-weight:700;color:var(--fg-tertiary);text-transform:uppercase;letter-spacing:.5px">SNOW</span><span style="font-size:12px;font-weight:700;padding:3px 10px;border-radius:10px" ng-style="{'background':c.currentTicket.ritm_state==='1'?'var(--selected)':c.currentTicket.ritm_state==='2'?'var(--warning-bg)':c.currentTicket.ritm_state==='3'||c.currentTicket.ritm_state==='4'?'var(--selected)':'var(--bg-page)','color':c.currentTicket.ritm_state==='1'?'var(--primary)':c.currentTicket.ritm_state==='2'?'var(--warning-fg)':c.currentTicket.ritm_state==='3'||c.currentTicket.ritm_state==='4'?'var(--success)':'var(--fg)'}">{{c.currentTicket.ritm_state==='1'?'Open':c.currentTicket.ritm_state==='2'?'In Progress':c.currentTicket.ritm_state==='3'||c.currentTicket.ritm_state==='4'?'Closed':'Open'}}</span></div>
+                <span ng-if="c.ticketDetail.ticket.category" style="font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px;background:var(--info-bg);color:var(--info)">{{c.ticketDetail.ticket.category}}</span>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--fg-tertiary)">
+              <span ng-if="c.ticketDetail.ticket.createDate">Opened {{c.formatDateTime(c.ticketDetail.ticket.createDate)}}</span>
+              <span ng-if="c.ticketDetail.ticket.createdBy">by {{c.ticketDetail.ticket.createdBy}}</span>
+              <span ng-if="c.ticketDetail.ritmNumber" style="background:var(--selected);color:var(--primary);padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;cursor:pointer" ng-click="c.openRitmInNewTab(c.currentTicket.ritm_sys_id)">SNOW: {{c.ticketDetail.ritmNumber}} &#8599;</span>
+            </div>
+          </div>
+          <div ng-if="c.ticketAction.success" style="background:var(--success-bg);color:var(--success);border:1px solid var(--success-border);border-radius:8px;padding:10px 14px;font-size:12px;margin-bottom:16px;display:flex;align-items:center;gap:8px"><span style="font-size:16px">&#10003;</span> {{c.ticketAction.success}}</div>
+          <div ng-if="c.currentTicket.bruin_ticket_id" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px">
+            <button ng-if="c.ticketDetail.ticket.ticketStatus==='New'||c.ticketDetail.ticket.ticketStatus==='Draft'||!c.ticketDetail.ticket.ticketStatus" style="background:var(--info);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px" ng-click="c.openInProgressModal()">&#9654; Mark In Progress</button>
+            <button class="bp-btn-p" style="background:var(--warning)" ng-click="c.openSeverityModal()">&#9889; Update Severity</button>
+            <button ng-if="c.ticketDetail.ticket.ticketStatus!=='Closed'&&c.ticketDetail.ticket.ticketStatus!=='Resolved'" class="bp-btn-p" style="background:var(--danger)" ng-click="c.openCloseModal()">&#10005; Close Ticket</button>
+          </div>
+          <div ng-if="c.ticketDetail.details.length>0" style="margin-bottom:24px">
+            <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border)">Detail Lines</div>
+            <div style="overflow-x:auto;border:1px solid var(--border);border-radius:10px">
+              <table style="width:100%;border-collapse:collapse;min-width:560px">
+                <thead><tr style="background:var(--table-head-bg)"><th style="padding:9px 12px;text-align:left;font-size:10px;font-weight:700;color:var(--table-head-fg);text-transform:uppercase;letter-spacing:.4px">Service Number</th><th style="padding:9px 12px;text-align:left;font-size:10px;font-weight:700;color:var(--table-head-fg);text-transform:uppercase;letter-spacing:.4px">Type</th><th style="padding:9px 12px;text-align:left;font-size:10px;font-weight:700;color:var(--table-head-fg);text-transform:uppercase;letter-spacing:.4px">Status</th><th style="padding:9px 12px;text-align:left;font-size:10px;font-weight:700;color:var(--table-head-fg);text-transform:uppercase;letter-spacing:.4px">Task</th><th style="padding:9px 12px;text-align:left;font-size:10px;font-weight:700;color:var(--table-head-fg);text-transform:uppercase;letter-spacing:.4px">Actions</th></tr></thead>
+                <tbody>
+                  <tr ng-repeat="detail in c.ticketDetail.details" style="border-bottom:1px solid var(--bg-page)" ng-style="{'background':$index%2===0?'var(--bg-surface)':'var(--bg-page)'}">
+                    <td style="padding:10px 12px;font-weight:600;color:var(--primary);font-size:12px;font-family:monospace">{{detail.detailValue||'—'}}</td>
+                    <td style="padding:10px 12px;font-size:12px;color:var(--fg-secondary)">{{detail.detailType||'—'}}</td>
+                    <td style="padding:10px 12px"><span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:10px;display:inline-block" ng-style="{'background':detail.detailStatus==='Resolved'?'var(--selected)':c.isDetailPaused(detail)?'var(--warning-bg)':'var(--info-bg)','color':detail.detailStatus==='Resolved'?'var(--success)':c.isDetailPaused(detail)?'var(--warning-fg)':'var(--primary)'}">{{detail.detailStatus==='Resolved'?'Resolved':c.isDetailPaused(detail)?'Paused':'Active'}}</span></td>
+                    <td style="padding:10px 12px;font-size:12px;color:var(--fg-secondary)">{{detail.currentTaskName||'—'}}</td>
+                    <td style="padding:10px 12px">
+                      <div style="display:flex;gap:6px;flex-wrap:wrap" ng-if="detail.detailStatus!=='Resolved'">
+                        <button style="font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:var(--bg-surface);color:var(--fg);cursor:pointer" ng-if="c.isDetailPaused(detail)" ng-click="c.openUnpauseModal(detail);$event.stopPropagation()">&#9654; Unpause</button>
+                        <button style="font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:var(--bg-surface);color:var(--fg);cursor:pointer" ng-if="!c.isDetailPaused(detail)" ng-click="c.openPauseModal(detail);$event.stopPropagation()">&#9208; Pause</button>
+                        <button style="font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;border:none;background:var(--selected);color:var(--success);cursor:pointer" ng-click="c.openResolveDetailModal(detail);$event.stopPropagation()">&#10003; Resolve</button>
+                      </div>
+                      <span ng-if="detail.detailStatus==='Resolved'" style="font-size:11px;color:var(--fg-tertiary)">Resolved</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid var(--border)">Notes <span ng-if="c.ticketDetail.notes.length>0" style="font-size:12px;font-weight:400;color:var(--fg-tertiary)">({{c.ticketDetail.notes.length}})</span></div>
+            <div style="margin-bottom:16px" ng-if="c.currentTicket.bruin_ticket_id">
+              <textarea class="bp-inp" ng-model="c.ticketDetail.noteText" ng-keydown="c.noteKeyDown($event)" rows="3" style="resize:vertical;min-height:72px" placeholder="Add a note... (Ctrl+Enter to submit)"></textarea>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px">
+                <span style="font-size:12px;color:var(--danger)" ng-if="c.ticketDetail.noteError">{{c.ticketDetail.noteError}}</span>
+                <button class="bp-btn-p bp-btn-sm" style="margin-left:auto" ng-click="c.submitTicketNote()" ng-disabled="c.ticketDetail.notePosting||!c.ticketDetail.noteText.trim()">{{c.ticketDetail.notePosting?'Posting...':'Post note'}}</button>
+              </div>
+            </div>
+            <div ng-if="c.ticketDetail.notes.length===0&&!c.ticketDetail.loading" style="font-size:14px;color:var(--fg-tertiary);padding:20px 0">No notes yet.</div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div ng-repeat="note in c.ticketDetail.notes" style="border-radius:8px;padding:12px 14px" ng-style="{'border':'1px solid var(--border)','border-left':note.isSnow?'3px solid var(--mettel-blue)':'3px solid var(--cerise)','background':'var(--bg-surface)'}">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap;gap:6px">
+                  <div style="display:flex;align-items:center;gap:6px">
+                    <span style="width:8px;height:8px;border-radius:50%;flex-shrink:0;display:inline-block" ng-style="{'background':note.isSnow?'var(--mettel-blue)':'var(--cerise)'}"></span>
+                    <span style="font-size:12px;font-weight:600;color:var(--fg)">{{note.createdBy}}</span>
+                  </div>
+                  <span style="font-size:12px;color:var(--fg-tertiary)">{{c.formatDateTime(note.createdAt)}}</span>
+                </div>
+                <div style="font-size:14px;color:var(--fg);line-height:1.5;white-space:pre-wrap">{{c.stripNotePrefix(note.noteValue)}}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OPEN TICKETS -->
+
+  <!-- ============ OPEN TICKETS PAGE (wired list view) ============ -->
+      <div ng-if="c.page==='open-tickets'" class="bp-page">
+        <div class="bp-ph" style="display:flex;align-items:center;gap:12px;"><div class="bp-pgt">All Tickets</div><div style="margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0;"><span ng-show="c.lastRefreshed" style="font-size:11px;color:var(--fg-tertiary);">Refreshed {{c.lastRefreshed}}</span><button class="bp-btn-link bp-btn-sm" ng-click="c.tkDark=!c.tkDark" title="Toggle theme">{{c.tkDark ? 'Light' : 'Dark'}}</button><button ng-click="c.refreshOrders()" title="Refresh ticket data" style="padding:4px 14px;background:var(--info);color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;line-height:1.4;flex-shrink:0;">&#8635; Refresh</button></div></div>
+        <div class="bp-srow" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px">
+          <div class="bp-sc" ng-click="c.setStatFilter('all')" ng-style="{cursor:'pointer',outline: c.activeStatBox==='all' ? '2px solid var(--info)' : 'none','outline-offset':'3px','border-radius':'8px','transition':'all .15s'}"><div class="bp-scn">{{c.baseOrders().length}}</div><div class="bp-scl">All Tickets</div><span class="bp-sct bp-bb">All tickets</span></div>
+          <div class="bp-sc" ng-click="c.setStatFilter('needAttention')" ng-style="{cursor:'pointer',outline: c.activeStatBox==='needAttention' ? '2px solid var(--warning)' : 'none','outline-offset':'3px','border-radius':'8px','transition':'all .15s'}"><div class="bp-scn">{{c.openTicketCount()}}</div><div class="bp-scl">Need Attention</div><span class="bp-sct bp-br">Needs attention</span></div>
+          <div class="bp-sc" ng-click="c.setStatFilter('blocked')" ng-style="{cursor:'pointer',outline: c.activeStatBox==='blocked' ? '2px solid var(--danger)' : 'none','outline-offset':'3px','border-radius':'8px','transition':'all .15s'}"><div class="bp-scn">{{c.pendingTicketCount()}}</div><div class="bp-scl">Blocked</div><span class="bp-sct bp-ba">Blocked</span></div>
+          <div class="bp-sc"><div class="bp-scn">{{c.data.activeDeviceCount}}</div><div class="bp-scl">Active Devices</div><span class="bp-sct bp-bg">Synced</span></div>
+        </div>
+        <div ng-if="!c.data.myOrders.length" class="bp-empty">No open tickets.</div>
+        <div ng-if="c.data.myOrders.length" style="overflow-x:auto;border:1px solid var(--border);border-radius:10px">
+          <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center;padding:0 2px;"><input type="text" ng-model="c.ticketSearch" placeholder="Search tickets..." style="flex:1;min-width:180px;padding:8px 12px;border:1px solid var(--border);border-radius:6px;font-size:12px;color:var(--fg);background:var(--bg-surface);"><select ng-model="c.ticketStatusFilter" style="padding:8px 12px;border:1px solid var(--border);border-radius:6px;font-size:12px;background:var(--bg-surface);cursor:pointer;color:var(--fg);"><option value="">All Statuses</option><option value="Open">Open</option><option value="Pending Approval">Pending Approval</option><option value="In Progress">In Progress</option><option value="Resolved">Resolved</option><option value="Closed">Closed</option></select><select ng-model="c.ticketDateFilter" style="padding:8px 12px;border:1px solid var(--border);border-radius:6px;font-size:12px;background:var(--bg-surface);cursor:pointer;color:var(--fg);"><option value="">All Time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select><button ng-click="c.clearQuickTicketFilters()" style="padding:8px 14px;background:var(--bg-page);border:1px solid var(--border);border-radius:6px;font-size:12px;cursor:pointer;color:var(--fg);white-space:nowrap;">Clear Filters</button></div>
+<div class="bp-tw" style="overflow-x:auto"><table style="min-width:820px">
+            <thead><tr><th ng-click="c.setOrdSort('rf')" style="cursor:pointer;user-select:none;">Requested For <span class="bp-sort">{{c.ordSortIcon('rf')}}</span></th><th ng-click="c.setOrdSort('dev')" style="cursor:pointer;user-select:none;">Service Number <span class="bp-sort">{{c.ordSortIcon('dev')}}</span></th><th ng-click="c.setOrdSort('bid')" style="cursor:pointer;user-select:none;">Bruin Ticket ID <span class="bp-sort">{{c.ordSortIcon('bid')}}</span></th><th ng-click="c.setOrdSort('item')" style="cursor:pointer;user-select:none;">Item Description <span class="bp-sort">{{c.ordSortIcon('item')}}</span></th><th ng-click="c.setOrdSort('sn')" style="cursor:pointer;user-select:none;">SN Ticket <span class="bp-sort">{{c.ordSortIcon('sn')}}</span></th><th ng-click="c.setOrdSort('date')" style="cursor:pointer;user-select:none;">Date <span class="bp-sort">{{c.ordSortIcon('date')}}</span></th><th ng-click="c.setOrdSort('status')" style="cursor:pointer;user-select:none;">Status <span class="bp-sort">{{c.ordSortIcon('status')}}</span></th></tr><tr class="bp-filter-row"><th><input class="bp-colf" ng-model="c.ordColFilter.rf" ng-change="c.pgOpenTickets.page=1" placeholder="Filter"></th><th><input class="bp-colf" ng-model="c.ordColFilter.dev" ng-change="c.pgOpenTickets.page=1" placeholder="Filter"></th><th><input class="bp-colf" ng-model="c.ordColFilter.bid" ng-change="c.pgOpenTickets.page=1" placeholder="Filter"></th><th><input class="bp-colf" ng-model="c.ordColFilter.item" ng-change="c.pgOpenTickets.page=1" placeholder="Filter"></th><th><input class="bp-colf" ng-model="c.ordColFilter.sn" ng-change="c.pgOpenTickets.page=1" placeholder="Filter"></th><th><input class="bp-colf" ng-model="c.ordColFilter.date" ng-change="c.pgOpenTickets.page=1" placeholder="Filter"></th><th><input class="bp-colf" ng-model="c.ordColFilter.status" ng-change="c.pgOpenTickets.page=1" placeholder="Filter"></th></tr></thead>
+            <tbody>
+              <tr ng-repeat="o in c.paginate(c.filteredOrders(), c.pgOpenTickets)" ng-click="c.selectedTicket=o; o.bruinTicketId&&o.bruinTicketId!=='Pending'?c.openTicketById(o.bruinTicketId,o.ritmNumber,o.ritmSysId):c.openRitm(o)" style="cursor:pointer;border-bottom:1px solid var(--bg-page)" ng-style="{'background':$index%2===0?'var(--bg-surface)':'var(--bg-page)'}">
+                <td style="padding:12px 14px;font-size:12px;white-space:nowrap"><div ng-if="o.requestedFor" style="display:flex;align-items:center;gap:7px;cursor:pointer" ng-click="c.openUserByName(o.requestedFor);$event.stopPropagation()"><span style="width:26px;height:26px;border-radius:50%;background:var(--info);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0">{{o.requestedFor.charAt(0).toUpperCase()}}</span><span style="font-weight:500;color:var(--primary);text-decoration:underline;text-underline-offset:2px">{{o.requestedFor}}</span></div><span ng-if="!o.requestedFor" style="color:var(--fg-tertiary)">—</span></td>
+                <td style="padding:12px 14px;font-size:12px"><a ng-if="o.device&&o.device!=='—'" class="bp-cell-link" style="font-weight:600;font-family:monospace" ng-click="c.openDeviceBySN(o.device);$event.stopPropagation()">{{o.device}}</a><span ng-if="!o.device||o.device==='—'" style="color:var(--fg-tertiary)">—</span></td>
+                <td style="padding:12px 14px;font-size:12px"><span ng-if="o.bruinTicketId&&o.bruinTicketId!=='Pending'" style="font-weight:700;color:var(--primary);cursor:pointer;text-decoration:underline;text-underline-offset:2px" ng-click="c.openTicketById(o.bruinTicketId,o.ritmNumber,o.ritmSysId);$event.stopPropagation()">#{{o.bruinTicketId}}</span><span ng-if="!o.bruinTicketId||o.bruinTicketId==='Pending'" style="color:var(--warning);font-size:11px;font-weight:600">Pending</span></td>
+                <td style="padding:12px 14px;font-size:12px;color:var(--navy);max-width:220px"><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+                    <span ng-if="o.orderType" style="font-size:12px;font-weight:600;color:var(--navy);text-transform:capitalize">{{o.orderType.replace('-',' ')}}</span>
+                    <span ng-if="!o.orderType">{{o.type||'—'}}</span>
+                  </div>
+                  <div ng-if="o.itemDesc && o.itemDesc !== o.type" style="font-size:10px;color:var(--fg-tertiary);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="{{o.itemDesc}}">{{o.itemDesc}}</div></td>
+                <td style="padding:12px 14px;font-size:12px"><a ng-if="o.ritmNumber" ng-href="/sc_req_item.do?sysparm_query=number={{o.ritmNumber}}" target="_blank" style="font-weight:600;color:var(--info);background:var(--info-bg);padding:3px 10px;border-radius:10px;white-space:nowrap;text-decoration:underline;text-underline-offset:2px;display:inline-block" ng-click="$event.stopPropagation()">&#128279; {{o.ritmNumber}}</a><span ng-if="!o.ritmNumber" style="color:var(--fg-tertiary)">—</span></td>
+                <td style="padding:12px 14px;font-size:12px;color:var(--fg-secondary);white-space:nowrap">{{o.date}}</td>
+                <td style="padding:12px 14px"><span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:10px;white-space:nowrap;display:inline-block" ng-style="{'background':(o.statusLabel==='Pending Shipment'||o.statusLabel==='Suspending'||o.statusLabel==='Disconnecting')?'var(--warning-bg)':(o.statusLabel==='Suspended'||o.statusLabel==='Disconnected')?'var(--danger-bg)':(o.statusLabel==='New')?'var(--info-bg)':'var(--selected)','color':(o.statusLabel==='Pending Shipment'||o.statusLabel==='Suspending'||o.statusLabel==='Disconnecting')?'var(--warning-fg)':(o.statusLabel==='Suspended'||o.statusLabel==='Disconnected')?'var(--danger)':(o.statusLabel==='New')?'var(--primary)':'var(--success)'}">{{o.statusLabel||o.bruinStatus||'New'}}</span><button ng-if="o.productId" ng-click="c.reorderToCart(o);$event.stopPropagation()" style="margin-left:8px;font-size:11px;color:var(--primary);border:1px solid var(--primary);background:var(--bg-surface);border-radius:5px;padding:3px 9px;cursor:pointer;white-space:nowrap">&#8635; Reorder</button></td>
+              </tr>
+            </tbody>
+          </table></div>
+<div ng-if="c.selectedTicket" style="position:fixed;right:0;top:0;height:100vh;width:380px;background:var(--bg-surface);box-shadow:-4px 0 24px rgba(0,0,0,.13);z-index:9999;overflow-y:auto;padding:28px 24px;display:flex;flex-direction:column;box-sizing:border-box;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;border-bottom:1px solid var(--border);padding-bottom:16px;"><div style="font-size:16px;font-weight:700;color:var(--fg);">Ticket Details</div><button ng-click="c.selectedTicket=null" title="Close" style="background:none;border:none;cursor:pointer;font-size:18px;color:var(--fg-tertiary);line-height:1;padding:2px 6px;">&#x2715;</button></div><div style="display:flex;flex-direction:column;gap:14px;flex:1;"><div style="background:var(--bg-page);border-radius:8px;padding:12px 14px;"><div style="font-size:10px;font-weight:700;color:var(--fg-tertiary);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px;">RITM Number</div><div style="font-size:14px;color:var(--fg);font-weight:500;">{{c.selectedTicket.ritmNumber || '--'}}</div></div><div style="background:var(--bg-page);border-radius:8px;padding:12px 14px;"><div style="font-size:10px;font-weight:700;color:var(--fg-tertiary);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px;">Bruin Ticket ID</div><div style="font-size:14px;color:var(--fg);font-weight:500;">{{c.selectedTicket.bruinTicketId || '--'}}</div></div><div style="background:var(--bg-page);border-radius:8px;padding:12px 14px;"><div style="font-size:10px;font-weight:700;color:var(--fg-tertiary);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px;">Type</div><div style="font-size:14px;color:var(--fg);">{{c.selectedTicket.type || '--'}}</div></div><div style="background:var(--bg-page);border-radius:8px;padding:12px 14px;"><div style="font-size:10px;font-weight:700;color:var(--fg-tertiary);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px;">Device / Site</div><div style="font-size:14px;color:var(--fg);">{{c.selectedTicket.device || '--'}}</div></div><div style="background:var(--bg-page);border-radius:8px;padding:12px 14px;"><div style="font-size:10px;font-weight:700;color:var(--fg-tertiary);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px;">Requested For</div><div style="font-size:14px;color:var(--fg);">{{c.selectedTicket.requestedFor || '--'}}</div></div><div style="background:var(--bg-page);border-radius:8px;padding:12px 14px;"><div style="font-size:10px;font-weight:700;color:var(--fg-tertiary);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px;">Status</div><div style="font-size:14px;color:var(--fg);font-weight:500;">{{c.selectedTicket.bruinStatus || c.selectedTicket.snStatus || '--'}}</div></div><div style="background:var(--bg-page);border-radius:8px;padding:12px 14px;"><div style="font-size:10px;font-weight:700;color:var(--fg-tertiary);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px;">Date Opened</div><div style="font-size:14px;color:var(--fg);">{{c.selectedTicket.date || '--'}}</div></div></div><div ng-if="c.selectedTicket.ritmSysId" style="margin-top:20px;"><a ng-href="/sc_req_item.do?sys_id={{c.selectedTicket.ritmSysId}}" target="_blank" style="display:block;text-align:center;padding:11px;background:var(--info);color:#fff;border-radius:7px;font-size:12px;font-weight:600;text-decoration:none;">View Full Ticket &#8599;</a></div></div><!-- /selectedTicket panel -->
+
+        </div>
+      </div>
+
+      <!-- USER PROFILE -->
+
+  <!-- ============ TICKET ACTION MODALS (pause/unpause/inprogress/resolve/close/severity) ============ -->
+      <!-- PHASE 2 MODALS -->
+      <div ng-if="c.ticketAction.modal" ng-click="c.closeActionModal()" style="position:fixed;inset:0;background:rgba(3,38,48,.55);z-index:1040"></div>
+
+      <!-- PAUSE MODAL -->
+      <div ng-if="c.ticketAction.modal==='pause'" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--elev-3,0 8px 24px rgba(3,38,48,.12),0 2px 6px rgba(3,38,48,.06));z-index:1050;width:480px;max-width:95vw;max-height:90vh;overflow-y:auto">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);font-size:16px;font-weight:700;color:var(--fg-strong)">
+          <span>Pause Detail &mdash; {{c.ticketAction.pauseDetail.detailValue}}</span>
+          <button class="bp-btn-link" ng-click="c.closeActionModal()" style="font-size:18px;color:var(--fg-tertiary)">&#10005;</button>
+        </div>
+        <div style="padding:20px">
+          <div ng-if="c.ticketAction.loading" style="color:var(--fg-tertiary);font-size:14px;text-align:center;padding:10px 0">Loading pause reasons...</div>
+          <div ng-if="!c.ticketAction.loading">
+            <div class="bp-form-group"><label class="bp-form-label">Pause Reason <span style="color:var(--danger)">*</span></label><select class="bp-input" ng-model="c.ticketAction.pauseReasonId" ng-change="c.onPauseReasonChange()"><option value="">— Select reason —</option><option ng-repeat="r in c.ticketAction.pauseReasons" value="{{r.reasonId}}">{{r.reason}} (max {{r.maxAllowedDays}} days)</option></select></div>
+            <div class="bp-form-group"><label class="bp-form-label">Duration</label><div style="display:flex;gap:20px"><label style="font-size:14px;display:flex;align-items:center;gap:6px;cursor:pointer"><input type="radio" ng-model="c.ticketAction.pauseMode" value="days"> Number of days</label><label style="font-size:14px;display:flex;align-items:center;gap:6px;cursor:pointer"><input type="radio" ng-model="c.ticketAction.pauseMode" value="datetime"> Specific date/time</label></div></div>
+            <div class="bp-form-group" ng-if="c.ticketAction.pauseMode==='days'"><label class="bp-form-label">Days to pause <span style="color:var(--danger)">*</span><span ng-if="c.ticketAction.pauseReasonId" style="font-size:11px;color:var(--fg-tertiary)"> (max {{c.ticketAction.pauseReasonMax}} days)</span></label><input class="bp-input" type="number" min="1" ng-attr-max="{{c.ticketAction.pauseReasonMax}}" ng-model="c.ticketAction.pauseDays" placeholder="e.g. 5" style="width:120px"></div>
+            <div class="bp-form-group" ng-if="c.ticketAction.pauseMode==='datetime'"><label class="bp-form-label">Unpause date/time <span style="color:var(--danger)">*</span></label><input class="bp-input" type="datetime-local" ng-model="c.ticketAction.pauseDatetime"></div>
+          </div>
+          <div ng-if="c.ticketAction.error" style="color:var(--danger);font-size:12px;margin-top:8px;padding:8px 10px;background:var(--danger-bg);border:1px solid var(--danger-border);border-radius:5px">{{c.ticketAction.error}}</div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;padding:14px 20px;border-top:1px solid var(--border)">
+          <button class="bp-btn-g" ng-click="c.closeActionModal()">Cancel</button>
+          <button class="bp-btn-p" ng-click="c.submitPause()" ng-disabled="c.ticketAction.loading">{{c.ticketAction.loading?'Pausing...':'&#9208; Pause Detail'}}</button>
+        </div>
+      </div>
+
+      <!-- UNPAUSE MODAL -->
+      <div ng-if="c.ticketAction.modal==='unpause'" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--elev-3,0 8px 24px rgba(3,38,48,.12),0 2px 6px rgba(3,38,48,.06));z-index:1050;width:420px;max-width:95vw">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);font-size:16px;font-weight:700;color:var(--fg-strong)"><span>Unpause Detail &mdash; {{c.ticketAction.pauseDetail.detailValue}}</span><button class="bp-btn-link" ng-click="c.closeActionModal()" style="font-size:18px;color:var(--fg-tertiary)">&#10005;</button></div>
+        <div style="padding:20px"><p style="font-size:14px;color:var(--fg)">Resume activity on service number <strong>{{c.ticketAction.pauseDetail.detailValue}}</strong>?</p><div ng-if="c.ticketAction.error" style="color:var(--danger);font-size:12px;margin-top:8px">{{c.ticketAction.error}}</div></div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;padding:14px 20px;border-top:1px solid var(--border)">
+          <button class="bp-btn-g" ng-click="c.closeActionModal()">Cancel</button>
+          <button class="bp-btn-p" ng-click="c.submitUnpause()" ng-disabled="c.ticketAction.loading">{{c.ticketAction.loading?'Unpausing...':'&#9654; Unpause Detail'}}</button>
+        </div>
+      </div>
+
+      <!-- IN PROGRESS MODAL -->
+      <div ng-if="c.ticketAction.modal==='inprogress'" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--elev-3,0 8px 24px rgba(3,38,48,.12),0 2px 6px rgba(3,38,48,.06));z-index:1050;width:440px;max-width:95vw">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)"><span style="font-size:16px;font-weight:700;color:var(--navy)">&#9654; Mark as In Progress</span><button class="bp-btn-link" ng-click="c.closeActionModal()" style="font-size:18px;color:var(--fg-tertiary)">&#10005;</button></div>
+        <div style="padding:20px">
+          <p style="font-size:12px;color:var(--fg-secondary);margin:0 0 16px">This will update the ticket status to <strong style="color:var(--info)">In Progress</strong> in both Bruin and ServiceNow.</p>
+          <div class="bp-form-group"><label class="bp-form-label">Note <span style="font-weight:400;font-size:10px;color:var(--muted)">(optional)</span></label><textarea class="bp-input" ng-model="c.ticketAction.inProgressNote" rows="2" placeholder="e.g. Work has started on this ticket..." style="resize:vertical"></textarea></div>
+          <div ng-if="c.ticketAction.error" style="color:var(--danger);font-size:12px;margin-top:8px;padding:8px 12px;background:var(--danger-bg);border-radius:6px">{{c.ticketAction.error}}</div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;padding:14px 20px;border-top:1px solid var(--border)">
+          <button class="bp-btn-g" ng-click="c.closeActionModal()">Cancel</button>
+          <button style="background:var(--info);color:#fff;border:none;border-radius:8px;padding:8px 18px;font-size:12px;font-weight:700;cursor:pointer" ng-click="c.submitInProgress()" ng-disabled="c.ticketAction.loading">{{c.ticketAction.loading?'Updating...':'&#9654; Mark In Progress'}}</button>
+        </div>
+      </div>
+
+      <!-- RESOLVE DETAIL MODAL -->
+      <div ng-if="c.ticketAction.modal==='resolve-detail'" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--elev-3,0 8px 24px rgba(3,38,48,.12),0 2px 6px rgba(3,38,48,.06));z-index:1050;width:440px;max-width:95vw">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)"><span style="font-size:16px;font-weight:700;color:var(--navy)">&#10003; Resolve Detail Line</span><button class="bp-btn-link" ng-click="c.closeActionModal()" style="font-size:18px;color:var(--fg-tertiary)">&#10005;</button></div>
+        <div style="padding:20px">
+          <div style="background:var(--success-bg);border:1px solid var(--success-border);border-radius:8px;padding:12px 16px;margin-bottom:16px"><div style="font-size:12px;font-weight:700;color:var(--success);margin-bottom:4px">Service Number</div><div style="font-size:14px;font-family:monospace;font-weight:600;color:var(--primary)">{{c.ticketAction.resolveDetail&&(c.ticketAction.resolveDetail.detailValue||c.ticketAction.resolveDetail.detailID)}}</div></div>
+          <p style="font-size:12px;color:var(--fg-secondary);margin:0 0 8px">Marking this detail as <strong style="color:var(--success)">Resolved</strong> will update Bruin and add a note to the RITM.</p>
+          <div ng-if="c.ticketAction.error" style="color:var(--danger);font-size:12px;margin-top:12px;padding:8px 12px;background:var(--danger-bg);border-radius:6px">{{c.ticketAction.error}}</div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;padding:14px 20px;border-top:1px solid var(--border)">
+          <button class="bp-btn-g" ng-click="c.closeActionModal()">Cancel</button>
+          <button style="background:var(--success);color:#fff;border:none;border-radius:8px;padding:8px 18px;font-size:12px;font-weight:700;cursor:pointer" ng-click="c.submitResolveDetail()" ng-disabled="c.ticketAction.loading">{{c.ticketAction.loading?'Resolving...':'&#10003; Resolve Detail'}}</button>
+        </div>
+      </div>
+
+      <!-- CLOSE MODAL -->
+      <div ng-if="c.ticketAction.modal==='close'" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--elev-3,0 8px 24px rgba(3,38,48,.12),0 2px 6px rgba(3,38,48,.06));z-index:1050;width:460px;max-width:95vw">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);font-size:16px;font-weight:700;color:var(--fg-strong)"><span>Close Ticket #{{c.currentTicket.bruin_ticket_id}}</span><button class="bp-btn-link" ng-click="c.closeActionModal()" style="font-size:18px;color:var(--fg-tertiary)">&#10005;</button></div>
+        <div style="padding:20px">
+          <div style="font-size:12px;color:var(--warning-fg);background:var(--warning-bg);border:1px solid var(--warning);border-radius:6px;padding:10px 12px;margin-bottom:14px">&#9888; This will close the Bruin ticket and set this RITM to Closed Complete.</div>
+          <div class="bp-form-group"><label class="bp-form-label">Closing note (optional)</label><textarea class="bp-inp" ng-model="c.ticketAction.closeNote" rows="3" placeholder="Reason for closing..."></textarea></div>
+          <div ng-if="c.ticketAction.error" style="color:var(--danger);font-size:12px;margin-top:8px">{{c.ticketAction.error}}</div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;padding:14px 20px;border-top:1px solid var(--border)">
+          <button class="bp-btn-g" ng-click="c.closeActionModal()">Cancel</button>
+          <button class="bp-btn-p" style="background:var(--danger)" ng-click="c.submitClose()" ng-disabled="c.ticketAction.loading">{{c.ticketAction.loading?'Closing...':'&#10005; Close Ticket'}}</button>
+        </div>
+      </div>
+
+      <!-- SEVERITY MODAL -->
+      <div ng-if="c.ticketAction.modal==='severity'" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--elev-3,0 8px 24px rgba(3,38,48,.12),0 2px 6px rgba(3,38,48,.06));z-index:1050;width:420px;max-width:95vw">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);font-size:16px;font-weight:700;color:var(--fg-strong)"><span>Update Ticket Severity</span><button class="bp-btn-link" ng-click="c.closeActionModal()" style="font-size:18px;color:var(--fg-tertiary)">&#10005;</button></div>
+        <div style="padding:20px">
+          <div class="bp-form-group"><label class="bp-form-label">Severity <span style="color:var(--danger)">*</span></label><select class="bp-input" ng-model="c.ticketAction.severity"><option ng-repeat="s in c.SEVERITY_OPTIONS" value="{{s.value}}">{{s.label}}</option></select></div>
+          <div class="bp-form-group"><label class="bp-form-label">Reason <span style="color:var(--danger)">*</span></label><input class="bp-input" type="text" ng-model="c.ticketAction.severityReason" placeholder="Reason for severity change..."></div>
+          <div ng-if="c.ticketAction.error" style="color:var(--danger);font-size:12px;margin-top:8px">{{c.ticketAction.error}}</div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;padding:14px 20px;border-top:1px solid var(--border)">
+          <button class="bp-btn-g" ng-click="c.closeActionModal()">Cancel</button>
+          <button class="bp-btn-p" ng-click="c.submitSeverity()" ng-disabled="c.ticketAction.loading">{{c.ticketAction.loading?'Updating...':'&#9889; Update Severity'}}</button>
+        </div>
+      </div>
+
+</div><!-- /bp-tickets-shell -->
+]]></template>
+    </sp_widget>
+</record_update>

@@ -68,14 +68,14 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-04-14 15:23:21</sys_created_on>
         <sys_id>0adde5fc87944790abc387f40cbb35aa</sys_id>
-        <sys_mod_count>74</sys_mod_count>
+        <sys_mod_count>100</sys_mod_count>
         <sys_name>Clone-18200-BYOD Tablet-25088</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_0adde5fc87944790abc387f40cbb35aa</sys_update_name>
         <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-07-01 09:02:55</sys_updated_on>
+        <sys_updated_on>2026-07-14 09:03:00</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
@@ -83,7 +83,7 @@
         <u_bruin_attributes/>
         <u_bruin_bill_name/>
         <u_bruin_brand/>
-        <u_bruin_bss_spec>{"imageUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/660901e7-3d6b-4dba-a137-f9e42d8e54ab.jpg","imageDataUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/660901e7-3d6b-4dba-a137-f9e42d8e54ab.jpg","carriers":[{"id":9,"name":"AT&amp;T","groupId":38351,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/69665f13-4b9e-4843-9e14-69069cf7f9a2.png"},{"id":85,"name":"Verizon","groupId":38351,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/ef2c80c5-504e-43ce-929a-8f688cbfa011.png"},{"id":86,"name":"T-Mobile","groupId":38351,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/9aa16d0f-edc7-4edc-883f-c3ac7bcf8197.png"}],"plans":[{"section":"Talk, Text, Data plan","isSecondary":false,"items":[{"name":"Unlimited Talk, Text &amp; 4GB Data Pooled","price":55.99,"billingFrequency":"","recurring":false},{"name":"Unlimited Talk, Text &amp; 4GB Data Pooled","price":55.99,"billingFrequency":"","recurring":false}]},{"section":"Control feature","isSecondary":false,"items":[{"name":"Cloud Storage 100Gb - PON RDY","price":2.99,"billingFrequency":"","recurring":false},{"name":"Cloud Storage 100Gb - PON RDY","price":2.99,"billingFrequency":"","recurring":false},{"name":"Data Tethering","price":0,"billingFrequency":"","recurring":false},{"name":"Data Tethering","price":0,"billingFrequency":"","recurring":false}]}],"tethering":"Data Tethering","scenarioOptions":[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"code":"changeService","label":"Change Service"},{"code":"changeDevice","label":"Change Device"},{"code":"changeDeviceAndService","label":"Change Device &amp; Service"}],"skus":[{"sku":"576756756756","bruinSkuId":89700,"name":"Clone-18200-BYOD Tablet-25088","price":76,"inStock":true,"specs":{},"purchasingOptions":[{"name":"One Time","price":76,"term":0,"recurring":false,"suf":""}]}]}</u_bruin_bss_spec>
+        <u_bruin_bss_spec>{"imageUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/660901e7-3d6b-4dba-a137-f9e42d8e54ab.jpg","imageDataUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/660901e7-3d6b-4dba-a137-f9e42d8e54ab.jpg","carriers":[],"plans":[],"tethering":"","scenarioOptions":[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"code":"changeService","label":"Change Service"},{"code":"changeDevice","label":"Change Device"},{"code":"changeDeviceAndService","label":"Change Device &amp; Service"}],"skus":[{"sku":"576756756756","bruinSkuId":89700,"name":"Clone-18200-BYOD Tablet-25088","price":76,"inStock":true,"specs":{},"purchasingOptions":[{"name":"One Time","price":76,"term":0,"recurring":false,"suf":""}]}]}</u_bruin_bss_spec>
         <u_bruin_colors/>
         <u_bruin_mettel_product_type/>
         <u_bruin_product_id>2113</u_bruin_product_id>
@@ -99,7 +99,7 @@
         <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>74</version>
+        <version>100</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>

@@ -68,14 +68,14 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-28 21:32:40</sys_created_on>
         <sys_id>1a5fd3d787f73ad0abc387f40cbb35b7</sys_id>
-        <sys_mod_count>19</sys_mod_count>
+        <sys_mod_count>21</sys_mod_count>
         <sys_name>Apple iPhone SE (3rd Gen/2022)</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_1a5fd3d787f73ad0abc387f40cbb35b7</sys_update_name>
         <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-06-30 09:02:53</sys_updated_on>
+        <sys_updated_on>2026-07-09 09:03:43</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
@@ -83,7 +83,7 @@
         <u_bruin_attributes>[{"attributeTypeId":13,"attributeTypeName":"IMEI"},{"attributeTypeId":15,"attributeTypeName":"ICCID"},{"attributeTypeId":18,"attributeTypeName":"ESN"},{"attributeTypeId":19,"attributeTypeName":"Upgrade Date"},{"attributeTypeId":22,"attributeTypeName":"Network"}]</u_bruin_attributes>
         <u_bruin_bill_name/>
         <u_bruin_brand>Apple</u_bruin_brand>
-        <u_bruin_bss_spec>{"imageUrl":"https://d3qikp41v4aj3j.cloudfront.net/4d346e86-bb79-4ea1-bc86-0df26b2d2b67.png","imageDataUrl":"https://d3qikp41v4aj3j.cloudfront.net/4d346e86-bb79-4ea1-bc86-0df26b2d2b67.png","carriers":[{"id":9,"name":"AT&amp;T","groupId":17299,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/69665f13-4b9e-4843-9e14-69069cf7f9a2.png"},{"id":85,"name":"Verizon","groupId":17299,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/ef2c80c5-504e-43ce-929a-8f688cbfa011.png"},{"id":360,"name":"Rogers","groupId":17299,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/9e1bd954-f4f6-4e16-9949-44369ccdea39.png"}],"plans":[{"section":"Features","isSecondary":false,"items":[{"name":"Data Tethering","price":0,"billingFrequency":"","recurring":false},{"name":"Cloud Storage 100Gb - PON RDY","price":2.99,"billingFrequency":"","recurring":false}]},{"section":"Mobile Plans Dev","isSecondary":false,"items":[{"name":"Unlimited Talk, Text &amp; 4GB Data Pooled","price":55.99,"billingFrequency":"","recurring":false}]},{"section":"ESim","isSecondary":false,"items":[{"name":"2GB Data Pooled","price":36.99,"billingFrequency":"","recurring":false}]}],"tethering":"Data Tethering","scenarioOptions":[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"code":"changeService","label":"Change Service"},{"code":"changeDevice","label":"Change Device"},{"code":"changeDeviceAndService","label":"Change Device &amp; Service"},{"code":"deviceMRC","label":"Device Only + MRC"}],"skus":[{"sku":"MMX83LL/A","bruinSkuId":69582,"name":"Apple iPhone SE (3rd Gen/2022) 128 GB - Midnight","price":628,"inStock":true,"specs":{"Color":"[FREETEXT]#A50011","Storage":"128 GB"},"purchasingOptions":[{"name":"One Time","price":729,"term":0,"recurring":false,"suf":""}]}]}</u_bruin_bss_spec>
+        <u_bruin_bss_spec>{"imageUrl":"https://d3qikp41v4aj3j.cloudfront.net/4d346e86-bb79-4ea1-bc86-0df26b2d2b67.png","imageDataUrl":"https://d3qikp41v4aj3j.cloudfront.net/4d346e86-bb79-4ea1-bc86-0df26b2d2b67.png","carriers":[{"id":9,"name":"AT&amp;T","groupId":17299,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/69665f13-4b9e-4843-9e14-69069cf7f9a2.png"},{"id":85,"name":"Verizon","groupId":17299,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/ef2c80c5-504e-43ce-929a-8f688cbfa011.png"}],"plans":[{"section":"Features","isSecondary":false,"items":[{"name":"Data Tethering","price":0,"billingFrequency":"","recurring":false},{"name":"Cloud Storage 100Gb - PON RDY","price":2.99,"billingFrequency":"","recurring":false}]},{"section":"Mobile Plans Dev","isSecondary":false,"items":[{"name":"Unlimited Talk, Text &amp; 4GB Data Pooled","price":55.99,"billingFrequency":"","recurring":false}]}],"tethering":"Data Tethering","scenarioOptions":[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"code":"changeService","label":"Change Service"},{"code":"changeDevice","label":"Change Device"},{"code":"changeDeviceAndService","label":"Change Device &amp; Service"},{"code":"deviceMRC","label":"Device Only + MRC"}],"skus":[{"sku":"MMX83LL/A","bruinSkuId":69582,"name":"Apple iPhone SE (3rd Gen/2022) 128 GB - Midnight","price":729,"inStock":true,"specs":{"Color":"[FREETEXT]#A50011","Storage":"128 GB"},"purchasingOptions":[{"name":"One Time","price":729,"term":0,"recurring":false,"suf":""}]}]}</u_bruin_bss_spec>
         <u_bruin_colors>[FREETEXT]#A50011</u_bruin_colors>
         <u_bruin_mettel_product_type>EM</u_bruin_mettel_product_type>
         <u_bruin_product_id>705</u_bruin_product_id>
@@ -99,7 +99,7 @@
         <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>19</version>
+        <version>21</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>
