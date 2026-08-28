@@ -41,7 +41,7 @@
         <update_guid_history>5133f6606851c3d056e67907474d9c94:427478342</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Wireless.Gadget Guard Glass Screen Protector for Apple iPad Mini 7/6">b869fe289791c3d0c366b217f053afcf</sys_audit_delete>
+        <sys_audit_delete display_value="">b869fe289791c3d0c366b217f053afcf</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 19:17:43</sys_created_on>

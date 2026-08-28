@@ -41,7 +41,7 @@
         <update_guid_history>c933f6606651c3d089a47bda98265376:-1463633728</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Wireless.Apple Pencil USB-C">3f593e289791c3d0c366b217f053af7f</sys_audit_delete>
+        <sys_audit_delete display_value="">3f593e289791c3d0c366b217f053af7f</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 19:17:38</sys_created_on>

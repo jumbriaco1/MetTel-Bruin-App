@@ -41,7 +41,7 @@
         <update_guid_history>543336605951c3d071913937fddf1c78:1586705351</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Wireless.Apple Pencil - 2nd Gen for iPad Pro &amp; iPad Air">ab593e289791c3d0c366b217f053af29</sys_audit_delete>
+        <sys_audit_delete display_value="">ab593e289791c3d0c366b217f053af29</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 19:17:38</sys_created_on>

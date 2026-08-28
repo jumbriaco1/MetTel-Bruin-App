@@ -4,7 +4,6 @@
         <can_delegate>true</can_delegate>
         <description>Bruin Mobility — Manager access including all user rights and full device visibility</description>
         <elevated_privilege>false</elevated_privilege>
-        <encryption_context/>
         <federated_id>JL12JiGjJl7EwY1Z04rBhHEm3qc0FDtW/wCG4NkOMac=</federated_id>
         <grantable>true</grantable>
         <includes_roles/>

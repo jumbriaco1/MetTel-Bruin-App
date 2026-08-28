@@ -41,7 +41,7 @@
         <update_guid_history>0d233a205e51c3d07d72fd2661c4ed62:-814297695</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Wireless.OtterBox Commuter Case for Apple iPhone 15/14/13/16e">ad69f2689791c3d0c366b217f053af41</sys_audit_delete>
+        <sys_audit_delete display_value="">ad69f2689791c3d0c366b217f053af41</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 19:17:46</sys_created_on>

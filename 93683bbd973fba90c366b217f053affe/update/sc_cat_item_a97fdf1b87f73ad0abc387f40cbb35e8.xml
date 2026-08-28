@@ -49,7 +49,7 @@
         <order>0</order>
         <ordered_item_link/>
         <owner display_value="Olufemi Ajisebutu">b397900f87d1d610e433ec680cbb35c1</owner>
-        <picture>/sys_attachment.do?sys_id=d21559a297198b10c366b217f053af43</picture>
+        <picture>/sys_attachment.do?sys_id=d21559a297198b</picture>
         <preview>JavaScript: popupOpenStandard("com.glideapp.servicecatalog_cat_item_view.do?v=1&amp;sysparm_id=a97fdf1b87f73ad0abc387f40cbb35e8&amp;sysparm_preview=true", "summary");</preview>
         <price>0</price>
         <published_ref/>
@@ -80,23 +80,6 @@
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes>[{"attributeTypeId":13,"attributeTypeName":"IMEI"},{"attributeTypeId":15,"attributeTypeName":"ICCID"},{"attributeTypeId":19,"attributeTypeName":"Upgrade Date"},{"attributeTypeId":22,"attributeTypeName":"Network"}]</u_bruin_attributes>
-        <u_bruin_bill_name/>
-        <u_bruin_brand>Apple</u_bruin_brand>
-        <u_bruin_bss_spec>{"specs":[{"Id":2508,"SpecificationTypeId":419,"ProductId":979,"MeasurementUnitId":0,"MeasurementName":null,"MeasurementAbbreviation":null,"IsActive":true,"SetBySKU":false,"SpecificationName":"Bluetooth","DataTypeId":1,"DataTypeName":"Boolean","Measurement":null,"CreatedAt":null,"CreatedBy":null,"ModifiedAt":null,"ModifiedBy":null,"IsVisible":true,"ProductSpecificationValues":[{"Id":4162,"ProductSpecificationId":2508,"Name":null,"Value":"No","IsActive":true,"CreatedAt":null,"CreatedBy":null,"ProductSpecificationAssignments":[]}]},{"Id":2020,"SpecificationTypeId":1,"ProductId":979,"MeasurementUnitId":0,"MeasurementName":null,"MeasurementAbbreviation":null,"IsActive":true,"SetBySKU":true,"SpecificationName":"Color","DataTypeId":3,"DataTypeName":"Color","Measurement":null,"CreatedAt":null,"CreatedBy":null,"ModifiedAt":null,"ModifiedBy":null,"IsVisible":true,"ProductSpecificationValues":[{"Id":3381,"ProductSpecificationId":2020,"Name":"BondiBlue","Value":"Midnight","IsActive":true,"CreatedAt":null,"CreatedBy":null,"ProductSpecificationAssignments":[]},{"Id":3382,"ProductSpecificationId":2020,"Name":"Black","Value":"Black","IsActive":true,"CreatedAt":null,"CreatedBy":null,"ProductSpecificationAssignments":[]}]},{"Id":2876,"SpecificationTypeId":193,"ProductId":979,"MeasurementUnitId":0,"MeasurementName":null,"MeasurementAbbreviation":null,"IsActive":true,"SetBySKU":true,"SpecificationName":"Device Model","DataTypeId":5,"DataTypeName":"Free text","Measurement":null,"CreatedAt":null,"CreatedBy":null,"ModifiedAt":null,"ModifiedBy":null,"IsVisible":true,"ProductSpecificationValues":[{"Id":4766,"ProductSpecificationId":2876,"Name":null,"Value":"Ruggedized","IsActive":true,"CreatedAt":null,"CreatedBy":null,"ProductSpecificationAssignments":[]},{"Id":4765,"ProductSpecificationId":2876,"Name":null,"Value":"Standard","IsActive":true,"CreatedAt":null,"CreatedBy":null,"ProductSpecificationAssignments":[]}]},{"Id":2018,"SpecificationTypeId":22,"ProductId":979,"MeasurementUnitId":6,"MeasurementName":"Gigabytes","MeasurementAbbreviation":"GB","IsActive":true,"SetBySKU":false,"SpecificationName":"Memory","DataTypeId":2,"DataTypeName":"Capacity","Measurement":"Gigabytes","CreatedAt":null,"CreatedBy":null,"ModifiedAt":null,"ModifiedBy":null,"IsVisible":true,"ProductSpecificationValues":[{"Id":3378,"ProductSpecificationId":2018,"Name":null,"Value":"1024","IsActive":true,"CreatedAt":null,"CreatedBy":null,"ProductSpecificationAssignments":[]}]},{"Id":2507,"SpecificationTypeId":188,"ProductId":979,"MeasurementUnitId":0,"MeasurementName":null,"MeasurementAbbreviation":null,"IsActive":true,"SetBySKU":false,"SpecificationName":"Period","DataTypeId":5,"DataTypeName":"Free text","Measurement":null,"CreatedAt":null,"CreatedBy":null,"ModifiedAt":null,"ModifiedBy":null,"IsVisible":true,"ProductSpecificationValues":[{"Id":4161,"ProductSpecificationId":2507,"Name":null,"Value":"EM","IsActive":true,"CreatedAt":null,"CreatedBy":null,"ProductSpecificationAssignments":[]}]},{"Id":2019,"SpecificationTypeId":2,"ProductId":979,"MeasurementUnitId":12,"MeasurementName":"Inches","MeasurementAbbreviation":"in","IsActive":true,"SetBySKU":false,"SpecificationName":"Screen Size","DataTypeId":6,"DataTypeName":"Size","Measurement":"Inches","CreatedAt":null,"CreatedBy":null,"ModifiedAt":null,"ModifiedBy":null,"IsVisible":true,"ProductSpecificationValues":[{"Id":3379,"ProductSpecificationId":2019,"Name":null,"Value":"55","IsActive":true,"CreatedAt":null,"CreatedBy":null,"ProductSpecificationAssignments":[]}]}],"imageUrl":"https://d3qikp41v4aj3j.cloudfront.net/1595c807-099c-4590-8c42-22c249a09583.png"}</u_bruin_bss_spec>
-        <u_bruin_colors>Black,BondiBlue</u_bruin_colors>
-        <u_bruin_mettel_product_type/>
-        <u_bruin_product_id>979</u_bruin_product_id>
-        <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options>[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"co</u_bruin_purchase_options>
-        <u_bruin_sku>MV717sfsync1BZ</u_bruin_sku>
-        <u_bruin_skus>[{"sku":"MV717sfsync1BZ","skuId":5941,"bruinSkuId":73744,"name":"Full Regression kamal with Oscar Black - Standard","available":true,"status":"X"},{"sku":"TEST02062025","skuId":6069,"bruinSkuId":73872,"name":"Full Regression kamal with Oscar Black - Ruggedized","available":true,"status":"A"},{"sku":"MV717sfsync1CFCD10","skuId":5483,"bruinSkuId":73293,"name":"Full Regression kamal with Oscar Black","available":true,"status":"X"},{"sku":"MV717sfsync1CFCF","skuId":4887,"bruinSkuId":72663,"name":"Full Regression kamal with Oscar Midnight","available":true,"status":"X"},{"sku":"MV717sfsync1CFCD","skuId":4809,"bruinSkuId":72662,"name":"Full Regression kamal with Oscar Midnight","available":true,"status":"X"},{"sku":"MV717sfsync1CFCD01","skuId":5482,"bruinSkuId":73292,"name":"Full Regression kamal with Oscar Midnight","available":true,"status":"X"},{"sku":"MV717sfsync1B","skuId":4808,"bruinSkuId":72581,"name":"Full Regression kamal with Oscar Black - Standard","available":true,"status":"X"},{"sku":"MV717sfsync1DFF","skuId":4810,"bruinSkuId":73291,"name":"Full Regression kamal with Oscar Black","available":true,"status":"X"},{"sku":"MV717sfsync1X","skuId":5940,"bruinSkuId":73743,"name":"Full Regression kamal with Oscar Midnight - Standard","available":true,"status":"X"},{"sku":"TEST02062026","skuId":6072,"bruinSkuId":73875,"name":"Full Regression kamal with Oscar Black - Standard","available":true,"status":"A"},{"sku":"MV717sfsync1A","skuId":4807,"bruinSkuId":72580,"name":"Full Regression kamal with Oscar Midnight - Standard","available":true,"status":"X"},{"sku":"MV717sfsync1CFCE","skuId":4888,"bruinSkuId":72664,"name":"Full Regression kamal with Oscar Black","available":true,"status":"X"},{"sku":"TEST02062027","skuId":6071,"bruinSkuId":73874,"name":"Full Regression kamal with Oscar Midnight - Ruggedized","available":true,"status":"A"},{"sku":"TEST02062028","skuId":6070,"bruinSkuId":73873,"name":"Full Regression kamal with Oscar Midnight - Standard","available":true,"status":"A"}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Features</u_bruin_subcategory>
-        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
-        <u_bruin_visible>false</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
         <version>11</version>
@@ -105,9 +88,18 @@
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=a97fdf1b87f73ad0abc387f40cbb35e8"/>
     <fx_price action="delete_multiple" query="id=a97fdf1b87f73ad0abc387f40cbb35e8"/>
@@ -133,7 +125,6 @@
         <chunk_size_bytes>700000</chunk_size_bytes>
         <compressed>true</compressed>
         <content_type>image/png</content_type>
-        <encryption_context/>
         <file_name>bruin_979.png</file_name>
         <hash>5864e164dab952522ab3bd43e6f53f8f27fe7f8115554590e10c68c7c01a2c80</hash>
         <image_height>1254</image_height>

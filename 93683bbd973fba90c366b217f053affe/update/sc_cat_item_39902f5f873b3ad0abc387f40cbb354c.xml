@@ -80,23 +80,6 @@
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes>[{"attributeTypeId":13,"attributeTypeName":"IMEI"},{"attributeTypeId":15,"attributeTypeName":"ICCID"},{"attributeTypeId":19,"attributeTypeName":"Upgrade Date"},{"attributeTypeId":22,"attributeTypeName":"Network"},{"attributeTypeId":39,"attributeTypeName":"Bandwidth"},{"attributeTypeId":49,"attributeTypeName":"Serial Number"}]</u_bruin_attributes>
-        <u_bruin_bill_name/>
-        <u_bruin_brand>MetTel</u_bruin_brand>
-        <u_bruin_bss_spec/>
-        <u_bruin_colors/>
-        <u_bruin_mettel_product_type/>
-        <u_bruin_product_id>11120</u_bruin_product_id>
-        <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options/>
-        <u_bruin_sku>CNET-Samsung-Galaxy-Ace-Pluss</u_bruin_sku>
-        <u_bruin_skus>[{"skuId":15450,"sku":"CNET-Samsung-Galaxy-Ace-Pluss","skuDescription":"CNET-Samsung-Galaxy-Ace-Pluss","skuAttributes":[{"name":"Product Type","value":"Android Phone"},{"name":"Integrated Components","value":"Digital camera, FM radio, digital player, GPS receiver"},{"name":"Operating System","value":"Google Android 2.3"},{"name":"Rear-facing Camera Resolution","value":"5 Megapixel"},{"name":"Service Provider","value":"Not specified"},{"name":"Wireless Interface","value":"Bluetooth, Wi-Fi"},{"name":"Dimensions (WxDxH)","value":"2.5 in x 0.4 in x 4.5 in"},{"name":"Weight","value":"4.1 oz"},{"name":"Display","value":"LCD display - color - 3.65\" - TFT"},{"name":"Form Factor","value":"Touch"},{"name":"Technology","value":"WCDMA (UMTS) / GSM"},{"name":"Band","value":"WCDMA (UMTS) / GSM 850/900/1800/1900"},{"name":"Playback Digital Standards","value":"AAC, MP3, AAC +, eAAC+ , MPEG-4, H.264, H.263"},{"name":"Supported Memory Card","value":"microSDHC - up to 32 GB"},{"name":"Supported Social Networks and Blogs","value":"Yes"},{"name":"Input Device(s)","value":"Touch sensitive screen"},{"name":"Mobile Services","value":"Google Play, YouTube, Samsung Apps, Gmail, Samsung ChatON, Samsung Social Hub, Samsung Music Hub"},{"name":"Instant Messaging Services","value":"Yes"},{"name":"User Interface","value":"Samsung TouchWiz"}]}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Smart Phone</u_bruin_subcategory>
-        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
-        <u_bruin_visible>true</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
         <version>6</version>
@@ -105,9 +88,18 @@
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=39902f5f873b3ad0abc387f40cbb354c"/>
     <fx_price action="delete_multiple" query="id=39902f5f873b3ad0abc387f40cbb354c"/>

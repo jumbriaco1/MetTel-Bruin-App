@@ -20,10 +20,10 @@
         <run_daysofweek/>
         <run_end/>
         <run_month/>
-        <run_period/>
+        <run_period>1970-01-01 00:15:00</run_period>
         <run_start>2026-03-28 19:57:29</run_start>
         <run_time>1970-01-01 10:00:00</run_time>
-        <run_type>daily</run_type>
+        <run_type>periodically</run_type>
         <run_weekinmonth/>
         <script><![CDATA[var __bjlT0 = new GlideDateTime().getNumericValue();
 var __bjlLog = new x_g_mtcm_bruin_m_1.BruinJobLog();
@@ -40,14 +40,14 @@ throw __bjlErr;
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-28 19:58:43</sys_created_on>
         <sys_id>3f894b9b87f33ad0abc387f40cbb3569</sys_id>
-        <sys_mod_count>4</sys_mod_count>
+        <sys_mod_count>10</sys_mod_count>
         <sys_name>Bruin Mobility — Catalog Sync</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sysauto_script_3f894b9b87f33ad0abc387f40cbb3569</sys_update_name>
         <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-06-05 17:53:49</sys_updated_on>
+        <sys_updated_on>2026-08-20 21:23:57</sys_updated_on>
         <time_zone/>
         <upgrade_safe>false</upgrade_safe>
     </sysauto_script>

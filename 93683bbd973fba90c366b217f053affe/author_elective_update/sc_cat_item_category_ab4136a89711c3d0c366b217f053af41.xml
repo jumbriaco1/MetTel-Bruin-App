@@ -41,7 +41,7 @@
         <update_guid_history>a74136a8a211c3d0c9d18285032d1b46:-477215413</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Accessories.Day One USB-C to USB-C MFI Cable">6e23be209751c3d0c366b217f053af5d</sys_audit_delete>
+        <sys_audit_delete display_value="">6e23be209751c3d0c366b217f053af5d</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:50:32</sys_created_on>

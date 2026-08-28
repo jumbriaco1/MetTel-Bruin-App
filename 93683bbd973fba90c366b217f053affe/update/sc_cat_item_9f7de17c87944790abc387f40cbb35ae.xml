@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item">
     <sc_cat_item action="INSERT_OR_UPDATE">
         <access_type>restricted</access_type>
-        <active>true</active>
+        <active>false</active>
         <additional_review>false</additional_review>
         <availability>on_desktop</availability>
         <billable>false</billable>
@@ -49,7 +49,7 @@
         <order>0</order>
         <ordered_item_link/>
         <owner display_value="Olufemi Ajisebutu">b397900f87d1d610e433ec680cbb35c1</owner>
-        <picture>https://d3qikp41v4aj3j.cloudfront.net/681bbbc5-2963-4b68-ab34-67d6dbc82658.jpg</picture>
+        <picture>https://d3qikp41v4aj3j.cloudfront.net/68</picture>
         <preview>JavaScript: popupOpenStandard("com.glideapp.servicecatalog_cat_item_view.do?v=1&amp;sysparm_id=9f7de17c87944790abc387f40cbb35ae&amp;sysparm_preview=true", "summary");</preview>
         <price>0</price>
         <published_ref/>
@@ -68,46 +68,38 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-04-14 15:21:47</sys_created_on>
         <sys_id>9f7de17c87944790abc387f40cbb35ae</sys_id>
-        <sys_mod_count>100</sys_mod_count>
+        <sys_mod_count>101</sys_mod_count>
         <sys_name>Clone-18390-Apple iPhone 15-c18ff584-4be7-4dc1-8c3f-5bd44e1e68bc</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_9f7de17c87944790abc387f40cbb35ae</sys_update_name>
-        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-07-14 09:03:05</sys_updated_on>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-08-21 04:59:47</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes/>
-        <u_bruin_bill_name/>
-        <u_bruin_brand/>
-        <u_bruin_bss_spec>{"imageUrl":"https://d3qikp41v4aj3j.cloudfront.net/681bbbc5-2963-4b68-ab34-67d6dbc82658.jpg","imageDataUrl":"https://d3qikp41v4aj3j.cloudfront.net/681bbbc5-2963-4b68-ab34-67d6dbc82658.jpg","carriers":[{"id":359,"name":"Sprint","groupId":33731,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/1bb4dc9c-19fc-472c-bc2e-31db14802bb8.png"},{"id":361,"name":"Single SIM 1.0","groupId":33731,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/67f347e3-0c16-4a80-84ce-1f459cccb9b5.png"},{"id":85,"name":"Verizon","groupId":33731,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/ef2c80c5-504e-43ce-929a-8f688cbfa011.png"},{"id":86,"name":"T-Mobile","groupId":33731,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/9aa16d0f-edc7-4edc-883f-c3ac7bcf8197.png"},{"id":360,"name":"Rogers","groupId":33731,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/9e1bd954-f4f6-4e16-9949-44369ccdea39.png"},{"id":9,"name":"AT&amp;T","groupId":33731,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/69665f13-4b9e-4843-9e14-69069cf7f9a2.png"}],"plans":[{"section":"Feature","isSecondary":false,"items":[{"name":"ZXCVB-AutomationFeature-1","price":11,"billingFrequency":"","recurring":false},{"name":"ZXCVB-AutomationFeature-1","price":11,"billingFrequency":"","recurring":false},{"name":"ZXCVB-AutomationFeature-2","price":16,"billingFrequency":"","recurring":false},{"name":"ZXCVB-AutomationFeature-2","price":16,"billingFrequency":"","recurring":false},{"name":"ZXCVB-AutomationFeature-3","price":15,"billingFrequency":"","recurring":false},{"name":"ZXCVB-AutomationFeature-3","price":15,"billingFrequency":"","recurring":false},{"name":"Verizon-6","price":13,"billingFrequency":"","recurring":false},{"name":"Verizon-6","price":13,"billingFrequency":"","recurring":false}]},{"section":"Talk, Text, Data plan","isSecondary":false,"items":[{"name":"RateCard Plan 1","price":34.99,"billingFrequency":"","recurring":false},{"name":"RateCard Plan 1","price":34.99,"billingFrequency":"","recurring":false},{"name":"RateCard Plan 2","price":21.99,"billingFrequency":"","recurring":false},{"name":"RateCard Plan 2","price":21.99,"billingFrequency":"","recurring":false},{"name":"RateCard Plan 3","price":34.99,"billingFrequency":"","recurring":false},{"name":"RateCard Plan 3","price":34.99,"billingFrequency":"","recurring":false},{"name":"SingleSim-1","price":13,"billingFrequency":"","recurring":false},{"name":"SingleSim-1","price":13,"billingFrequency":"","recurring":false},{"name":"SingleSim-2","price":13,"billingFrequency":"","recurring":false},{"name":"SingleSim-2","price":13,"billingFrequency":"","recurring":false},{"name":"SingleSim-3","price":12,"billingFrequency":"","recurring":false},{"name":"SingleSim-3","price":12,"billingFrequency":"","recurring":false},{"name":"Verizon-1","price":13,"billingFrequency":"","recurring":false},{"name":"Verizon-1","price":13,"billingFrequency":"","recurring":false},{"name":"Verizon-2","price":13,"billingFrequency":"","recurring":false},{"name":"Verizon-2","price":13,"billingFrequency":"","recurring":false},{"name":"Verizon-3","price":13,"billingFrequency":"","recurring":false},{"name":"Verizon-3","price":13,"billingFrequency":"","recurring":false}]},{"section":"Secondary Network Plans","isSecondary":true,"items":[{"name":"AutomationPlan-4","price":12,"billingFrequency":"","recurring":false},{"name":"AutomationPlan-4","price":12,"billingFrequency":"","recurring":false},{"name":"AutomationPlan-5","price":14,"billingFrequency":"","recurring":false},{"name":"AutomationPlan-5","price":14,"billingFrequency":"","recurring":false},{"name":"AutomationPlan-6","price":14,"billingFrequency":"","recurring":false},{"name":"AutomationPlan-6","price":14,"billingFrequency":"","recurring":false}]},{"section":"Device Management","isSecondary":false,"items":[{"name":"Mettel - Mobile Deploy","price":5,"billingFrequency":"","recurring":false},{"name":"Mettel - Mobile Deploy","price":5,"billingFrequency":"","recurring":false},{"name":"EquipmentFeature","price":15,"billingFrequency":"","recurring":false},{"name":"EquipmentFeature","price":15,"billingFrequency":"","recurring":false}]}],"tethering":"","scenarioOptions":[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"code":"changeService","label":"Change Service"},{"code":"changeDevice","label":"Change Device"},{"code":"changeDeviceAndService","label":"Change Device &amp; Service"}],"skus":[{"sku":"22221","bruinSkuId":89239,"name":"Clone-18390-Apple iPhone 15-c18ff584-4be7-4dc1-8c3f-5bd44e1e68bc Black","price":799,"inStock":true,"specs":{"Color":"Black"},"purchasingOptions":[]},{"sku":"qwe","bruinSkuId":89240,"name":"Clone-18390-Apple iPhone 15-c18ff584-4be7-4dc1-8c3f-5bd44e1e68bc Blue","price":899,"inStock":true,"specs":{"Color":"Cerulean"},"purchasingOptions":[]},{"sku":"rfe","bruinSkuId":89241,"name":"Clone-18390-Apple iPhone 15-c18ff584-4be7-4dc1-8c3f-5bd44e1e68bc Green","price":999,"inStock":true,"specs":{"Color":"PersianGreen"},"purchasingOptions":[]}]}</u_bruin_bss_spec>
-        <u_bruin_colors>Black,Cerulean,PersianGreen</u_bruin_colors>
-        <u_bruin_mettel_product_type/>
-        <u_bruin_product_id>1936</u_bruin_product_id>
-        <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options>[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"co</u_bruin_purchase_options>
-        <u_bruin_sku>22221</u_bruin_sku>
-        <u_bruin_skus>[{"sku":"22221","skuId":7672,"bruinSkuId":89239,"name":"Clone-18390-Apple iPhone 15-c18ff584-4be7-4dc1-8c3f-5bd44e1e68bc Black","available":true,"status":"A"},{"sku":"qwe","skuId":7673,"bruinSkuId":89240,"name":"Clone-18390-Apple iPhone 15-c18ff584-4be7-4dc1-8c3f-5bd44e1e68bc Blue","available":true,"status":"A"},{"sku":"rfe","skuId":7674,"bruinSkuId":89241,"name":"Clone-18390-Apple iPhone 15-c18ff584-4be7-4dc1-8c3f-5bd44e1e68bc Green","available":true,"status":"A"}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Smart Phone</u_bruin_subcategory>
-        <u_bruin_sync_enabled>true</u_bruin_sync_enabled>
-        <u_bruin_visible>false</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>100</version>
+        <version>101</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=9f7de17c87944790abc387f40cbb35ae"/>
     <fx_price action="delete_multiple" query="id=9f7de17c87944790abc387f40cbb35ae"/>

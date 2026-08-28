@@ -1,0 +1,854 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_theme">
+    <sp_theme action="INSERT_OR_UPDATE">
+        <css_variables>/* ================================================================
+   Bruin 2.0 Design System — Service Portal theme (css_variables)
+   ALIGNED to the app's existing token vocabulary (Bruin CSS Injector
+   / colors_and_type.css). Brand = BlueLagoon #0B7D8E.
+   - Tokens declared here so they are GLOBAL (every page + OOB widgets).
+   - Custom .bp-* widgets already redefine the same tokens locally
+     (identical values) — no conflict.
+   - Dark mode: :root[data-theme="dark"] (app-level convention that the
+     existing widgets already react to). Toggled by the navbar control.
+   ================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,700&amp;family=Lato:wght@400;500;700;900&amp;display=swap');
+
+/* ---- Bootstrap-3 compile-time brand overrides (LIGHT), so OOB
+        widgets (SC Catalog Item, etc.) pick up Bruin brand. ---- */
+$brand-primary:  #0B7D8E !default;
+$primary:        #0B7D8E !default;
+$link-color:     #0B7D8E !default;
+$link-hover-color: #096776 !default;
+$text-color:     #032630 !default;
+$brand-danger:   #DC3535 !default;
+$brand-warning:  #FFB84A !default;
+$brand-success:  #009894 !default;
+$brand-info:     #0089A2 !default;
+$border-radius-base:  6px !default;
+$border-radius-large: 10px !default;
+$border-radius-small: 2px !default;
+$font-family-sans-serif: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !default;
+
+html, body { min-width: 100% !important; }
+
+/* ================================================================
+   Bruin 2.0 tokens (verbatim from the app's design-system source)
+   ================================================================ */
+:root {
+  /* Neutrals — cool gray-teal spine */
+  --bruin-black:#000000; --bruin-daintree:#032630; --bruin-tealblue:#0A4758;
+  --bruin-casal:#316275; --bruin-palesky:#627A84; --bruin-balihai:#899FA8;
+  --bruin-iron:#D1D7DA; --bruin-athensgray:#EAEFF1; --bruin-desertstorm:#F7F8F9; --bruin-white:#FFFFFF;
+  /* Brand teals / cyans */
+  --bruin-bluelagoon:#0B7D8E; --bruin-bluelagoon-pressed:#096776; --bruin-bluechill:#0B7D8E;
+  --bruin-bondiblue:#0089A2; --bruin-cerulean:#0B7D8E; --bruin-java:#20ADC5;
+  --bruin-persiangreen:#009894; --bruin-freshmint:#6EE9C5; --bruin-catskillwhite:#ECF7F9;
+  /* Accents */
+  --bruin-mexicanred:#A52E2E; --bruin-punch:#DC3535; --bruin-texasrose:#FFB84A;
+  --bruin-primrose:#EAE8A2; --bruin-cerise:#D22B79;
+
+  /* Semantic — foreground */
+  --fg-default:var(--bruin-daintree); --fg-strong:var(--bruin-daintree);
+  --fg-secondary:var(--bruin-casal); --fg-tertiary:var(--bruin-palesky);
+  --fg-disabled:var(--bruin-balihai); --fg-on-dark:var(--bruin-white); --fg-on-brand:var(--bruin-white);
+  --fg-link:var(--bruin-bluelagoon); --fg-link-hover:var(--bruin-bluelagoon-pressed);
+  /* Semantic — surfaces */
+  --bg-page:var(--bruin-desertstorm); --bg-surface:var(--bruin-white); --bg-subtle:var(--bruin-athensgray);
+  --bg-info:var(--bruin-catskillwhite); --bg-dark:var(--bruin-tealblue); --bg-darker:var(--bruin-daintree);
+  /* Borders */
+  --border-default:var(--bruin-iron); --border-strong:var(--bruin-balihai); --border-on-dark:rgba(255,255,255,0.16);
+  /* Brand / interactive */
+  --brand:var(--bruin-bluelagoon); --brand-pressed:var(--bruin-bluelagoon-pressed); --brand-secondary:var(--bruin-bluechill);
+  /* Status */
+  --status-success:var(--bruin-persiangreen); --status-success-bg:#E6F3F2;
+  --status-info:var(--bruin-bondiblue); --status-info-bg:var(--bruin-catskillwhite);
+  --status-warning:var(--bruin-texasrose); --status-warning-bg:#FFF4E0;
+  --status-danger:var(--bruin-punch); --status-danger-bg:#FBE4E4; --status-danger-deep:var(--bruin-mexicanred);
+  --focus:var(--bruin-cerise);
+  /* Grid / table row states */
+  --row-default:var(--bruin-white); --row-hover:#FBFAEC; --row-selected:var(--bruin-catskillwhite);
+  --row-selected-hover:#ECF4E8; --row-zebra:var(--bruin-athensgray); --row-zebra-hover:#EAEEE1;
+  --row-zebra-selected:#D6E8EC; --row-zebra-sel-hover:#DAE8DE;
+  /* Type / radius */
+  --font-sans:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --radius-sm:2px; --radius-md:6px; --radius-lg:6px; --radius-xl:10px; --radius-pill:9999px;
+}
+
+/* DARK — surfaces &amp; text invert, palette stays (matches existing convention) */
+:root[data-theme="dark"], .bruin-dark {
+  --fg-default:#E7ECEE; --fg-strong:#FFFFFF; --fg-secondary:#A8BAC1; --fg-tertiary:#7A8E97;
+  --fg-disabled:#5A6E77; --fg-link:#6FD6E8; --fg-link-hover:#9AE3F1;
+  --bg-page:#021A21; --bg-surface:#052832; --bg-subtle:#0A3845; --bg-info:#0E4A5A;
+  --bg-dark:var(--bruin-daintree); --bg-darker:#000010;
+  --border-default:rgba(255,255,255,0.10); --border-strong:rgba(255,255,255,0.22);
+  --brand:#20BCD3; --brand-pressed:#0FA5BC;
+  --row-default:#052832; --row-hover:#0A3845; --row-selected:#0E4A5A; --row-selected-hover:#115769;
+  --row-zebra:#07313D; --row-zebra-hover:#0A3F4F; --row-zebra-selected:#0E4A5A; --row-zebra-sel-hover:#125B6E;
+  --status-success-bg:rgba(110,233,197,0.10); --status-info-bg:rgba(0,176,209,0.12);
+  --status-warning-bg:rgba(255,184,74,0.12); --status-danger-bg:rgba(220,53,53,0.14);
+}
+
+/* ================================================================
+   Apply tokens to OOB / Bootstrap surfaces (both light &amp; dark)
+   ================================================================ */
+body, .sp-page-root {
+  background-color: var(--bg-page);
+  color: var(--fg-default);
+  font-family: var(--font-sans);
+}
+h1,h2,h3,h4,h5,h6 { color: var(--fg-strong); }
+
+/* Typography alignment (Bruin 2.0): body = Inter, headings = Lato */
+body, .sp-page-root, #bp-root, .bp-main, .bp-page {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+}
+h1, h2, h3, h4, h5, h6,
+.wiz-title-v2, .bp-pgt, .landing-h1-v2, .landing-h2-v2,
+.bp-sec-hdr, .bp-card-title, .form-sec-title-v2, .ws-title-v2, .bp-panel-title {
+  font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif !important;
+}
+a { color: var(--fg-link); }
+a:hover, a:focus { color: var(--fg-link-hover); }
+.text-muted, small, .help-block { color: var(--fg-secondary) !important; }
+
+/* Panels / cards / wells */
+.panel, .card, .well, .list-group-item, .panel-default {
+  background-color: var(--bg-surface);
+  color: var(--fg-default);
+  border-color: var(--border-default);
+  border-radius: 10px; /* Bruin 2.0 card radius */
+}
+.panel-heading, .panel-footer, .card-header, .card-footer {
+  background-color: var(--bg-subtle);
+  color: var(--fg-default);
+  border-color: var(--border-default);
+}
+.panel-body { background-color: var(--bg-surface); color: var(--fg-default); }
+
+/* Form controls */
+.form-control, input.form-control, select, textarea {
+  background-color: var(--bg-surface);
+  color: var(--fg-default);
+  border-color: var(--border-default);
+  border-radius: var(--radius-md);
+}
+.form-control:focus { border-color: var(--brand); box-shadow: 0 0 0 2px rgba(10,119,135,.25); }
+.form-control::placeholder { color: var(--fg-tertiary); }
+
+/* Buttons */
+.btn { border-radius: var(--radius-md); }
+.btn-primary, .btn.btn-primary { background-color: var(--brand); border-color: var(--brand); color: var(--fg-on-brand); }
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background-color: var(--brand-pressed); border-color: var(--brand-pressed); color: var(--fg-on-brand); }
+.btn-default, .btn-secondary { background-color: var(--bg-surface); color: var(--fg-default); border-color: var(--border-default); }
+.btn-default:hover, .btn-default:focus { background-color: var(--bg-subtle); color: var(--fg-default); }
+.btn-link { color: var(--fg-link); }
+
+/* Borders / rules */
+hr { border-color: var(--border-default); }
+.b, .b-t, .b-b, .b-l, .b-r { border-color: var(--border-default) !important; }
+
+/* Tables (OOB) */
+.table { color: var(--fg-default); }
+.table &gt; thead &gt; tr &gt; th { border-bottom-color: var(--border-default); color: var(--fg-secondary); }
+.table &gt; tbody &gt; tr &gt; td { border-top-color: var(--border-default); }
+.table &gt; tbody &gt; tr { background-color: var(--row-default); }
+.table-striped &gt; tbody &gt; tr:nth-of-type(odd) { background-color: var(--row-zebra); }
+.table-hover &gt; tbody &gt; tr:hover { background-color: var(--row-hover); }
+
+.fa { color: inherit; }
+html[data-theme="dark"] { color-scheme: dark; }
+
+/* Dark-mode input readability safety net — covers custom widgets whose own
+   dark rules miss inputs (white search/filters) or leave field text too dark.
+   Unifies field surfaces + guarantees readable text/placeholder in dark. */
+[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]),
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  background-color: var(--bg-surface) !important;
+  color: var(--fg-default) !important;
+  border-color: var(--border-default) !important;
+}
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: var(--fg-secondary) !important;
+  opacity: 1;
+}
+
+/* Dark hover states for Bruin shell tiles/buttons that flip to a light bg on
+   hover. Scoped only by html[data-theme="dark"] + the class (NOT #bp-root),
+   because these tiles are not descendants of #bp-root. */
+html[data-theme="dark"] .bp-rq-tile:hover,
+html[data-theme="dark"] .bp-tile-card:hover,
+html[data-theme="dark"] .bp-quick-btn:hover,
+html[data-theme="dark"] .bp-action-dev-btn:hover,
+html[data-theme="dark"] .bp-cat-pill:hover,
+html[data-theme="dark"] .bp-mfr-pill:hover,
+html[data-theme="dark"] .bp-user-opt:hover,
+html[data-theme="dark"] .bp-sel-btn:hover,
+html[data-theme="dark"] .bp-po-btn:hover,
+html[data-theme="dark"] .bp-scenario-btn:hover,
+html[data-theme="dark"] .bp-page-btn:hover,
+html[data-theme="dark"] .bp-nav-btn:hover,
+html[data-theme="dark"] .bp-drow:hover { background: #0A3845 !important; }
+html[data-theme="dark"] .bp-tile-card:hover,
+html[data-theme="dark"] .bp-quick-btn:hover,
+html[data-theme="dark"] .bp-cat-pill:hover,
+html[data-theme="dark"] .bp-mfr-pill:hover,
+html[data-theme="dark"] .bp-sel-btn:hover { border-color: #20BCD3 !important; }
+
+/* ================================================================
+   Shell content that is NOT under #bp-root — scope globally.
+   Wizard titles/text (class-based, reliable) + setup category cards
+   (inline-styled; matched by distinctive accent, hex + serialized rgb).
+   ================================================================ */
+html[data-theme="dark"] .wiz-title-v2 { color:#FFFFFF !important; }
+html[data-theme="dark"] .wiz-sub-v2   { color:#A8BAC1 !important; }
+html[data-theme="dark"] .wiz-rev-row  { border-bottom-color:rgba(255,255,255,0.10) !important; }
+html[data-theme="dark"] .wiz-rev-row &gt; span { color:#A8BAC1 !important; }
+html[data-theme="dark"] .wiz-rev-row &gt; b    { color:#E7ECEE !important; }
+/* Wizard prerequisite checklist ("Before you begin" etc.) */
+html[data-theme="dark"] .form-sec-title-v2 { color:#FFFFFF !important; }
+html[data-theme="dark"] .check-label-v2    { color:#E7ECEE !important; }
+html[data-theme="dark"] .check-sub-v2      { color:#A8BAC1 !important; }
+html[data-theme="dark"] .check-label       { color:#E7ECEE !important; }
+html[data-theme="dark"] .check-sub         { color:#A8BAC1 !important; }
+/* Access-role toggle rows (Roles &amp; workflows step) */
+html[data-theme="dark"] .toggle-label-v2   { color:#E7ECEE !important; }
+html[data-theme="dark"] .toggle-sub-v2     { color:#A8BAC1 !important; }
+/* Product-detail selected plan/option rows (active state uses literal pale bg) */
+html[data-theme="dark"] .bp-pd-plan-row.active,
+html[data-theme="dark"] .bp-pr-row.active,
+html[data-theme="dark"] .bp-sku-row.active { background:#0E4A5A !important; border-color:#20BCD3 !important; }
+/* Outline/secondary buttons: widget CSS forces white bg + dark-teal border/text
+   (!important). In dark, make them transparent with a bright cyan outline. */
+html[data-theme="dark"] .bp-btn-outline,
+html[data-theme="dark"] .btn-default,
+html[data-theme="dark"] .btn-default.btn-sm-v2,
+html[data-theme="dark"] .btn-back-v2 {
+  background: transparent !important;
+  border-color: #20BCD3 !important;
+  color: #20BCD3 !important;
+}
+html[data-theme="dark"] .bp-btn-outline:hover,
+html[data-theme="dark"] .btn-default:hover,
+html[data-theme="dark"] .btn-back-v2:hover { background: rgba(32,188,211,0.12) !important; }
+/* preserve destructive (red) outline buttons e.g. Clear Cart */
+html[data-theme="dark"] .bp-btn-outline[style*="DC3535"],
+html[data-theme="dark"] .bp-btn-outline[style*="rgb(220, 53, 53)"] {
+  color:#FF6B6B !important; border-color:#FF6B6B !important;
+}
+/* Pale success/celebration card backgrounds -&gt; subtle dark green tint (keeps success feel) */
+html[data-theme="dark"] [style*="background:#E8FAF4"],
+html[data-theme="dark"] [style*="background: rgb(232, 250, 244)"],
+html[data-theme="dark"] [style*="background:#E6F3F2"],
+html[data-theme="dark"] [style*="background: rgb(230, 243, 242)"],
+html[data-theme="dark"] [style*="background:#dcfce7"],
+html[data-theme="dark"] [style*="background: rgb(220, 252, 231)"],
+html[data-theme="dark"] [style*="background:#ecfdf5"],
+html[data-theme="dark"] [style*="background: rgb(236, 253, 245)"],
+html[data-theme="dark"] [style*="background:#e6f6ec"],
+html[data-theme="dark"] [style*="background: rgb(230, 246, 236)"],
+/* activated "Ready to go live" card uses a light green linear-gradient */
+html[data-theme="dark"] [style*="#d4f5ed"],
+html[data-theme="dark"] [style*="rgb(212, 245, 237)"] {
+  background: rgba(110,233,197,0.10) !important;
+  border-color: rgba(110,233,197,0.28) !important;
+}
+
+/* Category-card surfaces: match the distinctive left accent (hex + rgb) */
+html[data-theme="dark"] [style*="border-left:3px solid #0B7D8E"],
+html[data-theme="dark"] [style*="border-left: 3px solid rgb(0, 130, 151)"],
+html[data-theme="dark"] [style*="border-left:3px solid #009894"],
+html[data-theme="dark"] [style*="border-left: 3px solid rgb(0, 152, 148)"],
+html[data-theme="dark"] [style*="border-left:3px solid #7C3AED"],
+html[data-theme="dark"] [style*="border-left: 3px solid rgb(124, 58, 237)"],
+html[data-theme="dark"] [style*="border-left:3px solid #D97706"],
+html[data-theme="dark"] [style*="border-left: 3px solid rgb(217, 119, 6)"] {
+  background:#052832 !important;
+  border-top-color:rgba(255,255,255,0.10) !important;
+  border-right-color:rgba(255,255,255,0.10) !important;
+  border-bottom-color:rgba(255,255,255,0.10) !important;
+}
+/* per-card brightened left accent (identity kept) */
+html[data-theme="dark"] [style*="border-left:3px solid #0B7D8E"],
+html[data-theme="dark"] [style*="border-left: 3px solid rgb(0, 130, 151)"] { border-left-color:#20BCD3 !important; }
+html[data-theme="dark"] [style*="border-left:3px solid #009894"],
+html[data-theme="dark"] [style*="border-left: 3px solid rgb(0, 152, 148)"] { border-left-color:#6EE9C5 !important; }
+html[data-theme="dark"] [style*="border-left:3px solid #7C3AED"],
+html[data-theme="dark"] [style*="border-left: 3px solid rgb(124, 58, 237)"] { border-left-color:#B794F6 !important; }
+html[data-theme="dark"] [style*="border-left:3px solid #D97706"],
+html[data-theme="dark"] [style*="border-left: 3px solid rgb(217, 119, 6)"] { border-left-color:#FFB84A !important; }
+/* also catch by light card background (belt + suspenders) */
+html[data-theme="dark"] [style*="background:#ECF7F9"],
+html[data-theme="dark"] [style*="background: rgb(236, 247, 249)"],
+html[data-theme="dark"] [style*="background:#F5F3FF"],
+html[data-theme="dark"] [style*="background: rgb(245, 243, 255)"],
+html[data-theme="dark"] [style*="background:#FFF7ED"],
+html[data-theme="dark"] [style*="background: rgb(255, 247, 237)"],
+html[data-theme="dark"] [style*="background:#F4F7F8"],
+html[data-theme="dark"] [style*="background: rgb(244, 247, 248)"],
+html[data-theme="dark"] [style*="background:#F7F8F9"],
+html[data-theme="dark"] [style*="background: rgb(247, 248, 249)"] {
+  background:#052832 !important; border-color:rgba(255,255,255,0.10) !important;
+}
+/* card title/subline inline text colors -&gt; brightened */
+html[data-theme="dark"] [style*="color:#0B7D8E"], html[data-theme="dark"] [style*="color: rgb(0, 130, 151)"] { color:#20BCD3 !important; }
+html[data-theme="dark"] [style*="color:#009894"], html[data-theme="dark"] [style*="color: rgb(0, 152, 148)"] { color:#6EE9C5 !important; }
+html[data-theme="dark"] [style*="color:#3B82F6"], html[data-theme="dark"] [style*="color: rgb(59, 130, 246)"] { color:#6FD6E8 !important; }
+html[data-theme="dark"] [style*="color:#7C3AED"], html[data-theme="dark"] [style*="color:#4C1D95"],
+html[data-theme="dark"] [style*="color: rgb(124, 58, 237)"], html[data-theme="dark"] [style*="color: rgb(76, 29, 149)"] { color:#B794F6 !important; }
+html[data-theme="dark"] [style*="color:#92400E"], html[data-theme="dark"] [style*="color:#D97706"] { color:#FFB84A !important; }
+/* Upgrade Eligibility "N eligible" pill (and any identical amber pill) — the
+   above rule already lightens its text #92400E -&gt; #FFB84A, but its pale-tan
+   pill background (#FAEEDA, meant for a white/light card) was never touched,
+   so amber-on-pale-cream is low-contrast/washed out on the dark card. */
+html[data-theme="dark"] [style*="color:#92400E"][style*="background:#FAEEDA"] { background:rgba(255,184,74,0.16) !important; }
+/* faint dark inline text -&gt; readable */
+html[data-theme="dark"] [style*="color:#032630"], html[data-theme="dark"] [style*="color: rgb(3, 38, 48)"],
+html[data-theme="dark"] [style*="color:#316275"], html[data-theme="dark"] [style*="color: rgb(49, 98, 117)"] { color:#E7ECEE !important; }
+html[data-theme="dark"] [style*="color:#627a84"], html[data-theme="dark"] [style*="color:#627A84"],
+html[data-theme="dark"] [style*="color: rgb(98, 122, 132)"] { color:#A8BAC1 !important; }
+/* Inline color:var(--navy) / var(--navy,#032630) is dark #032630 — unreadable in
+   dark. Partial match (survives CSSOM re-serialization spacing). Only sets text
+   color, so elements using var(--navy) as a background keep their dark bg. */
+html[data-theme="dark"] [style*="var(--navy"] { color:#E7ECEE !important; }
+
+/* ================================================================
+   Bruin light/dark toggle button (injected by theme JS)
+   ================================================================ */
+.bruin-theme-toggle {
+  background: transparent;
+  border: 1px solid var(--border-on-dark, rgba(255,255,255,.4));
+  color: #ffffff;
+  border-radius: var(--radius-md);
+  width: 36px; height: 36px; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; margin: 0 8px;
+}
+.bruin-theme-toggle:hover { background: rgba(255,255,255,.12); }
+
+/* ================================================================
+
+   Comprehensive dark-mode color normalization for the shell.
+
+   Generated from the widget's inline-color inventory. Matches both
+
+   authored hex and CSSOM-serialized rgb(). Dark-scoped only.
+
+   ================================================================ */
+
+html[data-theme="dark"] [style*="background:#fff"],
+html[data-theme="dark"] [style*="background: rgb(255, 255, 255)"],
+html[data-theme="dark"] [style*="background:#ffffff"],
+html[data-theme="dark"] [style*="background: rgb(255, 255, 255)"],
+html[data-theme="dark"] [style*="background:#f7f8f9"],
+html[data-theme="dark"] [style*="background: rgb(247, 248, 249)"],
+html[data-theme="dark"] [style*="background:#ecf7f9"],
+html[data-theme="dark"] [style*="background: rgb(236, 247, 249)"],
+html[data-theme="dark"] [style*="background:#f4f7f8"],
+html[data-theme="dark"] [style*="background: rgb(244, 247, 248)"],
+html[data-theme="dark"] [style*="background:#eaeff1"],
+html[data-theme="dark"] [style*="background: rgb(234, 239, 241)"],
+html[data-theme="dark"] [style*="background:#f4f6f9"],
+html[data-theme="dark"] [style*="background: rgb(244, 246, 249)"],
+html[data-theme="dark"] [style*="background:#e3eaed"],
+html[data-theme="dark"] [style*="background: rgb(227, 234, 237)"],
+html[data-theme="dark"] [style*="background:#f5f5f5"],
+html[data-theme="dark"] [style*="background: rgb(245, 245, 245)"],
+html[data-theme="dark"] [style*="background:#f4f6f7"],
+html[data-theme="dark"] [style*="background: rgb(244, 246, 247)"],
+html[data-theme="dark"] [style*="background:#eef1f3"],
+html[data-theme="dark"] [style*="background: rgb(238, 241, 243)"],
+html[data-theme="dark"] [style*="background:#e1e6e8"],
+html[data-theme="dark"] [style*="background: rgb(225, 230, 232)"],
+html[data-theme="dark"] [style*="background:#eef1f2"],
+html[data-theme="dark"] [style*="background: rgb(238, 241, 242)"],
+html[data-theme="dark"] [style*="background:#f0f4fa"],
+html[data-theme="dark"] [style*="background: rgb(240, 244, 250)"],
+html[data-theme="dark"] [style*="background:#f9fffe"],
+html[data-theme="dark"] [style*="background: rgb(249, 255, 254)"],
+html[data-theme="dark"] [style*="background:#f0fffe"],
+html[data-theme="dark"] [style*="background: rgb(240, 255, 254)"],
+html[data-theme="dark"] [style*="background:#eaf6f8"],
+html[data-theme="dark"] [style*="background: rgb(234, 246, 248)"],
+html[data-theme="dark"] [style*="background:#eaf6fb"],
+html[data-theme="dark"] [style*="background: rgb(234, 246, 251)"],
+html[data-theme="dark"] [style*="background:#f1f8f7"],
+html[data-theme="dark"] [style*="background: rgb(241, 248, 247)"],
+html[data-theme="dark"] [style*="background:#f0f7f9"],
+html[data-theme="dark"] [style*="background: rgb(240, 247, 249)"],
+html[data-theme="dark"] [style*="background:#eef3f5"],
+html[data-theme="dark"] [style*="background: rgb(238, 243, 245)"],
+html[data-theme="dark"] [style*="background:#f5f3ff"],
+html[data-theme="dark"] [style*="background: rgb(245, 243, 255)"],
+html[data-theme="dark"] [style*="background:#fff7ed"],
+html[data-theme="dark"] [style*="background: rgb(255, 247, 237)"],
+html[data-theme="dark"] [style*="background:#eaf0f2"],
+html[data-theme="dark"] [style*="background: rgb(234, 240, 242)"],
+html[data-theme="dark"] [style*="background:#eaf6f4"],
+html[data-theme="dark"] [style*="background: rgb(234, 246, 244)"],
+html[data-theme="dark"] [style*="background:#f0f9ff"],
+html[data-theme="dark"] [style*="background: rgb(240, 249, 255)"],
+html[data-theme="dark"] [style*="background:#eef0ff"],
+html[data-theme="dark"] [style*="background: rgb(238, 240, 255)"],
+html[data-theme="dark"] [style*="background:#f0f4ff"],
+html[data-theme="dark"] [style*="background: rgb(240, 244, 255)"],
+html[data-theme="dark"] [style*="background:#eef1fb"],
+html[data-theme="dark"] [style*="background: rgb(238, 241, 251)"],
+html[data-theme="dark"] [style*="background:#eef1f2"],
+html[data-theme="dark"] [style*="background: rgb(238, 241, 242)"],
+html[data-theme="dark"] [style*="background:#e3f2fd"],
+html[data-theme="dark"] [style*="background: rgb(227, 242, 253)"],
+html[data-theme="dark"] [style*="background:#e8f0fb"],
+html[data-theme="dark"] [style*="background: rgb(232, 240, 251)"],
+html[data-theme="dark"] [style*="background:#e6f1fb"],
+html[data-theme="dark"] [style*="background: rgb(230, 241, 251)"] {
+  background-color:#052832 !important;
+}
+
+html[data-theme="dark"] [style*="color:#032630"],
+html[data-theme="dark"] [style*="color: rgb(3, 38, 48)"],
+html[data-theme="dark"] [style*="color:#04222b"],
+html[data-theme="dark"] [style*="color: rgb(4, 34, 43)"],
+html[data-theme="dark"] [style*="color:#0f172a"],
+html[data-theme="dark"] [style*="color: rgb(15, 23, 42)"],
+html[data-theme="dark"] [style*="color:#222"],
+html[data-theme="dark"] [style*="color: rgb(34, 34, 34)"],
+html[data-theme="dark"] [style*="color:#0b2b4a"],
+html[data-theme="dark"] [style*="color: rgb(11, 43, 74)"],
+html[data-theme="dark"] [style*="color:#04212a"],
+html[data-theme="dark"] [style*="color: rgb(4, 33, 42)"],
+html[data-theme="dark"] [style*="color:#0e5c53"],
+html[data-theme="dark"] [style*="color: rgb(14, 92, 83)"],
+html[data-theme="dark"] [style*="color:#134e4a"],
+html[data-theme="dark"] [style*="color: rgb(19, 78, 74)"] {
+  color:#E7ECEE !important;
+}
+
+html[data-theme="dark"] [style*="color:#627a84"],
+html[data-theme="dark"] [style*="color: rgb(98, 122, 132)"],
+html[data-theme="dark"] [style*="color:#899fa8"],
+html[data-theme="dark"] [style*="color: rgb(137, 159, 168)"],
+html[data-theme="dark"] [style*="color:#666"],
+html[data-theme="dark"] [style*="color: rgb(102, 102, 102)"],
+html[data-theme="dark"] [style*="color:#999"],
+html[data-theme="dark"] [style*="color: rgb(153, 153, 153)"],
+html[data-theme="dark"] [style*="color:#333"],
+html[data-theme="dark"] [style*="color: rgb(51, 51, 51)"],
+html[data-theme="dark"] [style*="color:#444"],
+html[data-theme="dark"] [style*="color: rgb(68, 68, 68)"],
+html[data-theme="dark"] [style*="color:#52646d"],
+html[data-theme="dark"] [style*="color: rgb(82, 100, 109)"],
+html[data-theme="dark"] [style*="color:#8a9aa1"],
+html[data-theme="dark"] [style*="color: rgb(138, 154, 161)"],
+html[data-theme="dark"] [style*="color:#41606b"],
+html[data-theme="dark"] [style*="color: rgb(65, 96, 107)"],
+html[data-theme="dark"] [style*="color:#5b6b73"],
+html[data-theme="dark"] [style*="color: rgb(91, 107, 115)"],
+html[data-theme="dark"] [style*="color:#7c9098"],
+html[data-theme="dark"] [style*="color: rgb(124, 144, 152)"],
+html[data-theme="dark"] [style*="color:#7a8a92"],
+html[data-theme="dark"] [style*="color: rgb(122, 138, 146)"],
+html[data-theme="dark"] [style*="color:#5a7178"],
+html[data-theme="dark"] [style*="color: rgb(90, 113, 120)"],
+html[data-theme="dark"] [style*="color:#757575"],
+html[data-theme="dark"] [style*="color: rgb(117, 117, 117)"],
+html[data-theme="dark"] [style*="color:#616161"],
+html[data-theme="dark"] [style*="color: rgb(97, 97, 97)"],
+html[data-theme="dark"] [style*="color:#9e9e9e"],
+html[data-theme="dark"] [style*="color: rgb(158, 158, 158)"],
+html[data-theme="dark"] [style*="color:#7da6ae"],
+html[data-theme="dark"] [style*="color: rgb(125, 166, 174)"],
+html[data-theme="dark"] [style*="color:#c2cdd3"],
+html[data-theme="dark"] [style*="color: rgb(194, 205, 211)"],
+html[data-theme="dark"] [style*="color:#bbb"],
+html[data-theme="dark"] [style*="color: rgb(187, 187, 187)"],
+html[data-theme="dark"] [style*="color:#444441"],
+html[data-theme="dark"] [style*="color: rgb(68, 68, 65)"],
+html[data-theme="dark"] [style*="color:#7a8a92"],
+html[data-theme="dark"] [style*="color: rgb(122, 138, 146)"],
+html[data-theme="dark"] [style*="color:#5b6b73"],
+html[data-theme="dark"] [style*="color: rgb(91, 107, 115)"],
+html[data-theme="dark"] [style*="color:#c0cdd3"],
+html[data-theme="dark"] [style*="color: rgb(192, 205, 211)"],
+html[data-theme="dark"] [style*="color:#616161"],
+html[data-theme="dark"] [style*="color: rgb(97, 97, 97)"] {
+  color:#A8BAC1 !important;
+}
+
+html[data-theme="dark"] [style*="color:#0B7D8E"],
+html[data-theme="dark"] [style*="color: rgb(10, 119, 135)"],
+html[data-theme="dark"] [style*="color:#0B7D8E"],
+html[data-theme="dark"] [style*="color: rgb(0, 130, 151)"],
+html[data-theme="dark"] [style*="color:#0089a2"],
+html[data-theme="dark"] [style*="color: rgb(0, 137, 162)"],
+html[data-theme="dark"] [style*="color:#0B7D8E"],
+html[data-theme="dark"] [style*="color: rgb(3, 135, 156)"],
+html[data-theme="dark"] [style*="color:#00827a"],
+html[data-theme="dark"] [style*="color: rgb(0, 130, 122)"],
+html[data-theme="dark"] [style*="color:#007a75"],
+html[data-theme="dark"] [style*="color: rgb(0, 122, 117)"],
+html[data-theme="dark"] [style*="color:#0a7aa8"],
+html[data-theme="dark"] [style*="color: rgb(10, 122, 168)"] {
+  color:#20BCD3 !important;
+}
+
+/* ================================================================
+   Dark-mode teal-bleed fix (2026-08-06), superseded 2026-08-06 by the full
+   sweep below: Service Portal auto-scopes every selector written in a
+   widget's own css field by prepending the widget-instance class
+   (".v&lt;sys_id&gt; &lt;selector&gt;") ahead of it. Any rule conditioned on
+   html[data-theme="dark"] (or bare [data-theme="dark"]) written in the
+   widget's css field is therefore permanently dead — data-theme only ever
+   lives on &lt;html&gt;, the document root, which can never be a descendant of
+   the widget's own wrapper div. This theme file (sp_theme.css_variables)
+   is delivered portal-wide and unscoped, so the same selectors here work.
+   ================================================================ */
+/* ================================================================
+   Full sweep (2026-08-06): every html[data-theme="dark"]-led rule that
+   existed in Bruin_Portal_Home.sp_widget.css (182 selectors total, grouped
+   by identical declaration body below) re-homed here verbatim, each
+   selector rewritten as "html[data-theme=\"dark\"] #bp-root &lt;original
+   selector minus its own html[data-theme=\"dark\"] prefix&gt;". #bp-root
+   (an ID) is injected into every selector specifically so each migrated
+   rule outranks its light-mode counterpart in the widget css regardless of
+   how many classes that counterpart has post-scoping (".vXXXX &lt;selector&gt;"
+   only ever accumulates classes, never an id, in this codebase — verified
+   no light-mode rule anywhere uses more than one id). The dead originals
+   were left in place in the widget css (harmless, see comment there);
+   this block is the one that actually renders. See [[bruin-portal-dashboard]]. */
+html[data-theme="dark"] #bp-root [style*="color:#92400e"],
+html[data-theme="dark"] #bp-root [style*="color:#92400E"],
+html[data-theme="dark"] #bp-root [style*="color:#D97706"],
+html[data-theme="dark"] #bp-root [style*="color: rgb(146, 64, 14)"],
+html[data-theme="dark"] #bp-root [style*="color: rgb(217, 119, 6)"] {
+  color:#FFB84A !important;
+}
+
+html[data-theme="dark"] #bp-root {
+  --bg-surface:#052832;
+  --border-default:rgba(255,255,255,0.10);
+  --surface:#052832;
+  --border:rgba(255,255,255,0.10);
+  --bg:#021A21;
+  --text:#E7ECEE;
+  --muted:#A8BAC1;
+  --muted2:#7A8E97;
+}
+
+html[data-theme="dark"] #bp-root,
+html[data-theme="dark"] #bp-root .bp-main {
+  background:#021A21 !important; color:#E7ECEE;
+}
+
+html[data-theme="dark"] #bp-root .bp-sec-hdr,
+html[data-theme="dark"] #bp-root .bp-card-title,
+html[data-theme="dark"] #bp-root .bp-form-title,
+html[data-theme="dark"] #bp-root .bp-confirm-title,
+html[data-theme="dark"] #bp-root .bp-panel-title,
+html[data-theme="dark"] #bp-root .wiz-title-v2,
+html[data-theme="dark"] #bp-root .form-sec-title-v2 {
+  color:#FFFFFF !important;
+}
+
+html[data-theme="dark"] #bp-root .bp-bgr,
+html[data-theme="dark"] #bp-root .bp-quick-btn,
+html[data-theme="dark"] #bp-root .bp-action-dev-btn,
+html[data-theme="dark"] #bp-root .bp-activity-text,
+html[data-theme="dark"] #bp-root .bp-detail-val,
+html[data-theme="dark"] #bp-root .bp-dev-panel-val,
+html[data-theme="dark"] #bp-root .bp-tile-title,
+html[data-theme="dark"] #bp-root .bp-cat-card-name,
+html[data-theme="dark"] #bp-root .bp-user-opt-name,
+html[data-theme="dark"] #bp-root .bp-mfr-pill.active,
+html[data-theme="dark"] #bp-root .check-label-v2,
+html[data-theme="dark"] #bp-root .filter-chip,
+html[data-theme="dark"] #bp-root [style*="color:var(--navy,#032630)"],
+html[data-theme="dark"] #bp-root [style*="color:var(--navy)"],
+html[data-theme="dark"] #bp-root .wiz-rev-row &gt; b,
+html[data-theme="dark"] #bp-root [style*="color:#032630"],
+html[data-theme="dark"] #bp-root [style*="color: rgb(3, 38, 48)"],
+html[data-theme="dark"] #bp-root [style*="color:#316275"],
+html[data-theme="dark"] #bp-root [style*="color: rgb(49, 98, 117)"],
+html[data-theme="dark"] #bp-root .bp-rail-hdr:hover,
+html[data-theme="dark"] #bp-root .bp-rail-toggle:hover {
+  color:#E7ECEE !important;
+}
+
+html[data-theme="dark"] #bp-root .bp-detail-key,
+html[data-theme="dark"] #bp-root .bp-dev-panel-key,
+html[data-theme="dark"] #bp-root .bp-cat-card-brand,
+html[data-theme="dark"] #bp-root .bp-confirm-sub,
+html[data-theme="dark"] #bp-root .bp-confirm-note,
+html[data-theme="dark"] #bp-root .bp-user-opt-meta,
+html[data-theme="dark"] #bp-root .bp-cat-pill,
+html[data-theme="dark"] #bp-root .bp-mfr-pill,
+html[data-theme="dark"] #bp-root .bp-tile-desc,
+html[data-theme="dark"] #bp-root .bp-form-desc,
+html[data-theme="dark"] #bp-root .bp-form-label,
+html[data-theme="dark"] #bp-root .bp-activity-time,
+html[data-theme="dark"] #bp-root .wiz-sub-v2,
+html[data-theme="dark"] #bp-root .check-sub,
+html[data-theme="dark"] #bp-root .check-sub-v2,
+html[data-theme="dark"] #bp-root .wiz-rev-row &gt; span,
+html[data-theme="dark"] #bp-root [style*="color:#627a84"],
+html[data-theme="dark"] #bp-root [style*="color:#627A84"],
+html[data-theme="dark"] #bp-root [style*="color: rgb(98, 122, 132)"],
+html[data-theme="dark"] #bp-root [style*="color:#899FA8"],
+html[data-theme="dark"] #bp-root [style*="color: rgb(137, 159, 168)"] {
+  color:#A8BAC1 !important;
+}
+
+html[data-theme="dark"] #bp-root .bp-cell-link,
+html[data-theme="dark"] #bp-root .wiz-rev-row &gt; a,
+html[data-theme="dark"] #bp-root [style*="color:#3B82F6"],
+html[data-theme="dark"] #bp-root [style*="color: rgb(59, 130, 246)"] {
+  color:#6FD6E8 !important;
+}
+
+html[data-theme="dark"] #bp-root .bp-detail-sec h4,
+html[data-theme="dark"] #bp-root [style*="color:#0B7D8E"],
+html[data-theme="dark"] #bp-root [style*="color: rgb(0, 130, 151)"] {
+  color:#20BCD3 !important;
+}
+
+html[data-theme="dark"] #bp-root .bp-tile-card,
+html[data-theme="dark"] #bp-root .bp-form-card,
+html[data-theme="dark"] #bp-root .bp-cat-card,
+html[data-theme="dark"] #bp-root .bp-user-dropdown,
+html[data-theme="dark"] #bp-root .bp-cat-pill,
+html[data-theme="dark"] #bp-root .bp-mfr-pill,
+html[data-theme="dark"] #bp-root [style*="background:#ECF7F9"],
+html[data-theme="dark"] #bp-root [style*="background: rgb(236, 247, 249)"],
+html[data-theme="dark"] #bp-root [style*="background:#F5F3FF"],
+html[data-theme="dark"] #bp-root [style*="background: rgb(245, 243, 255)"],
+html[data-theme="dark"] #bp-root [style*="background:#FFF7ED"],
+html[data-theme="dark"] #bp-root [style*="background: rgb(255, 247, 237)"],
+html[data-theme="dark"] #bp-root [style*="background:#F7F8F9"],
+html[data-theme="dark"] #bp-root [style*="background: rgb(247, 248, 249)"] {
+  background:#052832 !important;
+  border-color:rgba(255,255,255,0.10) !important;
+}
+
+html[data-theme="dark"] #bp-root .bp-bgr,
+html[data-theme="dark"] #bp-root .bp-quick-btn,
+html[data-theme="dark"] #bp-root .bp-action-dev-btn,
+html[data-theme="dark"] #bp-root .bp-dev-panel,
+html[data-theme="dark"] #bp-root .bp-shop-img {
+  background:#0A3845 !important;
+  border-color:rgba(255,255,255,0.10) !important;
+}
+
+html[data-theme="dark"] #bp-root .bp-input,
+html[data-theme="dark"] #bp-root .bp-select-old,
+html[data-theme="dark"] #bp-root .bp-textarea,
+html[data-theme="dark"] #bp-root .bp-search-inline,
+html[data-theme="dark"] #bp-root .bp-si,
+html[data-theme="dark"] #bp-root .bp-sel,
+html[data-theme="dark"] #bp-root .bp-inp,
+html[data-theme="dark"] #bp-root .bp-select,
+html[data-theme="dark"] #bp-root textarea.bp-inp {
+  background:#052832 !important;
+  color:#E7ECEE !important;
+  border-color:rgba(255,255,255,0.10) !important;
+}
+
+html[data-theme="dark"] #bp-root .bp-input::placeholder,
+html[data-theme="dark"] #bp-root .bp-textarea::placeholder,
+html[data-theme="dark"] #bp-root .bp-search-inline::placeholder,
+html[data-theme="dark"] #bp-root .bp-si::placeholder,
+html[data-theme="dark"] #bp-root .bp-inp::placeholder {
+  color:#7A8E97 !important; opacity:1;
+}
+
+html[data-theme="dark"] #bp-root [style*="border:1px solid #D1D7DA"],
+html[data-theme="dark"] #bp-root .bp-activity-item,
+html[data-theme="dark"] #bp-root .bp-user-opt,
+html[data-theme="dark"] #bp-root .bp-form-hdr {
+  border-color:rgba(255,255,255,0.10) !important;
+}
+
+html[data-theme="dark"] #bp-root .bp-inv-table th {
+  background:#0A3845 !important; color:#FFFFFF !important;
+}
+
+html[data-theme="dark"] #bp-root .bp-inv-table td,
+html[data-theme="dark"] #bp-root .bp-detail-row,
+html[data-theme="dark"] #bp-root .bp-kv,
+html[data-theme="dark"] #bp-root .wiz-rev-row {
+  border-bottom-color:rgba(255,255,255,0.10) !important;
+}
+
+html[data-theme="dark"] #bp-root .bp-inv-table tbody tr:hover td,
+html[data-theme="dark"] #bp-root .bp-quick-btn:hover,
+html[data-theme="dark"] #bp-root .bp-action-dev-btn:hover,
+html[data-theme="dark"] #bp-root .bp-tile-card:hover,
+html[data-theme="dark"] #bp-root .bp-rq-tile:hover,
+html[data-theme="dark"] #bp-root .bp-cat-pill:hover,
+html[data-theme="dark"] #bp-root .bp-mfr-pill:hover,
+html[data-theme="dark"] #bp-root .bp-user-opt:hover,
+html[data-theme="dark"] #bp-root .bp-cat-card.selected,
+html[data-theme="dark"] #bp-root .bp-confirm-icon,
+html[data-theme="dark"] #bp-root .bp-step.done,
+html[data-theme="dark"] #bp-root .bp-drow:hover,
+html[data-theme="dark"] #bp-root .bp-btn-fav:hover,
+html[data-theme="dark"] #bp-root .btn-default:hover,
+html[data-theme="dark"] #bp-root .bp-btn-outline:hover,
+html[data-theme="dark"] #bp-root .bp-rail-hdr:hover,
+html[data-theme="dark"] #bp-root .bp-rail-toggle:hover {
+  background:#0A3845 !important;
+}
+
+html[data-theme="dark"] #bp-root .bp-inv-table tbody tr.bp-sel-row td,
+html[data-theme="dark"] #bp-root [style*="background:#ECF7F9"],
+html[data-theme="dark"] #bp-root [style*="background:#ecf7f9"] {
+  background:#0E4A5A !important;
+}
+
+html[data-theme="dark"] #bp-root .bp-btn-p:disabled,
+html[data-theme="dark"] #bp-root .bp-btn-primary:disabled {
+  background:#0A3845 !important; color:#5A6E77 !important;
+}
+
+html[data-theme="dark"] #bp-root .bp-badge-active {
+  background:rgba(110,233,197,0.12) !important; color:#6EE9C5 !important;
+}
+
+html[data-theme="dark"] #bp-root .bp-badge-blue,
+html[data-theme="dark"] #bp-root .bp-bss-badge {
+  background:rgba(0,176,209,0.14) !important; color:#0B7D8E !important;
+}
+
+html[data-theme="dark"] #bp-root .bp-badge-gray {
+  background:#0A3845 !important; color:#E7ECEE !important;
+}
+
+html[data-theme="dark"] #bp-root .bp-badge-pending {
+  background:rgba(255,184,74,0.14) !important; color:#FFB84A !important;
+}
+
+html[data-theme="dark"] #bp-root .bp-badge-suspended {
+  background:rgba(255,107,107,0.14) !important; color:#FF6B6B !important;
+}
+
+html[data-theme="dark"] #bp-root .sn-needs {
+  background:rgba(255,107,107,0.12) !important; color:#FF6B6B !important; border-color:rgba(255,107,107,0.30) !important;
+}
+
+html[data-theme="dark"] #bp-root .sn-blocked {
+  background:rgba(255,184,74,0.12) !important; color:#FFB84A !important; border-color:rgba(255,184,74,0.30) !important;
+}
+
+html[data-theme="dark"] #bp-root .sn-flight {
+  background:rgba(0,176,209,0.12) !important; color:#6FD6E8 !important; border-color:rgba(0,176,209,0.30) !important;
+}
+
+html[data-theme="dark"] #bp-root .sn-complete {
+  background:rgba(110,233,197,0.12) !important; color:#6EE9C5 !important; border-color:rgba(110,233,197,0.30) !important;
+}
+
+html[data-theme="dark"] #bp-root .bp-alert-ok {
+  border-color:rgba(110,233,197,0.25) !important;
+}
+
+html[data-theme="dark"] #bp-root .bp-alert-info {
+  border-color:rgba(0,176,209,0.25) !important;
+}
+
+html[data-theme="dark"] #bp-root .bp-alert-warn {
+  border-color:rgba(255,184,74,0.25) !important;
+}
+
+html[data-theme="dark"] #bp-root [style*="border-left:3px solid #0B7D8E"],
+html[data-theme="dark"] #bp-root [style*="border-left:3px solid #009894"],
+html[data-theme="dark"] #bp-root [style*="border-left:3px solid #7C3AED"],
+html[data-theme="dark"] #bp-root [style*="border-left:3px solid #D97706"] {
+  background:#052832 !important;
+  border-top-color:rgba(255,255,255,0.10) !important;
+  border-right-color:rgba(255,255,255,0.10) !important;
+  border-bottom-color:rgba(255,255,255,0.10) !important;
+}
+
+html[data-theme="dark"] #bp-root [style*="border-left:3px solid #0B7D8E"],
+html[data-theme="dark"] #bp-root [style*="border-left: 3px solid rgb(0, 130, 151)"] {
+  border-left-color:#20BCD3 !important;
+}
+
+html[data-theme="dark"] #bp-root [style*="border-left:3px solid #009894"],
+html[data-theme="dark"] #bp-root [style*="border-left: 3px solid rgb(0, 152, 148)"] {
+  border-left-color:#6EE9C5 !important;
+}
+
+html[data-theme="dark"] #bp-root [style*="border-left:3px solid #7C3AED"],
+html[data-theme="dark"] #bp-root [style*="border-left: 3px solid rgb(124, 58, 237)"] {
+  border-left-color:#B794F6 !important;
+}
+
+html[data-theme="dark"] #bp-root [style*="border-left:3px solid #D97706"],
+html[data-theme="dark"] #bp-root [style*="border-left: 3px solid rgb(217, 119, 6)"] {
+  border-left-color:#FFB84A !important;
+}
+
+html[data-theme="dark"] #bp-root [style*="color:#009894"],
+html[data-theme="dark"] #bp-root [style*="color: rgb(0, 152, 148)"] {
+  color:#6EE9C5 !important;
+}
+
+html[data-theme="dark"] #bp-root [style*="color:#4C1D95"],
+html[data-theme="dark"] #bp-root [style*="color:#7C3AED"],
+html[data-theme="dark"] #bp-root [style*="color: rgb(76, 29, 149)"],
+html[data-theme="dark"] #bp-root [style*="color: rgb(124, 58, 237)"] {
+  color:#B794F6 !important;
+}
+
+html[data-theme="dark"] #bp-root [style*="background:#fff"],
+html[data-theme="dark"] #bp-root [style*="background:#FFF"],
+html[data-theme="dark"] #bp-root [style*="background:#ffffff"],
+html[data-theme="dark"] #bp-root [style*="background:#FFFFFF"],
+html[data-theme="dark"] #bp-root [style*="background: rgb(255, 255, 255)"] {
+  background:#052832 !important;
+}
+
+html[data-theme="dark"] #bp-root .bp-topbar,
+html[data-theme="dark"] #bp-root .store-hero {
+  background:#032630 !important; border-bottom-color:#032630 !important;
+}
+
+/* Store hero text/eyebrow — the 2026-08-17 light-mode restyle (widget css
+   field) made these navy/gray/green for a plain-light look matching the
+   real ServiceNow Store; restore the pre-existing white/amber treatment
+   here in dark mode so text stays readable against the dark-navy
+   background forced above (that rule is unconditional/!important with no
+   text-color counterpart, so without this dark mode would render
+   navy-on-navy). */
+html[data-theme="dark"] #bp-root .store-hero h2 { color:#fff !important; }
+html[data-theme="dark"] #bp-root .store-hero p { color:rgba(255,255,255,0.72) !important; }
+html[data-theme="dark"] #bp-root .store-hero .landing-eyebrow-v2 { color:var(--bruin-texasrose,#FFB84A) !important; }
+
+html[data-theme="dark"] #bp-root .bp-sidebar,
+html[data-theme="dark"] #bp-root .bp-sb-inner.bp-rail,
+html[data-theme="dark"] #bp-root .wizard-sidebar-v2 {
+  background:#032630 !important;
+}
+</css_variables>
+        <footer/>
+        <footer_fixed>true</footer_fixed>
+        <header/>
+        <matching_now_experience_theme/>
+        <name>Bruin 2.0</name>
+        <navbar_fixed>true</navbar_fixed>
+        <sys_class_name>sp_theme</sys_class_name>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-07-28 19:54:49</sys_created_on>
+        <sys_id>1aea9f2e87d24fd0abc387f40cbb358c</sys_id>
+        <sys_mod_count>28</sys_mod_count>
+        <sys_name>Bruin 2.0</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sp_theme_1aea9f2e87d24fd0abc387f40cbb358c</sys_update_name>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-08-17 17:07:04</sys_updated_on>
+        <turn_off_scss_compilation>false</turn_off_scss_compilation>
+    </sp_theme>
+</record_update>

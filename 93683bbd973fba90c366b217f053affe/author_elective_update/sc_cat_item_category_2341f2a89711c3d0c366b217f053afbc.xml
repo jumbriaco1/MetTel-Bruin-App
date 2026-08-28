@@ -41,7 +41,7 @@
         <update_guid_history>2f41f2a8a311c3d0337fafc73963dac0:-944388294</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Accessories.Cellairis Rapture Rugged Case for iPhone 15 Plus">b033b6609751c3d0c366b217f053af95</sys_audit_delete>
+        <sys_audit_delete display_value="">b033b6609751c3d0c366b217f053af95</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:50:41</sys_created_on>

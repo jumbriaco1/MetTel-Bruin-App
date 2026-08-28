@@ -6,19 +6,19 @@
         <is_private>false</is_private>
         <name>widget_extract_p4</name>
         <read_roles/>
-        <suffix/>
+        <suffix>widget_extract_p4</suffix>
         <sys_class_name>sys_properties</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-05-11 01:21:08</sys_created_on>
         <sys_id>4000b9d587bc4710abc387f40cbb3514</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>1</sys_mod_count>
         <sys_name>widget_extract_p4</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sys_properties_4000b9d587bc4710abc387f40cbb3514</sys_update_name>
         <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-05-11 01:21:08</sys_updated_on>
+        <sys_updated_on>2026-07-15 15:30:08</sys_updated_on>
         <type>string</type>
         <value>num"&gt;3&lt;/div&gt;&#13;
                     &lt;div class="bstep-text"&gt;Copy the &lt;strong&gt;Client ID&lt;/strong&gt; and &lt;strong&gt;Client Secret&lt;/strong&gt; — you'll need them in step 4.&lt;/div&gt;&#13;
@@ -49,7 +49,7 @@
                     &lt;input class="field-input" type="password" style="width:100%;padding:8px 11px;border:0.5px solid rgba(0,0,0,0.15);border-radius:6px;font-size:12px;color:#092340;background:#fff;outline:none;" placeholder="••••••••••••"/&gt;&#13;
                   &lt;/div&gt;&#13;
                   &lt;button class="btn-primary" style="font-size:12px;padding:8px 18px;"&gt;Test connection&lt;/button&gt;&#13;
-                  &lt;div class="test-result test-ok" style="margin-top:10px;"&gt;&lt;div class="test-dot"&gt;&lt;/div&gt;Connection successful — api.devbruin.com → 200 OK · 142ms&lt;/div&gt;&#13;
+                  &lt;div class="test-result test-ok" style="margin-top:10px;"&gt;&lt;div class="test-dot"&gt;&lt;/div&gt;Connection successful — api.bruin.com → 200 OK · 142ms&lt;/div&gt;&#13;
                 &lt;/div&gt;&#13;
               &lt;/div&gt;&#13;
 &#13;

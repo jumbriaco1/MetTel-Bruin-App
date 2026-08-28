@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item">
     <sc_cat_item action="INSERT_OR_UPDATE">
         <access_type>restricted</access_type>
-        <active>true</active>
+        <active>false</active>
         <additional_review>false</additional_review>
         <availability>on_desktop</availability>
         <billable>false</billable>
@@ -68,46 +68,38 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-28 21:33:12</sys_created_on>
         <sys_id>f57f135b87f73ad0abc387f40cbb35ea</sys_id>
-        <sys_mod_count>7</sys_mod_count>
+        <sys_mod_count>8</sys_mod_count>
         <sys_name>Sixnet BT 6600 VZ (Verizon)</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_f57f135b87f73ad0abc387f40cbb35ea</sys_update_name>
-        <sys_updated_by>jpanakala@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-06-03 10:12:02</sys_updated_on>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-08-21 05:00:51</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes>[{"attributeTypeId":8,"attributeTypeName":"IP Address"},{"attributeTypeId":13,"attributeTypeName":"IMEI"},{"attributeTypeId":15,"attributeTypeName":"ICCID"},{"attributeTypeId":18,"attributeTypeName":"ESN"},{"attributeTypeId":19,"attributeTypeName":"Upgrade Date"},{"attributeTypeId":22,"attributeTypeName":"Network"},{"attributeTypeId":25,"attributeTypeName":"MAC Address"}]</u_bruin_attributes>
-        <u_bruin_bill_name/>
-        <u_bruin_brand/>
-        <u_bruin_bss_spec/>
-        <u_bruin_colors/>
-        <u_bruin_mettel_product_type/>
-        <u_bruin_product_id>987</u_bruin_product_id>
-        <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options/>
-        <u_bruin_sku/>
-        <u_bruin_skus>[{"skuId":1467,"sku":"BT6600VZVZW","skuDescription":"1.5 Mbps Typical speed, 3.1 Mbps Theoretical speed","skuAttributes":[{"name":"Speed","value":"1.5 Mbps Typical speed, 3.1 Mbps Theoretical speed"},{"name":"Dimensions (WxDxH)","value":"120 x 96 x 32 mm (4.7” x 3.77” x 1.25”)"},{"name":"Weight","value":"453g (1 lb)"},{"name":"Technology","value":"CDMA2000 EVDO Rev. A"},{"name":"Interfaces","value":"1x RS-232 Serial DB9 with rates up to 115200bps, USB Interface, 1x USB2.0 mini device port, LED Status Indicators, Power, WAN, Signal, RS-232, Ethernet Link and Activity"},{"name":"Serial Interfaces","value":"\t\n1x RS-232 Serial DB9 with rates up to 115200bps, USB Interface, 1x USB2.0 mini device port, LED Status Indicators, Power, WAN, Signal, RS-232, Ethernet Link and Activity"},{"name":"Ethernet Interfaces","value":"1x RJ45 Ethernet 10/100 auto-sensing (BT-6x00, BT6x01, BT-6x01EB), 5x RJ45 Ethernet 10/100 auto-sensing (BT-6x21)"}]}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Machine to Machine</u_bruin_subcategory>
-        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
-        <u_bruin_visible>true</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>7</version>
+        <version>8</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=f57f135b87f73ad0abc387f40cbb35ea"/>
     <fx_price action="delete_multiple" query="id=f57f135b87f73ad0abc387f40cbb35ea"/>

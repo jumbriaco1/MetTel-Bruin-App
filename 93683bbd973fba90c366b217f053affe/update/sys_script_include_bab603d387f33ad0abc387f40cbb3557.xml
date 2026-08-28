@@ -9,11 +9,12 @@
         <mobile_callable>false</mobile_callable>
         <name>BruinCatalogSync</name>
         <sandbox_callable>false</sandbox_callable>
-        <script><![CDATA[var BruinCatalogSync = Class.create();
+        <script><![CDATA[var SCOPE = 'x_g_mtcm_bruin_m_1_u_bruin_';
+var BruinCatalogSync = Class.create();
 BruinCatalogSync.prototype = {
     initialize: function() {
         this.clientId   = gs.getProperty('x_g_mtcm_bruin_m_1.bruin_client_id');
-        this.baseUrl    = gs.getProperty('x_g_mtcm_bruin_m_1.api_base_url', 'https://api.devbruin.com');
+        this.baseUrl    = gs.getProperty('x_g_mtcm_bruin_m_1.api_base_url', 'https://api.bruin.com');
         this.bss        = new x_g_mtcm_bruin_m_1.BruinBssHelper();
         this.proxy      = new global.BruinCatalogProxy();
         this.stats      = { synced: 0, skipped: 0, deactivated: 0, errors: 0 };
@@ -187,37 +188,14 @@ BruinCatalogSync.prototype = {
         } catch(e) { gs.warn('BruinCatalogSync._syncSkuToBruin error for ' + prod.name + ': ' + e.message); }
     },
 
-      _getOneTimePrice: function(token, sku) {
-    try {
-      var ptok = this._getPricingToken();
-      if (!ptok) return null;
-      var base = gs.getProperty('x_g_mtcm_bruin_m_1.pricing_base_url', 'https://apifeature22.devbruin.com');
-      var cid = gs.getProperty('x_g_mtcm_bruin_m_1.pricing_client_id', '9994');
-      var rm = new sn_ws.RESTMessageV2();
-      rm.setHttpMethod('GET');
-      rm.setEndpoint(base + '/api/Product/onetimeprice?ClientId='
-        + encodeURIComponent(cid) + '&SKU=' + encodeURIComponent(sku).replace(/%2F/g, '/'));
-      rm.setRequestHeader('Authorization', 'Bearer ' + ptok);
-      rm.setRequestHeader('Accept', 'application/json');
-      var resp = rm.execute();
-      if (resp.getStatusCode() == 200) {
-        var b = JSON.parse(resp.getBody());
-        return (b && b.price != null) ? b.price : null;
-      } else {
-        gs.warn('BruinCatalogSync PHASE2 onetimeprice HTTP ' + resp.getStatusCode() + ' sku=' + sku + ' body=' + String(resp.getBody()||'').substring(0,200));
-      }
-    } catch (e) { gs.warn('BruinCatalogSync price fetch failed for ' + sku + ': ' + e.message); }
-    return null;
-  },
-
   _getPricingToken: function() {
     if (this.__pricingToken) return this.__pricingToken;
     var manual = gs.getProperty('x_g_mtcm_bruin_m_1.pricing_bearer_token', '');
     if (manual) { this.__pricingToken = manual; return manual; }
     try {
-      var tokenUrl = gs.getProperty('x_g_mtcm_bruin_m_1.pricing_token_url', '');
-      var cid = gs.getProperty('x_g_mtcm_bruin_m_1.pricing_oauth_client_id', '');
-      var sec = gs.getProperty('x_g_mtcm_bruin_m_1.pricing_oauth_client_secret', '');
+      var tokenUrl = gs.getProperty('x_g_mtcm_bruin_m_1.pricing_token_url', '') || gs.getProperty('x_g_mtcm_bruin_m_1.oauth_token_url', 'https://api.mettel.net/authorize/token');
+      var cid = gs.getProperty('x_g_mtcm_bruin_m_1.pricing_oauth_client_id', '') || gs.getProperty('x_g_mtcm_bruin_m_1.oauth_client_id', '');
+      var sec = gs.getProperty('x_g_mtcm_bruin_m_1.pricing_oauth_client_secret', '') || gs.getProperty('x_g_mtcm_bruin_m_1.oauth_client_secret', '');
       if (!tokenUrl || !cid || !sec) { gs.warn('BruinCatalogSync PHASE2 token config missing (url/client_id/secret)'); return null; }
       var rm = new sn_ws.RESTMessageV2();
       rm.setHttpMethod('POST');
@@ -243,7 +221,7 @@ BruinCatalogSync.prototype = {
     try {
       var ptok = this._getPricingToken();
       if (!ptok) return map;
-      var base = gs.getProperty('x_g_mtcm_bruin_m_1.pricing_base_url', 'https://apifeature22.devbruin.com');
+      var base = gs.getProperty('x_g_mtcm_bruin_m_1.pricing_base_url', gs.getProperty('x_g_mtcm_bruin_m_1.api_base_url', 'https://api.bruin.com'));
       var cid = parseInt(gs.getProperty('x_g_mtcm_bruin_m_1.pricing_client_id', '9994'), 10);
       var rm = new sn_ws.RESTMessageV2();
       rm.setHttpMethod('POST');
@@ -357,34 +335,34 @@ _upsertCatalogItem: function(token, prod, subCat, productDetail, skus) {
         })();
 
         var fields = {
-            u_bruin_visible:          this._computeVisible(prod),
+            /*scoped*/ 'x_g_mtcm_bruin_m_1_u_bruin_visible':          this._computeVisible(prod),
             name:                     prod.name || pd.Name || '',
             active:                   true,
-            u_bruin_product_id:       productId,
-            u_bruin_product_type:     'Wireless',
-            u_bruin_subcategory:      subCat.name || '',
-            u_bruin_brand:            pd.Manufacturer || prod.manufacturer || '',
-            u_bruin_sku:              primarySku,
-            u_bruin_sync_enabled:     true,
-            u_bruin_skus:             JSON.stringify(skus),
-            u_bruin_bill_name:        this._extractBillName(productDetail),
-            u_bruin_bss_spec:         JSON.stringify(productDetail.ProductSpecifications || []),
-            u_bruin_colors:           this._extractColors(productDetail.SKUS && productDetail.SKUS.PDPSKUs && productDetail.SKUS.PDPSKUs.Items),
-            u_bruin_purchase_options: JSON.stringify(scenarioOptions),
+            /*scoped*/ 'x_g_mtcm_bruin_m_1_u_bruin_product_id':       productId,
+            /*scoped*/ 'x_g_mtcm_bruin_m_1_u_bruin_product_type':     'Wireless',
+            /*scoped*/ 'x_g_mtcm_bruin_m_1_u_bruin_subcategory':      subCat.name || '',
+            /*scoped*/ 'x_g_mtcm_bruin_m_1_u_bruin_brand':            pd.Manufacturer || prod.manufacturer || '',
+            /*scoped*/ 'x_g_mtcm_bruin_m_1_u_bruin_sku':              primarySku,
+            /*scoped*/ 'x_g_mtcm_bruin_m_1_u_bruin_sync_enabled':     true,
+            /*scoped*/ 'x_g_mtcm_bruin_m_1_u_bruin_skus':             JSON.stringify(skus),
+            /*scoped*/ 'x_g_mtcm_bruin_m_1_u_bruin_bill_name':        this._extractBillName(productDetail),
+            /*scoped*/ 'x_g_mtcm_bruin_m_1_u_bruin_attributes':         JSON.stringify(productDetail.ProductSpecifications || []),
+            /*scoped*/ 'x_g_mtcm_bruin_m_1_u_bruin_colors':           this._extractColors(productDetail.SKUS && productDetail.SKUS.PDPSKUs && productDetail.SKUS.PDPSKUs.Items),
+            /*scoped*/ 'x_g_mtcm_bruin_m_1_u_bruin_purchase_options': JSON.stringify(scenarioOptions),
             picture:                  imageUrl,
             // Store full imageUrl inside bss_spec JSON (no custom field needed)
-            u_bruin_bss_spec:         JSON.stringify({ imageUrl: imageUrl, imageDataUrl: ((imageDataUrl && imageDataUrl.length < 2000) ? imageDataUrl : ''), carriers: carriersArr, plans: plansArr, tethering: tethering, scenarioOptions: scenarioOptions, skus: skusFull })
+            /*scoped*/ 'x_g_mtcm_bruin_m_1_u_bruin_attributes':         JSON.stringify({ imageUrl: imageUrl, imageDataUrl: ((imageDataUrl && imageDataUrl.length < 2000) ? imageDataUrl : ''), carriers: carriersArr, plans: plansArr, tethering: tethering, scenarioOptions: scenarioOptions, skus: skusFull })
         };
 
         if (!imageUrl) { delete fields.picture; }  // preserve existing image when Bruin returns none
-		fields.u_bruin_mettel_product_type = (function(){ var sp = (productDetail.ProductSpecifications || []).filter(function(s){ return s.SpecificationName === 'MetTel_ProductType'; })[0]; return (sp && sp.ProductSpecificationValues && sp.ProductSpecificationValues[0]) ? (sp.ProductSpecificationValues[0].Value || '') : ''; })(); // enhance: MetTel product type from spec
-		delete fields.u_bruin_sku; // DEV ONLY (temporary): keep manual Dev SKU; sync must not overwrite. Remove after Dev.
-        // Phase 2: one-time price
-        var __price = this._getOneTimePrice(token, primarySku);
-        if (__price != null) { fields.price = __price; }
+		fields[SCOPE + 'mettel_product_type'] = (function(){ var sp = (productDetail.ProductSpecifications || []).filter(function(s){ return s.SpecificationName === 'MetTel_ProductType'; })[0]; return (sp && sp.ProductSpecificationValues && sp.ProductSpecificationValues[0]) ? (sp.ProductSpecificationValues[0].Value || '') : ''; })(); // enhance: MetTel product type from spec
+		delete fields[SCOPE + 'sku']; // DEV ONLY (temporary): keep manual Dev SKU; sync must not overwrite. Remove after Dev.
+        // Phase 2 one-time price call removed — /api/Product/onetimeprice is unused
+        // and returns HTTP 400 ApiValidationException ("Failed to get return pricing")
+        // for SKUs such as BYOD-BP. Catalog item price stays from BSS product detail.
         // Phase 2: stock/availability (aggregate across customer+depot+general)
         var __inv = this._getStock(token, [primarySku])[primarySku];
-        fields.u_bruin_stock_status = this._formatStockStatus(__inv);
+        fields[SCOPE + 'stock_status'] = this._formatStockStatus(__inv);
         this.proxy.upsertCatalogItem(productId, fields, { parent: 'Wireless', child: subCat.name || '' });
     },
 
@@ -417,14 +395,14 @@ _upsertCatalogItem: function(token, prod, subCat, productDetail, skus) {
 
     _deactivateStale: function(bssConfirmedIds) {
         var gr = new GlideRecord('sc_cat_item');
-        gr.addQuery('u_bruin_sync_enabled', true);
+        gr.addQuery(SCOPE + 'sync_enabled', true);
         gr.addQuery('active', true);
         if (bssConfirmedIds.length > 0) {
-            gr.addQuery('u_bruin_product_id', 'NOT IN', bssConfirmedIds.join(','));
+            gr.addQuery(SCOPE + 'product_id', 'NOT IN', bssConfirmedIds.join(','));
         }
         gr.query();
         while (gr.next()) {
-            var pid = gr.getValue('u_bruin_product_id');
+            var pid = gr.getValue(SCOPE + 'product_id');
             this.proxy.deactivateCatalogItem(pid);
             this.stats.deactivated++;
             gs.info('BruinCatalogSync: deactivated stale product_id=' + pid);
@@ -447,9 +425,9 @@ _upsertCatalogItem: function(token, prod, subCat, productDetail, skus) {
                 var p = products[j]; scanned++;
                 var visible = this._computeVisible(p);
                 var gr = new GlideRecord('sc_cat_item');
-                gr.addQuery('u_bruin_product_id', String(p.id));
+                gr.addQuery(SCOPE + 'product_id', String(p.id));
                 gr.query();
-                while (gr.next()) { gr.setValue('u_bruin_visible', visible); gr.setWorkflow(false); gr.update(); updated++; if (!visible) hidden++; }
+                while (gr.next()) { gr.setValue(SCOPE + 'visible', visible); gr.setWorkflow(false); gr.update(); updated++; if (!visible) hidden++; }
             }
         }
         gs.info('[BruinCatalogSync] refreshVisibility updated=' + updated + ' hidden=' + hidden + ' scanned=' + scanned);
@@ -473,13 +451,13 @@ _upsertCatalogItem: function(token, prod, subCat, productDetail, skus) {
   _enforceVisibility: function() {
     var junkRe = /ganesh|sfsync|testprod|do not modify|do ?n.?t edit|do not edit|unit test|automation|aqqle|itest|clone-|\btest\b|test[0-9]|^dp_|^acc (one|two|three)\b|ovela|^motorola v[0-9]|regression|skutesting|productwithassignments|^new-prod|^new pricing|^new override|specs[0-9]|victor|darren|accessory (amount|fixed ?rate|percentage)|ratecard|ultra mega|^apple case plus/i;
     var gr = new GlideRecord('sc_cat_item');
-    gr.addQuery('u_bruin_bss_spec','!=','');
+    gr.addQuery(SCOPE + 'attributes','!=','');
     gr.query();
     while (gr.next()) {
       var nm = gr.getValue('name') || '';
       var blank = !gr.getValue('picture');
-      var vr = gr.getValue('u_bruin_visible'); var vis = (vr==='1'||vr==='true');
-      if (vis && (junkRe.test(nm))) { gr.setValue('u_bruin_visible', false); gr.update(); }
+      var vr = gr.getValue(SCOPE + 'visible'); var vis = (vr==='1'||vr==='true');
+      if (vis && (junkRe.test(nm))) { gr.setValue(SCOPE + 'visible', false); gr.update(); }
     }
   },
 
@@ -489,13 +467,13 @@ _upsertCatalogItem: function(token, prod, subCat, productDetail, skus) {
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-28 19:45:51</sys_created_on>
         <sys_id>bab603d387f33ad0abc387f40cbb3557</sys_id>
-        <sys_mod_count>35</sys_mod_count>
+        <sys_mod_count>42</sys_mod_count>
         <sys_name>BruinCatalogSync</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sys_script_include_bab603d387f33ad0abc387f40cbb3557</sys_update_name>
         <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-06-24 21:17:25</sys_updated_on>
+        <sys_updated_on>2026-08-24 02:29:52</sys_updated_on>
     </sys_script_include>
 </record_update>

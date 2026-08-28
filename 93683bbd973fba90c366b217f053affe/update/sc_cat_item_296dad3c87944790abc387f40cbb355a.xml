@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item">
     <sc_cat_item action="INSERT_OR_UPDATE">
         <access_type>restricted</access_type>
-        <active>true</active>
+        <active>false</active>
         <additional_review>false</additional_review>
         <availability>on_desktop</availability>
         <billable>false</billable>
@@ -68,46 +68,38 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-04-14 15:21:24</sys_created_on>
         <sys_id>296dad3c87944790abc387f40cbb355a</sys_id>
-        <sys_mod_count>99</sys_mod_count>
+        <sys_mod_count>100</sys_mod_count>
         <sys_name>Clone-24707-HTC One (M8) (Verizon)-25233</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_296dad3c87944790abc387f40cbb355a</sys_update_name>
-        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-07-14 09:03:01</sys_updated_on>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-08-21 04:58:24</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes/>
-        <u_bruin_bill_name/>
-        <u_bruin_brand/>
-        <u_bruin_bss_spec>{"imageUrl":"","imageDataUrl":"","carriers":[],"plans":[],"tethering":"","scenarioOptions":[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"code":"changeService","label":"Change Service"},{"code":"changeDevice","label":"Change Device"},{"code":"changeDeviceAndService","label":"Change Device &amp; Service"},{"code":"deviceMRC","label":"Device Only + MRC"}],"skus":[{"sku":"1-test","bruinSkuId":89736,"name":"Clone-24707-HTC One (M8) (Verizon)-25233 Black","price":149,"inStock":true,"specs":{"Color":"Black"},"purchasingOptions":[]},{"sku":"3-test","bruinSkuId":89738,"name":"Clone-24707-HTC One (M8) (Verizon)-25233 Green","price":349,"inStock":true,"specs":{"Color":"PersianGreen"},"purchasingOptions":[]},{"sku":"2-test","bruinSkuId":89737,"name":"Clone-24707-HTC One (M8) (Verizon)-25233 Blue","price":249,"inStock":true,"specs":{"Color":"Cerulean"},"purchasingOptions":[]}]}</u_bruin_bss_spec>
-        <u_bruin_colors>Black,PersianGreen,Cerulean</u_bruin_colors>
-        <u_bruin_mettel_product_type>EM</u_bruin_mettel_product_type>
-        <u_bruin_product_id>2160</u_bruin_product_id>
-        <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options>[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"co</u_bruin_purchase_options>
-        <u_bruin_sku>1-test</u_bruin_sku>
-        <u_bruin_skus>[{"sku":"1-test","skuId":8204,"bruinSkuId":89736,"name":"Clone-24707-HTC One (M8) (Verizon)-25233 Black","available":true,"status":"A"},{"sku":"3-test","skuId":8206,"bruinSkuId":89738,"name":"Clone-24707-HTC One (M8) (Verizon)-25233 Green","available":true,"status":"A"},{"sku":"2-test","skuId":8205,"bruinSkuId":89737,"name":"Clone-24707-HTC One (M8) (Verizon)-25233 Blue","available":true,"status":"A"}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Smart Phone</u_bruin_subcategory>
-        <u_bruin_sync_enabled>true</u_bruin_sync_enabled>
-        <u_bruin_visible>false</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>99</version>
+        <version>100</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=296dad3c87944790abc387f40cbb355a"/>
     <fx_price action="delete_multiple" query="id=296dad3c87944790abc387f40cbb355a"/>

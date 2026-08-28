@@ -80,23 +80,6 @@
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes>[{"attributeTypeId":8,"attributeTypeName":"IP Address"},{"attributeTypeId":13,"attributeTypeName":"IMEI"},{"attributeTypeId":15,"attributeTypeName":"ICCID"},{"attributeTypeId":18,"attributeTypeName":"ESN"},{"attributeTypeId":19,"attributeTypeName":"Upgrade Date"},{"attributeTypeId":22,"attributeTypeName":"Network"},{"attributeTypeId":25,"attributeTypeName":"MAC Address"}]</u_bruin_attributes>
-        <u_bruin_bill_name/>
-        <u_bruin_brand>MetTel</u_bruin_brand>
-        <u_bruin_bss_spec>[{"Id":1823,"SpecificationTypeId":1,"ProductId":872,"MeasurementUnitId":0,"MeasurementName":null,"Me</u_bruin_bss_spec>
-        <u_bruin_colors/>
-        <u_bruin_mettel_product_type/>
-        <u_bruin_product_id>872</u_bruin_product_id>
-        <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options>[{"ProductId":872,"IsDraft":false,"ScenarioOptionId":1,"DisplayName":"Device &amp; Service","Code":"devi</u_bruin_purchase_options>
-        <u_bruin_sku>1101275-VZN</u_bruin_sku>
-        <u_bruin_skus>[{"Id":4548,"SKU":"TestproductforScheduleAvailability","Name":"Test product for Schedule Availability","Description":null,"IsAvailable":true,"Status":"A","ProductId":872,"SalesforceProductId":"01tEk000006SOwnIAG","CarrierGroupId":16759,"SKUBruinId":72325,"BruinProductId":69962,"OriginalPrice":10,"DiscountedPrice":10,"ApplyOneTimeRateCard":false,"ItemCatalogs":[{"Id":6177,"Price":10,"DownPaymentAmount":0,"OfferLevelId":2,"OfferLevelName":"Default","OfferLevelDescription":"Default Pricing Option Available for all users","OfferLevelIsActive":true,"PurchasingOptionId":5,"PurchasingOptionName":"One Time","PurchasingOptionTerm":0,"PurchasingOptionInterestRate":0,"PurchasingOptionIsActive":true,"PurchasingOptionBillingFrequencyName":"Non Recurring Charge","PurchasingOptionBillingFrequencyCode":"Purchase","PurchasingOptionBillingFrequencyType":"Non-recurring","PurchasingOptionBillingFrequencyIsActive":true,"PricingType":"Manual","OwnershipTypeId":0,"OwnershipTypeName":null,"TermOptionId":0,"TermOptionName":null,"BundleWithService":false,"RateCards":[]},{"Id":4548,"Price":0.88,"DownPaymentAmount":0,"OfferLevelId":0,"OfferLevelName":null,"OfferLevelDescription":null,"OfferLevelIsActive":false,"PurchasingOptionId":201,"PurchasingOptionName":"12 months MDaaS","PurchasingOptionTerm":12,"PurchasingOptionInterestRate":9.99,"PurchasingOptionIsActive":true,"PurchasingOptionBillingFrequencyName":"Recurring","PurchasingOptionBillingFrequencyCode":"MDaaS","PurchasingOptionBillingFrequencyType":"Recurring","PurchasingOptionBillingFrequencyIsActive":false,"PricingType":null,"OwnershipTypeId":1,"OwnershipTypeName":"MDaaS","TermOptionId":2,"TermOptionName":"12 months","BundleWithService":false,"RateCards":[]},{"Id":4548,"Price":0.46,"DownPaymentAmount":0,"OfferLevelId":0,"OfferLevelName":null,"OfferLevelDescription":null,"OfferLevelIsActive":false,"PurchasingOptionId":1801,"PurchasingOptionName":"24 Months MDaaS","PurchasingOptionTerm":24,"PurchasingOptionInterestRate":9.99,"PurchasingOptionIsActive":true,"PurchasingOptionBillingFrequencyName":"Recurring","PurchasingOptionBillingFrequencyCode":"MDaaS","PurchasingOptionBillingFrequencyType":"Recurring","PurchasingOptionBillingFrequencyIsActive":false,"PricingType":null,"OwnershipTypeId":1,"OwnershipTypeName":"MDaaS","TermOptionId":18,"TermOptionName":"24 Months","BundleWithService":false,"RateCards":[]}],"ItemSpecifications":[]}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Machine to Machine</u_bruin_subcategory>
-        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
-        <u_bruin_visible>false</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
         <version>9</version>
@@ -105,9 +88,18 @@
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=036f971b87f73ad0abc387f40cbb3589"/>
     <fx_price action="delete_multiple" query="id=036f971b87f73ad0abc387f40cbb3589"/>

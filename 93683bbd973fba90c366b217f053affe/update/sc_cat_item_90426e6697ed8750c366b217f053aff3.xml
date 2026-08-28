@@ -80,23 +80,6 @@
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes/>
-        <u_bruin_bill_name>iPhone 16e 512GB Black</u_bruin_bill_name>
-        <u_bruin_brand>Apple</u_bruin_brand>
-        <u_bruin_bss_spec>{"imageUrl":"","imageDataUrl":"","carriers":[{"id":9,"name":"AT&amp;T","groupId":0,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/69665f13-4b9e-4843-9e14-69069cf7f9a2.png"},{"id":86,"name":"T-Mobile","groupId":0,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/9aa16d0f-edc7-4edc-883f-c3ac7bcf8197.png"},{"id":85,"name":"Verizon","groupId":0,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/ef2c80c5-504e-43ce-929a-8f688cbfa011.png"}],"plans":[{"section":"Plans","isSecondary":false,"items":[{"name":"Unlimited Talk, Text &amp; 2GB Data Pooled","price":41.99,"billingFrequency":"","recurring":false}]}],"tethering":"","scenarioOptions":[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"code":"changeService","label":"Change Service"},{"code":"changeDevice","label":"Change Device"},{"code":"changeDeviceAndService","label":"Change Device &amp; Service"},{"code":"deviceMRC","label":"Device Only + MRC"}],"skus":[{"sku":"MD0D4LL/A","bruinSkuId":89808,"name":"Apple iPhone 16e 128 GB - Black","price":599,"inStock":true,"specs":{"Storage":"128 GB","Color":"Black"},"purchasingOptions":[{"name":"Equipment Purchase","price":599,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"MD0F4LL/A","bruinSkuId":89809,"name":"Apple iPhone 16e 256 GB - Black","price":699,"inStock":true,"specs":{"Storage":"256 GB","Color":"Black"},"purchasingOptions":[{"name":"Equipment Purchase","price":699,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"MD0J4LL/A","bruinSkuId":89807,"name":"Apple iPhone 16e 512 GB - Black","price":899,"inStock":true,"specs":{"Storage":"512 GB","Color":"Black"},"purchasingOptions":[{"name":"Equipment Purchase","price":899,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]}]}</u_bruin_bss_spec>
-        <u_bruin_colors>Black</u_bruin_colors>
-        <u_bruin_mettel_product_type>EM</u_bruin_mettel_product_type>
-        <u_bruin_product_id>2843</u_bruin_product_id>
-        <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options>[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"co</u_bruin_purchase_options>
-        <u_bruin_sku/>
-        <u_bruin_skus>[{"sku":"MD0D4LL/A","skuId":9473,"bruinSkuId":89808,"name":"Apple iPhone 16e 128 GB - Black","available":true,"status":"A"},{"sku":"MD0F4LL/A","skuId":9474,"bruinSkuId":89809,"name":"Apple iPhone 16e 256 GB - Black","available":true,"status":"A"},{"sku":"MD0J4LL/A","skuId":9475,"bruinSkuId":89807,"name":"Apple iPhone 16e 512 GB - Black","available":true,"status":"A"}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Smart Phone</u_bruin_subcategory>
-        <u_bruin_sync_enabled>true</u_bruin_sync_enabled>
-        <u_bruin_visible>true</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
         <version>6</version>
@@ -105,9 +88,18 @@
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=90426e6697ed8750c366b217f053aff3"/>
     <fx_price action="delete_multiple" query="id=90426e6697ed8750c366b217f053aff3"/>

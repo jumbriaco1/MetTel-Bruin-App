@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item">
     <sc_cat_item action="INSERT_OR_UPDATE">
         <access_type>restricted</access_type>
-        <active>true</active>
+        <active>false</active>
         <additional_review>false</additional_review>
         <availability>on_desktop</availability>
         <billable>false</billable>
@@ -68,46 +68,38 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-04-14 15:21:37</sys_created_on>
         <sys_id>b87da17c87944790abc387f40cbb3550</sys_id>
-        <sys_mod_count>99</sys_mod_count>
+        <sys_mod_count>100</sys_mod_count>
         <sys_name>VictorTestingNetworkSKUs</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_b87da17c87944790abc387f40cbb3550</sys_update_name>
-        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-07-14 09:03:06</sys_updated_on>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-08-21 05:00:10</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes/>
-        <u_bruin_bill_name/>
-        <u_bruin_brand>ABC</u_bruin_brand>
-        <u_bruin_bss_spec>{"imageUrl":"","imageDataUrl":"","carriers":[{"id":9,"name":"AT&amp;T","groupId":34968,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/69665f13-4b9e-4843-9e14-69069cf7f9a2.png"},{"id":86,"name":"T-Mobile","groupId":34969,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/9aa16d0f-edc7-4edc-883f-c3ac7bcf8197.png"},{"id":360,"name":"Rogers","groupId":34970,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/9e1bd954-f4f6-4e16-9949-44369ccdea39.png"},{"id":85,"name":"Verizon","groupId":34971,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/ef2c80c5-504e-43ce-929a-8f688cbfa011.png"}],"plans":[{"section":"AT&amp;T","isSecondary":false,"items":[{"name":"ATT with specificationsbrrh","price":123,"billingFrequency":"","recurring":false}]}],"tethering":"","scenarioOptions":[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"code":"changeService","label":"Change Service"},{"code":"changeDevice","label":"Change Device"},{"code":"changeDeviceAndService","label":"Change Device &amp; Service"},{"code":"deviceMRC","label":"Device Only + MRC"}],"skus":[{"sku":"VictorTestingNetworkSKUs-9","bruinSkuId":89442,"name":"VictorTestingNetworkSKUs 32 GB - Black (Rogers)","price":14,"inStock":true,"specs":{"Color":"Black","Storage":"32 GB"},"purchasingOptions":[{"name":"One Time","price":14,"term":0,"recurring":false,"suf":""}]},{"sku":"VictorTestingNetworkSKUs-1","bruinSkuId":89434,"name":"VictorTestingNetworkSKUs 32 GB - Black (AT&amp;T)","price":12,"inStock":true,"specs":{"Color":"Black","Storage":"32 GB"},"purchasingOptions":[{"name":"One Time","price":12,"term":0,"recurring":false,"suf":""}]},{"sku":"VictorTestingNetworkSKUs-8","bruinSkuId":89441,"name":"VictorTestingNetworkSKUs 64 GB - Blue (T-Mobile)","price":16,"inStock":true,"specs":{"Storage":"64 GB","Color":"Cerulean"},"purchasingOptions":[{"name":"One Time","price":16,"term":0,"recurring":false,"suf":""}]},{"sku":"VictorTestingNetworkSKUs-7","bruinSkuId":89440,"name":"VictorTestingNetworkSKUs 64 GB - Black (T-Mobile)","price":13,"inStock":true,"specs":{"Color":"Black","Storage":"64 GB"},"purchasingOptions":[{"name":"One Time","price":13,"term":0,"recurring":false,"suf":""}]},{"sku":"VictorTestingNetworkSKUs-5","bruinSkuId":89438,"name":"VictorTestingNetworkSKUs 32 GB - Black (T-Mobile)","price":13,"inStock":true,"specs":{"Color":"Black","Storage":"32 GB"},"purchasingOptions":[{"name":"One Time","price":13,"term":0,"recurring":false,"suf":""}]},{"sku":"VictorTestingNetworkSKUs-11","bruinSkuId":89444,"name":"VictorTestingNetworkSKUs 64 GB - Black (Rogers)","price":14,"inStock":true,"specs":{"Color":"Black","Storage":"64 GB"},"purchasingOptions":[{"name":"One Time","price":14,"term":0,"recurring":false,"suf":""}]},{"sku":"VictorTestingNetworkSKUs-12","bruinSkuId":89445,"name":"VictorTestingNetworkSKUs 64 GB - Blue (Rogers)","price":17,"inStock":true,"specs":{"Storage":"64 GB","Color":"Cerulean"},"purchasingOptions":[{"name":"One Time","price":17,"term":0,"recurring":false,"suf":""}]},{"sku":"VictorTestingNetworkSKUs-3","bruinSkuId":89436,"name":"VictorTestingNetworkSKUs 64 GB - Black (AT&amp;T)","price":12,"inStock":true,"specs":{"Color":"Black","Storage":"64 GB"},"purchasingOptions":[{"name":"One Time","price":12,"term":0,"recurring":false,"suf":""}]},{"sku":"VictorTestingNetworkSKUs-6","bruinSkuId":89439,"name":"VictorTestingNetworkSKUs 32 GB - Blue (T-Mobile)","price":16,"inStock":true,"specs":{"Storage":"32 GB","Color":"Cerulean"},"purchasingOptions":[{"name":"One Time","price":16,"term":0,"recurring":false,"suf":""}]},{"sku":"VictorTestingNetworkSKUs-4","bruinSkuId":89437,"name":"VictorTestingNetworkSKUs 64 GB - Blue (AT&amp;T)","price":15,"inStock":true,"specs":{"Storage":"64 GB","Color":"Cerulean"},"purchasingOptions":[{"name":"One Time","price":15,"term":0,"recurring":false,"suf":""}]},{"sku":"VictorTestingNetworkSKUs-10","bruinSkuId":89443,"name":"VictorTestingNetworkSKUs 32 GB - Blue (Rogers)","price":17,"inStock":true,"specs":{"Storage":"32 GB","Color":"Cerulean"},"purchasingOptions":[{"name":"One Time","price":17,"term":0,"recurring":false,"suf":""}]},{"sku":"VictorTestingNetworkSKUs-2","bruinSkuId":89435,"name":"VictorTestingNetworkSKUs 32 GB - Blue (AT&amp;T)","price":15,"inStock":true,"specs":{"Storage":"32 GB","Color":"Cerulean"},"purchasingOptions":[{"name":"One Time","price":15,"term":0,"recurring":false,"suf":""}]}]}</u_bruin_bss_spec>
-        <u_bruin_colors>Black,Cerulean</u_bruin_colors>
-        <u_bruin_mettel_product_type/>
-        <u_bruin_product_id>1985</u_bruin_product_id>
-        <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options>[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"co</u_bruin_purchase_options>
-        <u_bruin_sku>VictorTestingNetworkSKUs-9</u_bruin_sku>
-        <u_bruin_skus>[{"sku":"VictorTestingNetworkSKUs-9","skuId":7875,"bruinSkuId":89442,"name":"VictorTestingNetworkSKUs 32 GB - Black (Rogers)","available":true,"status":"A"},{"sku":"VictorTestingNetworkSKUs-1","skuId":7867,"bruinSkuId":89434,"name":"VictorTestingNetworkSKUs 32 GB - Black (AT&amp;T)","available":true,"status":"A"},{"sku":"VictorTestingNetworkSKUs-8","skuId":7874,"bruinSkuId":89441,"name":"VictorTestingNetworkSKUs 64 GB - Blue (T-Mobile)","available":true,"status":"A"},{"sku":"VictorTestingNetworkSKUs-7","skuId":7873,"bruinSkuId":89440,"name":"VictorTestingNetworkSKUs 64 GB - Black (T-Mobile)","available":true,"status":"A"},{"sku":"VictorTestingNetworkSKUs-5","skuId":7871,"bruinSkuId":89438,"name":"VictorTestingNetworkSKUs 32 GB - Black (T-Mobile)","available":true,"status":"A"},{"sku":"VictorTestingNetworkSKUs-11","skuId":7877,"bruinSkuId":89444,"name":"VictorTestingNetworkSKUs 64 GB - Black (Rogers)","available":true,"status":"A"},{"sku":"VictorTestingNetworkSKUs-12","skuId":7878,"bruinSkuId":89445,"name":"VictorTestingNetworkSKUs 64 GB - Blue (Rogers)","available":true,"status":"A"},{"sku":"VictorTestingNetworkSKUs-3","skuId":7869,"bruinSkuId":89436,"name":"VictorTestingNetworkSKUs 64 GB - Black (AT&amp;T)","available":true,"status":"A"},{"sku":"VictorTestingNetworkSKUs-6","skuId":7872,"bruinSkuId":89439,"name":"VictorTestingNetworkSKUs 32 GB - Blue (T-Mobile)","available":true,"status":"A"},{"sku":"VictorTestingNetworkSKUs-4","skuId":7870,"bruinSkuId":89437,"name":"VictorTestingNetworkSKUs 64 GB - Blue (AT&amp;T)","available":true,"status":"A"},{"sku":"VictorTestingNetworkSKUs-10","skuId":7876,"bruinSkuId":89443,"name":"VictorTestingNetworkSKUs 32 GB - Blue (Rogers)","available":true,"status":"A"},{"sku":"VictorTestingNetworkSKUs-2","skuId":7868,"bruinSkuId":89435,"name":"VictorTestingNetworkSKUs 32 GB - Blue (AT&amp;T)","available":true,"status":"A"}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Smart Phone</u_bruin_subcategory>
-        <u_bruin_sync_enabled>true</u_bruin_sync_enabled>
-        <u_bruin_visible>false</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>99</version>
+        <version>100</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=b87da17c87944790abc387f40cbb3550"/>
     <fx_price action="delete_multiple" query="id=b87da17c87944790abc387f40cbb3550"/>

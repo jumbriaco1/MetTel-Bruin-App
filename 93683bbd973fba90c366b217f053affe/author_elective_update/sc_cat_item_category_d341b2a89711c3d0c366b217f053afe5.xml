@@ -41,7 +41,7 @@
         <update_guid_history>df41b2a85e11c3d027c4b48d584686e9:-555107539</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Accessories.Belkin - Dual Port USB A 24W Wall Charger with USB A to USB C Cable">70233a209751c3d0c366b217f053af0b</sys_audit_delete>
+        <sys_audit_delete display_value="">70233a209751c3d0c366b217f053af0b</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:50:25</sys_created_on>

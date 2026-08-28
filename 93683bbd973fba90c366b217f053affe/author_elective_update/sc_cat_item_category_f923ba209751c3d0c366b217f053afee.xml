@@ -41,7 +41,7 @@
         <update_guid_history>7523ba201b51c3d034d4e7829c46b0f3:597819421</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Wireless.OtterBox Defender Case for Apple iPhone 17 Pro">4f69f6689791c3d0c366b217f053af2b</sys_audit_delete>
+        <sys_audit_delete display_value="">4f69f6689791c3d0c366b217f053af2b</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 19:17:52</sys_created_on>

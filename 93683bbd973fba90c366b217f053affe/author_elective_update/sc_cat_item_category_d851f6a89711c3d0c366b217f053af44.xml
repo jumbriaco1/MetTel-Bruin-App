@@ -41,7 +41,7 @@
         <update_guid_history>d451f6a86c11c3d084995b1979cc6249:-1672486869</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Accessories.Gadget Guard UltraShock Screen Protector for Samsung Galaxy S24 Ultr">6023f6209751c3d0c366b217f053af37</sys_audit_delete>
+        <sys_audit_delete display_value="">6023f6209751c3d0c366b217f053af37</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:50:24</sys_created_on>

@@ -41,7 +41,7 @@
         <update_guid_history>1251bea82711c3d0144028e00b18063f:-1758087746</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Accessories.OtterBox Defender Case for Samsung Galaxy S25+">603376609751c3d0c366b217f053af89</sys_audit_delete>
+        <sys_audit_delete display_value="">603376609751c3d0c366b217f053af89</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:50:40</sys_created_on>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item">
     <sc_cat_item action="INSERT_OR_UPDATE">
         <access_type>restricted</access_type>
-        <active>true</active>
+        <active>false</active>
         <additional_review>false</additional_review>
         <availability>on_desktop</availability>
         <billable>false</billable>
@@ -49,7 +49,7 @@
         <order>0</order>
         <ordered_item_link/>
         <owner display_value="Olufemi Ajisebutu">b397900f87d1d610e433ec680cbb35c1</owner>
-        <picture>/sys_attachment.do?sys_id=52eac46387118750abc387f40cbb35a3</picture>
+        <picture>/sys_attachment.do?sys_id=52eac463871187</picture>
         <preview>JavaScript: popupOpenStandard("com.glideapp.servicecatalog_cat_item_view.do?v=1&amp;sysparm_id=f6ad69bc87944790abc387f40cbb3556&amp;sysparm_preview=true", "summary");</preview>
         <price>0</price>
         <published_ref/>
@@ -68,46 +68,38 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-04-14 15:22:34</sys_created_on>
         <sys_id>f6ad69bc87944790abc387f40cbb3556</sys_id>
-        <sys_mod_count>19</sys_mod_count>
+        <sys_mod_count>20</sys_mod_count>
         <sys_name>Commuter Series for Apple iPhone 6</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_f6ad69bc87944790abc387f40cbb3556</sys_update_name>
-        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-06-25 09:02:00</sys_updated_on>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-08-21 05:00:51</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes/>
-        <u_bruin_bill_name>77-50217Black</u_bruin_bill_name>
-        <u_bruin_brand/>
-        <u_bruin_bss_spec>{"imageUrl":"","imageDataUrl":"","carriers":[],"plans":[],"tethering":"","scenarioOptions":[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"code":"changeService","label":"Change Service"},{"code":"changeDevice","label":"Change Device"},{"code":"changeDeviceAndService","label":"Change Device &amp; Service"},{"code":"deviceMRC","label":"Device Only + MRC"}],"skus":[{"sku":"77-50217","bruinSkuId":300,"name":"Commuter Series for Apple iPhone 6 Black","price":10,"inStock":true,"specs":{"Color":"Black"},"purchasingOptions":[{"name":"One Time","price":10,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":0.88,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":0.46,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":0.32,"term":0,"recurring":true,"suf":"/mo"}]}]}</u_bruin_bss_spec>
-        <u_bruin_colors>Black</u_bruin_colors>
-        <u_bruin_mettel_product_type>EM</u_bruin_mettel_product_type>
-        <u_bruin_product_id>1534</u_bruin_product_id>
-        <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options>[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"co</u_bruin_purchase_options>
-        <u_bruin_sku>77-50217</u_bruin_sku>
-        <u_bruin_skus>[{"sku":"77-50217","skuId":6416,"bruinSkuId":300,"name":"Commuter Series for Apple iPhone 6 Black","available":true,"status":"A"}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Accessories</u_bruin_subcategory>
-        <u_bruin_sync_enabled>true</u_bruin_sync_enabled>
-        <u_bruin_visible>true</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>19</version>
+        <version>20</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=f6ad69bc87944790abc387f40cbb3556"/>
     <fx_price action="delete_multiple" query="id=f6ad69bc87944790abc387f40cbb3556"/>
@@ -133,7 +125,6 @@
         <chunk_size_bytes>700000</chunk_size_bytes>
         <compressed>true</compressed>
         <content_type>image/png</content_type>
-        <encryption_context/>
         <file_name>product.png</file_name>
         <hash>00b52c00b2500f6edc5b60f2c21f0ac78ab2bae866277441a80aa81130edde76</hash>
         <image_height>1334</image_height>
@@ -191,7 +182,6 @@
         <chunk_size_bytes>700000</chunk_size_bytes>
         <compressed>true</compressed>
         <content_type>image/svg+xml</content_type>
-        <encryption_context/>
         <file_name>stock.svg</file_name>
         <hash>bcd5fd65b18e80b9263be9cb5bfa03620459532c938364aad7bec84b1f86a690</hash>
         <image_height/>

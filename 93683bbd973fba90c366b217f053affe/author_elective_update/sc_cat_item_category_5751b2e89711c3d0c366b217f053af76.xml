@@ -41,7 +41,7 @@
         <update_guid_history>5351b2e85911c3d0c9438b7b7f8eb97b:-1620257882</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Accessories.Republic Blue Custom Boot for Zebra ET401">bc233a209751c3d0c366b217f053af34</sys_audit_delete>
+        <sys_audit_delete display_value="">bc233a209751c3d0c366b217f053af34</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:50:25</sys_created_on>

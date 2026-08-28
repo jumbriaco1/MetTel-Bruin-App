@@ -41,7 +41,7 @@
         <update_guid_history>224132a8fb11c3d02bd27e4511f1a353:2096223921</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Accessories.Apple Magic Keyboard for iPad Air 11&quot; - M4, M3, M2">7b23f2609751c3d0c366b217f053af4f</sys_audit_delete>
+        <sys_audit_delete display_value="">7b23f2609751c3d0c366b217f053af4f</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:50:37</sys_created_on>

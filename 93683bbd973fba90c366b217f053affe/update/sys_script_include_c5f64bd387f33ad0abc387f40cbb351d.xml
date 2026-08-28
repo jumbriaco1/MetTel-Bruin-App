@@ -13,7 +13,7 @@
 BruinInventorySync.prototype = {
     initialize: function() {
         this.SCOPE      = 'x_g_mtcm_bruin_m_1_u_bruin_';
-        this.clientId   = gs.getProperty('x_g_mtcm_bruin_m_1.bruin_client_id', '9994');
+        this.clientId   = gs.getProperty('x_g_mtcm_bruin_m_1.bruin_client_id', '');
         this.baseUrl    = gs.getProperty('x_g_mtcm_bruin_m_1.api_base_url', 'https://api.devbruin.com');
         this.auth       = new x_g_mtcm_bruin_m_1.BruinAuthHelper();
         this.syncCount  = 0;
@@ -43,7 +43,8 @@ BruinInventorySync.prototype = {
                     gs.error('BruinInventorySync item error at index ' + i + ': ' + itemErr.message);
                 }
             }
-            gs.info('BruinInventorySync complete. synced=' + this.syncCount +
+            this._retireStale();
+  gs.info('BruinInventorySync complete. synced=' + this.syncCount +
                     ' attrEnriched=' + this.attrCount +
                     ' errors=' + this.errorCount);
         } catch(e) {
@@ -53,7 +54,7 @@ BruinInventorySync.prototype = {
 
     _fetchInventory: function(token) {
         try {
-            var url = this.baseUrl + '/api/Inventory?clientId=' + this.clientId;
+            var url = this.baseUrl + '/api/Inventory?ClientId=' + this.clientId;
             gs.info('BruinInventorySync: GET ' + url);
             var rm = new sn_ws.RESTMessageV2();
             rm.setEndpoint(url);
@@ -91,7 +92,7 @@ BruinInventorySync.prototype = {
     },
 
     // ── Attribute enrichment ───────────────────────────────────────────────
-    // Endpoint: GET /api/Inventory/Attribute?ClientId=9994&Status=A&ServiceNumber=XXXX
+    // Endpoint: GET /api/Inventory/Attribute?ClientId={client_id}&Status=A&ServiceNumber=XXXX
     // Uses main BruinAuthHelper token (NOT BSS token)
     // Response: { inventoryId, serviceNumber, attributes: [ { key, value } ] }
     // Known attribute keys include: IMEI, ICCID, BTN, PIC, LPIC
@@ -222,7 +223,8 @@ BruinInventorySync.prototype = {
         if (disconnectDate) this._sf(ci, 'disconnect_date', disconnectDate);
 
         if (isNew) ci.insert(); else ci.update(); if (assigneeEmail && assigneeEmail !== __prevAssignee) { try{ new global.BruinNotify().inventoryAssigned({ to: assigneeEmail, name: assigneeName, device: deviceName, number: serviceNumber, carrier: network, status: lineStatus }); }catch(__bie){ gs.warn('BruinNotify assigned: '+__bie); } }
-        this.syncCount++;
+        if (!this.syncedIds) this.syncedIds = {}; this.syncedIds[inventoryId] = true;
+  this.syncCount++;
     },
 
     _sf: function(gr, shortName, value) {
@@ -275,19 +277,40 @@ BruinInventorySync.prototype = {
         return null;
     },
 
-    type: 'BruinInventorySync'
+    _retireStale: function(){
+  try{
+    var confirmed = this.syncedIds || {};
+    var gr = new GlideRecord('cmdb_ci');
+    gr.addNotNullQuery(this.SCOPE + 'inventory_id');
+    gr.addQuery('install_status', '!=', 7);
+    gr.query();
+    var retired = 0;
+    while (gr.next()){
+      var invId = gr.getValue(this.SCOPE + 'inventory_id');
+      if (invId && !confirmed[invId]){
+        gr.setValue('install_status', 7);
+        gr.update();
+        retired++;
+      }
+    }
+    gs.info('BruinInventorySync: retired ' + retired + ' stale CI(s) not in latest Bruin feed.');
+  } catch (e) {
+    gs.error('BruinInventorySync._retireStale failed: ' + e.message);
+  }
+},
+type: 'BruinInventorySync'
 };]]></script>
         <sys_class_name>sys_script_include</sys_class_name>
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-28 19:46:23</sys_created_on>
         <sys_id>c5f64bd387f33ad0abc387f40cbb351d</sys_id>
-        <sys_mod_count>32</sys_mod_count>
+        <sys_mod_count>35</sys_mod_count>
         <sys_name>BruinInventorySync</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy>read</sys_policy>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sys_script_include_c5f64bd387f33ad0abc387f40cbb351d</sys_update_name>
         <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-07-02 00:13:41</sys_updated_on>
+        <sys_updated_on>2026-08-20 22:25:35</sys_updated_on>
     </sys_script_include>
 </record_update>

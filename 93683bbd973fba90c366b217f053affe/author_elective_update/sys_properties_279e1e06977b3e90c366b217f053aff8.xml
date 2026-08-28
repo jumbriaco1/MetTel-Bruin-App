@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties">
+    <sys_properties action="DELETE">
+        <choices/>
+        <description>OAuth2 Client Secret issued by Bruin</description>
+        <ignore_cache>true</ignore_cache>
+        <is_private>false</is_private>
+        <name>x_g_mtcm_bruin_m_1.Bruin OAuth Client Secret</name>
+        <read_roles/>
+        <suffix>Bruin OAuth Client Secret</suffix>
+        <sys_class_name>sys_properties</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-03-24 19:38:11</sys_created_on>
+        <sys_id>279e1e06977b3e90c366b217f053aff8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_g_mtcm_bruin_m_1.Bruin OAuth Client Secret</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_properties_279e1e06977b3e90c366b217f053aff8</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-03-24 19:38:11</sys_updated_on>
+        <type>password</type>
+        <value/>
+        <write_roles/>
+    </sys_properties>
+    <sys_translated_text action="DELETE" query="documentkey=279e1e06977b3e90c366b217f053aff8"/>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</application>
+        <file_path/>
+        <instance_id>e4f4b3ca1b7f7150dc522179bc4bcb10</instance_id>
+        <instance_name>mettelcorptest</instance_name>
+        <name>sys_properties_279e1e06977b3e90c366b217f053aff8</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties">
+    <sys_properties action="INSERT_OR_UPDATE">
+        <choices/>
+        <description>OAuth2 Client Secret issued by Bruin</description>
+        <ignore_cache>true</ignore_cache>
+        <is_private>false</is_private>
+        <name>x_g_mtcm_bruin_m_1.Bruin OAuth Client Secret</name>
+        <read_roles/>
+        <suffix>Bruin OAuth Client Secret</suffix>
+        <sys_class_name>sys_properties</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-03-24 19:38:11</sys_created_on>
+        <sys_id>279e1e06977b3e90c366b217f053aff8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_g_mtcm_bruin_m_1.Bruin OAuth Client Secret</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sys_properties_279e1e06977b3e90c366b217f053aff8</sys_update_name>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-03-24 19:38:11</sys_updated_on>
+        <type>password</type>
+        <value/>
+        <write_roles/>
+    </sys_properties>
+    <sys_translated_text action="delete_multiple" query="documentkey=279e1e06977b3e90c366b217f053aff8"/>
+</record_update>]]></payload>
+        <payload_hash>361499506</payload_hash>
+        <record_name>x_g_mtcm_bruin_m_1.Bruin OAuth Client Secret</record_name>
+        <reverted_from/>
+        <source>4e89ee4e9746c390aeedb12ef053af90</source>
+        <source_table>sys_upgrade_history</source_table>
+        <state>previous</state>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-07-14 17:50:23</sys_created_on>
+        <sys_id>cb28f206978e0790aeedb12ef053aff7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19f61c058d30000001</sys_recorded_at>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-07-14 17:50:23</sys_updated_on>
+        <type>System Property</type>
+        <update_guid>8b28f206418e07900f53a72409b3c4f7</update_guid>
+        <update_guid_history>8b28f206418e07900f53a72409b3c4f7:361499506</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>oajisebutu@mettel.net</sys_created_by>
+        <sys_created_on>2026-07-15 15:45:45</sys_created_on>
+        <sys_db_object display_value="" name="sys_properties">sys_properties</sys_db_object>
+        <sys_id>05365648dc3f4f1491c08512a9e27310</sys_id>
+        <sys_metadata>279e1e06977b3e90c366b217f053aff8</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_g_mtcm_bruin_m_1.Bruin OAuth Client Secret</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_scope_delete display_value="">1b347241fd4a4072b0c533c7db007504</sys_scope_delete>
+        <sys_update_name>sys_properties_279e1e06977b3e90c366b217f053aff8</sys_update_name>
+        <sys_update_version display_value="sys_properties_279e1e06977b3e90c366b217f053aff8">cb28f206978e0790aeedb12ef053aff7</sys_update_version>
+        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-07-15 15:45:45</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

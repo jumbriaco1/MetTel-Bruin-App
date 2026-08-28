@@ -41,7 +41,7 @@
         <update_guid_history>0851b6a86811c3d05f6456452a4b7c18:125518758</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Accessories.Gadget Guard Glass Screen Protector for Apple iPhone 15 Plus">902376209751c3d0c366b217f053afd2</sys_audit_delete>
+        <sys_audit_delete display_value="">902376209751c3d0c366b217f053afd2</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:50:22</sys_created_on>

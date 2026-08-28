@@ -1,0 +1,1441 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="DELETE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function ($scope, $location) {
+  var c = this;
+
+  c.view = 'dashboard';                 // 'dashboard' | 'insights'
+  c.activityMetric = 'type';            // 'status' | 'type' | 'month'
+
+  // Deep-link support: ?id=bruin_dashboard&view=insights opens on Insights.
+  try {
+    var _v = ($location.search().view) || (/[?&]view=([a-z]+)/i.exec(window.location.search || '') || [])[1];
+    if (_v === 'insights' || _v === 'dashboard') c.view = _v;
+  } catch (e) { /* no-op */ }
+
+  // Chart series palette — Bruin 2.0 primitives, ordered for contrast.
+  var PALETTE = [
+    '#0A7787', // brand teal
+    '#009894', // persian green
+    '#D22B79', // cerise
+    '#FFB84A', // texas rose (warning)
+    '#0089A2', // bondi blue (info)
+    '#627A84', // pale sky (slate)
+    '#00B0D1', // cerulean
+    '#A52E2E'  // mexican red
+  ];
+  c.color = function (i) { return PALETTE[i % PALETTE.length]; };
+
+  // Quick-action buttons (Dashboard top row) — faithful to the Figma tab row.
+  c.actions = [
+    { label: 'Submit a New Request', icon: 'fa-plus-circle', href: '?id=sc_home' },
+    { label: 'View Open Tickets',    icon: 'fa-ticket',      href: '?id=bruin_tickets' },
+    { label: 'User Directory',       icon: 'fa-users',       href: '?id=bruin_tickets' },
+    { label: 'Assigned Devices',     icon: 'fa-mobile',      href: '?id=bruin_devices' },
+    { label: 'Sync Device to CMDB',  icon: 'fa-refresh',     href: '?id=bruin_devices' },
+    { label: 'Activity Logs',        icon: 'fa-list-ul',     href: '?id=bruin_tickets' }
+  ];
+
+  c.toggleView = function () { c.view = c.view === 'insights' ? 'dashboard' : 'insights'; };
+  c.reload = function () { c.server.refresh(); };
+
+  // Which dataset the Insights "Ticket Activity" panel shows.
+  c.activityRows = function () {
+    if (c.activityMetric === 'status') return c.data.ticketsByStatus || [];
+    if (c.activityMetric === 'month')  return c.data.ticketsByMonth  || [];
+    return c.data.ticketsByType || [];
+  };
+  c.activityMax = function () {
+    return (c.activityRows() || []).reduce(function (m, r) { return Math.max(m, r.n); }, 0) || 1;
+  };
+  c.barPct = function (n) { return Math.round((n / c.activityMax()) * 100); };
+
+  // ---- Donut geometry -----------------------------------------
+  // Returns SVG stroke segments for a set of rows (each needs .n).
+  var R = 54, C = 2 * Math.PI * R;      // radius / circumference
+  c.donutR = R;
+  c.donut = function (rows) {
+    rows = rows || [];
+    var total = rows.reduce(function (s, r) { return s + (r.n || 0); }, 0) || 1;
+    var offset = 0, segs = [];
+    for (var i = 0; i < rows.length; i++) {
+      var frac = (rows[i].n || 0) / total;
+      var len = frac * C;
+      segs.push({
+        color: c.color(i),
+        dash: len + ' ' + (C - len),
+        offset: -offset
+      });
+      offset += len;
+    }
+    return segs;
+  };
+  c.circ = C;
+
+  // Status-tag styling for the recent-ticket list.
+  c.statusClass = function (s) {
+    s = (s || '').toLowerCase();
+    if (s.indexOf('open') > -1 || s.indexOf('progress') > -1) return 'bdash-tag-open';
+    if (s.indexOf('complete') > -1 || s.indexOf('resolv') > -1) return 'bdash-tag-done';
+    if (s.indexOf('incomplete') > -1 || s.indexOf('cancel') > -1) return 'bdash-tag-warn';
+    return 'bdash-tag-open';
+  };
+
+  c.openTicket = function (t) {
+    if (t && t.ritmSysId) window.location.href = '?id=bruin_tickets&ritm=' + t.ritmSysId;
+  };
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* ================================================================
+   Bruin Dashboard widget — styled entirely on Bruin 2.0 theme tokens
+   (--fg-*, --bg-*, --brand, --status-*, --border-*, --radius-*), so
+   light/dark inversion under [data-theme="dark"] is automatic.
+   Class prefix: .bdash-  (isolated from the .bp-* shell widgets)
+   ================================================================ */
+.bdash {
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  color: var(--fg-default);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.bdash * { box-sizing: border-box; }
+.bdash .bdash-muted { color: var(--fg-tertiary); }
+
+/* ---- Header ---- */
+.bdash-header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap; margin-bottom: 4px;
+}
+.bdash-h1 { font-family: 'Lato', sans-serif; font-size: 24px; font-weight: 700; color: var(--fg-strong); line-height: 1.1; }
+.bdash-h2 { font-size: 14px; color: var(--fg-secondary); margin-top: 2px; }
+.bdash-header-actions { display: flex; align-items: center; gap: 8px; }
+
+.bdash-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--border-default); background: var(--bg-surface);
+  color: var(--fg-default); border-radius: var(--radius-md);
+  height: 36px; padding: 0 14px; font-size: 13px; font-weight: 500;
+  cursor: pointer; text-decoration: none; transition: background .15s, border-color .15s;
+}
+.bdash-btn:hover { background: var(--bg-subtle); }
+.bdash-btn-icon { width: 36px; padding: 0; justify-content: center; }
+.bdash-btn-primary {
+  background: var(--brand); border-color: var(--brand); color: var(--fg-on-brand);
+}
+.bdash-btn-primary:hover { background: var(--brand-pressed); border-color: var(--brand-pressed); color: var(--fg-on-brand); }
+
+.bdash-body { display: flex; flex-direction: column; gap: 12px; }
+
+/* ---- Card shell ---- */
+.bdash-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+}
+.bdash-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.bdash-card-title { font-size: 13px; font-weight: 700; color: var(--fg-strong); }
+.bdash-card-head .bdash-total { margin-left: auto; font-size: 12px; }
+.bdash-info { color: var(--fg-tertiary); cursor: help; font-size: 15px; }
+.bdash-link { margin-left: auto; font-size: 13px; color: var(--brand); text-decoration: none; }
+.bdash-link:hover { text-decoration: underline; }
+.bdash-empty { color: var(--fg-tertiary); font-size: 13px; padding: 12px 0; }
+
+/* ---- Quick action tabs ---- */
+.bdash-tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.bdash-tab {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--bg-surface); border: 1px solid var(--border-default);
+  border-radius: var(--radius-md); padding: 12px 13px; min-height: 57px;
+  color: var(--brand); font-size: 13px; font-weight: 700; text-decoration: none;
+  transition: background .15s, border-color .15s;
+}
+.bdash-tab:hover { background: var(--bg-subtle); border-color: var(--border-strong); }
+.bdash-tab .fa { font-size: 18px; color: var(--brand); }
+
+/* ---- KPI cards ---- */
+.bdash-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.bdash-kpi { display: flex; flex-direction: column; justify-content: center; min-height: 120px; gap: 4px; }
+.bdash-kpi-value { font-size: 32px; font-weight: 700; color: var(--fg-strong); line-height: 1; }
+.bdash-kpi-label { font-size: 14px; color: var(--fg-secondary); display: flex; align-items: center; gap: 6px; }
+.bdash-kpi-label .fa { font-size: 12px; color: var(--fg-tertiary); }
+.bdash-kpi-sub { font-size: 13px; font-weight: 700; }
+.bdash-up { color: var(--status-success); }
+
+/* ---- Recent ticket activity ---- */
+.bdash-trow {
+  display: flex; align-items: center; gap: 12px;
+  border-top: 1px solid var(--border-default); padding: 12px 4px; cursor: pointer;
+}
+.bdash-trow:hover { background: var(--row-hover); }
+.bdash-tinfo { flex: 1 1 auto; min-width: 0; }
+.bdash-tid { font-size: 14px; font-weight: 700; color: var(--brand); }
+.bdash-tmeta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
+  font-size: 12px; color: var(--fg-tertiary); margin-top: 3px;
+}
+.bdash-sep { margin: 0 2px; }
+.bdash-tag {
+  flex: 0 0 auto; font-size: 12px; font-weight: 700; border-radius: 100px;
+  padding: 4px 10px; white-space: nowrap;
+}
+.bdash-tag-open { background: rgba(10,119,135,.14); color: var(--brand); }
+.bdash-tag-done { background: var(--status-success-bg); color: var(--status-success); }
+.bdash-tag-warn { background: var(--status-warning-bg); color: #B57314; }
+
+/* ---- Layout rows ---- */
+.bdash-row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
+.bdash-row2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; align-items: start; }
+
+/* ---- Donut + stat list ---- */
+.bdash-donut-wrap { display: flex; align-items: center; gap: 16px; }
+.bdash-donut { width: 122px; height: 122px; flex: 0 0 auto; }
+.bdash-donut-sm { width: 110px; height: 110px; }
+.bdash-donut-track { fill: none; stroke: var(--bg-subtle); stroke-width: 16; }
+.bdash-statlist { flex: 1 1 auto; min-width: 0; }
+.bdash-statrow {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 0; border-bottom: 1px solid var(--border-default); font-size: 12px;
+}
+.bdash-statrow:last-child { border-bottom: 0; }
+.bdash-dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
+.bdash-statlabel { flex: 1 1 auto; min-width: 0; color: var(--fg-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bdash-statnum { font-weight: 700; color: var(--fg-default); }
+.bdash-statpct { width: 38px; text-align: right; font-size: 12px; }
+
+/* ---- Progress bar (CMDB coverage + activity bars) ---- */
+.bdash-progress-block { border-top: 1px solid var(--border-default); padding-top: 12px; margin-top: 12px; }
+.bdash-progress-top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; margin-bottom: 6px; }
+.bdash-progress-val { font-weight: 700; color: var(--status-success); }
+.bdash-progress { background: var(--bg-subtle); border-radius: 999px; height: 8px; overflow: hidden; width: 100%; }
+.bdash-progress-fill { height: 8px; border-radius: 999px; background: var(--status-success); transition: width .4s ease; }
+
+/* ---- Tickets-by-type summary tiles ---- */
+.bdash-tiles { display: flex; gap: 10px; margin-top: 14px; }
+.bdash-tile { flex: 1 1 0; border-radius: var(--radius-md); padding: 14px; text-align: center; }
+.bdash-tile-n { font-size: 18px; font-weight: 700; }
+.bdash-tile-l { font-size: 12px; margin-top: 2px; }
+.bdash-tile-done { background: var(--status-success-bg); color: var(--status-success); }
+.bdash-tile-open { background: var(--status-info-bg); color: var(--status-info); }
+
+/* ---- Insights: Status/Type/Month toggle ---- */
+.bdash-toggle {
+  margin-left: auto; display: inline-flex; background: var(--bg-subtle);
+  border-radius: 100px; padding: 4px;
+}
+.bdash-toggle button {
+  border: 0; background: transparent; color: var(--fg-secondary);
+  font-size: 12px; padding: 4px 14px; border-radius: 100px; cursor: pointer;
+}
+.bdash-toggle button.on { background: var(--bg-surface); color: var(--fg-strong); box-shadow: 0 2px 2px rgba(0,0,0,.15); }
+
+/* ---- Insights: horizontal activity bars ---- */
+.bdash-bars { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.bdash-bar-top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; margin-bottom: 4px; }
+.bdash-bar-n { font-weight: 700; color: var(--fg-secondary); }
+
+/* ---- Responsive ---- */
+@media (max-width: 1100px) {
+  .bdash-tabs { grid-template-columns: repeat(3, 1fr); }
+  .bdash-row3 { grid-template-columns: 1fr; }
+  .bdash-row2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .bdash-tabs, .bdash-kpis { grid-template-columns: 1fr; }
+  .bdash-donut-wrap { flex-direction: column; align-items: stretch; }
+  .bdash-donut { align-self: center; }
+}
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description>Bruin device &amp; ticket dashboard (Figma SNOW Application). Manager view: KPIs, recent ticket activity, device health, tickets by type/status; plus Insights (device type &amp; network inventory, ticket activity by status/type/month). Built on Bruin 2.0 tokens; light/dark aware.</description>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>bruin_dashboard</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Bruin Dashboard</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function () {
+  /* ============================================================
+     Bruin Dashboard — server script
+     Live manager dashboard aggregating device inventory
+     (cmdb_ci_hardware) and Bruin tickets (sc_req_item).
+     All numbers computed server-side so the widget stays live.
+     ============================================================ */
+  var SCOPE = 'x_g_mtcm_bruin_m_1_u_bruin_';       // device (cmdb_ci_hardware) field prefix
+  var TSCOPE = 'x_g_mtcm_bruin_m_1_bruin_';          // ticket (sc_req_item) field prefix
+
+  var user = gs.getUser();
+  data.isManager = gs.hasRole('x_g_mtcm_bruin_m_1.manager') ||
+                   gs.hasRole('x_g_mtcm_bruin_m_1.admin')   ||
+                   gs.hasRole('admin');
+  data.firstName = user.getFirstName() || '';
+  data.fullName  = (user.getFirstName() + ' ' + user.getLastName()).trim();
+  data.orgName   = gs.getProperty('x_g_mtcm_bruin_m_1.org_name', 'MetTel');
+  data.greeting  = greetingForHour();
+
+  // ---- helpers ------------------------------------------------
+  function greetingForHour() {
+    var h = parseInt(new GlideDateTime().getLocalTime().getByFormat('HH'), 10);
+    if (h < 12) return 'Good morning';
+    if (h < 18) return 'Good afternoon';
+    return 'Good evening';
+  }
+  function pct(n, total) { return total > 0 ? Math.round((n / total) * 100) : 0; }
+
+  // categorize a raw product_type string into a display bucket
+  function deviceCategory(t) {
+    t = (t || '').trim().toLowerCase();
+    if (!t) return 'Other';
+    if (t.indexOf('basic') > -1) return 'Basic Phone';
+    if (t.indexOf('smart') > -1 || t.indexOf('phone') > -1) return 'Smart Phone';
+    if (t.indexOf('broadband') > -1 || t.indexOf('internet') > -1 || t.indexOf('router') > -1) return 'Mobile Broadband';
+    if (t.indexOf('machine') > -1 || t.indexOf('m2m') > -1) return 'Machine to Machine';
+    if (t.indexOf('tablet') > -1 || t.indexOf('ipad') > -1) return 'Tablet';
+    return 'Other';
+  }
+  function lineStatusLabel(s) {
+    return { A: 'Active', D: 'Disconnected', S: 'Suspended', P: 'Pending', T: 'Terminated', W: 'Pending Activation' }[s] || (s || 'Unknown');
+  }
+
+  // group counts from a GlideAggregate over one field
+  function aggBy(table, groupField, baseQuery) {
+    var out = {}, ga = new GlideAggregate(table);
+    if (baseQuery) ga.addEncodedQuery(baseQuery);
+    ga.addNotNullQuery(SCOPE + 'inventory_id');
+    ga.groupBy(groupField);
+    ga.addAggregate('COUNT');
+    ga.query();
+    while (ga.next()) {
+      out[ga.getValue(groupField) || ''] = parseInt(ga.getAggregate('COUNT'), 10) || 0;
+    }
+    return out;
+  }
+
+  // ---- DEVICES (cmdb_ci_hardware) -----------------------------
+  var devTotal = 0, gaT = new GlideAggregate('cmdb_ci_hardware');
+  gaT.addNotNullQuery(SCOPE + 'inventory_id');
+  gaT.addAggregate('COUNT');
+  gaT.query();
+  if (gaT.next()) devTotal = parseInt(gaT.getAggregate('COUNT'), 10) || 0;
+  data.deviceTotal = devTotal;
+
+  // by line status -> Device Health Snapshot
+  var byStatus = aggBy('cmdb_ci_hardware', SCOPE + 'line_status');
+  var HEALTH_ORDER = ['A', 'S', 'P', 'D'];
+  data.deviceHealth = [];
+  HEALTH_ORDER.forEach(function (code) {
+    if (byStatus[code] != null) {
+      data.deviceHealth.push({ code: code, label: lineStatusLabel(code), n: byStatus[code], pct: pct(byStatus[code], devTotal) });
+      delete byStatus[code];
+    }
+  });
+  Object.keys(byStatus).forEach(function (code) {
+    data.deviceHealth.push({ code: code, label: lineStatusLabel(code), n: byStatus[code], pct: pct(byStatus[code], devTotal) });
+  });
+  data.activeLines = (data.deviceHealth.filter(function (r) { return r.code === 'A'; })[0] || {}).n || 0;
+  data.suspendedLines = (data.deviceHealth.filter(function (r) { return r.code === 'S'; })[0] || {}).n || 0;
+
+  // by product category -> Device Type Inventory
+  var rawTypes = aggBy('cmdb_ci_hardware', SCOPE + 'product_type');
+  var catMap = {};
+  Object.keys(rawTypes).forEach(function (t) {
+    var c = deviceCategory(t);
+    catMap[c] = (catMap[c] || 0) + rawTypes[t];
+  });
+  var TYPE_ORDER = ['Smart Phone', 'Basic Phone', 'Mobile Broadband', 'Machine to Machine', 'Tablet', 'Other'];
+  data.deviceTypes = orderedRows(catMap, TYPE_ORDER, devTotal);
+
+  // by network -> Inventory by Network
+  var rawNet = aggBy('cmdb_ci_hardware', SCOPE + 'network');
+  var netMap = {};
+  Object.keys(rawNet).forEach(function (nk) {
+    var label = nk ? nk : 'Unassigned';
+    netMap[label] = (netMap[label] || 0) + rawNet[nk];
+  });
+  data.networks = orderedRows(netMap, ['AT&T', 'Verizon', 'T-Mobile'], devTotal);
+
+  function orderedRows(map, order, total) {
+    var rows = [];
+    order.forEach(function (k) {
+      if (map[k] != null) { rows.push({ label: k, n: map[k], pct: pct(map[k], total) }); delete map[k]; }
+    });
+    Object.keys(map).sort(function (a, b) { return map[b] - map[a]; }).forEach(function (k) {
+      rows.push({ label: k, n: map[k], pct: pct(map[k], total) });
+    });
+    return rows;
+  }
+
+  // CMDB sync coverage = Bruin lines represented as CMDB CIs (carry an inventory id)
+  // out of all Bruin-managed lines (inventory id OR carrier service number present).
+  var bruinPop = 0, gaP = new GlideAggregate('cmdb_ci_hardware');
+  gaP.addEncodedQuery(SCOPE + 'inventory_idISNOTEMPTY^OR' + SCOPE + 'service_numberISNOTEMPTY');
+  gaP.addAggregate('COUNT');
+  gaP.query();
+  if (gaP.next()) bruinPop = parseInt(gaP.getAggregate('COUNT'), 10) || 0;
+  data.cmdbCoverage = pct(devTotal, bruinPop || devTotal);
+
+  // ---- TICKETS (sc_req_item) ----------------------------------
+  function catLabel(key) {
+    return { 'new-order': 'New Order', 'order': 'New Order', 'disconnect': 'Disconnect',
+             'suspend': 'Suspend', 'repair': 'Repair / RMA', 'upgrade': 'Upgrade',
+             'transfer': 'Transfer' }[(key || '').toLowerCase()] || titleCase(key || 'Other');
+  }
+  function titleCase(s) { return String(s).replace(/(^|[\s-])\w/g, function (m) { return m.toUpperCase(); }).replace(/-/g, ' '); }
+
+  var CLOSED_STATES = { '3': 1, '4': 1, '7': 1 };
+  var tickTotal = 0, tickOpen = 0, tickClosed = 0;
+  var byType = {}, byTStatus = {}, byMonth = {}, monthOrder = [], recent = [];
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  var gr = new GlideRecord('sc_req_item');
+  gr.addNotNullQuery(TSCOPE + 'ticket_id');
+  gr.orderByDesc('sys_created_on');
+  gr.setLimit(2000);
+  gr.query();
+  while (gr.next()) {
+    tickTotal++;
+    var st = gr.getValue('state') || '1';
+    if (CLOSED_STATES[st]) tickClosed++; else tickOpen++;
+
+    var sd = gr.getValue('short_description') || '';
+    var typeKey = (sd.split(' — ')[0] || 'other').trim().toLowerCase();
+    var typeLbl = catLabel(typeKey);
+    byType[typeLbl] = (byType[typeLbl] || 0) + 1;
+
+    var bs = gr.getValue(TSCOPE + 'ticket_status') || 'New';
+    byTStatus[bs] = (byTStatus[bs] || 0) + 1;
+
+    var created = gr.getValue('sys_created_on');           // e.g. 2026-07-30 14:22:01
+    if (created) {
+      var ym = created.substring(0, 7);                    // YYYY-MM
+      var mLabel = MONTHS[parseInt(ym.substring(5, 7), 10) - 1] + " '" + ym.substring(2, 4);
+      if (byMonth[ym] == null) { byMonth[ym] = { label: mLabel, n: 0 }; monthOrder.push(ym); }
+      byMonth[ym].n++;
+    }
+
+    if (recent.length < 5) {
+      var parts = sd.split(' — ');
+      recent.push({
+        ritm: gr.getValue('number'),
+        ritmSysId: gr.getUniqueValue(),
+        type: typeKey,
+        requestedFor: gr.getDisplayValue('requested_for') || data.fullName,
+        product: parts.length >= 3 ? parts[2].trim() : (parts.length === 2 ? parts[1].trim() : ''),
+        status: CLOSED_STATES[st] ? gr.getDisplayValue('state') : 'Open'
+      });
+    }
+  }
+  data.ticketTotal = tickTotal;
+  data.ticketOpen = tickOpen;
+  data.ticketClosed = tickClosed;
+  data.recentTickets = recent;
+
+  var TTYPE_ORDER = ['New Order', 'Repair / RMA', 'Upgrade', 'Suspend', 'Disconnect', 'Transfer'];
+  data.ticketsByType = orderedRows(byType, TTYPE_ORDER, tickTotal);
+  data.ticketsByStatus = orderedRows(byTStatus, ['New', 'InProgress', 'Paused', 'Resolved', 'Closed'], tickTotal);
+
+  // chronological, most recent last 6 months
+  monthOrder.sort();
+  data.ticketsByMonth = monthOrder.slice(-6).map(function (ym) {
+    return { label: byMonth[ym].label, n: byMonth[ym].n, pct: pct(byMonth[ym].n, tickTotal) };
+  });
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-07-30 15:27:01</sys_created_on>
+        <sys_id>8fc0f41b97d60714c366b217f053af1d</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_name>Bruin Dashboard</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sp_widget_8fc0f41b97d60714c366b217f053af1d</sys_update_name>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-07-30 15:46:25</sys_updated_on>
+        <template><![CDATA[<div class="bdash">
+
+  <!-- ================= HEADER ================= -->
+  <div class="bdash-header">
+    <div class="bdash-header-titles">
+      <div class="bdash-h1">{{ c.view === 'insights' ? 'Insights' : 'Dashboard' }}</div>
+      <div class="bdash-h2">{{ c.data.greeting }}, {{ c.data.firstName }}</div>
+    </div>
+    <div class="bdash-header-actions">
+      <a class="bdash-btn bdash-btn-primary" ng-href="?id=sc_home">
+        <i class="fa fa-plus"></i><span>New Request</span>
+      </a>
+      <button class="bdash-btn bdash-btn-icon" ng-click="c.toggleView()"
+              title="{{ c.view === 'insights' ? 'Back to dashboard' : 'View insights' }}">
+        <i class="fa" ng-class="c.view === 'insights' ? 'fa-th-large' : 'fa-bar-chart'"></i>
+      </button>
+      <button class="bdash-btn bdash-btn-icon" ng-click="c.reload()" title="Refresh">
+        <i class="fa fa-refresh"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= DASHBOARD ================= -->
+  <div ng-if="c.view === 'dashboard'" class="bdash-body">
+
+    <!-- Quick actions -->
+    <div class="bdash-tabs">
+      <a class="bdash-tab" ng-repeat="a in c.actions" ng-href="{{a.href}}">
+        <i class="fa" ng-class="a.icon"></i><span>{{a.label}}</span>
+      </a>
+    </div>
+
+    <!-- KPIs -->
+    <div class="bdash-kpis">
+      <div class="bdash-card bdash-kpi">
+        <div class="bdash-kpi-value">{{ c.data.activeLines | number }}</div>
+        <div class="bdash-kpi-label">Active Lines <i class="fa fa-arrow-right"></i></div>
+        <div class="bdash-kpi-sub bdash-muted">of {{ c.data.deviceTotal | number }} total devices</div>
+      </div>
+      <div class="bdash-card bdash-kpi">
+        <div class="bdash-kpi-value">{{ c.data.suspendedLines | number }}</div>
+        <div class="bdash-kpi-label">Suspended Lines <i class="fa fa-arrow-right"></i></div>
+        <div class="bdash-kpi-sub bdash-muted">requires review</div>
+      </div>
+      <div class="bdash-card bdash-kpi">
+        <div class="bdash-kpi-value">{{ c.data.ticketOpen | number }}</div>
+        <div class="bdash-kpi-label">Open Tickets <i class="fa fa-arrow-right"></i></div>
+        <div class="bdash-kpi-sub bdash-up"><i class="fa fa-caret-up"></i> {{ c.data.ticketTotal }} total tickets</div>
+      </div>
+    </div>
+
+    <!-- Recent ticket activity -->
+    <div class="bdash-card bdash-recent">
+      <div class="bdash-card-head">
+        <div class="bdash-card-title">Recent Ticket Activity</div>
+        <a class="bdash-link" ng-href="?id=bruin_tickets">View All</a>
+      </div>
+      <div class="bdash-empty" ng-if="!c.data.recentTickets.length">No recent tickets.</div>
+      <div class="bdash-trow" ng-repeat="t in c.data.recentTickets" ng-click="c.openTicket(t)">
+        <div class="bdash-tinfo">
+          <div class="bdash-tid">{{ t.ritm }}</div>
+          <div class="bdash-tmeta">
+            <span>{{ t.type }}</span><span class="bdash-sep">&bull;</span>
+            <span>{{ t.requestedFor }}</span>
+            <span ng-if="t.product"><span class="bdash-sep">&bull;</span>{{ t.product }}</span>
+          </div>
+        </div>
+        <span class="bdash-tag" ng-class="c.statusClass(t.status)">{{ t.status }}</span>
+      </div>
+    </div>
+
+    <!-- Bottom row -->
+    <div class="bdash-row3">
+
+      <!-- Device Health Snapshot -->
+      <div class="bdash-card">
+        <div class="bdash-card-head">
+          <div class="bdash-card-title">Device Health Snapshot</div>
+          <i class="fa fa-info-circle bdash-info" title="Device lines by current line status"></i>
+        </div>
+        <div class="bdash-donut-wrap">
+          <svg viewBox="0 0 120 120" class="bdash-donut">
+            <circle cx="60" cy="60" r="{{c.donutR}}" class="bdash-donut-track"></circle>
+            <circle ng-repeat="s in c.donut(c.data.deviceHealth)" cx="60" cy="60" r="{{c.donutR}}"
+                    fill="none" ng-attr-stroke="{{s.color}}" stroke-width="16"
+                    ng-attr-stroke-dasharray="{{s.dash}}" ng-attr-stroke-dashoffset="{{s.offset}}"
+                    transform="rotate(-90 60 60)"></circle>
+          </svg>
+          <div class="bdash-statlist">
+            <div class="bdash-statrow" ng-repeat="r in c.data.deviceHealth">
+              <span class="bdash-dot" ng-style="{background: c.color($index)}"></span>
+              <span class="bdash-statlabel">{{ r.label }}</span>
+              <span class="bdash-statnum">{{ r.n | number }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="bdash-progress-block">
+          <div class="bdash-progress-top">
+            <span class="bdash-muted">CMDB sync coverage</span>
+            <span class="bdash-progress-val">{{ c.data.cmdbCoverage }}%</span>
+          </div>
+          <div class="bdash-progress"><div class="bdash-progress-fill" ng-style="{width: c.data.cmdbCoverage + '%'}"></div></div>
+        </div>
+      </div>
+
+      <!-- Tickets by Status -->
+      <div class="bdash-card">
+        <div class="bdash-card-head">
+          <div class="bdash-card-title">Tickets by Status</div>
+          <span class="bdash-muted bdash-total">{{ c.data.ticketTotal }} Total</span>
+        </div>
+        <div class="bdash-donut-wrap">
+          <svg viewBox="0 0 120 120" class="bdash-donut bdash-donut-sm">
+            <circle cx="60" cy="60" r="{{c.donutR}}" class="bdash-donut-track"></circle>
+            <circle ng-repeat="s in c.donut(c.data.ticketsByStatus)" cx="60" cy="60" r="{{c.donutR}}"
+                    fill="none" ng-attr-stroke="{{s.color}}" stroke-width="16"
+                    ng-attr-stroke-dasharray="{{s.dash}}" ng-attr-stroke-dashoffset="{{s.offset}}"
+                    transform="rotate(-90 60 60)"></circle>
+          </svg>
+          <div class="bdash-statlist">
+            <div class="bdash-statrow" ng-repeat="r in c.data.ticketsByStatus">
+              <span class="bdash-dot" ng-style="{background: c.color($index)}"></span>
+              <span class="bdash-statlabel">{{ r.label }}</span>
+              <span class="bdash-statnum">{{ r.n }}</span>
+              <span class="bdash-statpct bdash-muted">{{ r.pct }}%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tickets by Type -->
+      <div class="bdash-card">
+        <div class="bdash-card-head">
+          <div class="bdash-card-title">Tickets by Type</div>
+          <span class="bdash-muted bdash-total">{{ c.data.ticketTotal }} Total</span>
+        </div>
+        <div class="bdash-donut-wrap">
+          <svg viewBox="0 0 120 120" class="bdash-donut bdash-donut-sm">
+            <circle cx="60" cy="60" r="{{c.donutR}}" class="bdash-donut-track"></circle>
+            <circle ng-repeat="s in c.donut(c.data.ticketsByType)" cx="60" cy="60" r="{{c.donutR}}"
+                    fill="none" ng-attr-stroke="{{s.color}}" stroke-width="16"
+                    ng-attr-stroke-dasharray="{{s.dash}}" ng-attr-stroke-dashoffset="{{s.offset}}"
+                    transform="rotate(-90 60 60)"></circle>
+          </svg>
+          <div class="bdash-statlist">
+            <div class="bdash-statrow" ng-repeat="r in c.data.ticketsByType">
+              <span class="bdash-dot" ng-style="{background: c.color($index)}"></span>
+              <span class="bdash-statlabel">{{ r.label }}</span>
+              <span class="bdash-statnum">{{ r.n }}</span>
+              <span class="bdash-statpct bdash-muted">{{ r.pct }}%</span>
+            </div>
+          </div>
+        </div>
+        <div class="bdash-tiles">
+          <div class="bdash-tile bdash-tile-done">
+            <div class="bdash-tile-n">{{ c.data.ticketClosed }}</div>
+            <div class="bdash-tile-l">Closed / Fulfilled</div>
+          </div>
+          <div class="bdash-tile bdash-tile-open">
+            <div class="bdash-tile-n">{{ c.data.ticketOpen }}</div>
+            <div class="bdash-tile-l">Open / In Progress</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= INSIGHTS ================= -->
+  <div ng-if="c.view === 'insights'" class="bdash-body">
+    <div class="bdash-row2">
+
+      <!-- Device Type Inventory -->
+      <div class="bdash-card">
+        <div class="bdash-card-head">
+          <div class="bdash-card-title">Device Type Inventory</div>
+          <i class="fa fa-info-circle bdash-info" title="Devices grouped by product type"></i>
+        </div>
+        <div class="bdash-donut-wrap">
+          <svg viewBox="0 0 120 120" class="bdash-donut">
+            <circle cx="60" cy="60" r="{{c.donutR}}" class="bdash-donut-track"></circle>
+            <circle ng-repeat="s in c.donut(c.data.deviceTypes)" cx="60" cy="60" r="{{c.donutR}}"
+                    fill="none" ng-attr-stroke="{{s.color}}" stroke-width="16"
+                    ng-attr-stroke-dasharray="{{s.dash}}" ng-attr-stroke-dashoffset="{{s.offset}}"
+                    transform="rotate(-90 60 60)"></circle>
+          </svg>
+          <div class="bdash-statlist">
+            <div class="bdash-statrow" ng-repeat="r in c.data.deviceTypes">
+              <span class="bdash-dot" ng-style="{background: c.color($index)}"></span>
+              <span class="bdash-statlabel">{{ r.label }}</span>
+              <span class="bdash-statnum">{{ r.n | number }}</span>
+              <span class="bdash-statpct bdash-muted">{{ r.pct }}%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inventory by Network -->
+      <div class="bdash-card">
+        <div class="bdash-card-head">
+          <div class="bdash-card-title">Inventory by Network</div>
+          <i class="fa fa-info-circle bdash-info" title="Devices grouped by carrier network"></i>
+        </div>
+        <div class="bdash-donut-wrap">
+          <svg viewBox="0 0 120 120" class="bdash-donut">
+            <circle cx="60" cy="60" r="{{c.donutR}}" class="bdash-donut-track"></circle>
+            <circle ng-repeat="s in c.donut(c.data.networks)" cx="60" cy="60" r="{{c.donutR}}"
+                    fill="none" ng-attr-stroke="{{s.color}}" stroke-width="16"
+                    ng-attr-stroke-dasharray="{{s.dash}}" ng-attr-stroke-dashoffset="{{s.offset}}"
+                    transform="rotate(-90 60 60)"></circle>
+          </svg>
+          <div class="bdash-statlist">
+            <div class="bdash-statrow" ng-repeat="r in c.data.networks">
+              <span class="bdash-dot" ng-style="{background: c.color($index)}"></span>
+              <span class="bdash-statlabel">{{ r.label }}</span>
+              <span class="bdash-statnum">{{ r.n | number }}</span>
+              <span class="bdash-statpct bdash-muted">{{ r.pct }}%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ticket Activity -->
+    <div class="bdash-card">
+      <div class="bdash-card-head">
+        <div class="bdash-card-title">Ticket Activity</div>
+        <div class="bdash-toggle">
+          <button ng-class="{'on': c.activityMetric==='status'}" ng-click="c.activityMetric='status'">Status</button>
+          <button ng-class="{'on': c.activityMetric==='type'}"   ng-click="c.activityMetric='type'">Type</button>
+          <button ng-class="{'on': c.activityMetric==='month'}"  ng-click="c.activityMetric='month'">Month</button>
+        </div>
+      </div>
+      <div class="bdash-muted bdash-total">{{ c.data.ticketTotal }} Tickets</div>
+      <div class="bdash-bars">
+        <div class="bdash-bar" ng-repeat="r in c.activityRows()">
+          <div class="bdash-bar-top">
+            <span class="bdash-muted">{{ r.label }}</span>
+            <span class="bdash-bar-n">{{ r.n }}</span>
+          </div>
+          <div class="bdash-progress">
+            <div class="bdash-progress-fill" ng-style="{width: c.barPct(r.n) + '%', background: c.color($index)}"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+]]></template>
+    </sp_widget>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</application>
+        <file_path/>
+        <instance_id>2895bfca1bb3b15099372179bc4bcb27</instance_id>
+        <instance_name>mettelcorpdev</instance_name>
+        <name>sp_widget_8fc0f41b97d60714c366b217f053af1d</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sp_widget"&gt;&lt;sp_widget action="INSERT_OR_UPDATE"&gt;&lt;category&gt;custom&lt;/category&gt;&lt;client_script&gt;&lt;![CDATA[api.controller = function ($scope, $location) {
+  var c = this;
+
+  c.view = 'dashboard';                 // 'dashboard' | 'insights'
+  c.activityMetric = 'type';            // 'status' | 'type' | 'month'
+
+  // Deep-link support: ?id=bruin_dashboard&amp;view=insights opens on Insights.
+  try {
+    var _v = ($location.search().view) || (/[?&amp;]view=([a-z]+)/i.exec(window.location.search || '') || [])[1];
+    if (_v === 'insights' || _v === 'dashboard') c.view = _v;
+  } catch (e) { /* no-op */ }
+
+  // Chart series palette — Bruin 2.0 primitives, ordered for contrast.
+  var PALETTE = [
+    '#0A7787', // brand teal
+    '#009894', // persian green
+    '#D22B79', // cerise
+    '#FFB84A', // texas rose (warning)
+    '#0089A2', // bondi blue (info)
+    '#627A84', // pale sky (slate)
+    '#00B0D1', // cerulean
+    '#A52E2E'  // mexican red
+  ];
+  c.color = function (i) { return PALETTE[i % PALETTE.length]; };
+
+  // Quick-action buttons (Dashboard top row) — faithful to the Figma tab row.
+  c.actions = [
+    { label: 'Submit a New Request', icon: 'fa-plus-circle', href: '?id=sc_home' },
+    { label: 'View Open Tickets',    icon: 'fa-ticket',      href: '?id=bruin_tickets' },
+    { label: 'User Directory',       icon: 'fa-users',       href: '?id=bruin_tickets' },
+    { label: 'Assigned Devices',     icon: 'fa-mobile',      href: '?id=bruin_devices' },
+    { label: 'Sync Device to CMDB',  icon: 'fa-refresh',     href: '?id=bruin_devices' },
+    { label: 'Activity Logs',        icon: 'fa-list-ul',     href: '?id=bruin_tickets' }
+  ];
+
+  c.toggleView = function () { c.view = c.view === 'insights' ? 'dashboard' : 'insights'; };
+  c.reload = function () { c.server.refresh(); };
+
+  // Which dataset the Insights "Ticket Activity" panel shows.
+  c.activityRows = function () {
+    if (c.activityMetric === 'status') return c.data.ticketsByStatus || [];
+    if (c.activityMetric === 'month')  return c.data.ticketsByMonth  || [];
+    return c.data.ticketsByType || [];
+  };
+  c.activityMax = function () {
+    return (c.activityRows() || []).reduce(function (m, r) { return Math.max(m, r.n); }, 0) || 1;
+  };
+  c.barPct = function (n) { return Math.round((n / c.activityMax()) * 100); };
+
+  // ---- Donut geometry -----------------------------------------
+  // Returns SVG stroke segments for a set of rows (each needs .n).
+  var R = 54, C = 2 * Math.PI * R;      // radius / circumference
+  c.donutR = R;
+  c.donut = function (rows) {
+    rows = rows || [];
+    var total = rows.reduce(function (s, r) { return s + (r.n || 0); }, 0) || 1;
+    var offset = 0, segs = [];
+    for (var i = 0; i &lt; rows.length; i++) {
+      var frac = (rows[i].n || 0) / total;
+      var len = frac * C;
+      segs.push({
+        color: c.color(i),
+        dash: len + ' ' + (C - len),
+        offset: -offset
+      });
+      offset += len;
+    }
+    return segs;
+  };
+  c.circ = C;
+
+  // Status-tag styling for the recent-ticket list.
+  c.statusClass = function (s) {
+    s = (s || '').toLowerCase();
+    if (s.indexOf('open') &gt; -1 || s.indexOf('progress') &gt; -1) return 'bdash-tag-open';
+    if (s.indexOf('complete') &gt; -1 || s.indexOf('resolv') &gt; -1) return 'bdash-tag-done';
+    if (s.indexOf('incomplete') &gt; -1 || s.indexOf('cancel') &gt; -1) return 'bdash-tag-warn';
+    return 'bdash-tag-open';
+  };
+
+  c.openTicket = function (t) {
+    if (t &amp;&amp; t.ritmSysId) window.location.href = '?id=bruin_tickets&amp;ritm=' + t.ritmSysId;
+  };
+};
+]]&gt;&lt;/client_script&gt;&lt;controller_as&gt;c&lt;/controller_as&gt;&lt;css&gt;/* ================================================================
+   Bruin Dashboard widget — styled entirely on Bruin 2.0 theme tokens
+   (--fg-*, --bg-*, --brand, --status-*, --border-*, --radius-*), so
+   light/dark inversion under [data-theme="dark"] is automatic.
+   Class prefix: .bdash-  (isolated from the .bp-* shell widgets)
+   ================================================================ */
+.bdash {
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  color: var(--fg-default);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.bdash * { box-sizing: border-box; }
+.bdash .bdash-muted { color: var(--fg-tertiary); }
+
+/* ---- Header ---- */
+.bdash-header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap; margin-bottom: 4px;
+}
+.bdash-h1 { font-family: 'Lato', sans-serif; font-size: 24px; font-weight: 700; color: var(--fg-strong); line-height: 1.1; }
+.bdash-h2 { font-size: 14px; color: var(--fg-secondary); margin-top: 2px; }
+.bdash-header-actions { display: flex; align-items: center; gap: 8px; }
+
+.bdash-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--border-default); background: var(--bg-surface);
+  color: var(--fg-default); border-radius: var(--radius-md);
+  height: 36px; padding: 0 14px; font-size: 13px; font-weight: 500;
+  cursor: pointer; text-decoration: none; transition: background .15s, border-color .15s;
+}
+.bdash-btn:hover { background: var(--bg-subtle); }
+.bdash-btn-icon { width: 36px; padding: 0; justify-content: center; }
+.bdash-btn-primary {
+  background: var(--brand); border-color: var(--brand); color: var(--fg-on-brand);
+}
+.bdash-btn-primary:hover { background: var(--brand-pressed); border-color: var(--brand-pressed); color: var(--fg-on-brand); }
+
+.bdash-body { display: flex; flex-direction: column; gap: 12px; }
+
+/* ---- Card shell ---- */
+.bdash-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+}
+.bdash-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.bdash-card-title { font-size: 13px; font-weight: 700; color: var(--fg-strong); }
+.bdash-card-head .bdash-total { margin-left: auto; font-size: 12px; }
+.bdash-info { color: var(--fg-tertiary); cursor: help; font-size: 15px; }
+.bdash-link { margin-left: auto; font-size: 13px; color: var(--brand); text-decoration: none; }
+.bdash-link:hover { text-decoration: underline; }
+.bdash-empty { color: var(--fg-tertiary); font-size: 13px; padding: 12px 0; }
+
+/* ---- Quick action tabs ---- */
+.bdash-tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.bdash-tab {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--bg-surface); border: 1px solid var(--border-default);
+  border-radius: var(--radius-md); padding: 12px 13px; min-height: 57px;
+  color: var(--brand); font-size: 13px; font-weight: 700; text-decoration: none;
+  transition: background .15s, border-color .15s;
+}
+.bdash-tab:hover { background: var(--bg-subtle); border-color: var(--border-strong); }
+.bdash-tab .fa { font-size: 18px; color: var(--brand); }
+
+/* ---- KPI cards ---- */
+.bdash-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.bdash-kpi { display: flex; flex-direction: column; justify-content: center; min-height: 120px; gap: 4px; }
+.bdash-kpi-value { font-size: 32px; font-weight: 700; color: var(--fg-strong); line-height: 1; }
+.bdash-kpi-label { font-size: 14px; color: var(--fg-secondary); display: flex; align-items: center; gap: 6px; }
+.bdash-kpi-label .fa { font-size: 12px; color: var(--fg-tertiary); }
+.bdash-kpi-sub { font-size: 13px; font-weight: 700; }
+.bdash-up { color: var(--status-success); }
+
+/* ---- Recent ticket activity ---- */
+.bdash-trow {
+  display: flex; align-items: center; gap: 12px;
+  border-top: 1px solid var(--border-default); padding: 12px 4px; cursor: pointer;
+}
+.bdash-trow:hover { background: var(--row-hover); }
+.bdash-tinfo { flex: 1 1 auto; min-width: 0; }
+.bdash-tid { font-size: 14px; font-weight: 700; color: var(--brand); }
+.bdash-tmeta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
+  font-size: 12px; color: var(--fg-tertiary); margin-top: 3px;
+}
+.bdash-sep { margin: 0 2px; }
+.bdash-tag {
+  flex: 0 0 auto; font-size: 12px; font-weight: 700; border-radius: 100px;
+  padding: 4px 10px; white-space: nowrap;
+}
+.bdash-tag-open { background: rgba(10,119,135,.14); color: var(--brand); }
+.bdash-tag-done { background: var(--status-success-bg); color: var(--status-success); }
+.bdash-tag-warn { background: var(--status-warning-bg); color: #B57314; }
+
+/* ---- Layout rows ---- */
+.bdash-row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
+.bdash-row2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; align-items: start; }
+
+/* ---- Donut + stat list ---- */
+.bdash-donut-wrap { display: flex; align-items: center; gap: 16px; }
+.bdash-donut { width: 122px; height: 122px; flex: 0 0 auto; }
+.bdash-donut-sm { width: 110px; height: 110px; }
+.bdash-donut-track { fill: none; stroke: var(--bg-subtle); stroke-width: 16; }
+.bdash-statlist { flex: 1 1 auto; min-width: 0; }
+.bdash-statrow {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 0; border-bottom: 1px solid var(--border-default); font-size: 12px;
+}
+.bdash-statrow:last-child { border-bottom: 0; }
+.bdash-dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
+.bdash-statlabel { flex: 1 1 auto; min-width: 0; color: var(--fg-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bdash-statnum { font-weight: 700; color: var(--fg-default); }
+.bdash-statpct { width: 38px; text-align: right; font-size: 12px; }
+
+/* ---- Progress bar (CMDB coverage + activity bars) ---- */
+.bdash-progress-block { border-top: 1px solid var(--border-default); padding-top: 12px; margin-top: 12px; }
+.bdash-progress-top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; margin-bottom: 6px; }
+.bdash-progress-val { font-weight: 700; color: var(--status-success); }
+.bdash-progress { background: var(--bg-subtle); border-radius: 999px; height: 8px; overflow: hidden; width: 100%; }
+.bdash-progress-fill { height: 8px; border-radius: 999px; background: var(--status-success); transition: width .4s ease; }
+
+/* ---- Tickets-by-type summary tiles ---- */
+.bdash-tiles { display: flex; gap: 10px; margin-top: 14px; }
+.bdash-tile { flex: 1 1 0; border-radius: var(--radius-md); padding: 14px; text-align: center; }
+.bdash-tile-n { font-size: 18px; font-weight: 700; }
+.bdash-tile-l { font-size: 12px; margin-top: 2px; }
+.bdash-tile-done { background: var(--status-success-bg); color: var(--status-success); }
+.bdash-tile-open { background: var(--status-info-bg); color: var(--status-info); }
+
+/* ---- Insights: Status/Type/Month toggle ---- */
+.bdash-toggle {
+  margin-left: auto; display: inline-flex; background: var(--bg-subtle);
+  border-radius: 100px; padding: 4px;
+}
+.bdash-toggle button {
+  border: 0; background: transparent; color: var(--fg-secondary);
+  font-size: 12px; padding: 4px 14px; border-radius: 100px; cursor: pointer;
+}
+.bdash-toggle button.on { background: var(--bg-surface); color: var(--fg-strong); box-shadow: 0 2px 2px rgba(0,0,0,.15); }
+
+/* ---- Insights: horizontal activity bars ---- */
+.bdash-bars { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.bdash-bar-top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; margin-bottom: 4px; }
+.bdash-bar-n { font-weight: 700; color: var(--fg-secondary); }
+
+/* ---- Responsive ---- */
+@media (max-width: 1100px) {
+  .bdash-tabs { grid-template-columns: repeat(3, 1fr); }
+  .bdash-row3 { grid-template-columns: 1fr; }
+  .bdash-row2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .bdash-tabs, .bdash-kpis { grid-template-columns: 1fr; }
+  .bdash-donut-wrap { flex-direction: column; align-items: stretch; }
+  .bdash-donut { align-self: center; }
+}
+&lt;/css&gt;&lt;data_table&gt;sp_instance&lt;/data_table&gt;&lt;demo_data/&gt;&lt;description&gt;Bruin device &amp;amp; ticket dashboard (Figma SNOW Application). Manager view: KPIs, recent ticket activity, device health, tickets by type/status; plus Insights (device type &amp;amp; network inventory, ticket activity by status/type/month). Built on Bruin 2.0 tokens; light/dark aware.&lt;/description&gt;&lt;docs/&gt;&lt;field_list/&gt;&lt;has_preview&gt;false&lt;/has_preview&gt;&lt;id&gt;bruin_dashboard&lt;/id&gt;&lt;internal&gt;false&lt;/internal&gt;&lt;link&gt;&lt;![CDATA[function link(scope, element, attrs, controller) {  }]]&gt;&lt;/link&gt;&lt;name&gt;Bruin Dashboard&lt;/name&gt;&lt;option_schema/&gt;&lt;public&gt;false&lt;/public&gt;&lt;roles/&gt;&lt;script&gt;&lt;![CDATA[(function () {
+  /* ============================================================
+     Bruin Dashboard — server script
+     Live manager dashboard aggregating device inventory
+     (cmdb_ci_hardware) and Bruin tickets (sc_req_item).
+     All numbers computed server-side so the widget stays live.
+     ============================================================ */
+  var SCOPE = 'x_g_mtcm_bruin_m_1_u_bruin_';       // device (cmdb_ci_hardware) field prefix
+  var TSCOPE = 'x_g_mtcm_bruin_m_1_bruin_';          // ticket (sc_req_item) field prefix
+
+  var user = gs.getUser();
+  data.isManager = gs.hasRole('x_g_mtcm_bruin_m_1.manager') ||
+                   gs.hasRole('x_g_mtcm_bruin_m_1.admin')   ||
+                   gs.hasRole('admin');
+  data.firstName = user.getFirstName() || '';
+  data.fullName  = (user.getFirstName() + ' ' + user.getLastName()).trim();
+  data.orgName   = gs.getProperty('x_g_mtcm_bruin_m_1.org_name', 'MetTel');
+  data.greeting  = greetingForHour();
+
+  // ---- helpers ------------------------------------------------
+  function greetingForHour() {
+    var h = parseInt(new GlideDateTime().getLocalTime().getByFormat('HH'), 10);
+    if (h &lt; 12) return 'Good morning';
+    if (h &lt; 18) return 'Good afternoon';
+    return 'Good evening';
+  }
+  function pct(n, total) { return total &gt; 0 ? Math.round((n / total) * 100) : 0; }
+
+  // categorize a raw product_type string into a display bucket
+  function deviceCategory(t) {
+    t = (t || '').trim().toLowerCase();
+    if (!t) return 'Other';
+    if (t.indexOf('basic') &gt; -1) return 'Basic Phone';
+    if (t.indexOf('smart') &gt; -1 || t.indexOf('phone') &gt; -1) return 'Smart Phone';
+    if (t.indexOf('broadband') &gt; -1 || t.indexOf('internet') &gt; -1 || t.indexOf('router') &gt; -1) return 'Mobile Broadband';
+    if (t.indexOf('machine') &gt; -1 || t.indexOf('m2m') &gt; -1) return 'Machine to Machine';
+    if (t.indexOf('tablet') &gt; -1 || t.indexOf('ipad') &gt; -1) return 'Tablet';
+    return 'Other';
+  }
+  function lineStatusLabel(s) {
+    return { A: 'Active', D: 'Disconnected', S: 'Suspended', P: 'Pending', T: 'Terminated', W: 'Pending Activation' }[s] || (s || 'Unknown');
+  }
+
+  // group counts from a GlideAggregate over one field
+  function aggBy(table, groupField, baseQuery) {
+    var out = {}, ga = new GlideAggregate(table);
+    if (baseQuery) ga.addEncodedQuery(baseQuery);
+    ga.addNotNullQuery(SCOPE + 'inventory_id');
+    ga.groupBy(groupField);
+    ga.addAggregate('COUNT');
+    ga.query();
+    while (ga.next()) {
+      out[ga.getValue(groupField) || ''] = parseInt(ga.getAggregate('COUNT'), 10) || 0;
+    }
+    return out;
+  }
+
+  // ---- DEVICES (cmdb_ci_hardware) -----------------------------
+  var devTotal = 0, gaT = new GlideAggregate('cmdb_ci_hardware');
+  gaT.addNotNullQuery(SCOPE + 'inventory_id');
+  gaT.addAggregate('COUNT');
+  gaT.query();
+  if (gaT.next()) devTotal = parseInt(gaT.getAggregate('COUNT'), 10) || 0;
+  data.deviceTotal = devTotal;
+
+  // by line status -&gt; Device Health Snapshot
+  var byStatus = aggBy('cmdb_ci_hardware', SCOPE + 'line_status');
+  var HEALTH_ORDER = ['A', 'S', 'P', 'D'];
+  data.deviceHealth = [];
+  HEALTH_ORDER.forEach(function (code) {
+    if (byStatus[code] != null) {
+      data.deviceHealth.push({ code: code, label: lineStatusLabel(code), n: byStatus[code], pct: pct(byStatus[code], devTotal) });
+      delete byStatus[code];
+    }
+  });
+  Object.keys(byStatus).forEach(function (code) {
+    data.deviceHealth.push({ code: code, label: lineStatusLabel(code), n: byStatus[code], pct: pct(byStatus[code], devTotal) });
+  });
+  data.activeLines = (data.deviceHealth.filter(function (r) { return r.code === 'A'; })[0] || {}).n || 0;
+  data.suspendedLines = (data.deviceHealth.filter(function (r) { return r.code === 'S'; })[0] || {}).n || 0;
+
+  // by product category -&gt; Device Type Inventory
+  var rawTypes = aggBy('cmdb_ci_hardware', SCOPE + 'product_type');
+  var catMap = {};
+  Object.keys(rawTypes).forEach(function (t) {
+    var c = deviceCategory(t);
+    catMap[c] = (catMap[c] || 0) + rawTypes[t];
+  });
+  var TYPE_ORDER = ['Smart Phone', 'Basic Phone', 'Mobile Broadband', 'Machine to Machine', 'Tablet', 'Other'];
+  data.deviceTypes = orderedRows(catMap, TYPE_ORDER, devTotal);
+
+  // by network -&gt; Inventory by Network
+  var rawNet = aggBy('cmdb_ci_hardware', SCOPE + 'network');
+  var netMap = {};
+  Object.keys(rawNet).forEach(function (nk) {
+    var label = nk ? nk : 'Unassigned';
+    netMap[label] = (netMap[label] || 0) + rawNet[nk];
+  });
+  data.networks = orderedRows(netMap, ['AT&amp;T', 'Verizon', 'T-Mobile'], devTotal);
+
+  function orderedRows(map, order, total) {
+    var rows = [];
+    order.forEach(function (k) {
+      if (map[k] != null) { rows.push({ label: k, n: map[k], pct: pct(map[k], total) }); delete map[k]; }
+    });
+    Object.keys(map).sort(function (a, b) { return map[b] - map[a]; }).forEach(function (k) {
+      rows.push({ label: k, n: map[k], pct: pct(map[k], total) });
+    });
+    return rows;
+  }
+
+  // CMDB sync coverage = Bruin lines represented as CMDB CIs (carry an inventory id)
+  // out of all Bruin-managed lines (inventory id OR carrier service number present).
+  var bruinPop = 0, gaP = new GlideAggregate('cmdb_ci_hardware');
+  gaP.addEncodedQuery(SCOPE + 'inventory_idISNOTEMPTY^OR' + SCOPE + 'service_numberISNOTEMPTY');
+  gaP.addAggregate('COUNT');
+  gaP.query();
+  if (gaP.next()) bruinPop = parseInt(gaP.getAggregate('COUNT'), 10) || 0;
+  data.cmdbCoverage = pct(devTotal, bruinPop || devTotal);
+
+  // ---- TICKETS (sc_req_item) ----------------------------------
+  function catLabel(key) {
+    return { 'new-order': 'New Order', 'order': 'New Order', 'disconnect': 'Disconnect',
+             'suspend': 'Suspend', 'repair': 'Repair / RMA', 'upgrade': 'Upgrade',
+             'transfer': 'Transfer' }[(key || '').toLowerCase()] || titleCase(key || 'Other');
+  }
+  function titleCase(s) { return String(s).replace(/(^|[\s-])\w/g, function (m) { return m.toUpperCase(); }).replace(/-/g, ' '); }
+
+  var CLOSED_STATES = { '3': 1, '4': 1, '7': 1 };
+  var tickTotal = 0, tickOpen = 0, tickClosed = 0;
+  var byType = {}, byTStatus = {}, byMonth = {}, monthOrder = [], recent = [];
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  var gr = new GlideRecord('sc_req_item');
+  gr.addNotNullQuery(TSCOPE + 'ticket_id');
+  gr.orderByDesc('sys_created_on');
+  gr.setLimit(2000);
+  gr.query();
+  while (gr.next()) {
+    tickTotal++;
+    var st = gr.getValue('state') || '1';
+    if (CLOSED_STATES[st]) tickClosed++; else tickOpen++;
+
+    var sd = gr.getValue('short_description') || '';
+    var typeKey = (sd.split(' — ')[0] || 'other').trim().toLowerCase();
+    var typeLbl = catLabel(typeKey);
+    byType[typeLbl] = (byType[typeLbl] || 0) + 1;
+
+    var bs = gr.getValue(TSCOPE + 'ticket_status') || 'New';
+    byTStatus[bs] = (byTStatus[bs] || 0) + 1;
+
+    var created = gr.getValue('sys_created_on');           // e.g. 2026-07-30 14:22:01
+    if (created) {
+      var ym = created.substring(0, 7);                    // YYYY-MM
+      var mLabel = MONTHS[parseInt(ym.substring(5, 7), 10) - 1] + " '" + ym.substring(2, 4);
+      if (byMonth[ym] == null) { byMonth[ym] = { label: mLabel, n: 0 }; monthOrder.push(ym); }
+      byMonth[ym].n++;
+    }
+
+    if (recent.length &lt; 5) {
+      var parts = sd.split(' — ');
+      recent.push({
+        ritm: gr.getValue('number'),
+        ritmSysId: gr.getUniqueValue(),
+        type: typeKey,
+        requestedFor: gr.getDisplayValue('requested_for') || data.fullName,
+        product: parts.length &gt;= 3 ? parts[2].trim() : (parts.length === 2 ? parts[1].trim() : ''),
+        status: CLOSED_STATES[st] ? gr.getDisplayValue('state') : 'Open'
+      });
+    }
+  }
+  data.ticketTotal = tickTotal;
+  data.ticketOpen = tickOpen;
+  data.ticketClosed = tickClosed;
+  data.recentTickets = recent;
+
+  var TTYPE_ORDER = ['New Order', 'Repair / RMA', 'Upgrade', 'Suspend', 'Disconnect', 'Transfer'];
+  data.ticketsByType = orderedRows(byType, TTYPE_ORDER, tickTotal);
+  data.ticketsByStatus = orderedRows(byTStatus, ['New', 'InProgress', 'Paused', 'Resolved', 'Closed'], tickTotal);
+
+  // chronological, most recent last 6 months
+  monthOrder.sort();
+  data.ticketsByMonth = monthOrder.slice(-6).map(function (ym) {
+    return { label: byMonth[ym].label, n: byMonth[ym].n, pct: pct(byMonth[ym].n, tickTotal) };
+  });
+})();
+]]&gt;&lt;/script&gt;&lt;servicenow&gt;false&lt;/servicenow&gt;&lt;sys_class_name&gt;sp_widget&lt;/sys_class_name&gt;&lt;sys_created_by&gt;jumbriaco@mettel.net&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-07-30 15:27:01&lt;/sys_created_on&gt;&lt;sys_id&gt;8fc0f41b97d60714c366b217f053af1d&lt;/sys_id&gt;&lt;sys_mod_count&gt;6&lt;/sys_mod_count&gt;&lt;sys_name&gt;Bruin Dashboard&lt;/sys_name&gt;&lt;sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1"&gt;93683bbd973fba90c366b217f053affe&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Bruin Mobility"&gt;93683bbd973fba90c366b217f053affe&lt;/sys_scope&gt;&lt;sys_update_name&gt;sp_widget_8fc0f41b97d60714c366b217f053af1d&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;jumbriaco@mettel.net&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-07-30 15:46:25&lt;/sys_updated_on&gt;&lt;template&gt;&lt;![CDATA[&lt;div class="bdash"&gt;
+
+  &lt;!-- ================= HEADER ================= --&gt;
+  &lt;div class="bdash-header"&gt;
+    &lt;div class="bdash-header-titles"&gt;
+      &lt;div class="bdash-h1"&gt;{{ c.view === 'insights' ? 'Insights' : 'Dashboard' }}&lt;/div&gt;
+      &lt;div class="bdash-h2"&gt;{{ c.data.greeting }}, {{ c.data.firstName }}&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="bdash-header-actions"&gt;
+      &lt;a class="bdash-btn bdash-btn-primary" ng-href="?id=sc_home"&gt;
+        &lt;i class="fa fa-plus"&gt;&lt;/i&gt;&lt;span&gt;New Request&lt;/span&gt;
+      &lt;/a&gt;
+      &lt;button class="bdash-btn bdash-btn-icon" ng-click="c.toggleView()"
+              title="{{ c.view === 'insights' ? 'Back to dashboard' : 'View insights' }}"&gt;
+        &lt;i class="fa" ng-class="c.view === 'insights' ? 'fa-th-large' : 'fa-bar-chart'"&gt;&lt;/i&gt;
+      &lt;/button&gt;
+      &lt;button class="bdash-btn bdash-btn-icon" ng-click="c.reload()" title="Refresh"&gt;
+        &lt;i class="fa fa-refresh"&gt;&lt;/i&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- ================= DASHBOARD ================= --&gt;
+  &lt;div ng-if="c.view === 'dashboard'" class="bdash-body"&gt;
+
+    &lt;!-- Quick actions --&gt;
+    &lt;div class="bdash-tabs"&gt;
+      &lt;a class="bdash-tab" ng-repeat="a in c.actions" ng-href="{{a.href}}"&gt;
+        &lt;i class="fa" ng-class="a.icon"&gt;&lt;/i&gt;&lt;span&gt;{{a.label}}&lt;/span&gt;
+      &lt;/a&gt;
+    &lt;/div&gt;
+
+    &lt;!-- KPIs --&gt;
+    &lt;div class="bdash-kpis"&gt;
+      &lt;div class="bdash-card bdash-kpi"&gt;
+        &lt;div class="bdash-kpi-value"&gt;{{ c.data.activeLines | number }}&lt;/div&gt;
+        &lt;div class="bdash-kpi-label"&gt;Active Lines &lt;i class="fa fa-arrow-right"&gt;&lt;/i&gt;&lt;/div&gt;
+        &lt;div class="bdash-kpi-sub bdash-muted"&gt;of {{ c.data.deviceTotal | number }} total devices&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="bdash-card bdash-kpi"&gt;
+        &lt;div class="bdash-kpi-value"&gt;{{ c.data.suspendedLines | number }}&lt;/div&gt;
+        &lt;div class="bdash-kpi-label"&gt;Suspended Lines &lt;i class="fa fa-arrow-right"&gt;&lt;/i&gt;&lt;/div&gt;
+        &lt;div class="bdash-kpi-sub bdash-muted"&gt;requires review&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="bdash-card bdash-kpi"&gt;
+        &lt;div class="bdash-kpi-value"&gt;{{ c.data.ticketOpen | number }}&lt;/div&gt;
+        &lt;div class="bdash-kpi-label"&gt;Open Tickets &lt;i class="fa fa-arrow-right"&gt;&lt;/i&gt;&lt;/div&gt;
+        &lt;div class="bdash-kpi-sub bdash-up"&gt;&lt;i class="fa fa-caret-up"&gt;&lt;/i&gt; {{ c.data.ticketTotal }} total tickets&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Recent ticket activity --&gt;
+    &lt;div class="bdash-card bdash-recent"&gt;
+      &lt;div class="bdash-card-head"&gt;
+        &lt;div class="bdash-card-title"&gt;Recent Ticket Activity&lt;/div&gt;
+        &lt;a class="bdash-link" ng-href="?id=bruin_tickets"&gt;View All&lt;/a&gt;
+      &lt;/div&gt;
+      &lt;div class="bdash-empty" ng-if="!c.data.recentTickets.length"&gt;No recent tickets.&lt;/div&gt;
+      &lt;div class="bdash-trow" ng-repeat="t in c.data.recentTickets" ng-click="c.openTicket(t)"&gt;
+        &lt;div class="bdash-tinfo"&gt;
+          &lt;div class="bdash-tid"&gt;{{ t.ritm }}&lt;/div&gt;
+          &lt;div class="bdash-tmeta"&gt;
+            &lt;span&gt;{{ t.type }}&lt;/span&gt;&lt;span class="bdash-sep"&gt;&amp;bull;&lt;/span&gt;
+            &lt;span&gt;{{ t.requestedFor }}&lt;/span&gt;
+            &lt;span ng-if="t.product"&gt;&lt;span class="bdash-sep"&gt;&amp;bull;&lt;/span&gt;{{ t.product }}&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;span class="bdash-tag" ng-class="c.statusClass(t.status)"&gt;{{ t.status }}&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Bottom row --&gt;
+    &lt;div class="bdash-row3"&gt;
+
+      &lt;!-- Device Health Snapshot --&gt;
+      &lt;div class="bdash-card"&gt;
+        &lt;div class="bdash-card-head"&gt;
+          &lt;div class="bdash-card-title"&gt;Device Health Snapshot&lt;/div&gt;
+          &lt;i class="fa fa-info-circle bdash-info" title="Device lines by current line status"&gt;&lt;/i&gt;
+        &lt;/div&gt;
+        &lt;div class="bdash-donut-wrap"&gt;
+          &lt;svg viewBox="0 0 120 120" class="bdash-donut"&gt;
+            &lt;circle cx="60" cy="60" r="{{c.donutR}}" class="bdash-donut-track"&gt;&lt;/circle&gt;
+            &lt;circle ng-repeat="s in c.donut(c.data.deviceHealth)" cx="60" cy="60" r="{{c.donutR}}"
+                    fill="none" ng-attr-stroke="{{s.color}}" stroke-width="16"
+                    ng-attr-stroke-dasharray="{{s.dash}}" ng-attr-stroke-dashoffset="{{s.offset}}"
+                    transform="rotate(-90 60 60)"&gt;&lt;/circle&gt;
+          &lt;/svg&gt;
+          &lt;div class="bdash-statlist"&gt;
+            &lt;div class="bdash-statrow" ng-repeat="r in c.data.deviceHealth"&gt;
+              &lt;span class="bdash-dot" ng-style="{background: c.color($index)}"&gt;&lt;/span&gt;
+              &lt;span class="bdash-statlabel"&gt;{{ r.label }}&lt;/span&gt;
+              &lt;span class="bdash-statnum"&gt;{{ r.n | number }}&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="bdash-progress-block"&gt;
+          &lt;div class="bdash-progress-top"&gt;
+            &lt;span class="bdash-muted"&gt;CMDB sync coverage&lt;/span&gt;
+            &lt;span class="bdash-progress-val"&gt;{{ c.data.cmdbCoverage }}%&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class="bdash-progress"&gt;&lt;div class="bdash-progress-fill" ng-style="{width: c.data.cmdbCoverage + '%'}"&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Tickets by Status --&gt;
+      &lt;div class="bdash-card"&gt;
+        &lt;div class="bdash-card-head"&gt;
+          &lt;div class="bdash-card-title"&gt;Tickets by Status&lt;/div&gt;
+          &lt;span class="bdash-muted bdash-total"&gt;{{ c.data.ticketTotal }} Total&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="bdash-donut-wrap"&gt;
+          &lt;svg viewBox="0 0 120 120" class="bdash-donut bdash-donut-sm"&gt;
+            &lt;circle cx="60" cy="60" r="{{c.donutR}}" class="bdash-donut-track"&gt;&lt;/circle&gt;
+            &lt;circle ng-repeat="s in c.donut(c.data.ticketsByStatus)" cx="60" cy="60" r="{{c.donutR}}"
+                    fill="none" ng-attr-stroke="{{s.color}}" stroke-width="16"
+                    ng-attr-stroke-dasharray="{{s.dash}}" ng-attr-stroke-dashoffset="{{s.offset}}"
+                    transform="rotate(-90 60 60)"&gt;&lt;/circle&gt;
+          &lt;/svg&gt;
+          &lt;div class="bdash-statlist"&gt;
+            &lt;div class="bdash-statrow" ng-repeat="r in c.data.ticketsByStatus"&gt;
+              &lt;span class="bdash-dot" ng-style="{background: c.color($index)}"&gt;&lt;/span&gt;
+              &lt;span class="bdash-statlabel"&gt;{{ r.label }}&lt;/span&gt;
+              &lt;span class="bdash-statnum"&gt;{{ r.n }}&lt;/span&gt;
+              &lt;span class="bdash-statpct bdash-muted"&gt;{{ r.pct }}%&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Tickets by Type --&gt;
+      &lt;div class="bdash-card"&gt;
+        &lt;div class="bdash-card-head"&gt;
+          &lt;div class="bdash-card-title"&gt;Tickets by Type&lt;/div&gt;
+          &lt;span class="bdash-muted bdash-total"&gt;{{ c.data.ticketTotal }} Total&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="bdash-donut-wrap"&gt;
+          &lt;svg viewBox="0 0 120 120" class="bdash-donut bdash-donut-sm"&gt;
+            &lt;circle cx="60" cy="60" r="{{c.donutR}}" class="bdash-donut-track"&gt;&lt;/circle&gt;
+            &lt;circle ng-repeat="s in c.donut(c.data.ticketsByType)" cx="60" cy="60" r="{{c.donutR}}"
+                    fill="none" ng-attr-stroke="{{s.color}}" stroke-width="16"
+                    ng-attr-stroke-dasharray="{{s.dash}}" ng-attr-stroke-dashoffset="{{s.offset}}"
+                    transform="rotate(-90 60 60)"&gt;&lt;/circle&gt;
+          &lt;/svg&gt;
+          &lt;div class="bdash-statlist"&gt;
+            &lt;div class="bdash-statrow" ng-repeat="r in c.data.ticketsByType"&gt;
+              &lt;span class="bdash-dot" ng-style="{background: c.color($index)}"&gt;&lt;/span&gt;
+              &lt;span class="bdash-statlabel"&gt;{{ r.label }}&lt;/span&gt;
+              &lt;span class="bdash-statnum"&gt;{{ r.n }}&lt;/span&gt;
+              &lt;span class="bdash-statpct bdash-muted"&gt;{{ r.pct }}%&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="bdash-tiles"&gt;
+          &lt;div class="bdash-tile bdash-tile-done"&gt;
+            &lt;div class="bdash-tile-n"&gt;{{ c.data.ticketClosed }}&lt;/div&gt;
+            &lt;div class="bdash-tile-l"&gt;Closed / Fulfilled&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class="bdash-tile bdash-tile-open"&gt;
+            &lt;div class="bdash-tile-n"&gt;{{ c.data.ticketOpen }}&lt;/div&gt;
+            &lt;div class="bdash-tile-l"&gt;Open / In Progress&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- ================= INSIGHTS ================= --&gt;
+  &lt;div ng-if="c.view === 'insights'" class="bdash-body"&gt;
+    &lt;div class="bdash-row2"&gt;
+
+      &lt;!-- Device Type Inventory --&gt;
+      &lt;div class="bdash-card"&gt;
+        &lt;div class="bdash-card-head"&gt;
+          &lt;div class="bdash-card-title"&gt;Device Type Inventory&lt;/div&gt;
+          &lt;i class="fa fa-info-circle bdash-info" title="Devices grouped by product type"&gt;&lt;/i&gt;
+        &lt;/div&gt;
+        &lt;div class="bdash-donut-wrap"&gt;
+          &lt;svg viewBox="0 0 120 120" class="bdash-donut"&gt;
+            &lt;circle cx="60" cy="60" r="{{c.donutR}}" class="bdash-donut-track"&gt;&lt;/circle&gt;
+            &lt;circle ng-repeat="s in c.donut(c.data.deviceTypes)" cx="60" cy="60" r="{{c.donutR}}"
+                    fill="none" ng-attr-stroke="{{s.color}}" stroke-width="16"
+                    ng-attr-stroke-dasharray="{{s.dash}}" ng-attr-stroke-dashoffset="{{s.offset}}"
+                    transform="rotate(-90 60 60)"&gt;&lt;/circle&gt;
+          &lt;/svg&gt;
+          &lt;div class="bdash-statlist"&gt;
+            &lt;div class="bdash-statrow" ng-repeat="r in c.data.deviceTypes"&gt;
+              &lt;span class="bdash-dot" ng-style="{background: c.color($index)}"&gt;&lt;/span&gt;
+              &lt;span class="bdash-statlabel"&gt;{{ r.label }}&lt;/span&gt;
+              &lt;span class="bdash-statnum"&gt;{{ r.n | number }}&lt;/span&gt;
+              &lt;span class="bdash-statpct bdash-muted"&gt;{{ r.pct }}%&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Inventory by Network --&gt;
+      &lt;div class="bdash-card"&gt;
+        &lt;div class="bdash-card-head"&gt;
+          &lt;div class="bdash-card-title"&gt;Inventory by Network&lt;/div&gt;
+          &lt;i class="fa fa-info-circle bdash-info" title="Devices grouped by carrier network"&gt;&lt;/i&gt;
+        &lt;/div&gt;
+        &lt;div class="bdash-donut-wrap"&gt;
+          &lt;svg viewBox="0 0 120 120" class="bdash-donut"&gt;
+            &lt;circle cx="60" cy="60" r="{{c.donutR}}" class="bdash-donut-track"&gt;&lt;/circle&gt;
+            &lt;circle ng-repeat="s in c.donut(c.data.networks)" cx="60" cy="60" r="{{c.donutR}}"
+                    fill="none" ng-attr-stroke="{{s.color}}" stroke-width="16"
+                    ng-attr-stroke-dasharray="{{s.dash}}" ng-attr-stroke-dashoffset="{{s.offset}}"
+                    transform="rotate(-90 60 60)"&gt;&lt;/circle&gt;
+          &lt;/svg&gt;
+          &lt;div class="bdash-statlist"&gt;
+            &lt;div class="bdash-statrow" ng-repeat="r in c.data.networks"&gt;
+              &lt;span class="bdash-dot" ng-style="{background: c.color($index)}"&gt;&lt;/span&gt;
+              &lt;span class="bdash-statlabel"&gt;{{ r.label }}&lt;/span&gt;
+              &lt;span class="bdash-statnum"&gt;{{ r.n | number }}&lt;/span&gt;
+              &lt;span class="bdash-statpct bdash-muted"&gt;{{ r.pct }}%&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Ticket Activity --&gt;
+    &lt;div class="bdash-card"&gt;
+      &lt;div class="bdash-card-head"&gt;
+        &lt;div class="bdash-card-title"&gt;Ticket Activity&lt;/div&gt;
+        &lt;div class="bdash-toggle"&gt;
+          &lt;button ng-class="{'on': c.activityMetric==='status'}" ng-click="c.activityMetric='status'"&gt;Status&lt;/button&gt;
+          &lt;button ng-class="{'on': c.activityMetric==='type'}"   ng-click="c.activityMetric='type'"&gt;Type&lt;/button&gt;
+          &lt;button ng-class="{'on': c.activityMetric==='month'}"  ng-click="c.activityMetric='month'"&gt;Month&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="bdash-muted bdash-total"&gt;{{ c.data.ticketTotal }} Tickets&lt;/div&gt;
+      &lt;div class="bdash-bars"&gt;
+        &lt;div class="bdash-bar" ng-repeat="r in c.activityRows()"&gt;
+          &lt;div class="bdash-bar-top"&gt;
+            &lt;span class="bdash-muted"&gt;{{ r.label }}&lt;/span&gt;
+            &lt;span class="bdash-bar-n"&gt;{{ r.n }}&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class="bdash-progress"&gt;
+            &lt;div class="bdash-progress-fill" ng-style="{width: c.barPct(r.n) + '%', background: c.color($index)}"&gt;&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;
+]]&gt;&lt;/template&gt;&lt;/sp_widget&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>1927195698</payload_hash>
+        <record_name>Bruin Dashboard</record_name>
+        <reverted_from/>
+        <source>be1ad3a697560fd0c366b217f053afbb</source>
+        <source_table>sys_update_set</source_table>
+        <state>current</state>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-07-30 15:46:25</sys_created_on>
+        <sys_id>df3538d7971a0714c366b217f053af3b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19fb3b49aa00000001</sys_recorded_at>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-07-30 15:46:25</sys_updated_on>
+        <type>Widget</type>
+        <update_guid>db3538d7ab1a071464b3cf46c939053a</update_guid>
+        <update_guid_history>db3538d7ab1a071464b3cf46c939053a:1927195698,0571389b62d60714df423a4fbd1d5813:-396945712,69e034170e52871427d1fd66a045063a:519131655,59e0f81bfbd60714c841142b14d098f1:1567539940,01e0f01751528714cb09ee00050532d9:-1849399786,41e0f017f7528714af199877eed231cd:-2005710523,47c0f41b84d607142ee902880ff08d28:-247118517</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="">9a6a741b87d28714abc387f40cbb35e0</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+        <sys_created_on>2026-07-30 16:09:01</sys_created_on>
+        <sys_db_object display_value="" name="sp_widget">sp_widget</sys_db_object>
+        <sys_id>130ea60568154e518c97a8b438da1319</sys_id>
+        <sys_metadata>8fc0f41b97d60714c366b217f053af1d</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Bruin Dashboard</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_scope_delete display_value="">1b347241fd4a4072b0c533c7db007504</sys_scope_delete>
+        <sys_update_name>sp_widget_8fc0f41b97d60714c366b217f053af1d</sys_update_name>
+        <sys_update_version display_value="sp_widget_8fc0f41b97d60714c366b217f053af1d">df3538d7971a0714c366b217f053af3b</sys_update_version>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-07-30 16:09:01</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

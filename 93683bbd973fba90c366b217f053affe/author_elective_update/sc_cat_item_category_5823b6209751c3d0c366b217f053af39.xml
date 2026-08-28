@@ -41,7 +41,7 @@
         <update_guid_history>d023b620dc51c3d00a81a3536b73643e:1943987325</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Wireless.Gadget Guard UltraShock Screen Protector for Samsung Galaxy S24">1d69b2689791c3d0c366b217f053af0d</sys_audit_delete>
+        <sys_audit_delete display_value="">1d69b2689791c3d0c366b217f053af0d</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 19:17:45</sys_created_on>

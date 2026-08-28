@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item">
     <sc_cat_item action="INSERT_OR_UPDATE">
         <access_type>restricted</access_type>
-        <active>true</active>
+        <active>false</active>
         <additional_review>false</additional_review>
         <availability>on_desktop</availability>
         <billable>false</billable>
@@ -49,7 +49,7 @@
         <order>0</order>
         <ordered_item_link/>
         <owner display_value="Olufemi Ajisebutu">b397900f87d1d610e433ec680cbb35c1</owner>
-        <picture>/sys_attachment.do?sys_id=b605d1a297198b10c366b217f053af38</picture>
+        <picture>/sys_attachment.do?sys_id=b605d1a297198b</picture>
         <preview>JavaScript: popupOpenStandard("com.glideapp.servicecatalog_cat_item_view.do?v=1&amp;sysparm_id=3e8d297c87944790abc387f40cbb35ce&amp;sysparm_preview=true", "summary");</preview>
         <price>0</price>
         <published_ref/>
@@ -68,46 +68,38 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-04-14 15:22:02</sys_created_on>
         <sys_id>3e8d297c87944790abc387f40cbb35ce</sys_id>
-        <sys_mod_count>17</sys_mod_count>
+        <sys_mod_count>18</sys_mod_count>
         <sys_name>Apple iPhone-14</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_3e8d297c87944790abc387f40cbb35ce</sys_update_name>
-        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-07-05 09:01:12</sys_updated_on>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-08-21 04:58:36</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes/>
-        <u_bruin_bill_name>Iphone 14 128 Midnight</u_bruin_bill_name>
-        <u_bruin_brand>Apple</u_bruin_brand>
-        <u_bruin_bss_spec>{"imageUrl":"","imageDataUrl":"","carriers":[{"id":9,"name":"AT&amp;T","groupId":28520,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/69665f13-4b9e-4843-9e14-69069cf7f9a2.png"},{"id":361,"name":"Single SIM 1.0","groupId":28520,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/67f347e3-0c16-4a80-84ce-1f459cccb9b5.png"},{"id":86,"name":"T-Mobile","groupId":28520,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/9aa16d0f-edc7-4edc-883f-c3ac7bcf8197.png"},{"id":85,"name":"Verizon","groupId":28520,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/ef2c80c5-504e-43ce-929a-8f688cbfa011.png"},{"id":359,"name":"Sprint","groupId":28520,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/1bb4dc9c-19fc-472c-bc2e-31db14802bb8.png"}],"plans":[{"section":"Features","isSecondary":false,"items":[{"name":"Cloud Storage 100Gb - PON RDY","price":2.99,"billingFrequency":"","recurring":false},{"name":"Data Tethering","price":0,"billingFrequency":"","recurring":false},{"name":"Day Pass","price":0,"billingFrequency":"","recurring":false},{"name":"AutomationFeaturePSYITE3Z","price":12,"billingFrequency":"","recurring":false}]},{"section":"Plans","isSecondary":false,"items":[{"name":"10GB Data Pooled (Smartphone Zone 1)","price":99.99,"billingFrequency":"","recurring":false},{"name":"Unlimited Talk, Text &amp; 4GB Data Pooled","price":55.99,"billingFrequency":"","recurring":false},{"name":"Unlimited Talk, Text &amp; 3GB Data Pooled","price":48.99,"billingFrequency":"","recurring":false}]},{"section":"Device Management Test","isSecondary":false,"items":[{"name":"Mettel - Mobile Deploy","price":5,"billingFrequency":"","recurring":false}]},{"section":" Dual SIM Add-a-Line","isSecondary":true,"items":[{"name":"Second Network - Unlimited Talk, Text &amp; 1GB Data Pooled","price":13,"billingFrequency":"","recurring":false}]},{"section":"CUSTOMPLAN","isSecondary":false,"items":[{"name":"(DONT EDIT) Billing Rate Card  Sync Plan #1","price":27.99,"billingFrequency":"","recurring":false},{"name":"(DONT EDIT) Billing Rate Card  Sync Plan #2","price":9.99,"billingFrequency":"","recurring":false},{"name":"(DONT EDIT)1GB Data Pooled","price":29.99,"billingFrequency":"","recurring":false}]}],"tethering":"Data Tethering","scenarioOptions":[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"code":"changeService","label":"Change Service"},{"code":"changeDevice","label":"Change Device"},{"code":"changeDeviceAndService","label":"Change Device &amp; Service"}],"skus":[{"sku":"MPUA3LL/BB","bruinSkuId":74693,"name":"Apple iPhone-14 128 GB - Midnight","price":629,"inStock":true,"specs":{"Storage":"128 GB","Color":"Daintree"},"purchasingOptions":[{"name":"One Time","price":629,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":29.02,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":17.47,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"MPUA3LL/BD","bruinSkuId":74695,"name":"Apple iPhone-14 512 GB - Midnight","price":629,"inStock":true,"specs":{"Storage":"512 GB","Color":"Daintree"},"purchasingOptions":[{"name":"One Time","price":629,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":29.02,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":17.47,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"MPUA3LL/BC","bruinSkuId":74694,"name":"Apple iPhone-14 256 GB - Midnight","price":629,"inStock":true,"specs":{"Storage":"256 GB","Color":"Daintree"},"purchasingOptions":[{"name":"One Time","price":629,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":29.02,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":17.47,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]}]}</u_bruin_bss_spec>
-        <u_bruin_colors>Daintree</u_bruin_colors>
-        <u_bruin_mettel_product_type>EM</u_bruin_mettel_product_type>
-        <u_bruin_product_id>1673</u_bruin_product_id>
-        <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options>[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"co</u_bruin_purchase_options>
-        <u_bruin_sku>MPUA3LL/BB</u_bruin_sku>
-        <u_bruin_skus>[{"sku":"MPUA3LL/BB","skuId":6861,"bruinSkuId":74693,"name":"Apple iPhone-14 128 GB - Midnight","available":true,"status":"A"},{"sku":"MPUA3LL/BD","skuId":6863,"bruinSkuId":74695,"name":"Apple iPhone-14 512 GB - Midnight","available":true,"status":"A"},{"sku":"MPUA3LL/BC","skuId":6862,"bruinSkuId":74694,"name":"Apple iPhone-14 256 GB - Midnight","available":true,"status":"A"}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Smart Phone</u_bruin_subcategory>
-        <u_bruin_sync_enabled>true</u_bruin_sync_enabled>
-        <u_bruin_visible>true</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>17</version>
+        <version>18</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=3e8d297c87944790abc387f40cbb35ce"/>
     <fx_price action="delete_multiple" query="id=3e8d297c87944790abc387f40cbb35ce"/>
@@ -133,7 +125,6 @@
         <chunk_size_bytes>700000</chunk_size_bytes>
         <compressed>true</compressed>
         <content_type>image/jpeg</content_type>
-        <encryption_context/>
         <file_name>bruin_1673.jpg</file_name>
         <hash>def69e073a16f9d50146964e97dee4ce9bddc43d2460c0ea675846153c8f4d2c</hash>
         <image_height>608</image_height>

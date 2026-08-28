@@ -41,7 +41,7 @@
         <update_guid_history>5b51b2e8f411c3d08d374080f3aca652:-179987238</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Accessories.Otterbox Profile Series Case for Samsung Tab A11+">ca233e209751c3d0c366b217f053af53</sys_audit_delete>
+        <sys_audit_delete display_value="">ca233e209751c3d0c366b217f053af53</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:50:30</sys_created_on>

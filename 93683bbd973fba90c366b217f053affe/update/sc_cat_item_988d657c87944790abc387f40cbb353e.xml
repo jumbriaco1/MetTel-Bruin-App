@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item">
     <sc_cat_item action="INSERT_OR_UPDATE">
         <access_type>restricted</access_type>
-        <active>true</active>
+        <active>false</active>
         <additional_review>false</additional_review>
         <availability>on_desktop</availability>
         <billable>false</billable>
@@ -49,7 +49,7 @@
         <order>0</order>
         <ordered_item_link/>
         <owner display_value="Olufemi Ajisebutu">b397900f87d1d610e433ec680cbb35c1</owner>
-        <picture>/sys_attachment.do?sys_id=bd1519a297198b10c366b217f053af5f</picture>
+        <picture>/sys_attachment.do?sys_id=bd1519a297198b</picture>
         <preview>JavaScript: popupOpenStandard("com.glideapp.servicecatalog_cat_item_view.do?v=1&amp;sysparm_id=988d657c87944790abc387f40cbb353e&amp;sysparm_preview=true", "summary");</preview>
         <price>0</price>
         <published_ref/>
@@ -68,46 +68,38 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-04-14 15:21:51</sys_created_on>
         <sys_id>988d657c87944790abc387f40cbb353e</sys_id>
-        <sys_mod_count>101</sys_mod_count>
+        <sys_mod_count>102</sys_mod_count>
         <sys_name>blizz test product- test</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_988d657c87944790abc387f40cbb353e</sys_update_name>
-        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-07-14 09:03:05</sys_updated_on>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-08-21 04:59:43</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes/>
-        <u_bruin_bill_name/>
-        <u_bruin_brand>ABC</u_bruin_brand>
-        <u_bruin_bss_spec>{"imageUrl":"https://d3qikp41v4aj3j.cloudfront.net/6b0144f9-44ad-4fbc-b2e2-8ec137f1f442.jpg","imageDataUrl":"https://d3qikp41v4aj3j.cloudfront.net/6b0144f9-44ad-4fbc-b2e2-8ec137f1f442.jpg","carriers":[],"plans":[{"section":"Single Sel","isSecondary":false,"items":[{"name":"ATT Test Plan2501-12","price":16,"billingFrequency":"","recurring":false}]},{"section":"Features","isSecondary":false,"items":[{"name":"ZXCVB-AutomationFeature-1","price":11,"billingFrequency":"","recurring":false},{"name":"ZXCVB-AutomationFeature-2","price":16,"billingFrequency":"","recurring":false},{"name":"ZXCVB-AutomationFeature-3","price":15,"billingFrequency":"","recurring":false}]}],"tethering":"","scenarioOptions":[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"code":"changeService","label":"Change Service"},{"code":"changeDevice","label":"Change Device"}],"skus":[{"sku":"testblizz1","bruinSkuId":89188,"name":"blizz test product- test 128 GB","price":100,"inStock":true,"specs":{},"purchasingOptions":[{"name":"One Time","price":100,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"13","bruinSkuId":89166,"name":"blizz test product- test 128 GB","price":2,"inStock":true,"specs":{},"purchasingOptions":[]},{"sku":"22221333s","bruinSkuId":89754,"name":"blizz test product- test 128 GB","price":799,"inStock":true,"specs":{"Storage":"128 GB"},"purchasingOptions":[{"name":"One Time","price":799,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]}]}</u_bruin_bss_spec>
-        <u_bruin_colors/>
-        <u_bruin_mettel_product_type/>
-        <u_bruin_product_id>1893</u_bruin_product_id>
-        <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options>[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"co</u_bruin_purchase_options>
-        <u_bruin_sku>testblizz1</u_bruin_sku>
-        <u_bruin_skus>[{"sku":"testblizz1","skuId":7618,"bruinSkuId":89188,"name":"blizz test product- test 128 GB","available":true,"status":"X"},{"sku":"13","skuId":7598,"bruinSkuId":89166,"name":"blizz test product- test 128 GB","available":true,"status":"X"},{"sku":"22221333s","skuId":8250,"bruinSkuId":89754,"name":"blizz test product- test 128 GB","available":true,"status":"A"}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Smart Phone</u_bruin_subcategory>
-        <u_bruin_sync_enabled>true</u_bruin_sync_enabled>
-        <u_bruin_visible>false</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>101</version>
+        <version>102</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=988d657c87944790abc387f40cbb353e"/>
     <fx_price action="delete_multiple" query="id=988d657c87944790abc387f40cbb353e"/>
@@ -133,7 +125,6 @@
         <chunk_size_bytes>700000</chunk_size_bytes>
         <compressed>true</compressed>
         <content_type>image/jpeg</content_type>
-        <encryption_context/>
         <file_name>bruin_1893.jpg</file_name>
         <hash>3fa7f818090521a6739de620b9990171db8c323c6612a2a08f9b723b46c3cbca</hash>
         <image_height>1093</image_height>

@@ -41,7 +41,7 @@
         <update_guid_history>c85176a8a011c3d0705d1e6994e9c9ba:-1553282180</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Accessories.Gadget Guard Glass Screen Protector for Apple iPhone 14/13/13 Pro">d32372609751c3d0c366b217f053af77</sys_audit_delete>
+        <sys_audit_delete display_value="">d32372609751c3d0c366b217f053af77</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:50:35</sys_created_on>

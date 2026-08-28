@@ -41,7 +41,7 @@
         <update_guid_history>df41f2a83d11c3d0497151b6776e5698:1738437450</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Accessories.Cellairis Rapture Rugged Case for iPad Mini 7">b433b6609751c3d0c366b217f053af1f</sys_audit_delete>
+        <sys_audit_delete display_value="">b433b6609751c3d0c366b217f053af1f</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:50:41</sys_created_on>

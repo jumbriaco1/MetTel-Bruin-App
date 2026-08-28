@@ -41,7 +41,7 @@
         <update_guid_history>55237a202951c3d0a9b2a5bf67418a38:1316404573</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Wireless.Targus Keyboard Case for Samsung Galaxy Tab Active4 Pro">74793e689791c3d0c366b217f053af6d</sys_audit_delete>
+        <sys_audit_delete display_value="">74793e689791c3d0c366b217f053af6d</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 19:17:59</sys_created_on>

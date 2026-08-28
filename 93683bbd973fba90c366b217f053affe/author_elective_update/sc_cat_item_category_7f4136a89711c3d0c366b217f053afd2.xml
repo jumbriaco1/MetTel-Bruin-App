@@ -41,7 +41,7 @@
         <update_guid_history>7b4136a8e111c3d01fcdbf8e755598d7:467406793</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Accessories.Fortitude Case for Samsung Galaxy S25">1d33f6609751c3d0c366b217f053afca</sys_audit_delete>
+        <sys_audit_delete display_value="">1d33f6609751c3d0c366b217f053afca</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:50:43</sys_created_on>

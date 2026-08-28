@@ -41,7 +41,7 @@
         <update_guid_history>5e237e20f151c3d02878896ffc7df028:-1704056432</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Wireless.TC27 MPower Accessory Bundle">60793e689791c3d0c366b217f053af30</sys_audit_delete>
+        <sys_audit_delete display_value="">60793e689791c3d0c366b217f053af30</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 19:17:58</sys_created_on>

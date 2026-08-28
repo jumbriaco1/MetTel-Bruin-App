@@ -41,7 +41,7 @@
         <update_guid_history>7623be20bf51c3d070dc8c8db0fa80d6:-931404812</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Wireless.Ventev 30W USB C PPS Car Charger and USB C to USB C Cable">b4793e689791c3d0c366b217f053af98</sys_audit_delete>
+        <sys_audit_delete display_value="">b4793e689791c3d0c366b217f053af98</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 19:17:59</sys_created_on>

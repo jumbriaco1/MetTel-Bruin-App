@@ -41,7 +41,7 @@
         <update_guid_history>5823b620d351c3d0d38d395ae51ef75b:271139488</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Wireless.Samsung Galaxy Tab Active4 Pro Field-Ready Case">ac79fa689791c3d0c366b217f053afae</sys_audit_delete>
+        <sys_audit_delete display_value="">ac79fa689791c3d0c366b217f053afae</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 19:17:58</sys_created_on>

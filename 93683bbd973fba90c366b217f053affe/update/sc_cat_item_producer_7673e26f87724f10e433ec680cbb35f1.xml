@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_producer">
+    <sc_cat_item_producer action="INSERT_OR_UPDATE">
+        <access_type>restricted</access_type>
+        <active>false</active>
+        <additional_review>false</additional_review>
+        <allow_edit>false</allow_edit>
+        <availability>on_desktop</availability>
+        <billable>false</billable>
+        <can_cancel>false</can_cancel>
+        <category display_value="App Support">1e5171ee97844f10c366b217f053af38</category>
+        <cc_render_type/>
+        <checked_out>false</checked_out>
+        <cost>0</cost>
+        <create_universal_request>false</create_universal_request>
+        <custom_cart/>
+        <delivery_plan display_value="DEFAULT">523da512c611228900811a37c97c2014</delivery_plan>
+        <delivery_plan_script/>
+        <delivery_time>1970-01-03 00:00:00</delivery_time>
+        <description><![CDATA[<p><span style="font-size: 24pt;"><strong>Use this form to report an issue with Bruin.</strong></span></p>
+<p><strong><span style="font-size: 14pt; color: rgb(224, 62, 45);">Providing detailed information will help our team resolve your issue faster.</span></strong></p>
+<p><span style="font-size: 14pt;">Issues covered here includes:</span></p>
+<ul style="list-style-position: inside;"><li style="font-size: 12pt;">PON &amp; Order Processing</li><li style="font-size: 12pt;">API Integration Issues</li><li style="font-size: 12pt;">Reporting &amp; Dashboards</li><li style="font-size: 12pt;"><span style="font-size: 12pt;">Hierarchy / Inventory Issues</span></li><li style="font-size: 12pt;"><span style="font-size: 12pt;">Tickets / BEC issues</span></li><li style="font-size: 12pt;"><span style="font-size: 12pt;">Incorrect or Missing Data</span></li><li style="font-size: 12pt;">User roles and permissions</li><li style="font-size: 12pt;">Bulk updates not available from the UI</li><li style="font-size: 12pt;"><span style="font-size: 12pt;">and more</span></li></ul>
+<p> </p>
+<p><strong><span style="font-size: 12pt;">Not sure if this is the right form?</span></strong></p>
+<p><span style="font-size: 12pt;">Issue with Warehouse → use Warehouse Support Incident Ticket</span></p>
+<p><span style="font-size: 12pt;">Bruin report changes → open a Report Request ticket in Bruin</span></p>
+<p><span style="font-size: 12pt;">Issue with a different application → use Other Apps Support Incident Ticket</span></p>
+<p><br /><span style="text-decoration: underline;"><strong><span style="font-size: 12pt;">Teams, Outlook, Okta, VDI, or hardware → use IT Support Incident</span></strong></span><br /><br /></p>
+<h3><span style="font-family: arial, helvetica, sans-serif; font-size: 10pt;"><strong>URGENT PRODUCTION OUTAGES AND PAYMENT ISSUE</strong></span></h3>
+<p><span style="font-family: arial, helvetica, sans-serif; font-size: 12pt;">For <span style="color: rgb(224, 62, 45);"><strong>URGENT</strong></span> production breaking or payment blocking issues, please create a ticket and reach out to one of our Support on-callers:</span></p>
+<ul style="list-style-position: inside;"><li style="font-family: arial, helvetica, sans-serif; font-size: 12pt;"><span style="font-size: 12pt;">Phone: 1-866-966-1166</span></li><li style="font-family: arial, helvetica, sans-serif; font-size: 12pt;"><span style="font-size: 12pt;">Email: <a href="mailto:technicalsupport&#64;mettel.net" rel="nofollow">technicalsupport&#64;mettel.net</a></span></li><li style="font-family: arial, helvetica, sans-serif; font-size: 12pt;"><span style="font-size: 12pt;">Teams: <a href="https://teams.microsoft.com/l/channel/19%3Abb8cd116799441a6a4b276825f7f4733%40thread.tacv2/Urgent%20Incident%20Report?groupId&#61;46c32a72-c3b0-4658-b16a-daf09735232e" rel="nofollow">Urgent Incident Report</a></span></li><li style="font-family: arial, helvetica, sans-serif; font-size: 12pt;"><span style="font-size: 12pt;">Page: <a href="https://oncall.k8s.bruin.com/?schedule&#61;Bruin-Support-On-Call" rel="nofollow">Whos-On-Call (VPN Required)</a></span></li></ul>]]></description>
+        <display_price_property>non_zero</display_price_property>
+        <entitlement_script/>
+        <flow_designer_flow/>
+        <fulfillment_automation_level>unspecified</fulfillment_automation_level>
+        <group/>
+        <hide_sp>false</hide_sp>
+        <icon/>
+        <ignore_price>true</ignore_price>
+        <image/>
+        <location/>
+        <make_item_non_conversational>false</make_item_non_conversational>
+        <mandatory_attachment>false</mandatory_attachment>
+        <meta/>
+        <mobile_hide_price>false</mobile_hide_price>
+        <mobile_picture/>
+        <mobile_picture_type>use_desktop_picture</mobile_picture_type>
+        <model/>
+        <name>Bruin Support</name>
+        <no_attachment_v2>false</no_attachment_v2>
+        <no_cart>false</no_cart>
+        <no_cart_v2>false</no_cart_v2>
+        <no_delivery_time_v2>false</no_delivery_time_v2>
+        <no_order>false</no_order>
+        <no_order_now>false</no_order_now>
+        <no_proceed_checkout>false</no_proceed_checkout>
+        <no_quantity>false</no_quantity>
+        <no_quantity_v2>false</no_quantity_v2>
+        <no_save_as_draft>false</no_save_as_draft>
+        <no_search>false</no_search>
+        <no_wishlist_v2>false</no_wishlist_v2>
+        <omit_price>false</omit_price>
+        <order>0</order>
+        <ordered_item_link/>
+        <owner display_value="Jason Simon">c56f22e41be2b51040090e9ee54bcb0e</owner>
+        <picture/>
+        <post_insert_script><![CDATA[/**
+* This script is executed after the record is generated. 
+* `current` Is the GlideRecord produced by Record Producer. Use `current.update()` to update the record
+* To access the variables, use `producer.var1` where var1 is the name of the variable
+* To access the Record Producer use `cat_item`
+*/]]></post_insert_script>
+        <preview>JavaScript: popupOpenStandard("com.glideapp.servicecatalog_cat_item_view.do?v=1&amp;sysparm_id=7673e26f87724f10e433ec680cbb35f1&amp;sysparm_preview=true", "summary");</preview>
+        <price>0</price>
+        <published_ref/>
+        <recurring_frequency/>
+        <redirect_url>generated_record</redirect_url>
+        <request_method/>
+        <roles>snc_internal</roles>
+        <save_options/>
+        <save_script><![CDATA[/**
+* This script is executed at every step save in Catalog Builder. 
+* This script is executed before `Script` is executed.
+* `current` Is the GlideRecord produced by Record Producer. 
+* To access the variables, use `producer.var1` where var1 is the name of the variable
+* To access the Record Producer use `cat_item`
+*/]]></save_script>
+        <sc_catalogs>0a043914876d2610abc387f40cbb3585,0ef1805487d52e50abc387f40cbb357e</sc_catalogs>
+        <sc_ic_item_staging/>
+        <sc_ic_version/>
+        <sc_template/>
+        <script><![CDATA[current.assignment_group.setDisplayValue('App Support - Bruin');
+current.u_item.setDisplayValue("Bruin Support Incident");
+current.contact_type.setDisplayValue("Service Catalog");
+current.category = 'Application';
+current.cmdb_ci.setDisplayValue('BRUIN (METTEL)');
+
+var lines = [];
+
+lines.push('Reported By: ' + producer.caller_id.getDisplayValue() + '<br/>');
+lines.push('Affected Client ID(s): ' + producer.u_client_id.getDisplayValue() +'<br/>');
+//lines.push('\n');
+lines.push('Who or What Is Affected?: ' + producer.impact.getDisplayValue() + '<br/>');
+lines.push('How severely is this impacting work: ' + producer.urgency.getDisplayValue() + '<br/><br/>');
+//lines.push('\n');
+lines.push('Issue Description: ' + producer.description.getDisplayValue() + '<br/>');
+lines.push('Expected Behavior: ' + producer.expected_behavior.getDisplayValue() + '<br/>');
+lines.push('Actual Behavior: ' + producer.business_impact.getDisplayValue() +'<br/>');
+lines.push('\n');
+
+var optionalFields = [
+    { label: 'Steps to Reproduce', name: 'cause' },
+    { label: 'Affected URL', name: 'affected_page_url_s' },
+    { label: 'Affected user(s)', name: 'affected_user_s' },
+    { label: 'Affected Ticket(s)', name: 'u_ticket_id' },
+    { label: 'Affected device ID(s)', name: 'affected_device_ids' },
+    { label: 'Attachment Description', name: 'please_describe_more_about_your_attachments' }
+];
+
+for (var i = 0; i < optionalFields.length; i++) {
+    var val = producer[optionalFields[i].name].getValue();
+    if (val && val.toString().trim() !== '') {
+        lines.push(optionalFields[i].label + ': ' + val);
+    }
+}
+
+current.description = lines.join('\n');]]></script>
+        <short_description>Report issues and unexpected behavior with Bruin.</short_description>
+        <show_variable_help_on_load>false</show_variable_help_on_load>
+        <start_closed>false</start_closed>
+        <state>published</state>
+        <sys_class_name>sc_cat_item_producer</sys_class_name>
+        <sys_created_by>jpanakala@mettel.net</sys_created_by>
+        <sys_created_on>2026-08-25 14:57:56</sys_created_on>
+        <sys_id>7673e26f87724f10e433ec680cbb35f1</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Bruin Support</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sc_cat_item_producer_7673e26f87724f10e433ec680cbb35f1</sys_update_name>
+        <sys_updated_by>jpanakala@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-08-25 16:48:54</sys_updated_on>
+        <table_name>incident</table_name>
+        <taxonomy_topic/>
+        <template/>
+        <template_manager_roles/>
+        <type>item</type>
+        <use_sc_layout>true</use_sc_layout>
+        <vendor/>
+        <version>222</version>
+        <view/>
+        <visible_bundle>true</visible_bundle>
+        <visible_guide>true</visible_guide>
+        <visible_standalone>true</visible_standalone>
+        <workflow/>
+        <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
+        <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sku/>
+        <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
+    </sc_cat_item_producer>
+    <sys_translated_text action="delete_multiple" query="documentkey=7673e26f87724f10e433ec680cbb35f1"/>
+    <fx_price action="delete_multiple" query="id=7673e26f87724f10e433ec680cbb35f1"/>
+    <fx_price action="INSERT_OR_UPDATE">
+        <amount>0</amount>
+        <currency display_value="USD">USD</currency>
+        <field>price</field>
+        <id>7673e26f87724f10e433ec680cbb35f1</id>
+        <parent/>
+        <reference_amount>0</reference_amount>
+        <reference_currency display_value="USD">USD</reference_currency>
+        <sys_created_by>jpanakala@mettel.net</sys_created_by>
+        <sys_created_on>2026-08-25 14:57:57</sys_created_on>
+        <sys_id>f673666f87724f10e433ec680cbb35ce</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>jpanakala@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-08-25 14:57:57</sys_updated_on>
+        <table>sc_cat_item_producer</table>
+        <type>calculated</type>
+    </fx_price>
+</record_update>

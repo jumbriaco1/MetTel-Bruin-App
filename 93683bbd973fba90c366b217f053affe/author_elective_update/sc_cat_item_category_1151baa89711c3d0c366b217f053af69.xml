@@ -41,7 +41,7 @@
         <update_guid_history>1d51baa8cc11c3d004cd799953ff316d:-710420638</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Accessories.OtterBox Defender Case for Apple iPad Pro 11&quot; 2024">7323b2609751c3d0c366b217f053afe3</sys_audit_delete>
+        <sys_audit_delete display_value="">7323b2609751c3d0c366b217f053afe3</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:50:37</sys_created_on>

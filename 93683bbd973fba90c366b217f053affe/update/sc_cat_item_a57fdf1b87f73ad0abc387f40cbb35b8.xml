@@ -80,23 +80,6 @@
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes>[{"attributeTypeId":18,"attributeTypeName":"ESN"},{"attributeTypeId":19,"attributeTypeName":"Upgrade Date"},{"attributeTypeId":22,"attributeTypeName":"Network"}]</u_bruin_attributes>
-        <u_bruin_bill_name/>
-        <u_bruin_brand>1- Testing</u_bruin_brand>
-        <u_bruin_bss_spec>[]</u_bruin_bss_spec>
-        <u_bruin_colors/>
-        <u_bruin_mettel_product_type/>
-        <u_bruin_product_id>977</u_bruin_product_id>
-        <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options>[{"ProductId":977,"IsDraft":false,"ScenarioOptionId":1,"DisplayName":"Device &amp; Service","Code":"devi</u_bruin_purchase_options>
-        <u_bruin_sku>6315IVZ</u_bruin_sku>
-        <u_bruin_skus>[{"Id":4805,"SKU":"bfuwqnflieunfiuwqe","Name":"victortest12333","Description":null,"IsAvailable":true,"Status":"A","ProductId":977,"SalesforceProductId":"01tEk0000073ZJlIAM","CarrierGroupId":18244,"SKUBruinId":72578,"BruinProductId":70066,"OriginalPrice":2,"DiscountedPrice":2,"ApplyOneTimeRateCard":false,"ItemCatalogs":[],"ItemSpecifications":[]}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Basic Phone</u_bruin_subcategory>
-        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
-        <u_bruin_visible>false</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
         <version>9</version>
@@ -105,9 +88,18 @@
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=a57fdf1b87f73ad0abc387f40cbb35b8"/>
     <fx_price action="delete_multiple" query="id=a57fdf1b87f73ad0abc387f40cbb35b8"/>

@@ -41,7 +41,7 @@
         <update_guid_history>fb4176a86a11c3d05344c992c39f1a0c:2045700472</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Accessories.Gadget Guard Black Ice Screen Protector for Apple iPad Pro 11">583336609751c3d0c366b217f053afa2</sys_audit_delete>
+        <sys_audit_delete display_value="">583336609751c3d0c366b217f053afa2</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:50:39</sys_created_on>

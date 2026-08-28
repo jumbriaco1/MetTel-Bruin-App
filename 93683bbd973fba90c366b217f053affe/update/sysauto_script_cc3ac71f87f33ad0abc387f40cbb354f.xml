@@ -68,7 +68,11 @@ try {
 
             try {
                 // ── Step 1: Get Bruin ticket status ──────────────────────
-                var ticketData = api.makeRequest('GET', '/api/Ticket/' + bruinTicketId, null);
+                var clientIdSync = gs.getProperty('x_g_mtcm_bruin_m_1.bruin_client_id', '');
+                var ticketData = api.makeRequest('GET', '/api/Ticket?TicketId=' + encodeURIComponent(bruinTicketId) + (clientIdSync ? ('&ClientId=' + encodeURIComponent(clientIdSync)) : ''), null);
+                if (ticketData && ticketData.documents && ticketData.documents.length) ticketData = ticketData.documents[0];
+                else if (ticketData && ticketData.tickets && ticketData.tickets.length) ticketData = ticketData.tickets[0];
+                else if (Array.isArray(ticketData) && ticketData.length) ticketData = ticketData[0];
                 if (!ticketData) {
                     gs.warn('BruinTicketSync: No data for Bruin ticket ' + bruinTicketId);
                     errors++;
@@ -180,14 +184,14 @@ throw __bjlErr;
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-28 20:01:08</sys_created_on>
         <sys_id>cc3ac71f87f33ad0abc387f40cbb354f</sys_id>
-        <sys_mod_count>6</sys_mod_count>
+        <sys_mod_count>11</sys_mod_count>
         <sys_name>Bruin Mobility — Ticket Status &amp; Notes Sync</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sysauto_script_cc3ac71f87f33ad0abc387f40cbb354f</sys_update_name>
         <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-06-05 17:16:57</sys_updated_on>
+        <sys_updated_on>2026-08-24 19:19:11</sys_updated_on>
         <time_zone/>
         <upgrade_safe>false</upgrade_safe>
     </sysauto_script>

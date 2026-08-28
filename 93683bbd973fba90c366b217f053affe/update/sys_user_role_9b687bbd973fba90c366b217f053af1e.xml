@@ -4,7 +4,6 @@
         <can_delegate>true</can_delegate>
         <description>Bruin Mobility — View devices, submit orders and service actions</description>
         <elevated_privilege>false</elevated_privilege>
-        <encryption_context/>
         <federated_id>4T3yFmlW8RdPDFo4HYZIuOborbnuBzYoKF2mX27RzFw=</federated_id>
         <grantable>true</grantable>
         <includes_roles/>

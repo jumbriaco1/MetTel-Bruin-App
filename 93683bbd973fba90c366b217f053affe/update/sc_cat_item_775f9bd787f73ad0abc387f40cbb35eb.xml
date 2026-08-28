@@ -80,23 +80,6 @@
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes>[{"attributeTypeId":13,"attributeTypeName":"IMEI"},{"attributeTypeId":15,"attributeTypeName":"ICCID"},{"attributeTypeId":19,"attributeTypeName":"Upgrade Date"},{"attributeTypeId":22,"attributeTypeName":"Network"}]</u_bruin_attributes>
-        <u_bruin_bill_name/>
-        <u_bruin_brand>MetTel</u_bruin_brand>
-        <u_bruin_bss_spec>[{"Id":1577,"SpecificationTypeId":1,"ProductId":771,"MeasurementUnitId":0,"MeasurementName":null,"Me</u_bruin_bss_spec>
-        <u_bruin_colors>Black</u_bruin_colors>
-        <u_bruin_mettel_product_type/>
-        <u_bruin_product_id>771</u_bruin_product_id>
-        <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options>[{"ProductId":771,"IsDraft":false,"ScenarioOptionId":1,"DisplayName":"Device &amp; Service","Code":"devi</u_bruin_purchase_options>
-        <u_bruin_sku>LGG3VS985BLKVZW</u_bruin_sku>
-        <u_bruin_skus>[{"Id":4112,"SKU":"TESTBLACKSKU64GB","Name":"DarrenTest 64 GB - Black","Description":null,"IsAvailable":true,"Status":"A","ProductId":771,"SalesforceProductId":"","CarrierGroupId":14673,"SKUBruinId":71929,"BruinProductId":69880,"OriginalPrice":335,"DiscountedPrice":335,"ApplyOneTimeRateCard":false,"ItemCatalogs":[{"Id":5636,"Price":335,"DownPaymentAmount":0,"OfferLevelId":2,"OfferLevelName":"Default","OfferLevelDescription":"Default Pricing Option Available for all users","OfferLevelIsActive":true,"PurchasingOptionId":5,"PurchasingOptionName":"One Time","PurchasingOptionTerm":0,"PurchasingOptionInterestRate":0,"PurchasingOptionIsActive":true,"PurchasingOptionBillingFrequencyName":"Non Recurring Charge","PurchasingOptionBillingFrequencyCode":"Purchase","PurchasingOptionBillingFrequencyType":"Non-recurring","PurchasingOptionBillingFrequencyIsActive":true,"PricingType":"Manual","OwnershipTypeId":0,"OwnershipTypeName":null,"TermOptionId":0,"TermOptionName":null,"BundleWithService":false,"RateCards":[]}],"ItemSpecifications":[{"ProductSpecificationId":1578,"ProductSpecificationTypeId":22,"ProductSpecificationTypeName":"Memory","ProductSpecificationDataTypeId":2,"ProductSpecificationDataTypeName":"Capacity","ProductSpecificationMeasurementUnitId":6,"ProductSpecificationMeasurementUnitValue":"Gigabytes","ProductSpecificationMeasurementUnitAbbreviation":"GB","ProductSpecificationValueId":2620,"ProductSpecificationValue":"64","ProductSpecificationValueName":null,"IsActive":true,"ItemSpecificationsAssignments":[]},{"ProductSpecificationId":1577,"ProductSpecificationTypeId":1,"ProductSpecificationTypeName":"Color","ProductSpecificationDataTypeId":3,"ProductSpecificationDataTypeName":"Color","ProductSpecificationMeasurementUnitId":0,"ProductSpecificationMeasurementUnitValue":null,"ProductSpecificationMeasurementUnitAbbreviation":null,"ProductSpecificationValueId":2618,"ProductSpecificationValue":"Black","ProductSpecificationValueName":"Black","IsActive":true,"ItemSpecificationsAssignments":[]}]},{"Id":4113,"SKU":"TESTBLACKSKU128GB","Name":"DarrenTest 128 GB - Black","Description":null,"IsAvailable":true,"Status":"A","ProductId":771,"SalesforceProductId":"","CarrierGroupId":14673,"SKUBruinId":71927,"BruinProductId":69880,"OriginalPrice":380,"DiscountedPrice":380,"ApplyOneTimeRateCard":false,"ItemCatalogs":[{"Id":5637,"Price":380,"DownPaymentAmount":0,"OfferLevelId":2,"OfferLevelName":"Default","OfferLevelDescription":"Default Pricing Option Available for all users","OfferLevelIsActive":true,"PurchasingOptionId":5,"PurchasingOptionName":"One Time","PurchasingOptionTerm":0,"PurchasingOptionInterestRate":0,"PurchasingOptionIsActive":true,"PurchasingOptionBillingFrequencyName":"Non Recurring Charge","PurchasingOptionBillingFrequencyCode":"Purchase","PurchasingOptionBillingFrequencyType":"Non-recurring","PurchasingOptionBillingFrequencyIsActive":true,"PricingType":"Manual","OwnershipTypeId":0,"OwnershipTypeName":null,"TermOptionId":0,"TermOptionName":null,"BundleWithService":false,"RateCards":[]}],"ItemSpecifications":[{"ProductSpecificationId":1578,"ProductSpecificationTypeId":22,"ProductSpecificationTypeName":"Memory","ProductSpecificationDataTypeId":2,"ProductSpecificationDataTypeName":"Capacity","ProductSpecificationMeasurementUnitId":6,"ProductSpecificationMeasurementUnitValue":"Gigabytes","ProductSpecificationMeasurementUnitAbbreviation":"GB","ProductSpecificationValueId":2619,"ProductSpecificationValue":"128","ProductSpecificationValueName":null,"IsActive":true,"ItemSpecificationsAssignments":[]},{"ProductSpecificationId":1577,"ProductSpecificationTypeId":1,"ProductSpecificationTypeName":"Color","ProductSpecificationDataTypeId":3,"ProductSpecificationDataTypeName":"Color","ProductSpecificationMeasurementUnitId":0,"ProductSpecificationMeasurementUnitValue":null,"ProductSpecificationMeasurementUnitAbbreviation":null,"ProductSpecificationValueId":2618,"ProductSpecificationValue":"Black","ProductSpecificationValueName":"Black","IsActive":true,"ItemSpecificationsAssignments":[]}]}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Smart Phone</u_bruin_subcategory>
-        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
-        <u_bruin_visible>false</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
         <version>9</version>
@@ -105,9 +88,18 @@
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=775f9bd787f73ad0abc387f40cbb35eb"/>
     <fx_price action="delete_multiple" query="id=775f9bd787f73ad0abc387f40cbb35eb"/>

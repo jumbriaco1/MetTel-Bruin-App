@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_catalog">
+    <sc_cat_item_catalog action="INSERT_OR_UPDATE">
+        <sc_cat_item display_value="Bruin Support">7673e26f87724f10e433ec680cbb35f1</sc_cat_item>
+        <sc_catalog display_value="App Support Catalog">0ef1805487d52e50abc387f40cbb357e</sc_catalog>
+        <sys_class_name>sc_cat_item_catalog</sys_class_name>
+        <sys_created_by>jpanakala@mettel.net</sys_created_by>
+        <sys_created_on>2026-08-25 14:57:57</sys_created_on>
+        <sys_id>3673666f87724f10e433ec680cbb35d5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>App Support Catalog.Bruin Support</sys_name>
+        <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+        <sys_update_name>sc_cat_item_catalog_3673666f87724f10e433ec680cbb35d5</sys_update_name>
+        <sys_updated_by>jpanakala@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-08-25 14:57:57</sys_updated_on>
+    </sc_cat_item_catalog>
+</record_update>

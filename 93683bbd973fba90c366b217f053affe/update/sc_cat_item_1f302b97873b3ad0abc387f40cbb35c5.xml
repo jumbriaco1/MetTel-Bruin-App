@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item">
     <sc_cat_item action="INSERT_OR_UPDATE">
         <access_type>restricted</access_type>
-        <active>true</active>
+        <active>false</active>
         <additional_review>false</additional_review>
         <availability>on_desktop</availability>
         <billable>false</billable>
@@ -68,46 +68,38 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-28 21:36:34</sys_created_on>
         <sys_id>1f302b97873b3ad0abc387f40cbb35c5</sys_id>
-        <sys_mod_count>7</sys_mod_count>
+        <sys_mod_count>8</sys_mod_count>
         <sys_name>Ethernet DIA1</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_1f302b97873b3ad0abc387f40cbb35c5</sys_update_name>
-        <sys_updated_by>jpanakala@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-06-03 10:04:23</sys_updated_on>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-08-21 04:58:18</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes>[]</u_bruin_attributes>
-        <u_bruin_bill_name/>
-        <u_bruin_brand/>
-        <u_bruin_bss_spec/>
-        <u_bruin_colors/>
-        <u_bruin_mettel_product_type/>
-        <u_bruin_product_id>9725</u_bruin_product_id>
-        <u_bruin_product_type>Data &amp; Network</u_bruin_product_type>
-        <u_bruin_purchase_options/>
-        <u_bruin_sku/>
-        <u_bruin_skus>[{"skuId":14342,"sku":"ETHERNETDIA-1000MB upd","skuDescription":"Internet 1000M Ethernet/1000M None Rent","skuAttributes":[{"name":"Speed","value":"1000Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 1000M Ethernet/1000M None Rent"}]},{"skuId":14343,"sku":"EthernetDIA-100Mb upd","skuDescription":"Internet 100M Ethernet/100M None Rent","skuAttributes":[{"name":"Speed","value":"100Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 100M Ethernet/100M None Rent"}]},{"skuId":14344,"sku":"EthernetDIA-10Mb","skuDescription":"Internet 10M Ethernet/10M None Rent","skuAttributes":[{"name":"Speed","value":"10Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 10M Ethernet/10M None Rent"}]},{"skuId":14345,"sku":"EthernetDIA-150Mb","skuDescription":"Internet 150M Ethernet/150M None Rent","skuAttributes":[{"name":"Speed","value":"150Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 150M Ethernet/150M None Rent"}]},{"skuId":14346,"sku":"EthernetDIA-15Mb","skuDescription":"Internet 15M Ethernet/15M None Rent","skuAttributes":[{"name":"Speed","value":"15Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 15M Ethernet/15M None Rent"}]},{"skuId":14347,"sku":"EthernetDIA-200Mb","skuDescription":"Internet 200M Ethernet/200M None Rent","skuAttributes":[{"name":"Speed","value":"200Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 200M Ethernet/200M None Rent"}]},{"skuId":14348,"sku":"EthernetDIA-20Mb","skuDescription":"Internet 20M Ethernet/20M None Rent","skuAttributes":[{"name":"Speed","value":"20Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 20M Ethernet/20M None Rent"}]},{"skuId":14349,"sku":"EthernetDIA-250Mb","skuDescription":"Internet 250M Ethernet/250M None Rent","skuAttributes":[{"name":"Speed","value":"250Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 250M Ethernet/250M None Rent"}]},{"skuId":14350,"sku":"EthernetDIA-25Mb","skuDescription":"Internet 25M Ethernet/25M None Rent","skuAttributes":[{"name":"Speed","value":"25Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 25M Ethernet/25M None Rent"}]},{"skuId":14351,"sku":"EthernetDIA-2Mb","skuDescription":"Internet 2M Ethernet/2M None Rent","skuAttributes":[{"name":"Speed","value":"2Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 2M Ethernet/2M None Rent"}]},{"skuId":14352,"sku":"EthernetDIA-300Mb","skuDescription":"Internet 300M Ethernet/300M None Rent","skuAttributes":[{"name":"Speed","value":"300Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 300M Ethernet/300M None Rent"}]},{"skuId":14353,"sku":"EthernetDIA-30Mb","skuDescription":"Internet 30M Ethernet/30M None Rent","skuAttributes":[{"name":"Speed","value":"30Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 30M Ethernet/30M None Rent"}]},{"skuId":14354,"sku":"EthernetDIA-35Mb","skuDescription":"Internet 35M Ethernet/35M None Rent","skuAttributes":[{"name":"Speed","value":"35Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 35M Ethernet/35M None Rent"}]},{"skuId":14355,"sku":"EthernetDIA-3Mb","skuDescription":"Internet 3M Ethernet/3M None Rent","skuAttributes":[{"name":"Speed","value":"3Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 3M Ethernet/3M None Rent"}]},{"skuId":14356,"sku":"EthernetDIA-4.5Mb","skuDescription":"Internet 4.5M Ethernet/4.5M None Rent","skuAttributes":[{"name":"Speed","value":"4.5Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 4.5M Ethernet/4.5M None Rent"}]},{"skuId":14357,"sku":"EthernetDIA-400Mb","skuDescription":"Internet 400M Ethernet/400M None Rent","skuAttributes":[{"name":"Speed","value":"400Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 400M Ethernet/400M None Rent"}]},{"skuId":14358,"sku":"EthernetDIA-40Mb","skuDescription":"Internet 40M Ethernet/40M None Rent","skuAttributes":[{"name":"Speed","value":"40Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 40M Ethernet/40M None Rent"}]},{"skuId":14359,"sku":"EthernetDIA-44Mb","skuDescription":"Internet 44M Ethernet/44M None Rent","skuAttributes":[{"name":"Speed","value":"44Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 44M Ethernet/44M None Rent"}]},{"skuId":14360,"sku":"EthernetDIA-45Mb","skuDescription":"Internet 45M Ethernet/45M None Rent","skuAttributes":[{"name":"Speed","value":"45Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 45M Ethernet/45M None Rent"}]},{"skuId":14361,"sku":"EthernetDIA-4Mb","skuDescription":"Internet 4M Ethernet/4M None Rent","skuAttributes":[{"name":"Speed","value":"4Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 4M Ethernet/4M None Rent"}]},{"skuId":14362,"sku":"EthernetDIA-500Mb","skuDescription":"Internet 500M Ethernet/500M None Rent","skuAttributes":[{"name":"Speed","value":"500Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 500M Ethernet/500M None Rent"}]},{"skuId":14363,"sku":"EthernetDIA-50Mb upd","skuDescription":"Internet 50M Ethernet/50M None Rent","skuAttributes":[{"name":"Speed","value":"50Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 50M Ethernet/50M None Rent"}]},{"skuId":14364,"sku":"EthernetDIA-5Mb","skuDescription":"Internet 5M Ethernet/5M None Rent","skuAttributes":[{"name":"Speed","value":"5Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 5M Ethernet/5M None Rent"}]},{"skuId":14365,"sku":"EthernetDIA-600Mb","skuDescription":"Internet 600M Ethernet/600M None Rent","skuAttributes":[{"name":"Speed","value":"600Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 600M Ethernet/600M None Rent"}]},{"skuId":14366,"sku":"EthernetDIA-60Mb","skuDescription":"Internet 60M Ethernet/60M None Rent","skuAttributes":[{"name":"Speed","value":"60Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 60M Ethernet/60M None Rent"}]},{"skuId":14367,"sku":"EthernetDIA-6Mb","skuDescription":"Internet 6M Ethernet/6M None Rent","skuAttributes":[{"name":"Speed","value":"6Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 6M Ethernet/6M None Rent"}]},{"skuId":14368,"sku":"EthernetDIA-700Mb","skuDescription":"Internet 700M Ethernet/700M None Rent","skuAttributes":[{"name":"Speed","value":"700Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 700M Ethernet/700M None Rent"}]},{"skuId":14369,"sku":"EthernetDIA-70Mb","skuDescription":"Internet 70M Ethernet/70M None Rent","skuAttributes":[{"name":"Speed","value":"70Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 70M Ethernet/70M None Rent"}]},{"skuId":14370,"sku":"EthernetDIA-7Mb","skuDescription":"Internet 7M Ethernet/7M None Rent","skuAttributes":[{"name":"Speed","value":"7Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 7M Ethernet/7M None Rent"}]},{"skuId":14371,"sku":"EthernetDIA-800Mb","skuDescription":"Internet 800M Ethernet/800M None Rent","skuAttributes":[{"name":"Speed","value":"800Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 800M Ethernet/800M None Rent"}]},{"skuId":14372,"sku":"EthernetDIA-80Mb","skuDescription":"Internet 80M Ethernet/80M None Rent","skuAttributes":[{"name":"Speed","value":"80Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 80M Ethernet/80M None Rent"}]},{"skuId":14373,"sku":"EthernetDIA-88Mb","skuDescription":"Internet 88M Ethernet/88M None Rent","skuAttributes":[{"name":"Speed","value":"88Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 88M Ethernet/88M None Rent"}]},{"skuId":14374,"sku":"EthernetDIA-8Mb","skuDescription":"Internet 8M Ethernet/8M None Rent","skuAttributes":[{"name":"Speed","value":"8Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 8M Ethernet/8M None Rent"}]},{"skuId":14375,"sku":"EthernetDIA-900Mb","skuDescription":"Internet 900M Ethernet/900M None Rent","skuAttributes":[{"name":"Speed","value":"900Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 900M Ethernet/900M None Rent"}]},{"skuId":14376,"sku":"EthernetDIA-90Mb","skuDescription":"Internet 90M Ethernet/90M None Rent","skuAttributes":[{"name":"Speed","value":"90Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 90M Ethernet/90M None Rent"}]},{"skuId":14377,"sku":"EthernetDIA-9Mb","skuDescription":"Internet 9M Ethernet/9M None Rent","skuAttributes":[{"name":"Speed","value":"9Mb"},{"name":"Product Type","value":"Ethernet"},{"name":"API Configuration","value":"Internet 9M Ethernet/9M None Rent"}]}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Ethernet DIA</u_bruin_subcategory>
-        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
-        <u_bruin_visible>true</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>7</version>
+        <version>8</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=1f302b97873b3ad0abc387f40cbb35c5"/>
     <fx_price action="delete_multiple" query="id=1f302b97873b3ad0abc387f40cbb35c5"/>

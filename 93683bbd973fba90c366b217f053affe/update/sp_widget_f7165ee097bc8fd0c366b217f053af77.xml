@@ -19,6 +19,8 @@
     orgName:     '',
     authId:      '',
     authSecret:  '',
+    authUrl:     'https://api.mettel.net/authorize/token',
+    authSecretConfigured: false,
     authLoading: false,
     authSuccess: false,
     authError:   '',
@@ -30,7 +32,8 @@
     catSuccess:  false,
     catError:    '',
     catCount:    0,
-    reason:      ''  // why wizard was triggered
+    reason:      '',
+    credentialsPresent: false
   };
 
   // ── Check and auto-show ───────────────────────────────────
@@ -41,18 +44,22 @@
       c.obRole    = r.data.role || 'user';
       c.ob.reason = r.data.reason || '';
 
-      // Pre-fill from existing sys_properties
+      // Pre-fill from existing sys_properties (including OAuth client id)
       if (r.data.existingClientId) c.ob.clientId = r.data.existingClientId;
       if (r.data.existingApiUrl)   c.ob.apiUrl   = r.data.existingApiUrl;
       if (r.data.existingOrgName)  c.ob.orgName  = r.data.existingOrgName;
+      if (r.data.existingAuthId)   c.ob.authId   = r.data.existingAuthId;
+      if (r.data.existingAuthUrl)  c.ob.authUrl  = r.data.existingAuthUrl;
+      c.ob.authSecretConfigured = !!r.data.authSecretConfigured;
+      c.ob.credentialsPresent   = !!r.data.credentialsPresent;
+      // Password field stays blank by design; placeholder shows "already stored" when configured
+      c.ob.authSecret = '';
 
       if (!r.data.onboardingComplete) {
         c.obStep    = 0;
         c.obVisible = true;
-        // Block all main widget navigation
         $rootScope.$broadcast('bruin:onboardingRequired', { required: true });
       } else {
-        // Release navigation
         $rootScope.$broadcast('bruin:onboardingRequired', { required: false });
       }
     }, function() {
@@ -62,8 +69,9 @@
 
   // ── Auth validation ───────────────────────────────────────
   c.obCanProceedAuth = function() {
-    return c.ob.clientId && c.ob.apiUrl &&
-           c.ob.authId   && c.ob.authSecret;
+    // Secret optional in UI when already stored server-side
+    var secretOk = !!(c.ob.authSecret || c.ob.authSecretConfigured);
+    return c.ob.clientId && c.ob.apiUrl && c.ob.authId && secretOk;
   };
 
   c.obValidateAuth = function() {
@@ -76,12 +84,15 @@
       apiUrl:     c.ob.apiUrl,
       orgName:    c.ob.orgName,
       authId:     c.ob.authId,
-      authSecret: c.ob.authSecret
+      authSecret: c.ob.authSecret, // blank => server keeps existing
+      authUrl:    c.ob.authUrl
     }).then(function(r) {
       c.ob.authLoading = false;
       if (r.data.success) {
         c.ob.authSuccess = true;
         c.ob.authError   = '';
+        c.ob.authSecretConfigured = true;
+        c.ob.authSecret = ''; // clear password field after save
       } else {
         c.ob.authError   = r.data.error || 'Validation failed.';
         c.ob.authSuccess = false;
@@ -142,25 +153,29 @@
 
   c.obCanNext = function() {
     if (c.obStep === 0) return true;
-    if (c.obStep === 1) return c.ob.authSuccess;
+    if (c.obStep === 1) return c.ob.authSuccess || (c.ob.credentialsPresent && c.obCanProceedAuth());
     if (c.obStep === 2) return c.ob.cmdbSuccess;
     if (c.obStep === 3) return c.ob.catSuccess;
     return true;
   };
 
-  // ── Finish — saves timestamp for 24hr check ───────────────
+  // Allow "use existing credentials" without re-test when already present
+  c.obUseExistingAuth = function() {
+    if (!c.ob.credentialsPresent) return;
+    c.ob.authSuccess = true;
+    c.ob.authError = '';
+  };
+
+  // ── Finish ────────────────────────────────────────────────
   c.obFinish = function() {
     c.obCompleted = true;
     c.obVisible   = false;
-    // Release navigation gate
     $rootScope.$broadcast('bruin:onboardingRequired', { required: false });
     c.server.get({ action: 'setOnboardingComplete' })
       .then(function() {}, function() {});
     $rootScope.$broadcast('bruin:navigate', { page: 'home' });
   };
 
-  // Dismiss — still saves complete so it doesn't re-show
-  // immediately, but 24hr timer still applies
   c.obDismiss = function() {
     c.obVisible   = false;
     c.obDismissed = true;
@@ -177,6 +192,7 @@
     c.ob.cmdbSuccess = false;
     c.ob.catSuccess  = false;
     c.obVisible      = true;
+    c.obCheckAndShow();
     $rootScope.$broadcast('bruin:onboardingRequired', { required: true });
   };
 
@@ -197,6 +213,7 @@
   });
 
   $rootScope.$on('bruin:openOnboarding', function(evt, opts) {
+    c.obCheckAndShow();
     c.obStep         = (opts && opts.step >= 0) ? opts.step : 0;
     c.obCompleted    = false;
     c.obDismissed    = false;
@@ -211,6 +228,7 @@
   $rootScope.$on('bruin:resetOnboarding', function() {
     c.server.get({ action: 'resetOnboarding' }).then(function(r) {
       if (r.data.reset) {
+        c.obCheckAndShow();
         c.obCompleted = false;
         c.obDismissed = false;
         c.obVisible   = true;
@@ -220,7 +238,8 @@
     }, function() {});
   });
 
-};]]></client_script>
+};
+]]></client_script>
         <controller_as>c</controller_as>
         <css>/* Bruin guide: square primary CTA */
 .ob-btn-primary { border-radius: 3px !important; }
@@ -240,27 +259,59 @@
         <roles/>
         <script><![CDATA[(function() {
   var inp = input || {};
+  var P = 'x_g_mtcm_bruin_m_1.';
+
+  function prop(name, def) {
+    return gs.getProperty(P + name, def == null ? '' : def) || '';
+  }
+
+  function setProp(name, value) {
+    if (value === null || value === undefined) return;
+    gs.setProperty(P + name, String(value));
+  }
 
   // ── getOnboardingStatus ──────────────────────────────────
   if (inp.action === 'getOnboardingStatus') {
     try {
-      var pref = gs.getUser().getPreference(
-                   'x_g_mtcm_bruin_m_1.onboarding_complete');
+      var pref = gs.getUser().getPreference(P + 'onboarding_complete');
       data.onboardingComplete = (pref === 'true');
-      var isAdmin   = gs.hasRole('x_g_mtcm_bruin_m_1.admin');
-      var isManager = gs.hasRole('x_g_mtcm_bruin_m_1.manager');
+      var isAdmin   = gs.hasRole(P + 'admin') || gs.hasRole('admin');
+      var isManager = gs.hasRole(P + 'manager');
       data.role      = isAdmin ? 'admin' : (isManager ? 'manager' : 'user');
       data.isAdmin   = isAdmin;
       data.isManager = isManager;
       data.firstName = gs.getUser().getFirstName() || 'there';
-      // Load existing sys_properties for pre-fill
-      data.existingClientId  = gs.getProperty('x_g_mtcm_bruin_m_1.bruin_client_id', '');
-      data.existingApiUrl    = gs.getProperty('x_g_mtcm_bruin_m_1.api_base_url', '');
-      data.existingOrgName   = gs.getProperty('x_g_mtcm_bruin_m_1.org_name', '');
-    } catch(e) {
+
+      // Pre-fill non-secret fields from live sys_properties
+      data.existingClientId  = prop('bruin_client_id');
+      data.existingApiUrl    = prop('api_base_url') || 'https://api.bruin.com';
+      data.existingOrgName   = prop('org_name');
+      data.existingAuthId    = prop('oauth_client_id') || prop('bss_client_id');
+      data.existingAuthUrl   = prop('auth_url') || prop('pricing_token_url') || 'https://api.mettel.net/authorize/token';
+      // Never send the secret back to the browser — only a configured flag
+      data.authSecretConfigured = !!(prop('oauth_client_secret') || prop('bss_client_secret') || prop('pricing_oauth_client_secret'));
+
+      // Auto-detect if credentials already look complete (so wizard can skip force-entry)
+      data.credentialsPresent = !!(
+        data.existingClientId &&
+        data.existingApiUrl &&
+        data.existingAuthId &&
+        data.authSecretConfigured
+      );
+
+      // Optional reason for UI banner
+      if (!data.onboardingComplete && !data.credentialsPresent) {
+        data.reason = 'missing_properties';
+      } else if (!data.onboardingComplete) {
+        data.reason = 'never_completed';
+      } else {
+        data.reason = '';
+      }
+    } catch (e) {
       gs.error('bruin_portal_onboarding getOnboardingStatus: ' + e.message);
       data.onboardingComplete = false;
       data.role = 'user';
+      data.reason = 'missing_properties';
     }
     return;
   }
@@ -269,94 +320,165 @@
   // Saves credentials to sys_properties and tests Bruin connection
   if (inp.action === 'validateAuth') {
     try {
-      var clientId   = inp.clientId   || '';
-      var apiUrl     = inp.apiUrl     || '';
-      var orgName    = inp.orgName    || '';
-      var authId     = inp.authId     || '';
-      var authSecret = inp.authSecret || '';
+      var clientId   = (inp.clientId || '').toString().trim();
+      var apiUrl     = (inp.apiUrl || '').toString().trim();
+      var orgName    = (inp.orgName || '').toString().trim();
+      var authId     = (inp.authId || '').toString().trim();
+      var authSecret = (inp.authSecret || '').toString(); // do not trim secrets aggressively
+      var authUrl    = (inp.authUrl || '').toString().trim() || prop('auth_url') || 'https://api.mettel.net/authorize/token';
+
+      // If secret left blank, reuse existing secret (wizard password fields never pre-fill)
+      if (!authSecret) {
+        authSecret = prop('oauth_client_secret') || prop('bss_client_secret') || prop('pricing_oauth_client_secret') || '';
+      }
 
       if (!clientId || !apiUrl || !authId || !authSecret) {
         data.success = false;
-        data.error   = 'All fields are required.';
+        data.error = 'Bruin Client ID, API URL, OAuth Client ID, and OAuth Client Secret are required. '
+          + (prop('oauth_client_secret') ? 'Secret is already stored — leave the password blank to keep it, or paste a new one.' : 'Secret is not stored yet — paste the OAuth client secret.');
         return;
       }
 
-      // Save sys_properties
-      gs.setProperty('x_g_mtcm_bruin_m_1.bruin_client_id', clientId);
-      gs.setProperty('x_g_mtcm_bruin_m_1.api_base_url',    apiUrl);
-      gs.setProperty('x_g_mtcm_bruin_m_1.org_name',        orgName || 'MetTel');
+      // Core identity / API
+      setProp('bruin_client_id', clientId);
+      setProp('api_base_url', apiUrl);
+      setProp('org_name', orgName || 'MetTel');
 
-      // Test connection via BruinApiHelper
+      // Public API OAuth (used by portal + PHASE2 pricing)
+      setProp('auth_url', authUrl);
+      setProp('oauth_client_id', authId);
+      setProp('oauth_client_secret', authSecret);
+
+      // Keep BSS / pricing mirrors in sync so CatalogSync PHASE2 and helpers work
+      setProp('bss_client_id', authId);
+      setProp('bss_client_secret', authSecret);
+      setProp('prod_bss_client_id', authId);
+      setProp('prod_token_url', authUrl);
+      setProp('prod_api_base', apiUrl);
+      setProp('prod_bss_scope', prop('prod_bss_scope') || 'public_api');
+
+      setProp('pricing_token_url', authUrl);
+      setProp('pricing_oauth_client_id', authId);
+      setProp('pricing_oauth_client_secret', authSecret);
+      setProp('pricing_base_url', prop('pricing_base_url') || apiUrl);
+      setProp('pricing_client_id', clientId);
+
+      // Clear stale tokens so next call re-auths with new secret
+      try { setProp('cached_token', ''); } catch (e1) {}
+      try { setProp('token_expiry', ''); } catch (e2) {}
+      try { setProp('bss_cached_token', ''); } catch (e3) {}
+
+      // Test connection: prefer token endpoint, then a light API call
+      var tokenOk = false;
+      var tokenErr = '';
       try {
-        var helper = new x_g_mtcm_bruin_m_1.BruinApiHelper();
-        var testResp = helper.makeRequest('GET', '/api/Inventory', {
-          clientId: clientId,
-          perPage:  '1',
-          pageNumber: '1'
-        });
-        if (testResp !== null) {
-          data.success = true;
-          data.message = 'Connection verified. Credentials saved.';
+        var rm = new sn_ws.RESTMessageV2();
+        rm.setHttpMethod('POST');
+        rm.setEndpoint(authUrl);
+        rm.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+        rm.setRequestHeader('Accept', 'application/json');
+        rm.setRequestBody(
+          'grant_type=client_credentials&scope=public_api&client_id=' +
+          encodeURIComponent(authId) + '&client_secret=' + encodeURIComponent(authSecret)
+        );
+        var resp = rm.execute();
+        var code = resp.getStatusCode();
+        if (code == 200) {
+          var body = {};
+          try { body = JSON.parse(resp.getBody() || '{}'); } catch (pe) {}
+          if (body.access_token) {
+            tokenOk = true;
+            setProp('cached_token', body.access_token);
+            try {
+              var exp = new GlideDateTime();
+              exp.addSeconds(parseInt(body.expires_in || 3500, 10));
+              setProp('token_expiry', exp.getDisplayValue());
+            } catch (te) {}
+          } else {
+            tokenErr = 'Token response missing access_token';
+          }
         } else {
-          data.success = false;
-          data.error   = 'Connection failed. Check your Client ID and API URL.';
+          tokenErr = 'Token HTTP ' + code + ' ' + String(resp.getBody() || '').substring(0, 160);
         }
-      } catch(apiErr) {
-        data.success = false;
-        data.error   = 'API error: ' + apiErr.message;
+      } catch (tokE) {
+        tokenErr = String(tokE.message || tokE);
       }
-    } catch(e) {
+
+      if (tokenOk) {
+        // Optional inventory smoke test (non-fatal if helper path differs)
+        try {
+          var helper = new x_g_mtcm_bruin_m_1.BruinApiHelper();
+          helper.makeRequest('GET', '/api/Inventory', {
+            clientId: clientId,
+            perPage: '1',
+            pageNumber: '1'
+          });
+        } catch (apiErr) {
+          gs.warn('bruin_portal_onboarding validateAuth inventory smoke: ' + apiErr.message);
+        }
+        data.success = true;
+        data.message = 'Connection verified. OAuth + Bruin credentials saved.';
+        data.authSecretConfigured = true;
+      } else {
+        data.success = false;
+        data.error = 'OAuth token failed: ' + (tokenErr || 'unknown error');
+      }
+    } catch (e) {
       gs.error('bruin_portal_onboarding validateAuth: ' + e.message);
       data.success = false;
-      data.error   = 'Server error: ' + e.message;
+      data.error = 'Server error: ' + e.message;
     }
     return;
   }
 
   // ── runCmdbSync ──────────────────────────────────────────
-  // Triggers BruinInventorySync and returns result
   if (inp.action === 'runCmdbSync') {
     try {
       var syncHelper = new x_g_mtcm_bruin_m_1.BruinInventorySync();
       syncHelper.syncAll();
-      // Count synced CIs
-      var ciCount = new GlideAggregate('cmdb_ci_hardware');
-      ciCount.addQuery('x_g_mtcm_bruin_m_1_u_bruin_inventory_id', '!=', '');
+      var SCOPE = 'x_g_mtcm_bruin_m_1_u_bruin_';
+      var ciCount = new GlideAggregate('cmdb_ci');
+      ciCount.addNotNullQuery(SCOPE + 'inventory_id');
       ciCount.addAggregate('COUNT');
       ciCount.query();
       var count = 0;
-      if (ciCount.next()) count = parseInt(ciCount.getAggregate('COUNT')) || 0;
-      data.success  = true;
-      data.count    = count;
-      data.message  = count + ' devices synced to CMDB successfully.';
-    } catch(e) {
+      if (ciCount.next()) count = parseInt(ciCount.getAggregate('COUNT'), 10) || 0;
+      data.success = true;
+      data.count = count;
+      data.message = count + ' devices synced to CMDB successfully.';
+    } catch (e) {
       gs.error('bruin_portal_onboarding runCmdbSync: ' + e.message);
       data.success = false;
-      data.error   = 'Sync failed: ' + e.message;
+      data.error = 'Sync failed: ' + e.message;
     }
     return;
   }
 
   // ── runCatalogSync ───────────────────────────────────────
-  // Triggers BSS catalog sync and returns product count
   if (inp.action === 'runCatalogSync') {
     try {
-      var catHelper = new x_g_mtcm_bruin_m_1.BruinBssHelper();
-      catHelper.syncCatalog();
-      // Count synced products
+      // Prefer CatalogSync SI (correct path); fall back to BSS helper if present
+      try {
+        new x_g_mtcm_bruin_m_1.BruinCatalogSync().sync();
+      } catch (e1) {
+        var catHelper = new x_g_mtcm_bruin_m_1.BruinBssHelper();
+        if (catHelper.syncCatalog) catHelper.syncCatalog();
+        else throw e1;
+      }
+      var SCOPE2 = 'x_g_mtcm_bruin_m_1_u_bruin_';
       var prodCount = new GlideAggregate('sc_cat_item');
-      prodCount.addQuery('category.title', 'Bruin Mobility');
+      prodCount.addNotNullQuery(SCOPE2 + 'product_id');
       prodCount.addAggregate('COUNT');
       prodCount.query();
       var pCount = 0;
-      if (prodCount.next()) pCount = parseInt(prodCount.getAggregate('COUNT')) || 0;
+      if (prodCount.next()) pCount = parseInt(prodCount.getAggregate('COUNT'), 10) || 0;
       data.success = true;
-      data.count   = pCount;
+      data.count = pCount;
       data.message = pCount + ' products synced to catalog.';
-    } catch(e) {
+    } catch (e) {
       gs.error('bruin_portal_onboarding runCatalogSync: ' + e.message);
       data.success = false;
-      data.error   = 'Catalog sync failed: ' + e.message;
+      data.error = 'Catalog sync failed: ' + e.message;
     }
     return;
   }
@@ -364,10 +486,9 @@
   // ── setOnboardingComplete ────────────────────────────────
   if (inp.action === 'setOnboardingComplete') {
     try {
-      gs.getUser().savePreference(
-        'x_g_mtcm_bruin_m_1.onboarding_complete', 'true');
+      gs.getUser().savePreference(P + 'onboarding_complete', 'true');
       data.saved = true;
-    } catch(e) {
+    } catch (e) {
       data.saved = false;
     }
     return;
@@ -376,32 +497,29 @@
   // ── resetOnboarding ──────────────────────────────────────
   if (inp.action === 'resetOnboarding') {
     try {
-      gs.getUser().savePreference(
-        'x_g_mtcm_bruin_m_1.onboarding_complete', 'false');
+      gs.getUser().savePreference(P + 'onboarding_complete', 'false');
       data.reset = true;
-    } catch(e) {
+    } catch (e) {
       data.reset = false;
     }
     return;
   }
 
 })();
-
-if(input&&input.action==="getFavorites"){var _fgr=new GlideRecord("x_g_mtcm_bruin_m_1_user_favorites");_fgr.addQuery("u_user",gs.getUser().getID());_fgr.query();if(_fgr.next()){try{data.favorites=JSON.parse(_fgr.getValue("u_favorites_json")||"[]");}catch(e){data.favorites=[];}}else{data.favorites=[];}}
-if(input&&input.action==="toggleFavorite"&&input.itemId){var _tgr=new GlideRecord("x_g_mtcm_bruin_m_1_user_favorites");_tgr.addQuery("u_user",gs.getUser().getID());_tgr.query();var _tf=[];var _tid=null;if(_tgr.next()){try{_tf=JSON.parse(_tgr.getValue("u_favorites_json")||"[]");}catch(e){_tf=[];}_tid=_tgr.getUniqueValue();}var _tex=false;var _tkt=[];for(var _ti=0;_ti<_tf.length;_ti++){if(_tf[_ti].itemId===input.itemId){_tex=true;}else{_tkt.push(_tf[_ti]);}}if(!_tex){_tkt.push({itemId:input.itemId,name:input.itemName||"",shortDesc:input.itemDesc||"",price:input.itemPrice||"",addedAt:new GlideDateTime().getDisplayValue()});}var _tv=JSON.stringify(_tkt);if(_tid){var _tu=new GlideRecord("x_g_mtcm_bruin_m_1_user_favorites");_tu.get(_tid);_tu.setValue("u_favorites_json",_tv);_tu.update();}else{var _ti2=new GlideRecord("x_g_mtcm_bruin_m_1_user_favorites");_ti2.setValue("u_user",gs.getUser().getID());_ti2.setValue("u_favorites_json",_tv);_ti2.insert();}data.favorites=_tkt;data.added=!_tex;}]]></script>
+]]></script>
         <servicenow>false</servicenow>
         <sys_class_name>sp_widget</sys_class_name>
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-05-08 20:16:05</sys_created_on>
         <sys_id>f7165ee097bc8fd0c366b217f053af77</sys_id>
-        <sys_mod_count>11</sys_mod_count>
+        <sys_mod_count>21</sys_mod_count>
         <sys_name>Bruin Portal Onboarding</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sp_widget_f7165ee097bc8fd0c366b217f053af77</sys_update_name>
         <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-06-10 15:33:05</sys_updated_on>
+        <sys_updated_on>2026-08-22 05:55:05</sys_updated_on>
         <template><![CDATA[<style>
 /* ── Reset & base ── */
 #bp-ob * { box-sizing: border-box; }
@@ -494,7 +612,7 @@ if(input&&input.action==="toggleFavorite"&&input.itemId){var _tgr=new GlideRecor
 }
 .ob-step-circle.pending {
   background: transparent;
-  border-color: rgba(255,255,255,0.12); color: #3F565F;
+  border-color: rgba(255,255,255,0.12); color: #899FA8;
 }
 .ob-step-line {
   flex: 1; height: 2px; margin: 0 6px;
@@ -532,7 +650,7 @@ if(input&&input.action==="toggleFavorite"&&input.itemId){var _tgr=new GlideRecor
 .ob-field { margin-bottom: 14px; }
 .ob-label {
   display: block; font-size: 11px; font-weight: 600;
-  color: #899FA8; letter-spacing: 1px;
+  color: #B6C4C9; letter-spacing: 1px;
   text-transform: uppercase; margin-bottom: 6px;
   font-family: 'SF Mono', monospace;
 }
@@ -549,7 +667,7 @@ if(input&&input.action==="toggleFavorite"&&input.itemId){var _tgr=new GlideRecor
   border-color: #0A7787;
   box-shadow: 0 0 0 3px rgba(15,118,110,0.15);
 }
-.ob-input::placeholder { color: #0A2E37; }
+.ob-input::placeholder { color: #93A7AF; }
 .ob-row { display: flex; gap: 12px; }
 .ob-row .ob-field { flex: 1; }
 
@@ -663,19 +781,19 @@ if(input&&input.action==="toggleFavorite"&&input.itemId){var _tgr=new GlideRecor
   padding: 11px 18px;
   border: 1px solid rgba(255,255,255,0.12);
   border-radius: 10px; background: transparent;
-  color: #627A84; font-size: 14px; font-weight: 600;
+  color: #fff; font-size: 14px; font-weight: 600;
   cursor: pointer; transition: all 0.2s; font-family: inherit;
 }
 .ob-btn-secondary:hover {
-  border-color: rgba(255,255,255,0.2); color: #899FA8;
+  border-color: rgba(255,255,255,0.2); color: #fff;
 }
 .ob-btn-skip {
   background: none; border: none;
-  font-size: 13px; color: #0A2E37;
+  font-size: 13px; color: #627A84;
   cursor: pointer; padding: 11px 6px;
   font-family: inherit; transition: color 0.2s;
 }
-.ob-btn-skip:hover { color: #627A84; }
+.ob-btn-skip:hover { color: #899FA8; }
 .ob-spinner {
   display: inline-block; width: 14px; height: 14px;
   border: 2px solid rgba(255,255,255,0.2);
@@ -751,7 +869,7 @@ if(input&&input.action==="toggleFavorite"&&input.itemId){var _tgr=new GlideRecor
             <span ng-if="c.obStep > 1">&#10003;</span>
             <span ng-if="c.obStep <= 1">1</span>
           </div>
-          <div class="ob-step-label" ng-style="{color: c.obStep===1 ? '#009894' : '#0A2E37'}">Auth</div>
+          <div class="ob-step-label" ng-style="{color: c.obStep===1 ? '#009894' : '#627A84'}">Auth</div>
         </div>
 
         <div class="ob-step-line" ng-class="c.obStep > 1 ? 'done' : ''"></div>
@@ -763,7 +881,7 @@ if(input&&input.action==="toggleFavorite"&&input.itemId){var _tgr=new GlideRecor
             <span ng-if="c.obStep > 2">&#10003;</span>
             <span ng-if="c.obStep <= 2">2</span>
           </div>
-          <div class="ob-step-label" ng-style="{color: c.obStep===2 ? '#009894' : '#0A2E37'}">CMDB</div>
+          <div class="ob-step-label" ng-style="{color: c.obStep===2 ? '#009894' : '#627A84'}">CMDB</div>
         </div>
 
         <div class="ob-step-line" ng-class="c.obStep > 2 ? 'done' : ''"></div>
@@ -775,7 +893,7 @@ if(input&&input.action==="toggleFavorite"&&input.itemId){var _tgr=new GlideRecor
             <span ng-if="c.obStep > 3">&#10003;</span>
             <span ng-if="c.obStep <= 3">3</span>
           </div>
-          <div class="ob-step-label" ng-style="{color: c.obStep===3 ? '#009894' : '#0A2E37'}">Catalog</div>
+          <div class="ob-step-label" ng-style="{color: c.obStep===3 ? '#009894' : '#627A84'}">Catalog</div>
         </div>
 
       </div>
@@ -824,7 +942,7 @@ if(input&&input.action==="toggleFavorite"&&input.itemId){var _tgr=new GlideRecor
           <div class="ob-field">
             <label class="ob-label">Bruin Client ID</label>
             <input class="ob-input" type="text" ng-model="c.ob.clientId"
-              placeholder="e.g. 9994" />
+              placeholder="e.g. 12345" />
           </div>
           <div class="ob-field">
             <label class="ob-label">Organisation Name</label>
@@ -848,7 +966,8 @@ if(input&&input.action==="toggleFavorite"&&input.itemId){var _tgr=new GlideRecor
           <div class="ob-field">
             <label class="ob-label">OAuth Client Secret</label>
             <input class="ob-input" type="password" ng-model="c.ob.authSecret"
-              placeholder="&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;" />
+              placeholder="{{ c.ob.authSecretConfigured ? 'Already stored — leave blank to keep' : 'Paste OAuth client secret' }}" />
+            <div ng-if="c.ob.authSecretConfigured" style="font-size:11px;color:#6ee7b7;margin-top:6px">Secret is already configured. Leave blank to keep, or paste a new value.</div>
           </div>
         </div>
 
@@ -862,6 +981,10 @@ if(input&&input.action==="toggleFavorite"&&input.itemId){var _tgr=new GlideRecor
           <span ng-if="!c.ob.authLoading && c.ob.authSuccess">&#x2713; Connected — Continue</span>
         </button>
 
+                <button ng-if="c.ob.credentialsPresent && !c.ob.authSuccess" ng-click="c.obUseExistingAuth()"
+          style="width:100%;margin-top:8px;padding:10px;border-radius:10px;background:transparent;border:1px solid #0A7787;color:#6ee7b7;cursor:pointer">
+          Use existing stored credentials
+        </button>
         <!-- Status -->
         <div ng-if="c.ob.authSuccess" class="ob-status success">
           <span class="ob-status-icon">&#x2705;</span>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item">
     <sc_cat_item action="INSERT_OR_UPDATE">
         <access_type>restricted</access_type>
-        <active>true</active>
+        <active>false</active>
         <additional_review>false</additional_review>
         <availability>on_desktop</availability>
         <billable>false</billable>
@@ -68,46 +68,38 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-28 21:33:08</sys_created_on>
         <sys_id>387f5f1b87f73ad0abc387f40cbb35a6</sys_id>
-        <sys_mod_count>7</sys_mod_count>
+        <sys_mod_count>8</sys_mod_count>
         <sys_name>Fujitsu Stylistic Q702 (Verizon)</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_387f5f1b87f73ad0abc387f40cbb35a6</sys_update_name>
-        <sys_updated_by>jpanakala@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-06-03 10:05:12</sys_updated_on>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-08-21 04:58:33</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes>[{"attributeTypeId":13,"attributeTypeName":"IMEI"},{"attributeTypeId":15,"attributeTypeName":"ICCID"},{"attributeTypeId":19,"attributeTypeName":"Upgrade Date"},{"attributeTypeId":22,"attributeTypeName":"Network"}]</u_bruin_attributes>
-        <u_bruin_bill_name/>
-        <u_bruin_brand/>
-        <u_bruin_bss_spec/>
-        <u_bruin_colors/>
-        <u_bruin_mettel_product_type/>
-        <u_bruin_product_id>956</u_bruin_product_id>
-        <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options/>
-        <u_bruin_sku/>
-        <u_bruin_skus>[{"skuId":1424,"sku":"FSQ702VZW","skuDescription":"Intel® Core™ i5-3337U processor (1.8 GHz, up to 2.7 GHz, 3 MB)","skuAttributes":[{"name":"Processor","value":"Intel® Core™ i5-3337U processor (1.8 GHz, up to 2.7 GHz, 3 MB)"},{"name":"Operating System","value":"Windows 8 Pro"},{"name":"Dimensions (WxDxH)","value":"302 x 195 x 12.7 mm"},{"name":"Weight","value":"0.850 kg"},{"name":"Display","value":"29.5 cm (11.6-inch), IPS dual digitizer, (HD), Anti-glare touchscreen, 1,366 x 768 pixel (recommended), 500:1, 400\ncd/m²"},{"name":"Camera","value":"Built-in webcams, HD front camera plus 5.0 megapixel rear camera"},{"name":"Device Type","value":"4G Data Only"},{"name":"Antennas","value":"2x dual band for WLAN, 2x for UMTS/LTE, 1x for Bluetooth (on Bluetooth module)"},{"name":"WLAN","value":"Intel® Centrino® 6205 802.11 a/b/g/n"},{"name":"Shipping Height","value":"0"},{"name":"Shipping Depth","value":"195"},{"name":"Shipping Width","value":"302"},{"name":"Shipping Weight","value":"2.2440"},{"name":"Bill Presentation Name","value":"Fujitsu Stylistic Q702 (VZ)"}]}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Tablet</u_bruin_subcategory>
-        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
-        <u_bruin_visible>true</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>7</version>
+        <version>8</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=387f5f1b87f73ad0abc387f40cbb35a6"/>
     <fx_price action="delete_multiple" query="id=387f5f1b87f73ad0abc387f40cbb35a6"/>

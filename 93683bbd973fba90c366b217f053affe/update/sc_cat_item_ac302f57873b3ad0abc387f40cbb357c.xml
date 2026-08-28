@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item">
     <sc_cat_item action="INSERT_OR_UPDATE">
         <access_type>restricted</access_type>
-        <active>true</active>
+        <active>false</active>
         <additional_review>false</additional_review>
         <availability>on_desktop</availability>
         <billable>false</billable>
@@ -68,46 +68,38 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-28 21:36:23</sys_created_on>
         <sys_id>ac302f57873b3ad0abc387f40cbb357c</sys_id>
-        <sys_mod_count>7</sys_mod_count>
+        <sys_mod_count>8</sys_mod_count>
         <sys_name>Desire S</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_ac302f57873b3ad0abc387f40cbb357c</sys_update_name>
-        <sys_updated_by>jpanakala@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-06-03 10:09:27</sys_updated_on>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-08-21 04:59:54</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes>[{"attributeTypeId":7,"attributeTypeName":"DID"},{"attributeTypeId":8,"attributeTypeName":"IP Address"}]</u_bruin_attributes>
-        <u_bruin_bill_name/>
-        <u_bruin_brand/>
-        <u_bruin_bss_spec/>
-        <u_bruin_colors/>
-        <u_bruin_mettel_product_type/>
-        <u_bruin_product_id>9435</u_bruin_product_id>
-        <u_bruin_product_type>QA</u_bruin_product_type>
-        <u_bruin_purchase_options/>
-        <u_bruin_sku/>
-        <u_bruin_skus>[{"skuId":14037,"sku":"HTC Desire S Silber","skuDescription":"HTC Desire S Silber","skuAttributes":[{"name":"Product Type","value":"Android Phone"},{"name":"Integrated Components","value":"Digital camera, 2nd camera, digital player, GPS receiver, voice recorder"},{"name":"Operating System","value":"Google Android"},{"name":"Rear-facing Camera Resolution","value":"5 Megapixel"},{"name":"Service Provider","value":"Not specified"},{"name":"Wireless Interface","value":"Bluetooth, Wi-Fi"},{"name":"Talk Time","value":"Up to 590 minutes"},{"name":"Standby Time","value":"Up to 455 hours"},{"name":"Color","value":"Silver"},{"name":"Dimensions (WxDxH)","value":"2.4 in x 0.5 in x 4.5 in"},{"name":"Weight","value":"4.6"},{"name":"Display","value":"LCD display - color - 3.7\" - Super LCD"},{"name":"Mobile Broadband Generation","value":"3G"},{"name":"Form Factor","value":"Touch"},{"name":"Technology","value":"WCDMA (UMTS) / GSM"},{"name":"Band","value":"WCDMA (UMTS) / GSM 850/900/1800/1900"},{"name":"Playback Digital Standards","value":"WAV, WMA, AAC, AMR, MP3, OGG, MIDI, M4A , AVI, XviD, MPEG-4, 3GP, WMV9"},{"name":"Supported Memory Card","value":"microSDHC"},{"name":"Supported Social Networks and Blogs","value":"Twitter, Flickr, Facebook"},{"name":"Input Device(s)","value":"Touch sensitive screen (multi-touch)"},{"name":"Mobile Services","value":"Video Call, YouTube"},{"name":"Instant Messaging Services","value":"Yes"},{"name":"User Interface","value":"HTC Sense"}]}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Test1</u_bruin_subcategory>
-        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
-        <u_bruin_visible>true</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>7</version>
+        <version>8</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=ac302f57873b3ad0abc387f40cbb357c"/>
     <fx_price action="delete_multiple" query="id=ac302f57873b3ad0abc387f40cbb357c"/>

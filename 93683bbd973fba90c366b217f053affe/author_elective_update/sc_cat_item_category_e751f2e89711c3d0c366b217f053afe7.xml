@@ -41,7 +41,7 @@
         <update_guid_history>e351f2e84711c3d035c243c9b0cfbbec:-545239771</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Accessories.ZAGG Rugged Book for Apple iPad A16">c03336609751c3d0c366b217f053af14</sys_audit_delete>
+        <sys_audit_delete display_value="">c03336609751c3d0c366b217f053af14</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:50:38</sys_created_on>

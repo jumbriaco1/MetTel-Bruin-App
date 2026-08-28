@@ -41,7 +41,7 @@
         <update_guid_history>9b51f2e88b11c3d09bde8bd84d1e9027:462446611</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Accessories.TC27 MPower Accessory Bundle">56237e209751c3d0c366b217f053af18</sys_audit_delete>
+        <sys_audit_delete display_value="">56237e209751c3d0c366b217f053af18</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:50:31</sys_created_on>

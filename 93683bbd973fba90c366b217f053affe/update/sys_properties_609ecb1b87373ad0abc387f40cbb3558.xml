@@ -11,17 +11,17 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-28 20:19:23</sys_created_on>
         <sys_id>609ecb1b87373ad0abc387f40cbb3558</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>12</sys_mod_count>
         <sys_name>x_g_mtcm_bruin_m_1.oauth_client_secret</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sys_properties_609ecb1b87373ad0abc387f40cbb3558</sys_update_name>
-        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-04-02 19:08:30</sys_updated_on>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-08-24 20:11:52</sys_updated_on>
         <type>password2</type>
-        <value>{{gpaes}}la6eELhzPAhEWtomoc9JGw2j+mSEUpr1HlsraSVofVvFAhNgWjfyPFm1i2U04YdpEqNwhCho5H1a&#13;
-FO2jMFtoTnpV7GMDd+gHdrC75NxLJgI=</value>
+        <value>{{dflt-gpaes}}Uo/CvaLGrIJw6nfXqodr9jjjFE2e8ga1iey44CqcIKJ1ECuGtQ4FTPoVt/V951OqVmFv2PSOxH94&#13;
+o4xi2LOkSB4G59RQ1MUyO5H6PRwQU+Y=</value>
         <write_roles/>
     </sys_properties>
     <sys_translated_text action="delete_multiple" query="documentkey=609ecb1b87373ad0abc387f40cbb3558"/>

@@ -20,7 +20,7 @@
         <run_daysofweek/>
         <run_end/>
         <run_month/>
-        <run_period>1970-01-01 02:00:00</run_period>
+        <run_period>1970-01-01 00:15:00</run_period>
         <run_start>2026-06-29 22:25:26</run_start>
         <run_time>1970-01-01 01:00:00</run_time>
         <run_type>periodically</run_type>
@@ -34,9 +34,9 @@ try {
     gs.setProperty('x_g_mtcm_bruin_m_1.last_user_sync_created', '' + (usync.created || 0));
     gs.setProperty('x_g_mtcm_bruin_m_1.last_user_sync_linked',  '' + (usync.linked || 0));
     gs.setProperty('x_g_mtcm_bruin_m_1.last_user_sync_errors',  '' + (usync.errorCount || 0));
-    __bjlLog.record('user_sync', {status:'success', durationMs:(new GlideDateTime().getNumericValue()-__bjlT0), count:(usync&&usync.scanned!=null?usync.scanned:null), errors:(usync&&usync.errorCount!=null?usync.errorCount:null)});
+    __bjlLog.record('user', {status:'success', durationMs:(new GlideDateTime().getNumericValue()-__bjlT0), count:(usync&&usync.scanned!=null?usync.scanned:null), errors:(usync&&usync.errorCount!=null?usync.errorCount:null)});
 } catch(__bjlErr) {
-    __bjlLog.record('user_sync', {status:'error', durationMs:(new GlideDateTime().getNumericValue()-__bjlT0), error:''+__bjlErr});
+    __bjlLog.record('user', {status:'error', durationMs:(new GlideDateTime().getNumericValue()-__bjlT0), error:''+__bjlErr});
     throw __bjlErr;
 }
 ]]></script>
@@ -44,14 +44,14 @@ try {
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-29 22:25:26</sys_created_on>
         <sys_id>b147ead587fdcb90abc387f40cbb35f1</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>17</sys_mod_count>
         <sys_name>Bruin Mobility — User Directory Sync</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sysauto_script_b147ead587fdcb90abc387f40cbb35f1</sys_update_name>
         <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-06-29 22:25:26</sys_updated_on>
+        <sys_updated_on>2026-08-21 14:53:29</sys_updated_on>
         <time_zone/>
         <upgrade_safe>false</upgrade_safe>
     </sysauto_script>

@@ -41,7 +41,7 @@
         <update_guid_history>c34172a81911c3d01d1df85f92d87af2:1704676976</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Accessories.Arkon Circular 90mm 3M Adhesive Console Dash Base">6b23b2609751c3d0c366b217f053af05</sys_audit_delete>
+        <sys_audit_delete display_value="">6b23b2609751c3d0c366b217f053af05</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:50:36</sys_created_on>

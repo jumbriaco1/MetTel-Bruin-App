@@ -41,7 +41,7 @@
         <update_guid_history>f123fa20b251c3d0d8f3ae5d4cdecd7d:1596811060</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Wireless.Zebra Handheld Wrist Lanyard">45797e689791c3d0c366b217f053af1f</sys_audit_delete>
+        <sys_audit_delete display_value="">45797e689791c3d0c366b217f053af1f</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 19:18:00</sys_created_on>

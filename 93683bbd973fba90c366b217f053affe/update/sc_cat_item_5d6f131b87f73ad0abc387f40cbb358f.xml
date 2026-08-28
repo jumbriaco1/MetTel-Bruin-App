@@ -80,23 +80,6 @@
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes>[{"attributeTypeId":18,"attributeTypeName":"ESN"},{"attributeTypeId":19,"attributeTypeName":"Upgrade Date"},{"attributeTypeId":22,"attributeTypeName":"Network"}]</u_bruin_attributes>
-        <u_bruin_bill_name/>
-        <u_bruin_brand>Apple</u_bruin_brand>
-        <u_bruin_bss_spec>[{"Id":1681,"SpecificationTypeId":1,"ProductId":816,"MeasurementUnitId":0,"MeasurementName":null,"Me</u_bruin_bss_spec>
-        <u_bruin_colors>Black,Punch</u_bruin_colors>
-        <u_bruin_mettel_product_type/>
-        <u_bruin_product_id>816</u_bruin_product_id>
-        <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options>[{"ProductId":816,"IsDraft":false,"ScenarioOptionId":1,"DisplayName":"Device &amp; Service","Code":"devi</u_bruin_purchase_options>
-        <u_bruin_sku>SCHU430VZW</u_bruin_sku>
-        <u_bruin_skus>[{"Id":4274,"SKU":"AppleGalaxyS10Victor-1","Name":"Apple Galaxy S10 Victor Black","Description":null,"IsAvailable":true,"Status":"A","ProductId":816,"SalesforceProductId":"01tEk0000068Oo5IAE","CarrierGroupId":16199,"SKUBruinId":72108,"BruinProductId":69919,"OriginalPrice":4,"DiscountedPrice":4,"ApplyOneTimeRateCard":false,"ItemCatalogs":[],"ItemSpecifications":[{"ProductSpecificationId":1681,"ProductSpecificationTypeId":1,"ProductSpecificationTypeName":"Color","ProductSpecificationDataTypeId":3,"ProductSpecificationDataTypeName":"Color","ProductSpecificationMeasurementUnitId":0,"ProductSpecificationMeasurementUnitValue":null,"ProductSpecificationMeasurementUnitAbbreviation":null,"ProductSpecificationValueId":2794,"ProductSpecificationValue":"Black","ProductSpecificationValueName":"Black","IsActive":true,"ItemSpecificationsAssignments":[]}]},{"Id":4273,"SKU":"AppleGalaxyS10Victor-2","Name":"Apple Galaxy S10 Victor Red","Description":null,"IsAvailable":true,"Status":"A","ProductId":816,"SalesforceProductId":"01tEk0000068O4xIAE","CarrierGroupId":16199,"SKUBruinId":72107,"BruinProductId":69919,"OriginalPrice":5,"DiscountedPrice":5,"ApplyOneTimeRateCard":false,"ItemCatalogs":[],"ItemSpecifications":[{"ProductSpecificationId":1681,"ProductSpecificationTypeId":1,"ProductSpecificationTypeName":"Color","ProductSpecificationDataTypeId":3,"ProductSpecificationDataTypeName":"Color","ProductSpecificationMeasurementUnitId":0,"ProductSpecificationMeasurementUnitValue":null,"ProductSpecificationMeasurementUnitAbbreviation":null,"ProductSpecificationValueId":2793,"ProductSpecificationValue":"Red","ProductSpecificationValueName":"Punch","IsActive":true,"ItemSpecificationsAssignments":[]}]}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Basic Phone</u_bruin_subcategory>
-        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
-        <u_bruin_visible>false</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
         <version>9</version>
@@ -105,9 +88,18 @@
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=5d6f131b87f73ad0abc387f40cbb358f"/>
     <fx_price action="delete_multiple" query="id=5d6f131b87f73ad0abc387f40cbb358f"/>

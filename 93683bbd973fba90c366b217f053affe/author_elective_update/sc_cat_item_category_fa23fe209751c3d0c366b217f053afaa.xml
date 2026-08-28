@@ -41,7 +41,7 @@
         <update_guid_history>7623fe204151c3d0117287b3d1c3dbaf:1571567878</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Wireless.OtterBox Defender Case for Apple iPhone 15/14/13/16e">2e69b6689791c3d0c366b217f053af4e</sys_audit_delete>
+        <sys_audit_delete display_value="">2e69b6689791c3d0c366b217f053af4e</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 19:17:51</sys_created_on>

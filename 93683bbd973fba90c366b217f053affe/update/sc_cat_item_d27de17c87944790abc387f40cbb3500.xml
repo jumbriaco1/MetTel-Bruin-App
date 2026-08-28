@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item">
     <sc_cat_item action="INSERT_OR_UPDATE">
         <access_type>restricted</access_type>
-        <active>true</active>
+        <active>false</active>
         <additional_review>false</additional_review>
         <availability>on_desktop</availability>
         <billable>false</billable>
@@ -49,7 +49,7 @@
         <order>0</order>
         <ordered_item_link/>
         <owner display_value="Olufemi Ajisebutu">b397900f87d1d610e433ec680cbb35c1</owner>
-        <picture>/sys_attachment.do?sys_id=eb151da297198b10c366b217f053af64</picture>
+        <picture>/sys_attachment.do?sys_id=eb151da297198b</picture>
         <preview>JavaScript: popupOpenStandard("com.glideapp.servicecatalog_cat_item_view.do?v=1&amp;sysparm_id=d27de17c87944790abc387f40cbb3500&amp;sysparm_preview=true", "summary");</preview>
         <price>0</price>
         <published_ref/>
@@ -68,46 +68,38 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-04-14 15:21:43</sys_created_on>
         <sys_id>d27de17c87944790abc387f40cbb3500</sys_id>
-        <sys_mod_count>101</sys_mod_count>
+        <sys_mod_count>102</sys_mod_count>
         <sys_name>Clone-19273-Google Pixel 8 -Revert API</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_d27de17c87944790abc387f40cbb3500</sys_update_name>
-        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-07-14 09:03:06</sys_updated_on>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-08-21 05:00:28</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes/>
-        <u_bruin_bill_name/>
-        <u_bruin_brand/>
-        <u_bruin_bss_spec>{"imageUrl":"https://d3qikp41v4aj3j.cloudfront.net/79552e2a-d3de-429a-afc4-324202e4a5e8.jpg","imageDataUrl":"https://d3qikp41v4aj3j.cloudfront.net/79552e2a-d3de-429a-afc4-324202e4a5e8.jpg","carriers":[{"id":85,"name":"Verizon","groupId":33734,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/ef2c80c5-504e-43ce-929a-8f688cbfa011.png"},{"id":86,"name":"T-Mobile","groupId":33734,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/9aa16d0f-edc7-4edc-883f-c3ac7bcf8197.png"},{"id":359,"name":"Sprint","groupId":33734,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/1bb4dc9c-19fc-472c-bc2e-31db14802bb8.png"},{"id":361,"name":"Single SIM 1.0","groupId":33734,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/67f347e3-0c16-4a80-84ce-1f459cccb9b5.png"}],"plans":[{"section":"Plans","isSecondary":false,"items":[{"name":"RateCard Plan 1","price":34.99,"billingFrequency":"","recurring":false},{"name":"RateCard Plan 2","price":21.99,"billingFrequency":"","recurring":false},{"name":"RateCard Plan 3","price":34.99,"billingFrequency":"","recurring":false},{"name":"RateCard Plan 5","price":34.99,"billingFrequency":"","recurring":false},{"name":"RateCard Plan 6","price":72,"billingFrequency":"","recurring":false}]},{"section":"Features","isSecondary":false,"items":[{"name":"ZXCVB-AutomationFeature-1","price":11,"billingFrequency":"","recurring":false},{"name":"ZXCVB-AutomationFeature-1","price":11,"billingFrequency":"","recurring":false},{"name":"ZXCVB-AutomationFeature-2","price":16,"billingFrequency":"","recurring":false},{"name":"ZXCVB-AutomationFeature-2","price":16,"billingFrequency":"","recurring":false},{"name":"ZXCVB-AutomationFeature-3","price":15,"billingFrequency":"","recurring":false},{"name":"ZXCVB-AutomationFeature-3","price":15,"billingFrequency":"","recurring":false},{"name":"AutomationFeatureRD04P28M","price":12,"billingFrequency":"","recurring":false},{"name":"AutomationFeatureRD04P28M","price":12,"billingFrequency":"","recurring":false},{"name":"AutomationFeature11QUHKJZ001","price":13,"billingFrequency":"","recurring":false},{"name":"AutomationFeature11QUHKJZ001","price":13,"billingFrequency":"","recurring":false},{"name":"AutomationFeaturePSYITE3Z","price":12,"billingFrequency":"","recurring":false},{"name":"AutomationFeaturePSYITE3Z","price":12,"billingFrequency":"","recurring":false}]},{"section":" International Plans","isSecondary":false,"items":[{"name":"Cloud Storage 100Gb - PON RDY","price":2.99,"billingFrequency":"","recurring":false},{"name":"Cloud Storage 100Gb - PON RDY","price":2.99,"billingFrequency":"","recurring":false},{"name":"Data Tethering","price":0,"billingFrequency":"","recurring":false},{"name":"Data Tethering","price":0,"billingFrequency":"","recurring":false}]},{"section":"Single Sim Data Plans","isSecondary":false,"items":[{"name":"SingleSim-1","price":13,"billingFrequency":"","recurring":false},{"name":"SingleSim-2","price":13,"billingFrequency":"","recurring":false},{"name":"SingleSim-3","price":12,"billingFrequency":"","recurring":false},{"name":"SingleSim-4","price":12,"billingFrequency":"","recurring":false},{"name":"SingleSim-5","price":12,"billingFrequency":"","recurring":false},{"name":"SingleSim-6","price":12,"billingFrequency":"","recurring":false},{"name":"SingleSim-7","price":13,"billingFrequency":"","recurring":false},{"name":"SingleSim-8","price":13,"billingFrequency":"","recurring":false}]},{"section":"Mobile Device Management","isSecondary":false,"items":[{"name":"(DONT EDIT)MetTel - Mobile Deploy","price":5,"billingFrequency":"","recurring":false},{"name":"(DONT EDIT)MetTel - Mobile Deploy","price":5,"billingFrequency":"","recurring":false}]},{"section":" eSIM Add-a-Line","isSecondary":true,"items":[{"name":"Second Network - Unlimited Talk, Text &amp; 1GB Data Pooled","price":13,"billingFrequency":"","recurring":false}]}],"tethering":"Data Tethering","scenarioOptions":[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"code":"changeService","label":"Change Service"},{"code":"changeDevice","label":"Change Device"},{"code":"changeDeviceAndService","label":"Change Device &amp; Service"},{"code":"deviceMRC","label":"Device Only + MRC"}],"skus":[{"sku":"bgh","bruinSkuId":89246,"name":"Clone-19273-Google Pixel 8 -Revert API 64 GB - Blue","price":200,"inStock":true,"specs":{"Memory":"64 GB","Color":"[FREETEXT]#00B0D1"},"purchasingOptions":[{"name":"One Time","price":200,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"bvc","bruinSkuId":89244,"name":"Clone-19273-Google Pixel 8 -Revert API 64 GB - Black","price":100,"inStock":true,"specs":{"Memory":"64 GB","Color":"Black"},"purchasingOptions":[{"name":"One Time","price":100,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"bjh","bruinSkuId":89247,"name":"Clone-19273-Google Pixel 8 -Revert API 128 GB - Blue","price":200,"inStock":true,"specs":{"Memory":"128 GB","Color":"[FREETEXT]#00B0D1"},"purchasingOptions":[{"name":"One Time","price":200,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"bnm","bruinSkuId":89245,"name":"Clone-19273-Google Pixel 8 -Revert API 128 GB - Black","price":100,"inStock":true,"specs":{"Color":"Black","Memory":"128 GB"},"purchasingOptions":[{"name":"One Time","price":100,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"asd","bruinSkuId":89242,"name":"Clone-19273-Google Pixel 8 -Revert API 64 GB - Silver","price":300,"inStock":true,"specs":{"Memory":"64 GB","Color":"[FREETEXT]#C0C0C0"},"purchasingOptions":[{"name":"One Time","price":300,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"cxz","bruinSkuId":89243,"name":"Clone-19273-Google Pixel 8 -Revert API 128 GB - Silver","price":300,"inStock":true,"specs":{"Memory":"128 GB","Color":"[FREETEXT]#C0C0C0"},"purchasingOptions":[{"name":"One Time","price":300,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]}]}</u_bruin_bss_spec>
-        <u_bruin_colors>[FREETEXT]#00B0D1,Black,[FREETEXT]#C0C0C0</u_bruin_colors>
-        <u_bruin_mettel_product_type/>
-        <u_bruin_product_id>1937</u_bruin_product_id>
-        <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options>[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"co</u_bruin_purchase_options>
-        <u_bruin_sku>bgh</u_bruin_sku>
-        <u_bruin_skus>[{"sku":"bgh","skuId":7679,"bruinSkuId":89246,"name":"Clone-19273-Google Pixel 8 -Revert API 64 GB - Blue","available":true,"status":"A"},{"sku":"bvc","skuId":7677,"bruinSkuId":89244,"name":"Clone-19273-Google Pixel 8 -Revert API 64 GB - Black","available":true,"status":"A"},{"sku":"bjh","skuId":7680,"bruinSkuId":89247,"name":"Clone-19273-Google Pixel 8 -Revert API 128 GB - Blue","available":true,"status":"A"},{"sku":"bnm","skuId":7678,"bruinSkuId":89245,"name":"Clone-19273-Google Pixel 8 -Revert API 128 GB - Black","available":true,"status":"A"},{"sku":"asd","skuId":7675,"bruinSkuId":89242,"name":"Clone-19273-Google Pixel 8 -Revert API 64 GB - Silver","available":true,"status":"A"},{"sku":"cxz","skuId":7676,"bruinSkuId":89243,"name":"Clone-19273-Google Pixel 8 -Revert API 128 GB - Silver","available":true,"status":"A"}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Smart Phone</u_bruin_subcategory>
-        <u_bruin_sync_enabled>true</u_bruin_sync_enabled>
-        <u_bruin_visible>false</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>101</version>
+        <version>102</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=d27de17c87944790abc387f40cbb3500"/>
     <fx_price action="delete_multiple" query="id=d27de17c87944790abc387f40cbb3500"/>
@@ -133,7 +125,6 @@
         <chunk_size_bytes>700000</chunk_size_bytes>
         <compressed>true</compressed>
         <content_type>image/jpeg</content_type>
-        <encryption_context/>
         <file_name>bruin_1937.jpg</file_name>
         <hash>d0195b6b3133f48340020987883539832d2804cf679a6a849a26fb3a421871da</hash>
         <image_height>637</image_height>

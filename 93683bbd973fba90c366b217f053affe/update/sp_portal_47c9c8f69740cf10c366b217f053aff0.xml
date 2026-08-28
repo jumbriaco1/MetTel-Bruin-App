@@ -18,7 +18,7 @@
         <kb_knowledge_page/>
         <login_page/>
         <logo/>
-        <logo_alt_text/>
+        <logo_alt_text>Bruin Mobility</logo_alt_text>
         <notfound_page/>
         <quick_start_config/>
         <rtl_enabled>false</rtl_enabled>
@@ -33,15 +33,15 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-04-08 02:58:24</sys_created_on>
         <sys_id>47c9c8f69740cf10c366b217f053aff0</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>4</sys_mod_count>
         <sys_name>Bruin Mobility</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sp_portal_47c9c8f69740cf10c366b217f053aff0</sys_update_name>
-        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-04-08 02:58:24</sys_updated_on>
-        <theme/>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-07-30 15:52:30</sys_updated_on>
+        <theme display_value="Bruin 2.0">1aea9f2e87d24fd0abc387f40cbb358c</theme>
         <title>Bruin Mobility</title>
         <ts_index_group/>
         <url_suffix>bruin_portal</url_suffix>

@@ -49,7 +49,7 @@
         <order>0</order>
         <ordered_item_link/>
         <owner display_value="Olufemi Ajisebutu">b397900f87d1d610e433ec680cbb35c1</owner>
-        <picture>/sys_attachment.do?sys_id=db0c6cdf97954750c366b217f053af36</picture>
+        <picture>/sys_attachment.do?sys_id=db0c6cdf979547</picture>
         <preview>JavaScript: popupOpenStandard("com.glideapp.servicecatalog_cat_item_view.do?v=1&amp;sysparm_id=276d617c87944790abc387f40cbb356d&amp;sysparm_preview=true", "summary");</preview>
         <price>0</price>
         <published_ref/>
@@ -80,23 +80,6 @@
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes/>
-        <u_bruin_bill_name>Apple iPhone 16 Pro Max</u_bruin_bill_name>
-        <u_bruin_brand>Apple</u_bruin_brand>
-        <u_bruin_bss_spec>{"specs":[{"Id":4137,"SpecificationTypeId":170,"ProductId":2031,"MeasurementUnitId":0,"MeasurementName":null,"MeasurementAbbreviation":null,"IsActive":true,"SetBySKU":false,"SpecificationName":"Bill Presentation Name","DataTypeId":5,"DataTypeName":"Free text","Measurement":null,"CreatedAt":null,"CreatedBy":null,"ModifiedAt":null,"ModifiedBy":null,"IsVisible":true,"ProductSpecificationValues":[{"Id":6911,"ProductSpecificationId":4137,"Name":null,"Value":"Apple iPhone 16 Pro Max","IsActive":true,"CreatedAt":null,"CreatedBy":null,"ProductSpecificationAssignments":[]}]},{"Id":4136,"SpecificationTypeId":1,"ProductId":2031,"MeasurementUnitId":0,"MeasurementName":null,"MeasurementAbbreviation":null,"IsActive":true,"SetBySKU":true,"SpecificationName":"Color","DataTypeId":3,"DataTypeName":"Color","Measurement":null,"CreatedAt":null,"CreatedBy":null,"ModifiedAt":null,"ModifiedBy":null,"IsVisible":true,"ProductSpecificationValues":[{"Id":6910,"ProductSpecificationId":4136,"Name":"Black","Value":"Black","IsActive":true,"CreatedAt":null,"CreatedBy":null,"ProductSpecificationAssignments":[]}]},{"Id":4138,"SpecificationTypeId":183,"ProductId":2031,"MeasurementUnitId":0,"MeasurementName":null,"MeasurementAbbreviation":null,"IsActive":true,"SetBySKU":false,"SpecificationName":"MetTel_ProductType","DataTypeId":5,"DataTypeName":"Free text","Measurement":null,"CreatedAt":null,"CreatedBy":null,"ModifiedAt":null,"ModifiedBy":null,"IsVisible":true,"ProductSpecificationValues":[{"Id":6912,"ProductSpecificationId":4138,"Name":null,"Value":"EM","IsActive":true,"CreatedAt":null,"CreatedBy":null,"ProductSpecificationAssignments":[]}]},{"Id":4135,"SpecificationTypeId":158,"ProductId":2031,"MeasurementUnitId":6,"MeasurementName":"Gigabytes","MeasurementAbbreviation":"GB","IsActive":true,"SetBySKU":true,"SpecificationName":"Storage","DataTypeId":2,"DataTypeName":"Capacity","Measurement":"Gigabytes","CreatedAt":null,"CreatedBy":null,"ModifiedAt":null,"ModifiedBy":null,"IsVisible":true,"ProductSpecificationValues":[{"Id":6908,"ProductSpecificationId":4135,"Name":null,"Value":"256","IsActive":true,"CreatedAt":null,"CreatedBy":null,"ProductSpecificationAssignments":[]},{"Id":6909,"ProductSpecificationId":4135,"Name":null,"Value":"512","IsActive":true,"CreatedAt":null,"CreatedBy":null,"ProductSpecificationAssignments":[]}]}],"imageUrl":""}</u_bruin_bss_spec>
-        <u_bruin_colors>Black</u_bruin_colors>
-        <u_bruin_mettel_product_type/>
-        <u_bruin_product_id>2031</u_bruin_product_id>
-        <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options>[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"co</u_bruin_purchase_options>
-        <u_bruin_sku>MYW33LL/A</u_bruin_sku>
-        <u_bruin_skus>[{"sku":"MYW33LL/A","skuId":8015,"bruinSkuId":89577,"name":"Apple iPhone 16 Pro Max 256 GB - Black","available":true,"status":"A"},{"sku":"MYW73LL/A","skuId":8016,"bruinSkuId":89625,"name":"Apple iPhone 16 Pro Max 512 GB - Black","available":true,"status":"A"}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Smart Phone</u_bruin_subcategory>
-        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
-        <u_bruin_visible>true</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
         <version>17</version>
@@ -105,9 +88,18 @@
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=276d617c87944790abc387f40cbb356d"/>
     <fx_price action="delete_multiple" query="id=276d617c87944790abc387f40cbb356d"/>
@@ -133,7 +125,6 @@
         <chunk_size_bytes>700000</chunk_size_bytes>
         <compressed>true</compressed>
         <content_type>image/svg+xml</content_type>
-        <encryption_context/>
         <file_name>product.svg</file_name>
         <hash>8702b894f5fc32c4b3bda06d3252b7881189965b1ecb928dddb1775ad5e04bf1</hash>
         <image_height/>
@@ -173,7 +164,6 @@
         <chunk_size_bytes>700000</chunk_size_bytes>
         <compressed>true</compressed>
         <content_type>image/svg+xml</content_type>
-        <encryption_context/>
         <file_name>stock.svg</file_name>
         <hash>b99d0a03a0e9bcf740993a97cf265b15b0f1d4a1e22f14165660b34259b0932d</hash>
         <image_height/>

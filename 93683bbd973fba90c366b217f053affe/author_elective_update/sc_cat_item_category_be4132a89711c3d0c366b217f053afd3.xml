@@ -41,7 +41,7 @@
         <update_guid_history>ba4132a88711c3d07cc085459c01cfd8:1200302070</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Accessories.Apple Pencil - 1st Gen for iPad 10.2&quot; &amp; iPad Mini 5">8033f2609751c3d0c366b217f053afb4</sys_audit_delete>
+        <sys_audit_delete display_value="">8033f2609751c3d0c366b217f053afb4</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:50:38</sys_created_on>

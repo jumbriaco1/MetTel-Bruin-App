@@ -41,7 +41,7 @@
         <update_guid_history>cd33f660b251c3d08c1839c98d69213b:-1600796124</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Wireless.Zebra ET40/ET45 10&quot; Expansion Back for Powerpack">70793e689791c3d0c366b217f053afe2</sys_audit_delete>
+        <sys_audit_delete display_value="">70793e689791c3d0c366b217f053afe2</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 19:17:59</sys_created_on>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item">
     <sc_cat_item action="INSERT_OR_UPDATE">
         <access_type>restricted</access_type>
-        <active>true</active>
+        <active>false</active>
         <additional_review>false</additional_review>
         <availability>on_desktop</availability>
         <billable>false</billable>
@@ -49,7 +49,7 @@
         <order>0</order>
         <ordered_item_link/>
         <owner display_value="Olufemi Ajisebutu">b397900f87d1d610e433ec680cbb35c1</owner>
-        <picture>/sys_attachment.do?sys_id=4c251da297198b10c366b217f053aff6</picture>
+        <picture>/sys_attachment.do?sys_id=4c251da297198b</picture>
         <preview>JavaScript: popupOpenStandard("com.glideapp.servicecatalog_cat_item_view.do?v=1&amp;sysparm_id=e8ed69fc87944790abc387f40cbb35ab&amp;sysparm_preview=true", "summary");</preview>
         <price>0</price>
         <published_ref/>
@@ -68,46 +68,38 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-04-14 15:23:31</sys_created_on>
         <sys_id>e8ed69fc87944790abc387f40cbb35ab</sys_id>
-        <sys_mod_count>97</sys_mod_count>
+        <sys_mod_count>98</sys_mod_count>
         <sys_name>[DONT EDIT] [Automation] TCL Flip 2</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_e8ed69fc87944790abc387f40cbb35ab</sys_update_name>
-        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-07-14 09:03:07</sys_updated_on>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-08-21 05:00:42</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes/>
-        <u_bruin_bill_name>TCL Flip 2</u_bruin_bill_name>
-        <u_bruin_brand/>
-        <u_bruin_bss_spec>{"imageUrl":"https://d3qikp41v4aj3j.cloudfront.net/2531f017-0ec5-44c7-8eda-db6b06d7c455.png","imageDataUrl":"https://d3qikp41v4aj3j.cloudfront.net/2531f017-0ec5-44c7-8eda-db6b06d7c455.png","carriers":[{"id":9,"name":"AT&amp;T","groupId":28265,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/69665f13-4b9e-4843-9e14-69069cf7f9a2.png"},{"id":85,"name":"Verizon","groupId":28265,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/ef2c80c5-504e-43ce-929a-8f688cbfa011.png"},{"id":86,"name":"T-Mobile","groupId":28265,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/9aa16d0f-edc7-4edc-883f-c3ac7bcf8197.png"}],"plans":[{"section":"Basic Phone Plans","isSecondary":false,"items":[{"name":"AutomationPlan-1","price":12,"billingFrequency":"","recurring":false},{"name":"AutomationPlan-2","price":12,"billingFrequency":"","recurring":false},{"name":"AutomationPlan-3","price":12,"billingFrequency":"","recurring":false},{"name":"AutomationPlan-4","price":12,"billingFrequency":"","recurring":false},{"name":"AutomationPlan-5","price":14,"billingFrequency":"","recurring":false},{"name":"AutomationPlan-6","price":14,"billingFrequency":"","recurring":false}]}],"tethering":"","scenarioOptions":[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"code":"changeService","label":"Change Service"},{"code":"changeDevice","label":"Change Device"},{"code":"changeDeviceAndService","label":"Change Device &amp; Service"},{"code":"deviceMRC","label":"Device Only + MRC"}],"skus":[{"sku":"4058G-2A9CUS2","bruinSkuId":74614,"name":"[DONT EDIT] [Automation] TCL Flip 2","price":100.99,"inStock":true,"specs":{},"purchasingOptions":[{"name":"One Time","price":100.99,"term":0,"recurring":false,"suf":""},{"name":"24 Months MDaaS","price":4.66,"term":0,"recurring":true,"suf":"/mo"}]}]}</u_bruin_bss_spec>
-        <u_bruin_colors/>
-        <u_bruin_mettel_product_type>EM</u_bruin_mettel_product_type>
-        <u_bruin_product_id>1647</u_bruin_product_id>
-        <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options>[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"co</u_bruin_purchase_options>
-        <u_bruin_sku>4058G-2A9CUS2</u_bruin_sku>
-        <u_bruin_skus>[{"sku":"4058G-2A9CUS2","skuId":6782,"bruinSkuId":74614,"name":"[DONT EDIT] [Automation] TCL Flip 2","available":true,"status":"A"}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Basic Phone</u_bruin_subcategory>
-        <u_bruin_sync_enabled>true</u_bruin_sync_enabled>
-        <u_bruin_visible>false</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>97</version>
+        <version>98</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=e8ed69fc87944790abc387f40cbb35ab"/>
     <fx_price action="delete_multiple" query="id=e8ed69fc87944790abc387f40cbb35ab"/>
@@ -133,7 +125,6 @@
         <chunk_size_bytes>700000</chunk_size_bytes>
         <compressed>true</compressed>
         <content_type>image/png</content_type>
-        <encryption_context/>
         <file_name>bruin_1647.png</file_name>
         <hash>fca12e1d8dc9dfde942781389cc28c93f3a63d9c1451c68fcfb650cf1b8428fa</hash>
         <image_height>260</image_height>

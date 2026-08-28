@@ -24,7 +24,7 @@
         <scoped_administration>false</scoped_administration>
         <short_description>Wireless &amp; Mobility</short_description>
         <source>x_g_mtcm_bruin_m_1</source>
-        <store_correlation_id>REPOAPP0000108287</store_correlation_id>
+        <store_correlation_id>REPOAPP0000111849</store_correlation_id>
         <store_url/>
         <subscription_entitlement/>
         <sys_class_name>sys_app</sys_class_name>
@@ -32,16 +32,16 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-24 07:31:21</sys_created_on>
         <sys_id>93683bbd973fba90c366b217f053affe</sys_id>
-        <sys_mod_count>6</sys_mod_count>
+        <sys_mod_count>8</sys_mod_count>
         <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-07-13 15:47:49</sys_updated_on>
+        <sys_updated_on>2026-08-28 21:46:35</sys_updated_on>
         <template/>
         <trackable>true</trackable>
         <uninstall_blocked>false</uninstall_blocked>
         <user_role/>
         <vendor/>
         <vendor_prefix/>
-        <version>2.1.0</version>
+        <version>2.1.1</version>
     </sys_app>
     <sys_translated_text action="delete_multiple" query="documentkey=93683bbd973fba90c366b217f053affe"/>
     <sys_attachment action="INSERT_OR_UPDATE">
@@ -49,7 +49,6 @@
         <chunk_size_bytes>700000</chunk_size_bytes>
         <compressed>true</compressed>
         <content_type>image/png</content_type>
-        <encryption_context/>
         <file_name>download.png</file_name>
         <hash>beb552d15cc97ecfaebaafbb9ee51cfcb4472e410ba0711a5182d9c724845734</hash>
         <image_height>124</image_height>

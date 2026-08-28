@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="x_g_mtcm_bruin_m_1_bruin_line_status" label="Bruin Line Status" language="en" table="sc_req_item">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>x_g_mtcm_bruin_m_1_bruin_line_status</element>
+            <help/>
+            <hint/>
+            <label>Bruin Line Status</label>
+            <language>en</language>
+            <name>sc_req_item</name>
+            <plural>Bruin Line Status</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>jumbriaco@mettel.net</sys_created_by>
+            <sys_created_on>2026-07-14 16:46:37</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Bruin Line Status</sys_name>
+            <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
+            <sys_update_name>sys_documentation_sc_req_item_x_g_mtcm_bruin_m_1_bruin_line_status_en</sys_update_name>
+            <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+            <sys_updated_on>2026-07-14 16:46:37</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

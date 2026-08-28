@@ -41,7 +41,7 @@
         <update_guid_history>5241fe68ad11c3d0bc0c664e6fe148b2:-19599140</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Accessories.Apple Smart Keyboard for iPad 10.2&quot;">7423f6209751c3d0c366b217f053afd0</sys_audit_delete>
+        <sys_audit_delete display_value="">7423f6209751c3d0c366b217f053afd0</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:50:24</sys_created_on>

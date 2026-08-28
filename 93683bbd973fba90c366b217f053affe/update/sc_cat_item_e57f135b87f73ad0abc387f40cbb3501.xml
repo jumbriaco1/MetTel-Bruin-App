@@ -80,23 +80,6 @@
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes>[{"attributeTypeId":8,"attributeTypeName":"IP Address"},{"attributeTypeId":13,"attributeTypeName":"IMEI"},{"attributeTypeId":15,"attributeTypeName":"ICCID"},{"attributeTypeId":18,"attributeTypeName":"ESN"},{"attributeTypeId":19,"attributeTypeName":"Upgrade Date"},{"attributeTypeId":22,"attributeTypeName":"Network"},{"attributeTypeId":25,"attributeTypeName":"MAC Address"}]</u_bruin_attributes>
-        <u_bruin_bill_name/>
-        <u_bruin_brand>MetTel</u_bruin_brand>
-        <u_bruin_bss_spec>[{"Id":2021,"SpecificationTypeId":84,"ProductId":980,"MeasurementUnitId":3,"MeasurementName":"Bytes"</u_bruin_bss_spec>
-        <u_bruin_colors/>
-        <u_bruin_mettel_product_type/>
-        <u_bruin_product_id>980</u_bruin_product_id>
-        <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options>[{"ProductId":980,"IsDraft":false,"ScenarioOptionId":1,"DisplayName":"Device &amp; Service","Code":"devi</u_bruin_purchase_options>
-        <u_bruin_sku>OPTNVCGVZW</u_bruin_sku>
-        <u_bruin_skus>[{"Id":4811,"SKU":"DRAFT123","Name":"Test Draft123ffe 64 B","Description":null,"IsAvailable":true,"Status":"A","ProductId":980,"SalesforceProductId":"01tEk0000077qc9IAA","CarrierGroupId":0,"SKUBruinId":72584,"BruinProductId":70069,"OriginalPrice":22,"DiscountedPrice":22,"ApplyOneTimeRateCard":false,"ItemCatalogs":[],"ItemSpecifications":[{"ProductSpecificationId":2021,"ProductSpecificationTypeId":84,"ProductSpecificationTypeName":"SPECTEST52401","ProductSpecificationDataTypeId":2,"ProductSpecificationDataTypeName":"Capacity","ProductSpecificationMeasurementUnitId":3,"ProductSpecificationMeasurementUnitValue":"Bytes","ProductSpecificationMeasurementUnitAbbreviation":"B","ProductSpecificationValueId":3383,"ProductSpecificationValue":"64","ProductSpecificationValueName":null,"IsActive":true,"ItemSpecificationsAssignments":[]}]},{"Id":4812,"SKU":"DRAFT456","Name":"Test Draft123ffe 128 B","Description":null,"IsAvailable":true,"Status":"A","ProductId":980,"SalesforceProductId":"01tEk0000077qaXIAQ","CarrierGroupId":0,"SKUBruinId":72585,"BruinProductId":70069,"OriginalPrice":11,"DiscountedPrice":11,"ApplyOneTimeRateCard":false,"ItemCatalogs":[],"ItemSpecifications":[{"ProductSpecificationId":2021,"ProductSpecificationTypeId":84,"ProductSpecificationTypeName":"SPECTEST52401","ProductSpecificationDataTypeId":2,"ProductSpecificationDataTypeName":"Capacity","ProductSpecificationMeasurementUnitId":3,"ProductSpecificationMeasurementUnitValue":"Bytes","ProductSpecificationMeasurementUnitAbbreviation":"B","ProductSpecificationValueId":3384,"ProductSpecificationValue":"128","ProductSpecificationValueName":null,"IsActive":true,"ItemSpecificationsAssignments":[]}]}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Machine to Machine</u_bruin_subcategory>
-        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
-        <u_bruin_visible>false</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
         <version>9</version>
@@ -105,9 +88,18 @@
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=e57f135b87f73ad0abc387f40cbb3501"/>
     <fx_price action="delete_multiple" query="id=e57f135b87f73ad0abc387f40cbb3501"/>

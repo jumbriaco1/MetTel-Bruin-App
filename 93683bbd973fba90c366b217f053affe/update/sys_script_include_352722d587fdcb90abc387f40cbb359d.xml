@@ -13,7 +13,7 @@
 BruinUserSync.prototype = {
     initialize: function() {
         this.SCOPE         = 'x_g_mtcm_bruin_m_1_u_bruin_';
-        this.clientId      = gs.getProperty('x_g_mtcm_bruin_m_1.bruin_client_id', '9994');
+        this.clientId      = gs.getProperty('x_g_mtcm_bruin_m_1.bruin_client_id', '');
         this.enabled       = gs.getProperty('x_g_mtcm_bruin_m_1.user_sync_enabled', 'true') === 'true';
         this.createMissing = gs.getProperty('x_g_mtcm_bruin_m_1.user_sync_create_missing', 'true') === 'true';
         this.scanned   = 0;   // distinct assignees processed
@@ -199,13 +199,13 @@ BruinUserSync.prototype = {
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-29 22:24:52</sys_created_on>
         <sys_id>352722d587fdcb90abc387f40cbb359d</sys_id>
-        <sys_mod_count>1</sys_mod_count>
+        <sys_mod_count>2</sys_mod_count>
         <sys_name>BruinUserSync</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sys_script_include_352722d587fdcb90abc387f40cbb359d</sys_update_name>
         <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-07-01 22:19:43</sys_updated_on>
+        <sys_updated_on>2026-08-20 20:46:53</sys_updated_on>
     </sys_script_include>
 </record_update>

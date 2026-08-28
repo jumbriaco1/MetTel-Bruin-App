@@ -80,23 +80,6 @@
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes>[{"attributeTypeId":13,"attributeTypeName":"IMEI"},{"attributeTypeId":15,"attributeTypeName":"ICCID"},{"attributeTypeId":19,"attributeTypeName":"Upgrade Date"},{"attributeTypeId":22,"attributeTypeName":"Network"}]</u_bruin_attributes>
-        <u_bruin_bill_name/>
-        <u_bruin_brand>MetTel</u_bruin_brand>
-        <u_bruin_bss_spec/>
-        <u_bruin_colors/>
-        <u_bruin_mettel_product_type/>
-        <u_bruin_product_id>201</u_bruin_product_id>
-        <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options/>
-        <u_bruin_sku>ASASAGRUGBKLTHWS</u_bruin_sku>
-        <u_bruin_skus>[{"skuId":14048,"sku":"ASASAGRUGBKLTHWS","skuDescription":"ASASAGRUGBKLTHWS","skuAttributes":[{"name":"Product Type","value":"Android Phone"},{"name":"Integrated Components","value":"Digital camera, 2nd camera, digital player, GPS receiver, Wi-Fi hotspot, voice recorder"},{"name":"Operating System","value":"Android 4.1 (Jelly Bean)"},{"name":"Rear-facing Camera Resolution","value":"5 Megapixel"},{"name":"Service Provider","value":"AT&amp;T"},{"name":"Wireless Interface","value":"NFC, Bluetooth, Wi-Fi"},{"name":"Talk Time","value":"Up to 660 minutes"},{"name":"Standby Time","value":"Up to 336 hours"},{"name":"Color","value":"Black"},{"name":"Dimensions (WxDxH)","value":"2.6 in x 0.5 in x 5 in"},{"name":"Weight","value":"4.6"},{"name":"SAR Value","value":"1.11 W/kg (body) / 1.42 W/kg (head)"},{"name":"Display","value":"OLED display - color - 4\" - Super AMOLED"},{"name":"Mobile Broadband Generation","value":"4G"},{"name":"Form Factor","value":"Touch - Rugged"},{"name":"Technology","value":"WCDMA (UMTS) / GSM"},{"name":"Band","value":"WCDMA (UMTS) / GSM 850/900/1800/1900"},{"name":"Protection","value":"Shockproof, weatherproof, dustproof, splashproof, waterproof, scratch resistant glass"},{"name":"Playback Digital Standards","value":"WAV, WMA, AAC, ASF, AMR, MP3, FLAC, XMF, AAC +, OGG, eAAC+, MIDI, M4A , MKV, VC-1, FLV, AVI, XviD, MPEG-4, WMV, DivX, MPEG-2, 3GP, H.264, H.263"},{"name":"Supported Memory Card","value":"microSDHC - up to 32 GB"},{"name":"Supported Social Networks and Blogs","value":"Twitter, Facebook, Google+"},{"name":"Device Type","value":"4G SmartPhone"},{"name":"LTE Band","value":"4, 17"},{"name":"Input Device(s)","value":"Touch sensitive screen"},{"name":"Mobile Services","value":"Video Call, Google Play, YouTube, Google Search, Gmail, Samsung Media Hub, YPmobile, AT&amp;T Code Scanner, AT&amp;T Address Book, myAT&amp;T, Google Search by Voice, Google Quick Search Box, Google Calendar, Google Latitude, Samsung ChatON, Samsung Social Hub, AT&amp;T U-verse Live TV, mSpot Movies, Google Play Books, Google Play Music, Google Play Movies, AT&amp;T Locker"},{"name":"Instant Messaging Services","value":"Google Talk"},{"name":"User Interface","value":"Samsung TouchWiz"},{"name":"Smartphone Memory","value":"8 GB"},{"name":"Shipping Height","value":"5"},{"name":"Shipping Depth","value":"0.5"},{"name":"Shipping Width","value":"2.6"},{"name":"Shipping Weight","value":"0.3480"},{"name":"IsBYOD","value":"true"},{"name":"Bill Presentation Name","value":"testttt"}]}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Smart Phone</u_bruin_subcategory>
-        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
-        <u_bruin_visible>true</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
         <version>6</version>
@@ -105,9 +88,18 @@
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=e93f1f1787f73ad0abc387f40cbb35ba"/>
     <fx_price action="delete_multiple" query="id=e93f1f1787f73ad0abc387f40cbb35ba"/>

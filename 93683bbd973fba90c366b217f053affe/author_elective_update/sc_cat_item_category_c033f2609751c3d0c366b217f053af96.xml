@@ -41,7 +41,7 @@
         <update_guid_history>4c33f2602f51c3d0b2b3becf5a1c519a:1938881315</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Wireless.Galaxy S24 5G Accessory Bundle - Fortitude">a169b2689791c3d0c366b217f053afcd</sys_audit_delete>
+        <sys_audit_delete display_value="">a169b2689791c3d0c366b217f053afcd</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 19:17:46</sys_created_on>

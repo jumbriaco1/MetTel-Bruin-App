@@ -41,7 +41,7 @@
         <update_guid_history>ddc22f5abe45cf10e8c112b0dee0dea5:363757237</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Bruin Mobility Services.Bruin Support Incident v2.0">65c1df2f9729cb10c366b217f053afde</sys_audit_delete>
+        <sys_audit_delete display_value="">65c1df2f9729cb10c366b217f053afde</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-24 15:01:44</sys_created_on>

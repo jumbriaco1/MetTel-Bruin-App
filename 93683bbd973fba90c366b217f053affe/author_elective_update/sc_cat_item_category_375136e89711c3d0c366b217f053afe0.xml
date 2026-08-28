@@ -41,7 +41,7 @@
         <update_guid_history>335136e8c311c3d020f40a6dcc7e36e5:528002829</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Accessories.Zebra Rugged Boot for TC27">95333a609751c3d0c366b217f053af1e</sys_audit_delete>
+        <sys_audit_delete display_value="">95333a609751c3d0c366b217f053af1e</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:50:43</sys_created_on>

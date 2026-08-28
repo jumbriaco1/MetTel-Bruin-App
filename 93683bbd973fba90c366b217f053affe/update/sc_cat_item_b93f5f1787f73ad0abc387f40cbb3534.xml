@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item">
     <sc_cat_item action="INSERT_OR_UPDATE">
         <access_type>restricted</access_type>
-        <active>true</active>
+        <active>false</active>
         <additional_review>false</additional_review>
         <availability>on_desktop</availability>
         <billable>false</billable>
@@ -68,46 +68,38 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-28 21:32:06</sys_created_on>
         <sys_id>b93f5f1787f73ad0abc387f40cbb3534</sys_id>
-        <sys_mod_count>7</sys_mod_count>
+        <sys_mod_count>8</sys_mod_count>
         <sys_name>HTC One (M8) (Verizon)</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_b93f5f1787f73ad0abc387f40cbb3534</sys_update_name>
-        <sys_updated_by>jpanakala@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-06-03 10:09:53</sys_updated_on>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-08-21 05:00:10</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes>[{"attributeTypeId":13,"attributeTypeName":"IMEI"},{"attributeTypeId":15,"attributeTypeName":"ICCID"},{"attributeTypeId":19,"attributeTypeName":"Upgrade Date"},{"attributeTypeId":22,"attributeTypeName":"Network"}]</u_bruin_attributes>
-        <u_bruin_bill_name/>
-        <u_bruin_brand/>
-        <u_bruin_bss_spec/>
-        <u_bruin_colors/>
-        <u_bruin_mettel_product_type/>
-        <u_bruin_product_id>197</u_bruin_product_id>
-        <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options/>
-        <u_bruin_sku/>
-        <u_bruin_skus>[{"skuId":581,"sku":"HTC6525LVW","skuDescription":"Gunmetal gray, Android smartphone 4G","skuAttributes":[{"name":"Product Type","value":"Android smartphone 4G"},{"name":"Integrated Components","value":"Rear-facing camera, front-facing camera, FM radio, voice recorder, stereo speakers, navigation"},{"name":"Processor","value":"QUALCOMM Snapdragon 801 2.3 GHz ( quad-core )"},{"name":"Memory","value":"RAM 2 GB - ROM 32 GB + microSDXC slot - up to 128 GB"},{"name":"Operating System","value":"Android 4.4 (KitKat) with HTC Sense 6"},{"name":"Front-facing Camera Resolution","value":"5 Megapixel"},{"name":"Service Provider","value":"Verizon Wireless"},{"name":"Wireless Interface","value":"NFC, Bluetooth, Wi-Fi"},{"name":"Messaging Services","value":"Google Hangouts, Verizon Messages, SMS, MMS"},{"name":"Talk Time","value":"Up to 720 minutes"},{"name":"Standby Time","value":"Up to 293 hours"},{"name":"Color","value":"Gunmetal gray"},{"name":"Dimensions (WxDxH)","value":"2.8 in x 0.4 in x 5.8 in"},{"name":"Weight","value":"5.64"},{"name":"SAR Value","value":"1.17 W/kg (body) / 0.83 W/kg (head)"},{"name":"Display","value":"LCD display - 1920 x 1080 pixels - color - 5\" - Super LCD 3 - Corning Gorilla Glass 3 (scratch resistant glass)"},{"name":"Device Type","value":"4G SmartPhone"},{"name":"Shipping Height","value":"5.8"},{"name":"Shipping Depth","value":"0.4"},{"name":"Shipping Width","value":"2.8"},{"name":"Shipping Weight","value":"0.4200"},{"name":"Bill Presentation Name","value":"HTC One (M8) (VZ) - Gray"}]},{"skuId":582,"sku":"HTC6525LVWSIL","skuDescription":"Glacial silver, Android smartphone 4G","skuAttributes":[{"name":"Product Type","value":"Android smartphone 4G"},{"name":"Integrated Components","value":"Rear-facing camera, front-facing camera, FM radio, voice recorder, stereo speakers, navigation"},{"name":"Processor","value":"QUALCOMM Snapdragon 801 2.3 GHz ( quad-core )"},{"name":"Memory","value":"RAM 2 GB - ROM 32 GB + microSDXC slot - up to 128 GB"},{"name":"Operating System","value":"Android 4.4 (KitKat) with HTC Sense 6"},{"name":"Front-facing Camera Resolution","value":"5 Megapixel"},{"name":"Service Provider","value":"Verizon Wireless"},{"name":"Wireless Interface","value":"NFC, Bluetooth, Wi-Fi"},{"name":"Messaging Services","value":"Google Hangouts, Verizon Messages, SMS, MMS"},{"name":"Talk Time","value":"Up to 720 minutes"},{"name":"Standby Time","value":"Up to 293 hours"},{"name":"Color","value":"Glacial silver"},{"name":"Dimensions (WxDxH)","value":"2.8 in x 0.4 in x 5.8 in"},{"name":"Weight","value":"5.64"},{"name":"SAR Value","value":"1.17 W/kg (body) / 0.83 W/kg (head)"},{"name":"Display","value":"LCD display - 1920 x 1080 pixels - color - 5\" - Super LCD 3 - Corning Gorilla Glass 3 (scratch resistant glass)"},{"name":"Device Type","value":"4G SmartPhone"},{"name":"Shipping Height","value":"5.8"},{"name":"Shipping Depth","value":"0.4"},{"name":"Shipping Width","value":"2.8"},{"name":"Shipping Weight","value":"0.4200"},{"name":"Bill Presentation Name","value":"HTC One (M8) (VZ) - Silver"}]},{"skuId":583,"sku":"HTC6525LVWGLD","skuDescription":"Amber gold, Android smartphone 4G","skuAttributes":[{"name":"Product Type","value":"Android smartphone 4G"},{"name":"Integrated Components","value":"Rear-facing camera, front-facing camera, FM radio, voice recorder, stereo speakers, navigation"},{"name":"Processor","value":"QUALCOMM Snapdragon 801 2.3 GHz ( quad-core )"},{"name":"Memory","value":"RAM 2 GB - ROM 32 GB + microSDXC slot - up to 128 GB"},{"name":"Operating System","value":"Android 4.4 (KitKat) with HTC Sense 6"},{"name":"Front-facing Camera Resolution","value":"5 Megapixel"},{"name":"Service Provider","value":"Verizon Wireless"},{"name":"Wireless Interface","value":"NFC, Bluetooth, Wi-Fi"},{"name":"Messaging Services","value":"Google Hangouts, Verizon Messages, SMS, MMS"},{"name":"Talk Time","value":"Up to 720 minutes"},{"name":"Standby Time","value":"Up to 293 hours"},{"name":"Color","value":"Amber gold"},{"name":"Dimensions (WxDxH)","value":"2.8 in x 0.4 in x 5.8 in"},{"name":"Weight","value":"5.64"},{"name":"SAR Value","value":"1.17 W/kg (body) / 0.83 W/kg (head)"},{"name":"Display","value":"LCD display - 1920 x 1080 pixels - color - 5\" - Super LCD 3 - Corning Gorilla Glass 3 (scratch resistant glass)"},{"name":"Device Type","value":"4G SmartPhone"},{"name":"Shipping Height","value":"5.8"},{"name":"Shipping Depth","value":"0.4"},{"name":"Shipping Width","value":"2.8"},{"name":"Shipping Weight","value":"0.4200"},{"name":"Bill Presentation Name","value":"HTC One (M8) (VZ) - Gold"}]},{"skuId":1113,"sku":"HTC6525WINDVZW","skuDescription":"Gray, Windows smartphone 4G","skuAttributes":[{"name":"Product Type","value":"Windows smartphone 4G"},{"name":"Integrated Components","value":"Rear-facing camera, front-facing camera, FM radio, voice recorder, stereo speakers, navigation"},{"name":"Processor","value":"QUALCOMM Snapdragon 801 2.3 GHz ( quad-core )"},{"name":"Memory","value":"RAM 2 GB - ROM 32 GB + microSDXC slot - up to 128 GB"},{"name":"Operating System","value":"Windows Phone OS 8.1"},{"name":"Service Provider","value":"Verizon Wireless"},{"name":"Wireless Interface","value":"NFC, Bluetooth, Wi-Fi"},{"name":"Messaging Services","value":"Skype, Verizon Messages, SMS, MMS"},{"name":"Talk Time","value":"Up to 1260 minutes"},{"name":"Standby Time","value":"Up to 372 hours"},{"name":"Color","value":"Gray"},{"name":"Dimensions (WxDxH)","value":"2.8 in x 0.4 in x 5.8 in"},{"name":"Weight","value":"5.64"},{"name":"SAR Value","value":"1.17 W/kg (body) / 0.83 W/kg (head)"},{"name":"Display","value":"LCD display - 1920 x 1080 pixels - color - 5\" - Super LCD 3 - Corning Gorilla Glass 3 (scratch resistant glass)"},{"name":"Device Type","value":"4G SmartPhone"},{"name":"Shipping Height","value":"5.8"},{"name":"Shipping Depth","value":"0.4"},{"name":"Shipping Width","value":"2.8"},{"name":"Shipping Weight","value":"0.4200"},{"name":"Bill Presentation Name","value":"HTC One (M8) (VZ) - Gray"}]},{"skuId":89592,"sku":"HTC6525LVWTEST222","skuDescription":"BSS SKU","skuAttributes":[]},{"skuId":89593,"sku":"HTC6525LVWTEST333","skuDescription":"BSS SKU","skuAttributes":[]}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Smart Phone</u_bruin_subcategory>
-        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
-        <u_bruin_visible>true</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>7</version>
+        <version>8</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=b93f5f1787f73ad0abc387f40cbb3534"/>
     <fx_price action="delete_multiple" query="id=b93f5f1787f73ad0abc387f40cbb3534"/>

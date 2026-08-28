@@ -41,7 +41,7 @@
         <update_guid_history>0d517aa88611c3d00f4d885a68af9bad:-744338939</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Accessories.OtterBox Defender Case for Apple iPad 10.2&quot; (7th/8th/9th Gen)">0e23fa209751c3d0c366b217f053afd1</sys_audit_delete>
+        <sys_audit_delete display_value="">0e23fa209751c3d0c366b217f053afd1</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:50:29</sys_created_on>

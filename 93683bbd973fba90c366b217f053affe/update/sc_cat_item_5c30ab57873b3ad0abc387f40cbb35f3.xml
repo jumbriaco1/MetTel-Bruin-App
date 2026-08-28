@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item">
     <sc_cat_item action="INSERT_OR_UPDATE">
         <access_type>restricted</access_type>
-        <active>true</active>
+        <active>false</active>
         <additional_review>false</additional_review>
         <availability>on_desktop</availability>
         <billable>false</billable>
@@ -68,46 +68,38 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-28 21:36:21</sys_created_on>
         <sys_id>5c30ab57873b3ad0abc387f40cbb35f3</sys_id>
-        <sys_mod_count>7</sys_mod_count>
+        <sys_mod_count>8</sys_mod_count>
         <sys_name>Mi 4</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_5c30ab57873b3ad0abc387f40cbb35f3</sys_update_name>
-        <sys_updated_by>jpanakala@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-06-03 10:06:46</sys_updated_on>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-08-21 04:59:07</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes>[{"attributeTypeId":23,"attributeTypeName":"Reactivation Date"}]</u_bruin_attributes>
-        <u_bruin_bill_name/>
-        <u_bruin_brand/>
-        <u_bruin_bss_spec/>
-        <u_bruin_colors/>
-        <u_bruin_mettel_product_type/>
-        <u_bruin_product_id>9359</u_bruin_product_id>
-        <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options/>
-        <u_bruin_sku/>
-        <u_bruin_skus>[{"skuId":13946,"sku":"CNETXIAMIMi4","skuDescription":"4G","skuAttributes":[{"name":"Product Type","value":"Android Phone"},{"name":"Integrated Components","value":"Digital camera, 2nd camera, FM radio, digital player, GPS receiver, GLONASS receiver, voice recorder, BeiDou"},{"name":"Rear-facing Camera Resolution","value":"13 Megapixel"},{"name":"Service Provider","value":"Not specified"},{"name":"Wireless Interface","value":"Bluetooth, Wi-Fi"},{"name":"Standby Time","value":"Up to 280 hours"},{"name":"Dimensions (WxDxH)","value":"2.7 in x 0.4 in x 5.5 in"},{"name":"Weight","value":"5.3"},{"name":"Display","value":"Color - 5\" - 441 ppi"},{"name":"Mobile Broadband Generation","value":"4G"},{"name":"Form Factor","value":"Touch"},{"name":"Technology","value":"TD-SCDMA / GSM"},{"name":"Band","value":"TD-SCDMA / GSM 850/900/1800/1900"},{"name":"Playback Digital Standards","value":"WMA, AAC, PCM, AMR, MP3, FLAC, AAC +, eAAC+, APE (Monkey's Audio), WMA v10, WMA v9 , MKV, RMVB, VC-1, RM, XviD, MPEG-4, WMV, ASF, H.264, WMV9, M4V"},{"name":"Supported Social Networks and Blogs","value":"Yes"},{"name":"Input Device(s)","value":"Touch sensitive screen (multi-touch)"},{"name":"Mobile Services","value":"Video Call, Mi Cloud"},{"name":"Instant Messaging Services","value":"Yes"},{"name":"User Interface","value":"MIUI V5"},{"name":"Smartphone Memory","value":"16 GB"}]},{"skuId":13997,"sku":"CNETMI3BLK64GB","skuDescription":"3G","skuAttributes":[{"name":"Product Type","value":"Android Phone"},{"name":"Integrated Components","value":"Digital camera, 2nd camera, digital player, GPS receiver, GLONASS receiver, voice recorder"},{"name":"Operating System","value":"Android 4.3 (Jelly Bean)"},{"name":"Rear-facing Camera Resolution","value":"13 Megapixel"},{"name":"Front-facing Camera Resolution","value":"2 Megapixel"},{"name":"Service Provider","value":"Not specified"},{"name":"Wireless Interface","value":"Wi-Fi, NFC, Bluetooth"},{"name":"Talk Time","value":"Up to 1500 minutes"},{"name":"Standby Time","value":"Up to 500 hours"},{"name":"Color","value":"Black"},{"name":"Dimensions (WxDxH)","value":"2.9 in x 0.3 in x 5.7 in"},{"name":"Weight","value":"5.1"},{"name":"Display","value":"LCD display - color - 5\" - 441 ppi - Retina Display"},{"name":"Mobile Broadband Generation","value":"3G"},{"name":"Form Factor","value":"Touch"},{"name":"Technology","value":"WCDMA (UMTS) / GSM"},{"name":"Band","value":"WCDMA (UMTS) / GSM 850/900/1800/1900"},{"name":"Supported Social Networks and Blogs","value":"Yes"},{"name":"Input Device(s)","value":"Touch sensitive screen (multi-touch)"},{"name":"Mobile Services","value":"Mi Cloud"},{"name":"Instant Messaging Services","value":"Yes"},{"name":"User Interface","value":"MIUI V5"},{"name":"Smartphone Memory","value":"64 GB"}]}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Cigniti</u_bruin_subcategory>
-        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
-        <u_bruin_visible>true</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>7</version>
+        <version>8</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=5c30ab57873b3ad0abc387f40cbb35f3"/>
     <fx_price action="delete_multiple" query="id=5c30ab57873b3ad0abc387f40cbb35f3"/>

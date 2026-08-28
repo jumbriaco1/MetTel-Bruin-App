@@ -41,7 +41,7 @@
         <update_guid_history>2341f2a89411c3d00d0729432278eaf5:-1268774527</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Accessories.Cellairis Shoulder Strap for Rapture Rugged Case">11233a209751c3d0c366b217f053affe</sys_audit_delete>
+        <sys_audit_delete display_value="">11233a209751c3d0c366b217f053affe</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:50:26</sys_created_on>

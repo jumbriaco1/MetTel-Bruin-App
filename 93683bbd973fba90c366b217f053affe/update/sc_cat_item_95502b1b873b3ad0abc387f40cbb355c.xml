@@ -80,23 +80,6 @@
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes>[]</u_bruin_attributes>
-        <u_bruin_bill_name/>
-        <u_bruin_brand>MetTel</u_bruin_brand>
-        <u_bruin_bss_spec/>
-        <u_bruin_colors/>
-        <u_bruin_mettel_product_type/>
-        <u_bruin_product_id>10229</u_bruin_product_id>
-        <u_bruin_product_type>Cloud Services</u_bruin_product_type>
-        <u_bruin_purchase_options/>
-        <u_bruin_sku>HPBXPLAT-UNLIMITED</u_bruin_sku>
-        <u_bruin_skus>[{"skuId":14840,"sku":"HPBXPLAT-UNLIMITED","skuDescription":"Unlimited","skuAttributes":[{"name":"TypeOfUnit","value":"VOIPT"},{"name":"TypeOfLine","value":"TB"},{"name":"CallPlanID","value":"70"},{"name":"Usage Plan Type","value":"Unlimited"},{"name":"DP_CallPlan_CloudPBX","value":"14840"},{"name":"AddUser","value":"Yes"},{"name":"DraftTicketIgnore","value":"Yes"},{"name":"Broadsoft ServicePack","value":"Cloud_PBX_TrueUC_1.0.0"}]},{"skuId":14841,"sku":"HPBXPLAT-MEASURED","skuDescription":"Measured","skuAttributes":[{"name":"TypeOfUnit","value":"VOIPT"},{"name":"TypeOfLine","value":"TB"},{"name":"CallPlanID","value":"91"},{"name":"Usage Plan Type","value":"Measured"},{"name":"DP_CallPlan_CloudPBX","value":"14841"},{"name":"AddUser","value":"Yes"},{"name":"DraftTicketIgnore","value":"Yes"},{"name":"Broadsoft ServicePack","value":"Cloud_PBX_TrueUC_1.0.0"}]}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Cloud PBX User Licenses</u_bruin_subcategory>
-        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
-        <u_bruin_visible>true</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
         <version>6</version>
@@ -105,9 +88,18 @@
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=95502b1b873b3ad0abc387f40cbb355c"/>
     <fx_price action="delete_multiple" query="id=95502b1b873b3ad0abc387f40cbb355c"/>

@@ -41,7 +41,7 @@
         <update_guid_history>e65132e82e11c3d086831498b2579a30:1583974556</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Accessories.OtterBox Symmetry Case for Apple iPhone 16">89233a209751c3d0c366b217f053afe0</sys_audit_delete>
+        <sys_audit_delete display_value="">89233a209751c3d0c366b217f053afe0</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:50:26</sys_created_on>

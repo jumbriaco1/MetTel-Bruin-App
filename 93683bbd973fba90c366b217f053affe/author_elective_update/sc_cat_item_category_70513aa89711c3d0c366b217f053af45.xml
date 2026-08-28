@@ -41,7 +41,7 @@
         <update_guid_history>7c513aa81311c3d0bb011a56e05c2849:-206192543</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Accessories.OtterBox Commuter Case for Apple iPhone 16">4d33f6609751c3d0c366b217f053af48</sys_audit_delete>
+        <sys_audit_delete display_value="">4d33f6609751c3d0c366b217f053af48</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:50:42</sys_created_on>

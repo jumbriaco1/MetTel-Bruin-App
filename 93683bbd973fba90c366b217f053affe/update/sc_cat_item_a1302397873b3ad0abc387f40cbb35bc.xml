@@ -80,23 +80,6 @@
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes>[{"attributeTypeId":7,"attributeTypeName":"DID"}]</u_bruin_attributes>
-        <u_bruin_bill_name/>
-        <u_bruin_brand>MetTel</u_bruin_brand>
-        <u_bruin_bss_spec/>
-        <u_bruin_colors/>
-        <u_bruin_mettel_product_type/>
-        <u_bruin_product_id>9569</u_bruin_product_id>
-        <u_bruin_product_type>QA</u_bruin_product_type>
-        <u_bruin_purchase_options/>
-        <u_bruin_sku>GT-N5110ZWATPA</u_bruin_sku>
-        <u_bruin_skus>[{"skuId":14210,"sku":"GT-N5110ZWATPA","skuDescription":"GT-N5110ZWATPA","skuAttributes":[{"name":"Product Type","value":"Tablet"},{"name":"Processor","value":"Cortex-A9 ( Quad-Core )"},{"name":"Operating System","value":"Android 4.1.2 (Jelly Bean)"},{"name":"Color","value":"Pearl white"},{"name":"Dimensions (WxDxH)","value":"8.3 in x 0.3 in x 5.4 in"},{"name":"Weight","value":"12"},{"name":"Display","value":"8\" TFT - 1280 x 800 - Multi-Touch"},{"name":"Storage","value":"16 GB"},{"name":"Wireless Connectivity","value":"802.11a/b/g/n, Bluetooth 4.0"},{"name":"Camera","value":"5 Megapixel rear + 1.3 Megapixel front"},{"name":"Location","value":"GPS/GLONASS receiver"},{"name":"Processor Clock Speed","value":"1.6 GHz"},{"name":"Supported Flash Memory Cards","value":"microSDHC"},{"name":"RAM","value":"2 GB"},{"name":"Features","value":"USB host"}]}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Test1</u_bruin_subcategory>
-        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
-        <u_bruin_visible>true</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
         <version>6</version>
@@ -105,9 +88,18 @@
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=a1302397873b3ad0abc387f40cbb35bc"/>
     <fx_price action="delete_multiple" query="id=a1302397873b3ad0abc387f40cbb35bc"/>

@@ -41,7 +41,7 @@
         <update_guid_history>61333a60c651c3d0407a02e60ea47d76:1315627114</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Wireless.OtterBox Symmetry Case for Apple iPhone 16 Pro">33697a689791c3d0c366b217f053afc3</sys_audit_delete>
+        <sys_audit_delete display_value="">33697a689791c3d0c366b217f053afc3</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 19:17:55</sys_created_on>

@@ -41,7 +41,7 @@
         <update_guid_history>f24172a81911c3d062e5a22c87249c7a:-39666237</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Accessories.Apple Smart Folio for iPad Pro 13-inch (M5)">543336609751c3d0c366b217f053afdd</sys_audit_delete>
+        <sys_audit_delete display_value="">543336609751c3d0c366b217f053afdd</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:50:39</sys_created_on>

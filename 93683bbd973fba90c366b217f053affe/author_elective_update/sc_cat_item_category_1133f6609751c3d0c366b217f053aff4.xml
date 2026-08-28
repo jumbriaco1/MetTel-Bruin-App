@@ -41,7 +41,7 @@
         <update_guid_history>9933f6603f51c3d02409054a19e239f8:906255826</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Wireless.Gadget Guard Glass Screen Protector for Apple iPhone 14 Plus/ 13 Pro Ma">f869fe289791c3d0c366b217f053affa</sys_audit_delete>
+        <sys_audit_delete display_value="">f869fe289791c3d0c366b217f053affa</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 19:17:43</sys_created_on>

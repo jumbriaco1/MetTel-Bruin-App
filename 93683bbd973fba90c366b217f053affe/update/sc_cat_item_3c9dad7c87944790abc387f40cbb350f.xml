@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item">
     <sc_cat_item action="INSERT_OR_UPDATE">
         <access_type>restricted</access_type>
-        <active>true</active>
+        <active>false</active>
         <additional_review>false</additional_review>
         <availability>on_desktop</availability>
         <billable>false</billable>
@@ -49,7 +49,7 @@
         <order>0</order>
         <ordered_item_link/>
         <owner display_value="Olufemi Ajisebutu">b397900f87d1d610e433ec680cbb35c1</owner>
-        <picture>/sys_attachment.do?sys_id=8dccec1397d54750c366b217f053af7d</picture>
+        <picture>/sys_attachment.do?sys_id=8dccec1397d547</picture>
         <preview>JavaScript: popupOpenStandard("com.glideapp.servicecatalog_cat_item_view.do?v=1&amp;sysparm_id=3c9dad7c87944790abc387f40cbb350f&amp;sysparm_preview=true", "summary");</preview>
         <price>0</price>
         <published_ref/>
@@ -68,46 +68,38 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-04-14 15:22:10</sys_created_on>
         <sys_id>3c9dad7c87944790abc387f40cbb350f</sys_id>
-        <sys_mod_count>22</sys_mod_count>
+        <sys_mod_count>23</sys_mod_count>
         <sys_name>Google Pixel 8</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_3c9dad7c87944790abc387f40cbb350f</sys_update_name>
-        <sys_updated_by>oajisebutu@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-07-09 09:01:24</sys_updated_on>
+        <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
+        <sys_updated_on>2026-08-21 04:58:35</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes/>
-        <u_bruin_bill_name/>
-        <u_bruin_brand/>
-        <u_bruin_bss_spec>{"imageUrl":"","imageDataUrl":"","carriers":[{"id":85,"name":"Verizon","groupId":25635,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/ef2c80c5-504e-43ce-929a-8f688cbfa011.png"},{"id":359,"name":"Sprint","groupId":25635,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/1bb4dc9c-19fc-472c-bc2e-31db14802bb8.png"},{"id":86,"name":"T-Mobile","groupId":25635,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/9aa16d0f-edc7-4edc-883f-c3ac7bcf8197.png"},{"id":9,"name":"AT&amp;T","groupId":25635,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/69665f13-4b9e-4843-9e14-69069cf7f9a2.png"},{"id":360,"name":"Rogers","groupId":25635,"logoUrl":"https://mettel-bsscatalog-dev.s3.us-east-1.amazonaws.com/9e1bd954-f4f6-4e16-9949-44369ccdea39.png"}],"plans":[{"section":"Single Sel","isSecondary":false,"items":[{"name":"ATT Test Plan2501-12","price":16,"billingFrequency":"","recurring":false},{"name":"Test Plan deny 555","price":22,"billingFrequency":"","recurring":false}]},{"section":"Second Net Test Feature","isSecondary":false,"items":[{"name":"Cloud Storage 100Gb - PON RDY","price":2.99,"billingFrequency":"","recurring":false},{"name":"Data Tethering","price":0,"billingFrequency":"","recurring":false},{"name":"Feature 12898","price":30,"billingFrequency":"","recurring":false}]}],"tethering":"Data Tethering","scenarioOptions":[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"code":"changeService","label":"Change Service"},{"code":"changeDevice","label":"Change Device"},{"code":"changeDeviceAndService","label":"Change Device &amp; Service"},{"code":"deviceMRC","label":"Device Only + MRC"}],"skus":[{"sku":"Automation_Product_SKU_3W91EQSGA","bruinSkuId":74096,"name":"Google Pixel 8 128 GB - Blue","price":929,"inStock":true,"specs":{"Color":"[FREETEXT]#00B0D1","Memory":"128 GB"},"purchasingOptions":[{"name":"One Time","price":929,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":78.68,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":42.86,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":25.81,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"Automation_Product_SKU_1DH1SYC1P","bruinSkuId":74094,"name":"Google Pixel 8 128 GB - Black","price":829,"inStock":true,"specs":{"Memory":"128 GB","Color":"Black"},"purchasingOptions":[{"name":"One Time","price":829,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":70.21,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":38.25,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":23.03,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"Automation_Product_SKU_4637XMAF6","bruinSkuId":74091,"name":"Google Pixel 8 64 GB - Silver","price":1129,"inStock":true,"specs":{"Color":"[FREETEXT]#C0C0C0","Memory":"64 GB"},"purchasingOptions":[{"name":"One Time","price":1129,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":95.61,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":52.09,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":31.36,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"Automation_Product_SKU_0RH21WXZS","bruinSkuId":74093,"name":"Google Pixel 8 64 GB - Black","price":829,"inStock":true,"specs":{"Color":"Black","Memory":"64 GB"},"purchasingOptions":[{"name":"One Time","price":829,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":70.21,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":38.25,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":23.03,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"Automation_Product_SKU_2762Z2829","bruinSkuId":74095,"name":"Google Pixel 8 64 GB - Blue","price":929,"inStock":true,"specs":{"Color":"[FREETEXT]#00B0D1","Memory":"64 GB"},"purchasingOptions":[{"name":"One Time","price":929,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":78.68,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":42.86,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":25.81,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]},{"sku":"Automation_Product_SKU_50IB7M9VO","bruinSkuId":74092,"name":"Google Pixel 8 128 GB - Silver","price":1129,"inStock":true,"specs":{"Color":"[FREETEXT]#C0C0C0","Memory":"128 GB"},"purchasingOptions":[{"name":"One Time","price":1129,"term":0,"recurring":false,"suf":""},{"name":"12 months MDaaS","price":95.61,"term":0,"recurring":true,"suf":"/mo"},{"name":"24 Months MDaaS","price":52.09,"term":0,"recurring":true,"suf":"/mo"},{"name":"36 months MDaaS","price":31.36,"term":0,"recurring":true,"suf":"/mo"},{"name":"60 months MDaaS","price":15.33,"term":0,"recurring":true,"suf":"/mo"}]}]}</u_bruin_bss_spec>
-        <u_bruin_colors>[FREETEXT]#00B0D1,Black,[FREETEXT]#C0C0C0</u_bruin_colors>
-        <u_bruin_mettel_product_type/>
-        <u_bruin_product_id>1492</u_bruin_product_id>
-        <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options>[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"co</u_bruin_purchase_options>
-        <u_bruin_sku>Automation_Product_SKU_3W91EQSGA</u_bruin_sku>
-        <u_bruin_skus>[{"sku":"Automation_Product_SKU_3W91EQSGA","skuId":6281,"bruinSkuId":74096,"name":"Google Pixel 8 128 GB - Blue","available":true,"status":"A"},{"sku":"Automation_Product_SKU_1DH1SYC1P","skuId":6279,"bruinSkuId":74094,"name":"Google Pixel 8 128 GB - Black","available":true,"status":"A"},{"sku":"Automation_Product_SKU_4637XMAF6","skuId":6276,"bruinSkuId":74091,"name":"Google Pixel 8 64 GB - Silver","available":true,"status":"A"},{"sku":"Automation_Product_SKU_0RH21WXZS","skuId":6278,"bruinSkuId":74093,"name":"Google Pixel 8 64 GB - Black","available":true,"status":"A"},{"sku":"Automation_Product_SKU_2762Z2829","skuId":6280,"bruinSkuId":74095,"name":"Google Pixel 8 64 GB - Blue","available":true,"status":"A"},{"sku":"Automation_Product_SKU_50IB7M9VO","skuId":6277,"bruinSkuId":74092,"name":"Google Pixel 8 128 GB - Silver","available":true,"status":"A"}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Smart Phone</u_bruin_subcategory>
-        <u_bruin_sync_enabled>true</u_bruin_sync_enabled>
-        <u_bruin_visible>true</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>22</version>
+        <version>23</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=3c9dad7c87944790abc387f40cbb350f"/>
     <fx_price action="delete_multiple" query="id=3c9dad7c87944790abc387f40cbb350f"/>
@@ -133,7 +125,6 @@
         <chunk_size_bytes>700000</chunk_size_bytes>
         <compressed>true</compressed>
         <content_type>image/png</content_type>
-        <encryption_context/>
         <file_name>product.png</file_name>
         <hash>a3c0324c065e6a9a8538fda9332e3706e69e6bfb5021d197fa17be7e1c5fac0d</hash>
         <image_height>2041</image_height>
@@ -173,7 +164,6 @@
         <chunk_size_bytes>700000</chunk_size_bytes>
         <compressed>true</compressed>
         <content_type>image/svg+xml</content_type>
-        <encryption_context/>
         <file_name>stock.svg</file_name>
         <hash>b99d0a03a0e9bcf740993a97cf265b15b0f1d4a1e22f14165660b34259b0932d</hash>
         <image_height/>

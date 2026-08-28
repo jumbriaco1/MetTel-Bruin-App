@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_catalog">
     <sc_cat_item_catalog action="INSERT_OR_UPDATE">
-        <sc_cat_item display_value="MetTel — 4159177520">00169b5697cd8f10c366b217f053afc5</sc_cat_item>
+        <sc_cat_item display_value="Bring Your Own Basic Phone">00169b5697cd8f10c366b217f053afc5</sc_cat_item>
         <sc_catalog display_value="Bruin Mobility Services">4db73b77875776d0abc387f40cbb3563</sc_catalog>
         <sys_class_name>sc_cat_item_catalog</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>

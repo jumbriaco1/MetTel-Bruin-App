@@ -41,7 +41,7 @@
         <update_guid_history>5151baa8f311c3d0fe3367e310f7a045:-281290453</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Accessories.OtterBox Defender Case for Apple iPad Mini 7th/6th Gen">fc23f6209751c3d0c366b217f053afb2</sys_audit_delete>
+        <sys_audit_delete display_value="">fc23f6209751c3d0c366b217f053afb2</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:50:24</sys_created_on>

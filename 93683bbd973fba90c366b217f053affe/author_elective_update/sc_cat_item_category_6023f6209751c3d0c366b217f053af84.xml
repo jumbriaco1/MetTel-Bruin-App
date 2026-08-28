@@ -41,7 +41,7 @@
         <update_guid_history>e823f6204e51c3d0007072572eeee288:-361224023</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Wireless.OtterBox Defender Series XT Case and Holster for iPhone 16">67693a689791c3d0c366b217f053afc7</sys_audit_delete>
+        <sys_audit_delete display_value="">67693a689791c3d0c366b217f053afc7</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 19:17:54</sys_created_on>

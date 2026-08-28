@@ -48,8 +48,8 @@
         <omit_price>false</omit_price>
         <order>0</order>
         <ordered_item_link/>
-        <owner display_value="Joel Umbriaco">06978d4597a04750c366b217f053af0a</owner>
-        <picture>/sys_attachment.do?sys_id=610551a297198b10c366b217f053af45</picture>
+        <owner display_value="Joel Umbriaco">0e970989972c4350aeedb12ef053af45</owner>
+        <picture>/sys_attachment.do?sys_id=610551a297198b</picture>
         <preview>JavaScript: popupOpenStandard("com.glideapp.servicecatalog_cat_item_view.do?v=1&amp;sysparm_id=091a8b9e97098f10c366b217f053afee&amp;sysparm_preview=true", "summary");</preview>
         <price>0</price>
         <published_ref/>
@@ -80,23 +80,6 @@
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes/>
-        <u_bruin_bill_name/>
-        <u_bruin_brand/>
-        <u_bruin_bss_spec>{"specs":[{"Id":2752,"SpecificationTypeId":183,"ProductId":928,"MeasurementUnitId":0,"MeasurementName":null,"MeasurementAbbreviation":null,"IsActive":true,"SetBySKU":false,"SpecificationName":"MetTel_ProductType","DataTypeId":5,"DataTypeName":"Free text","Measurement":null,"CreatedAt":null,"CreatedBy":null,"ModifiedAt":null,"ModifiedBy":null,"IsVisible":true,"ProductSpecificationValues":[{"Id":4576,"ProductSpecificationId":2752,"Name":null,"Value":"EM","IsActive":true,"CreatedAt":null,"CreatedBy":null,"ProductSpecificationAssignments":[]}]},{"Id":5168,"SpecificationTypeId":1865,"ProductId":928,"MeasurementUnitId":0,"MeasurementName":null,"MeasurementAbbreviation":null,"IsActive":true,"SetBySKU":false,"SpecificationName":"TestSpecType11/10/2025 4:51:14 PM","DataTypeId":5,"DataTypeName":"Free text","Measurement":null,"CreatedAt":null,"CreatedBy":null,"ModifiedAt":null,"ModifiedBy":null,"IsVisible":true,"ProductSpecificationValues":[]}],"imageUrl":"https://d3qikp41v4aj3j.cloudfront.net/affc2102-db53-48b0-94ce-7ee26027762d.jpg"}</u_bruin_bss_spec>
-        <u_bruin_colors/>
-        <u_bruin_mettel_product_type>EM</u_bruin_mettel_product_type>
-        <u_bruin_product_id>928</u_bruin_product_id>
-        <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options>[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"co</u_bruin_purchase_options>
-        <u_bruin_sku>CCE001BT1MBK</u_bruin_sku>
-        <u_bruin_skus>[{"sku":"CCE001BT1MBK","skuId":4702,"bruinSkuId":72476,"name":"Belkin  Dual Port Car Charger for USB-C Devices - Black","available":true,"status":"A"}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Accessories</u_bruin_subcategory>
-        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
-        <u_bruin_visible>true</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
         <version>7</version>
@@ -105,9 +88,18 @@
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=091a8b9e97098f10c366b217f053afee"/>
     <fx_price action="delete_multiple" query="id=091a8b9e97098f10c366b217f053afee"/>
@@ -133,7 +125,6 @@
         <chunk_size_bytes>700000</chunk_size_bytes>
         <compressed>true</compressed>
         <content_type>image/jpeg</content_type>
-        <encryption_context/>
         <file_name>bruin_928.jpg</file_name>
         <hash>ecc7800bc50780466dd2eda1b7731ca218d3e1d99748986ca100af3b4150bdb4</hash>
         <image_height>959</image_height>

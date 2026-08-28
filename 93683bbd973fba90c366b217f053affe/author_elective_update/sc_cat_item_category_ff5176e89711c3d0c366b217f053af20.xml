@@ -41,7 +41,7 @@
         <update_guid_history>fb5176e81811c3d0057bcd3e407d1d25:-1467568751</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Accessories.Zebra Wall Charger Bundle">ed333a609751c3d0c366b217f053af82</sys_audit_delete>
+        <sys_audit_delete display_value="">ed333a609751c3d0c366b217f053af82</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:50:44</sys_created_on>

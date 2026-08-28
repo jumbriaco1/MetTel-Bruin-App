@@ -41,7 +41,7 @@
         <update_guid_history>c433f260fc51c3d0f89c0c0911af6a7d:-1131746894</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Wireless.TC27 RapidTrak Bundle">e8793e689791c3d0c366b217f053af4e</sys_audit_delete>
+        <sys_audit_delete display_value="">e8793e689791c3d0c366b217f053af4e</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 19:17:59</sys_created_on>

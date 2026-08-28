@@ -41,7 +41,7 @@
         <update_guid_history>7e23fe205851c3d0d4d7b9f262defc42:-1183939092</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Wireless.Apple EarPods with USB-C Connector">5359fa289791c3d0c366b217f053af84</sys_audit_delete>
+        <sys_audit_delete display_value="">5359fa289791c3d0c366b217f053af84</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 19:17:37</sys_created_on>

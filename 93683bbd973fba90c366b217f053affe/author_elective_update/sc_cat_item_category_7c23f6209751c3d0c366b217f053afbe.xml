@@ -41,7 +41,7 @@
         <update_guid_history>f423f6201351c3d077eec8e5a6748cc3:-604542232</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Wireless.OtterBox Defender Case for Apple iPad Mini 7th/6th Gen">9a6976689791c3d0c366b217f053af46</sys_audit_delete>
+        <sys_audit_delete display_value="">9a6976689791c3d0c366b217f053af46</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 19:17:49</sys_created_on>

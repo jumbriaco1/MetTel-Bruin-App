@@ -41,7 +41,7 @@
         <update_guid_history>3f4136a88311c3d09c9360ab1c67c8af:-1513357069</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Accessories.ET45 MPower Accessory Bundle">89233a209751c3d0c366b217f053af6f</sys_audit_delete>
+        <sys_audit_delete display_value="">89233a209751c3d0c366b217f053af6f</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>jumbriaco@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:50:25</sys_created_on>

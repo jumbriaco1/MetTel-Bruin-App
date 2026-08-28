@@ -41,7 +41,7 @@
         <update_guid_history>dfdbddb0eac8c714cbfd53e7eee88ec8:325615810</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Wireless.20W USB-C Wall Charger">ca41fe689711c3d0c366b217f053af21</sys_audit_delete>
+        <sys_audit_delete display_value="">ca41fe689711c3d0c366b217f053af21</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-06-02 18:42:19</sys_created_on>

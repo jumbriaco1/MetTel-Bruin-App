@@ -42,7 +42,7 @@
         // Build category list
         var catMap = {};
         c.products.forEach(function(p) {
-            var t = p.u_bruin_product_type || 'General';
+            var t = p.u_bruin_subcategory || 'General';
             if (hiddenCats.indexOf(t) > -1) return;
             if (!catMap[t]) catMap[t] = 0;
             catMap[t]++;
@@ -64,7 +64,7 @@
         var s   = (c.search || '').toLowerCase();
         var cat = c.selectedCat;
         c.filtered = c.products.filter(function(p) {
-            var t = p.u_bruin_product_type || 'General';
+            var t = p.u_bruin_subcategory || 'General';
             if (!cat && hiddenCats.indexOf(t) > -1) return false;
             var matchCat  = !cat || t === cat;
             var matchText = !s ||
@@ -336,64 +336,111 @@
         <public>false</public>
         <roles/>
         <script><![CDATA[(function() {
-    if (input && input.action === 'getProducts') {
-        var products = [];
-        var item = new GlideRecordSecure('sc_cat_item');
-        item.addQuery('u_bruin_sync_enabled', true);
-        item.addQuery('active', true);
-        item.orderBy('name');
-        item.query();
-        while (item.next()) {
-            var bssSpec      = item.getValue('u_bruin_bss_spec')       || '';
-            var stockStatus  = item.getValue('u_bruin_stock_status')   || '';
-            var purchaseOpts = item.getValue('u_bruin_purchase_options')|| '';
-            var billName     = item.getValue('u_bruin_bill_name')       || '';
-            var colors       = item.getValue('u_bruin_colors')         || '';
-            var hasBss       = !!(bssSpec || stockStatus || purchaseOpts || billName || colors);
+	if (input && input.action === 'getProducts') {
+		var products = [];
 
-            // Tier: 2 = full BSS (stock + pricing), 1 = partial BSS, 0 = general only
-            var tier = 0;
-            if (hasBss && stockStatus && purchaseOpts) tier = 2;
-            else if (hasBss) tier = 1;
+		// Items must belong to the Bruin Mobility Services catalog to appear here.
+		// (Previous logic filtered on 'u_bruin_sync_enabled', a field that does not
+		// exist anywhere on sc_cat_item - it silently matched zero rows. Replaced
+		// with catalog membership, which is how these items are actually organized.)
+		var catalogSysId = '';
+		var cat = new GlideRecord('sc_catalog');
+		cat.addQuery('title', 'Bruin Mobility Services');
+		cat.query();
+		if (cat.next()) {
+			catalogSysId = cat.getValue('sys_id');
+		}
 
-            products.push({
-                sys_id               : item.getValue('sys_id')                || '',
-                name                 : item.getValue('name')                  || '',
-                u_bruin_product_type : item.getValue('u_bruin_product_type')  || '',
-                u_bruin_subcategory  : item.getValue('u_bruin_subcategory')   || '',
-                u_bruin_sku          : item.getValue('u_bruin_sku')           || '',
-                u_bruin_brand        : item.getValue('u_bruin_brand')         || '',
-                u_bruin_product_id   : item.getValue('u_bruin_product_id')    || '',
-                u_bruin_bill_name    : billName,
-                u_bruin_stock_status : stockStatus,
-                hasBss               : hasBss,
-                tier                 : tier
-            });
-        }
+		var item = new GlideRecordSecure('sc_cat_item');
+		if (catalogSysId) {
+			item.addQuery('sc_catalogs', catalogSysId);
+		}
+		item.addQuery('active', true);
+		item.addNotNullQuery('x_g_mtcm_bruin_m_1_u_bruin_product_id');
+		item.orderBy('name');
+		item.query();
 
-        // Sort: tier 2 → tier 1 → tier 0, then alphabetical within tier
-        products.sort(function(a, b) {
-            if (b.tier !== a.tier) return b.tier - a.tier;
-            return (a.name || '').toLowerCase() > (b.name || '').toLowerCase() ? 1 : -1;
-        });
+		while (item.next()) {
+			// Per-item Bruin sync detail (brand, stock status, pricing, etc.) lives in
+			// this JSON attributes blob, not in individual columns - those columns were
+			// never created on sc_cat_item. Parse defensively: as of this fix, the Bruin
+			// sync job has not populated this field on any record yet, so most items
+			// will show as tier 0 / general-only until that job is fixed separately.
+			var attrs = {};
+			var attrsRaw = item.getValue('x_g_mtcm_bruin_m_1_u_bruin_attributes');
+			if (attrsRaw) {
+				try {
+					attrs = JSON.parse(attrsRaw) || {};
+				} catch (e) {
+					attrs = {};
+				}
+			}
 
-        data.products = products;
-        data.count    = products.length;
-    }
+			var subcategory = item.getValue('x_g_mtcm_bruin_m_1_u_bruin_subcategory') || attrs.subcategory || '';
+			var productType = item.getValue('x_g_mtcm_bruin_m_1_u_bruin_product_type') || attrs.product_type || '';
+			var brand = item.getValue('x_g_mtcm_bruin_m_1_u_bruin_brand') || attrs.brand || '';
+			var lastSynced = item.getValue('x_g_mtcm_bruin_m_1_u_bruin_last_synced') || '';
+
+			var skus = attrs.skus || [];
+			var sku = (skus[0] && skus[0].sku) || item.getValue('x_g_mtcm_bruin_m_1_u_bruin_sku') || '';
+
+			var imageUrl = attrs.imageUrl || attrs.imageDataUrl || '';
+			var colors = attrs.colors || '';
+			var plans = attrs.plans || [];
+			var carriers = attrs.carriers || [];
+			var billName = item.getValue('x_g_mtcm_bruin_m_1_u_bruin_bill_name') || attrs.bill_name || '';
+			var stockStatus = (skus[0] && skus[0].status === 'A') ? 'In Stock' : '';
+
+			var hasBss = !!(imageUrl || skus.length || plans.length || colors);
+
+			var tier = 0;
+			if (hasBss && skus.length && plans.length) tier = 2;
+			else if (hasBss) tier = 1;
+
+			products.push({
+				sys_id : item.getValue('sys_id') || '',
+				name : item.getValue('name') || '',
+				u_bruin_product_type : productType,
+				u_bruin_subcategory : subcategory,
+				u_bruin_sku : sku,
+				u_bruin_skus : skus,
+				u_bruin_brand : brand,
+				u_bruin_product_id : item.getValue('x_g_mtcm_bruin_m_1_u_bruin_product_id') || attrs.product_id || '',
+				u_bruin_image : imageUrl,
+				u_bruin_colors : colors,
+				u_bruin_plans : plans,
+				u_bruin_carriers : carriers,
+				u_bruin_bill_name : billName,
+				u_bruin_stock_status : stockStatus,
+				u_bruin_last_synced : lastSynced,
+				hasBss : hasBss,
+				tier : tier
+			});
+		}
+
+		// Sort: tier 2 -> tier 1 -> tier 0, then alphabetical within tier
+		products.sort(function(a, b) {
+			if (b.tier !== a.tier) return b.tier - a.tier;
+			return (a.name || '').toLowerCase() > (b.name || '').toLowerCase() ? 1 : -1;
+		});
+
+		data.products = products;
+		data.count = products.length;
+	}
 })();]]></script>
         <servicenow>false</servicenow>
         <sys_class_name>sp_widget</sys_class_name>
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-29 01:45:44</sys_created_on>
         <sys_id>248554af87b37ad0abc387f40cbb354f</sys_id>
-        <sys_mod_count>5</sys_mod_count>
+        <sys_mod_count>10</sys_mod_count>
         <sys_name>Bruin Product Catalog</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sp_widget_248554af87b37ad0abc387f40cbb354f</sys_update_name>
         <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-07-07 17:38:13</sys_updated_on>
+        <sys_updated_on>2026-08-20 21:56:21</sys_updated_on>
         <template><![CDATA[<div class="bruin-catalog">
   <div class="bruin-header">
     <div class="bruin-logo">bruin</div>
@@ -458,7 +505,7 @@
         ✓ Full Details
       </div>
 
-      <div class="bruin-card-banner"
+      <div class="bruin-card-image" ng-if="item.u_bruin_image" style="height:140px;display:flex;align-items:center;justify-content:center;background:#fff;overflow:hidden;"><img ng-src="{{item.u_bruin_image}}" style="max-width:100%;max-height:100%;object-fit:contain;"/></div><div class="bruin-card-banner" ng-if="!item.u_bruin_image"
            ng-style="{'background': c.catColor(item.u_bruin_product_type)}">
         <span class="bruin-card-icon">{{c.catIcon(item.u_bruin_product_type)}}</span>
       </div>

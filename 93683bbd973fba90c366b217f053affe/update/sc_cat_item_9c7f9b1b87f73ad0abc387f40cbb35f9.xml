@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item">
     <sc_cat_item action="INSERT_OR_UPDATE">
         <access_type>restricted</access_type>
-        <active>true</active>
+        <active>false</active>
         <additional_review>false</additional_review>
         <availability>on_desktop</availability>
         <billable>false</billable>
@@ -49,7 +49,7 @@
         <order>0</order>
         <ordered_item_link/>
         <owner display_value="Olufemi Ajisebutu">b397900f87d1d610e433ec680cbb35c1</owner>
-        <picture>/sys_attachment.do?sys_id=021519a297198b10c366b217f053afed</picture>
+        <picture>/sys_attachment.do?sys_id=021519a297198b</picture>
         <preview>JavaScript: popupOpenStandard("com.glideapp.servicecatalog_cat_item_view.do?v=1&amp;sysparm_id=9c7f9b1b87f73ad0abc387f40cbb35f9&amp;sysparm_preview=true", "summary");</preview>
         <price>0</price>
         <published_ref/>
@@ -68,46 +68,38 @@
         <sys_created_by>oajisebutu@mettel.net</sys_created_by>
         <sys_created_on>2026-03-28 21:33:05</sys_created_on>
         <sys_id>9c7f9b1b87f73ad0abc387f40cbb35f9</sys_id>
-        <sys_mod_count>12</sys_mod_count>
+        <sys_mod_count>13</sys_mod_count>
         <sys_name>Belkin - Dual Port USB A 12-24W Wall Charger with Apple Lightning Cable 3ft</sys_name>
         <sys_package display_value="Bruin Mobility" source="x_g_mtcm_bruin_m_1">93683bbd973fba90c366b217f053affe</sys_package>
         <sys_policy/>
         <sys_scope display_value="Bruin Mobility">93683bbd973fba90c366b217f053affe</sys_scope>
         <sys_update_name>sc_cat_item_9c7f9b1b87f73ad0abc387f40cbb35f9</sys_update_name>
         <sys_updated_by>jumbriaco@mettel.net</sys_updated_by>
-        <sys_updated_on>2026-06-08 17:07:23</sys_updated_on>
+        <sys_updated_on>2026-08-21 04:59:45</sys_updated_on>
         <taxonomy_topic/>
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes>[{"attributeTypeId":13,"attributeTypeName":"IMEI"},{"attributeTypeId":15,"attributeTypeName":"ICCID"},{"attributeTypeId":18,"attributeTypeName":"ESN"},{"attributeTypeId":19,"attributeTypeName":"Upgrade Date"},{"attributeTypeId":22,"attributeTypeName":"Network"}]</u_bruin_attributes>
-        <u_bruin_bill_name/>
-        <u_bruin_brand/>
-        <u_bruin_bss_spec>{"imageUrl":"https://d5f4ak2h3xmu9.cloudfront.net/a2dbdaa1-6278-498b-b6e6-53fcdf451bd3.jpg"}</u_bruin_bss_spec>
-        <u_bruin_colors>White,PaleSky</u_bruin_colors>
-        <u_bruin_mettel_product_type/>
-        <u_bruin_product_id>929</u_bruin_product_id>
-        <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options>[{"code":"deviceAndService","label":"Device &amp; Service"},{"code":"device","label":"Device Only"},{"co</u_bruin_purchase_options>
-        <u_bruin_sku>WCD001DQ1MWH</u_bruin_sku>
-        <u_bruin_skus>[{"sku":"WCD001DQ1MWH","skuId":4706,"bruinSkuId":72477,"name":"Belkin - Dual Port USB A 12-24W Wall Charger with Apple Lightning Cable 3ft 24W - White","available":true,"status":"A"},{"sku":"WCD001DQ1MWH12W","skuId":4704,"bruinSkuId":72478,"name":"Belkin - Dual Port USB A 12-24W Wall Charger with Apple Lightning Cable 3ft 12W - White","available":true,"status":"A"},{"sku":"WCD001DQ1MWH12B","skuId":4703,"bruinSkuId":72479,"name":"Belkin - Dual Port USB A 12-24W Wall Charger with Apple Lightning Cable 3ft 12W - Gray","available":true,"status":"A"},{"sku":"WCD001DQ1MWH24B","skuId":4705,"bruinSkuId":72480,"name":"Belkin - Dual Port USB A 12-24W Wall Charger with Apple Lightning Cable 3ft 24W - Gray","available":true,"status":"A"}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Accessories</u_bruin_subcategory>
-        <u_bruin_sync_enabled>true</u_bruin_sync_enabled>
-        <u_bruin_visible>true</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
-        <version>12</version>
+        <version>13</version>
         <visible_bundle>true</visible_bundle>
         <visible_guide>true</visible_guide>
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=9c7f9b1b87f73ad0abc387f40cbb35f9"/>
     <fx_price action="delete_multiple" query="id=9c7f9b1b87f73ad0abc387f40cbb35f9"/>
@@ -133,7 +125,6 @@
         <chunk_size_bytes>700000</chunk_size_bytes>
         <compressed>true</compressed>
         <content_type>image/jpeg</content_type>
-        <encryption_context/>
         <file_name>bruin_929.jpg</file_name>
         <hash>4f4bb49d9c9804e3d20dcaa178b50179709cf0354f55d7d719382dbaa8a05d7f</hash>
         <image_height>765</image_height>

@@ -80,23 +80,6 @@
         <template/>
         <template_manager_roles/>
         <type>item</type>
-        <u_bruin_attributes>[{"attributeTypeId":13,"attributeTypeName":"IMEI"},{"attributeTypeId":15,"attributeTypeName":"ICCID"},{"attributeTypeId":19,"attributeTypeName":"Upgrade Date"},{"attributeTypeId":22,"attributeTypeName":"Network"}]</u_bruin_attributes>
-        <u_bruin_bill_name/>
-        <u_bruin_brand>MetTel</u_bruin_brand>
-        <u_bruin_bss_spec>[{"Id":1742,"SpecificationTypeId":1,"ProductId":843,"MeasurementUnitId":0,"MeasurementName":null,"Me</u_bruin_bss_spec>
-        <u_bruin_colors>Black</u_bruin_colors>
-        <u_bruin_mettel_product_type/>
-        <u_bruin_product_id>843</u_bruin_product_id>
-        <u_bruin_product_type>Wireless</u_bruin_product_type>
-        <u_bruin_purchase_options>[{"ProductId":843,"IsDraft":false,"ScenarioOptionId":1,"DisplayName":"Device &amp; Service","Code":"devi</u_bruin_purchase_options>
-        <u_bruin_sku>SM-W750VMSAVZW</u_bruin_sku>
-        <u_bruin_skus>[{"Id":4446,"SKU":"MB384LL/A","Name":"Test MB384LL/A Black","Description":null,"IsAvailable":true,"Status":"A","ProductId":843,"SalesforceProductId":"01te0000004q67RAAQ","CarrierGroupId":16995,"SKUBruinId":14234,"BruinProductId":7591,"OriginalPrice":100,"DiscountedPrice":80,"ApplyOneTimeRateCard":true,"ItemCatalogs":[{"Id":6004,"Price":80,"DownPaymentAmount":0,"OfferLevelId":2,"OfferLevelName":"Default","OfferLevelDescription":"Default Pricing Option Available for all users","OfferLevelIsActive":true,"PurchasingOptionId":5,"PurchasingOptionName":"One Time","PurchasingOptionTerm":0,"PurchasingOptionInterestRate":0,"PurchasingOptionIsActive":true,"PurchasingOptionBillingFrequencyName":"Non Recurring Charge","PurchasingOptionBillingFrequencyCode":"Purchase","PurchasingOptionBillingFrequencyType":"Non-recurring","PurchasingOptionBillingFrequencyIsActive":true,"PricingType":"Manual","OwnershipTypeId":0,"OwnershipTypeName":null,"TermOptionId":0,"TermOptionName":null,"BundleWithService":false,"RateCards":[{"QuoteId":"SQ-00046447","OpportunityId":"006e000000FGI6eRUE","DiscountTypeName":"FixedRate","DiscountAmount":80,"BruinContractId":2257,"ContractDocId":"400715","PricingType":"NRC","PurchaseOptionId":0,"Term":0,"ExpiresAt":"2025-04-15T00:00:00"},{"QuoteId":"SQ-00046447","OpportunityId":"006e000000FGI6eRUE","DiscountTypeName":"FixedRate","DiscountAmount":0,"BruinContractId":2257,"ContractDocId":"400715","PricingType":"MRC","PurchaseOptionId":0,"Term":0,"ExpiresAt":"2025-04-15T00:00:00"}]},{"Id":4446,"Price":3.69,"DownPaymentAmount":0,"OfferLevelId":0,"OfferLevelName":null,"OfferLevelDescription":null,"OfferLevelIsActive":false,"PurchasingOptionId":1801,"PurchasingOptionName":"24 Months MDaaS","PurchasingOptionTerm":24,"PurchasingOptionInterestRate":9.99,"PurchasingOptionIsActive":true,"PurchasingOptionBillingFrequencyName":"Recurring","PurchasingOptionBillingFrequencyCode":"MDaaS","PurchasingOptionBillingFrequencyType":"Recurring","PurchasingOptionBillingFrequencyIsActive":false,"PricingType":null,"OwnershipTypeId":1,"OwnershipTypeName":"MDaaS","TermOptionId":18,"TermOptionName":"24 Months","BundleWithService":false,"RateCards":[]},{"Id":4446,"Price":2.58,"DownPaymentAmount":0,"OfferLevelId":0,"OfferLevelName":null,"OfferLevelDescription":null,"OfferLevelIsActive":false,"PurchasingOptionId":401,"PurchasingOptionName":"36 months MDaaS","PurchasingOptionTerm":36,"PurchasingOptionInterestRate":9.99,"PurchasingOptionIsActive":true,"PurchasingOptionBillingFrequencyName":"Recurring","PurchasingOptionBillingFrequencyCode":"MDaaS","PurchasingOptionBillingFrequencyType":"Recurring","PurchasingOptionBillingFrequencyIsActive":false,"PricingType":null,"OwnershipTypeId":1,"OwnershipTypeName":"MDaaS","TermOptionId":4,"TermOptionName":"36 months","BundleWithService":false,"RateCards":[]}],"ItemSpecifications":[{"ProductSpecificationId":1742,"ProductSpecificationTypeId":1,"ProductSpecificationTypeName":"Color","ProductSpecificationDataTypeId":3,"ProductSpecificationDataTypeName":"Color","ProductSpecificationMeasurementUnitId":0,"ProductSpecificationMeasurementUnitValue":null,"ProductSpecificationMeasurementUnitAbbreviation":null,"ProductSpecificationValueId":2894,"ProductSpecificationValue":"Black","ProductSpecificationValueName":"Black","IsActive":true,"ItemSpecificationsAssignments":[]}]}]</u_bruin_skus>
-        <u_bruin_stock_status/>
-        <u_bruin_subcategory>Smart Phone</u_bruin_subcategory>
-        <u_bruin_sync_enabled>false</u_bruin_sync_enabled>
-        <u_bruin_visible>false</u_bruin_visible>
-        <u_u_bruin_product_id/>
-        <u_u_bruin_sku/>
         <use_sc_layout>true</use_sc_layout>
         <vendor/>
         <version>9</version>
@@ -105,9 +88,18 @@
         <visible_standalone>true</visible_standalone>
         <workflow/>
         <x_g_mtcm_bruin_m_1_u_bruin_attributes/>
+        <x_g_mtcm_bruin_m_1_u_bruin_bill_name/>
+        <x_g_mtcm_bruin_m_1_u_bruin_brand/>
         <x_g_mtcm_bruin_m_1_u_bruin_last_synced/>
+        <x_g_mtcm_bruin_m_1_u_bruin_mettel_product_type/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_id/>
+        <x_g_mtcm_bruin_m_1_u_bruin_product_type/>
         <x_g_mtcm_bruin_m_1_u_bruin_sku/>
         <x_g_mtcm_bruin_m_1_u_bruin_skus/>
+        <x_g_mtcm_bruin_m_1_u_bruin_stock_status/>
+        <x_g_mtcm_bruin_m_1_u_bruin_subcategory/>
+        <x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>false</x_g_mtcm_bruin_m_1_u_bruin_sync_enabled>
+        <x_g_mtcm_bruin_m_1_u_bruin_visible>false</x_g_mtcm_bruin_m_1_u_bruin_visible>
     </sc_cat_item>
     <sys_translated_text action="delete_multiple" query="documentkey=bd6f931b87f73ad0abc387f40cbb35da"/>
     <fx_price action="delete_multiple" query="id=bd6f931b87f73ad0abc387f40cbb35da"/>
